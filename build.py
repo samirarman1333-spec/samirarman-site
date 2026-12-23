@@ -304,6 +304,7 @@ def script(lang, depth, name):
 def card(lang, depth, ea, pick=False):
     name = ea['name']
     blurb = t({'en': ea['blurb_en'], 'ar': ea['blurb_ar']}, lang)
+    cover = ea_cover(ea)
     art = asset('assets/img/plate/%s.webp' % ea['slug'], depth)
     url = (rel(depth) + prefix(lang) + 'ea/%s/' % ea['slug']) if ea_available(lang, ea) else ea['url']
     ext = '' if ea_available(lang, ea) else ' rel="noopener" target="_blank"'
@@ -312,16 +313,25 @@ def card(lang, depth, ea, pick=False):
     go = ('<span class="card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>')
     cls = 'card pick' if pick else 'card'
     flag = f'<span class="pick-flag">{"Pick" if lang == "en" else "اختيار"}</span>' if pick else ''
+    if cover:
+        art_html = ('<div class="plate plate-cover%s">%s<img src="%s" alt="" width="800" height="800" '
+                    'loading="lazy" decoding="async"></div>'
+                    % (' blend' if ea['slug'] in WHITE_GROUND else '', flag, asset(cover, depth)))
+    else:
+        art_html = ('<div class="plate">%s<img src="%s" alt="" width="640" height="480" '
+                    'loading="lazy" decoding="async"></div>' % (flag, art))
+    tag_html = ('<span class="%s">%s</span>' % (tag_cls, plat)
+                if (not cover or ea['slug'] not in TAGLESS) else '')
     return f'''<a class="{cls}" href="{esc(url)}"{ext}
    data-platform="{plat}" data-family="{ea['family']}" data-markets="{' '.join(ea['markets'])}"
    data-name="{esc(name.lower())}">
-  <div class="plate">{flag}<img src="{art}" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+  {art_html}
   <div class="card-body">
     <h3 class="card-name">{esc(name)}</h3>
     <p class="card-line">{esc(blurb)}</p>
   </div>
   <div class="card-foot">
-    <span class="{tag_cls}">{plat}</span>
+    {tag_html}
     <span class="card-market">{esc(MARKET_LABEL[ea['markets'][0]][lang])}</span>
     {go}
   </div>
@@ -332,6 +342,7 @@ def card(lang, depth, ea, pick=False):
 def card(lang, depth, ea, pick=False):
     name = ea['name']
     blurb = t({'en': ea['blurb_en'], 'ar': ea['blurb_ar']}, lang)
+    cover = ea_cover(ea)
     art = asset('assets/img/plate/%s.webp' % ea['slug'], depth)
     url = (rel(depth) + prefix(lang) + 'ea/%s/' % ea['slug']) if ea_available(lang, ea) else ea['url']
     ext = '' if ea_available(lang, ea) else ' rel="noopener" target="_blank"'
@@ -340,16 +351,25 @@ def card(lang, depth, ea, pick=False):
     go = ('<span class="card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>')
     cls = 'card pick' if pick else 'card'
     flag = f'<span class="pick-flag">{"Pick" if lang == "en" else "اختيار"}</span>' if pick else ''
+    if cover:
+        art_html = ('<div class="plate plate-cover%s">%s<img src="%s" alt="" width="800" height="800" '
+                    'loading="lazy" decoding="async"></div>'
+                    % (' blend' if ea['slug'] in WHITE_GROUND else '', flag, asset(cover, depth)))
+    else:
+        art_html = ('<div class="plate">%s<img src="%s" alt="" width="640" height="480" '
+                    'loading="lazy" decoding="async"></div>' % (flag, art))
+    tag_html = ('<span class="%s">%s</span>' % (tag_cls, plat)
+                if (not cover or ea['slug'] not in TAGLESS) else '')
     return f'''<a class="{cls}" href="{esc(url)}"{ext}
    data-platform="{plat}" data-family="{ea['family']}" data-markets="{' '.join(ea['markets'])}"
    data-name="{esc(name.lower())}">
-  <div class="plate">{flag}<img src="{art}" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+  {art_html}
   <div class="card-body">
     <h3 class="card-name">{esc(name)}</h3>
     <p class="card-line">{esc(blurb)}</p>
   </div>
   <div class="card-foot">
-    <span class="{tag_cls}">{plat}</span>
+    {tag_html}
     <span class="card-market">{esc(MARKET_LABEL[ea['markets'][0]][lang])}</span>
     {go}
   </div>
@@ -1598,6 +1618,17 @@ EA_SHAPE = 'v4'
 EAS_SHORT = json.load(open(os.path.join(ROOT, 'data/eas-short.json'), encoding='utf-8'))
 EAS_REVIEWS = json.load(open(os.path.join(ROOT, 'data/eas-reviews.json'), encoding='utf-8'))
 
+# Nine products whose own artwork already carries MT4 or MT5, so the page adds no
+# tag under the cover: a second badge would only repeat what the logo says.
+TAGLESS = {
+    'arman-flying-martingale', 'arman-gold-sniper', 'arman-gold-sniper-mt5',
+    'gold-hedging-ea', 'gold-martingale-smart-ea', 'gold-synergy-pro',
+    'golden-gap-zone-recovery', 'market-pressure-sensor-pro', 'hedging-forex-ea1-mt5-ar',
+}
+# Logos drawn on a white ground, which would read as a lighter rectangle on the
+# paper. Multiply lets the white take the paper's colour and leaves the artwork.
+WHITE_GROUND = set(json.load(open(os.path.join(ROOT, 'data/cover-white-ground.json'), encoding='utf-8')))
+
 
 def ea_cover(ea):
     """The approved cover image for a product, or None. Only artwork that has been
@@ -1645,12 +1676,19 @@ def build_ea_v4(lang, depth, ea):
         page_title = name + ' — مستشار ميتاتريدر من ' + SITE['brand']['name']
 
     cover = ea_cover(ea)
+    cover_html = ''
+    tag_html = ''
     if cover:
-        cover_html = ('<a class="ea-cover" href="%s" target="_blank" rel="noopener noreferrer" '
-                      'aria-label="%s">\n  <img src="%s" alt="%s" width="1280" height="800" '
-                      'decoding="async">\n</a>' % (url, esc(name), asset(cover, depth), esc(name)))
-    else:
-        cover_html = ''
+        blend = ' ea-cover--blend' if slug in WHITE_GROUND else ''
+        cover_html = ('<div class="ea-cover%s"><a href="%s" target="_blank" rel="noopener noreferrer" '
+                      'aria-label="%s"><img src="%s" alt="%s" width="800" height="800" '
+                      'decoding="async"></a></div>' % (blend, url, esc(name), asset(cover, depth), esc(name)))
+    # the platform tag belongs to the product, not to the picture: forex-safety's
+    # cover is on hold, but its MT4 tag still shows, so the tag map stays 26 of 35
+    if slug not in TAGLESS:
+        plat = ea['platform']
+        tag_html = ('<div class="ea-plat"><span class="tag%s">%s</span></div>'
+                    % (' tag-mt5' if plat == 'MT5' else '', esc(plat)))
 
     vid = VIDEOS.get(slug)
     video_html = ''
@@ -1679,6 +1717,7 @@ def build_ea_v4(lang, depth, ea):
             + '<main>' + SPRITE + '<div class="wrap ea-one">'
             + tpl.crumb(lang, depth, [(lab['eas'], href(lang, 'ea/', depth)), (name, None)])
             + cover_html
+            + tag_html
             + '<h1 class="ea-h1">' + esc(name) + '</h1>'
             + '<p class="ea-lede">' + esc(text) + '</p>'
             + '<p class="ea-mql5"><a href="' + url + '" target="_blank" rel="noopener noreferrer">'

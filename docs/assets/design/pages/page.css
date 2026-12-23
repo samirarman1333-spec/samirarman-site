@@ -335,6 +335,24 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
   border-bottom: 1px solid var(--rule-strong); }
 .site-foot .foot-legal a:hover, .site-foot .foot-legal a:focus-visible { color: var(--brass); }
 
+/* --- EA cover --------------------------------------------------------- */
+/* The MQL5 logo, centred, floating on the page's own ground: no frame, no
+   border, no panel, no fill. */
+.ea-cover { display: flex; justify-content: center; margin: 0 0 18px; }
+.ea-cover a { display: block; line-height: 0; }
+.ea-cover img { display: block; width: auto; height: auto; max-width: min(100%, 720px);
+  border: 0; border-radius: 0; }
+/* a logo drawn on white would read as a lighter rectangle on the paper */
+.ea-cover--blend img { mix-blend-mode: multiply; }
+.ea-plat { display: flex; justify-content: center; margin: 0 0 14px; }
+
+/* the same tag object the catalogue cards use, so the badge is one thing */
+.tag { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--green-deep); background: var(--green-wash); border-radius: 4px; padding: 3px 6px;
+  line-height: 1.3; }
+.tag-mt5 { color: #7a5713; background: var(--brass-tint); }
+[dir="rtl"] .tag { letter-spacing: 0; }
+
 /* --- legal pages ------------------------------------------------------ */
 .legal { max-width: var(--measure); margin: 0 auto; padding-top: 8px; }
 .legal h2 { font-family: var(--sans); font-size: var(--t-17); font-weight: 600;
