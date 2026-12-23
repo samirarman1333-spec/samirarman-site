@@ -20,7 +20,7 @@ import shutil
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DIST = os.path.join(ROOT, 'dist')
+DIST = os.path.join(ROOT, 'docs')
 SITE = json.load(open(os.path.join(ROOT, 'data/site.json'), encoding='utf-8'))
 EAS = json.load(open(os.path.join(ROOT, 'data/eas.json'), encoding='utf-8'))
 
@@ -702,12 +702,12 @@ def main():
         ]
         for path, fn in pages:
             full = prefix(lang) + path
-            depth = full.count('/') - 1
+            depth = full.count('/')
             written.append(write(full, fn(lang, depth)))
         for st in STRATS:
             full = prefix(lang) + 'strategies/%s/index.html' % st['slug']
             globals()['_PAGE'] = 'strategies/%s/index.html' % st['slug']
-            written.append(write(full, build_strategy(lang, full.count('/') - 1, st)))
+            written.append(write(full, build_strategy(lang, full.count('/'), st)))
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
     for w in written:
         print('wrote', os.path.relpath(w, DIST))
