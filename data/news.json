@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-12-23T18:59:08Z",
+ "fetched_at": "2026-12-23T19:01:16Z",
  "sources": {
   "fed": {
    "ok": true,
-   "items": 8,
+   "items": 6,
    "error": null
   },
   "ecb": {
@@ -15,11 +15,6 @@
    "ok": true,
    "items": 10,
    "error": null
-  },
-  "gdelt": {
-   "ok": false,
-   "items": 0,
-   "error": "HTTP Error 429: Too Many Requests"
   }
  },
  "bls": {
@@ -58,10 +53,9 @@
  },
  "bls_state": "reused",
  "counts": {
-  "fed": 8,
+  "fed": 6,
   "ecb": 6,
-  "gv": 10,
-  "gdelt": 0
+  "gv": 10
  },
  "items": [
   {
@@ -304,28 +298,6 @@
    "domain": "",
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
    "published_at": "2026-12-10T16:45:00Z",
-   "lang": "en"
-  },
-  {
-   "id": "7d236629684d16d9",
-   "source": "fed",
-   "headline": "Federal Reserve issues FOMC statement",
-   "publisher": "Federal Reserve Board",
-   "author": "",
-   "domain": "",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-   "published_at": "2026-12-09T19:00:00Z",
-   "lang": "en"
-  },
-  {
-   "id": "df5e436ca74d4a86",
-   "source": "fed",
-   "headline": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
-   "publisher": "Federal Reserve Board",
-   "author": "",
-   "domain": "",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
-   "published_at": "2026-12-09T19:00:00Z",
    "lang": "en"
   }
  ]

@@ -8,8 +8,12 @@ on a site that sells products:
   * European Central Bank press releases (reuse permitted with attribution)
   * US Bureau of Labor Statistics (public domain; used for the numbers, not
     as a headline feed)
-  * GDELT DOC 2.0 (headline, source domain and link only)
   * Global Voices Arabic (CC BY, attribution)
+
+GDELT's DOC 2.0 API was evaluated for world headlines and dropped: it answered
+429 Too Many Requests to the first request from a local run and from the
+GitHub runner alike, so it never reached a page. It is not fetched here. If it
+is ever added back, the rule is headline, source domain and link only.
 
 WHAT MAY BE STORED: the headline exactly as published, the issuing body or
 publication as plain text, the publication time, and the link to the original.
@@ -47,10 +51,6 @@ FED_ALL = 'https://www.federalreserve.gov/feeds/press_all.xml'
 FED_MONETARY = 'https://www.federalreserve.gov/feeds/press_monetary.xml'
 ECB_PRESS = 'https://www.ecb.europa.eu/rss/press.html'
 GV_AR = 'https://ar.globalvoices.org/feed/'
-GDELT = ('https://api.gdeltproject.org/api/v2/doc/doc'
-         '?query=%28markets%20OR%20economy%20OR%20inflation%20OR%20%22central%20bank%22%29'
-         '%20sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=20'
-         '&sort=datedesc&timespan=1d')
 BLS = 'https://api.bls.gov/publicAPI/v2/timeseries/data/'
 
 # Series used for the numbers strip. Value as published; the label is ours.
@@ -63,8 +63,7 @@ BLS_MAX_AGE = dt.timedelta(hours=6)   # the API allows 25 calls a day per IP
 
 WINDOW_OFFICIAL = dt.timedelta(days=14)
 WINDOW_GV = dt.timedelta(days=14)
-WINDOW_GDELT = dt.timedelta(days=2)
-CAP = {'fed': 10, 'ecb': 10, 'gv': 12, 'gdelt': 12}
+CAP = {'fed': 10, 'ecb': 10, 'gv': 12}
 
 
 def log(msg):
@@ -197,29 +196,6 @@ def fetch_gv(now):
     return items[:CAP['gv']]
 
 
-def fetch_gdelt(now):
-    """Headline, source domain and link. The API returns a social image and a
-    snippet with each article; neither is stored and neither reaches a page."""
-    raw = get(GDELT, tries=3, wait=7, accept='application/json')
-    data = json.loads(raw.decode('utf-8', 'replace'))
-    items = []
-    for a in data.get('articles', []):
-        when = None
-        s = (a.get('seendate') or '').strip()
-        if s:
-            try:
-                when = dt.datetime.strptime(s, '%Y%m%dT%H%M%SZ').replace(tzinfo=dt.timezone.utc)
-            except ValueError:
-                when = None
-        if when and when < now - WINDOW_GDELT:
-            continue
-        items.append(item('gdelt', a.get('title'), a.get('domain') or '', a.get('url'),
-                          when, domain=a.get('domain') or ''))
-    items = [i for i in items if i]
-    items.sort(key=lambda i: i['published_at'] or '', reverse=True)
-    return items[:CAP['gdelt']]
-
-
 def fetch_bls(previous):
     """The numbers, not headlines. Reused for six hours: the API allows 25
     calls a day from one address and a runner's address is shared."""
@@ -271,7 +247,7 @@ def main():
     except (FileNotFoundError, ValueError):
         previous = None
 
-    jobs = [('fed', fetch_fed), ('ecb', fetch_ecb), ('gv', fetch_gv), ('gdelt', fetch_gdelt)]
+    jobs = [('fed', fetch_fed), ('ecb', fetch_ecb), ('gv', fetch_gv)]
     sources, items = {}, []
     for name, fn in jobs:
         try:
@@ -304,7 +280,7 @@ def main():
         'sources': sources,
         'bls': bls,
         'bls_state': how,
-        'counts': {k: sum(1 for i in items if i['source'] == k) for k in ('fed', 'ecb', 'gv', 'gdelt')},
+        'counts': {k: sum(1 for i in items if i['source'] == k) for k in ('fed', 'ecb', 'gv')},
         'items': items,
     }
 

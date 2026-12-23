@@ -58,7 +58,6 @@ T = {
             '<b>Federal Reserve Board.</b> Press releases from the Federal Reserve. Information published on the Federal Reserve’s site is in the public domain and may be copied and distributed without permission; it is cited here to the Board of Governors of the Federal Reserve System.',
             '<b>US Bureau of Labor Statistics.</b> Figures from the Bureau of Labor Statistics, which publishes its data in the public domain and asks to be cited as the source: U.S. Bureau of Labor Statistics, <a href="https://www.bls.gov/" rel="noopener" target="_blank">bls.gov</a>.',
             '<b>European Central Bank.</b> Press releases from the ECB, reproduced with attribution. The material is free from the ECB. Headlines are reproduced verbatim and unmodified, and this page does not frame the ECB’s site. Source: European Central Bank, <a href="https://www.ecb.europa.eu/" rel="noopener" target="_blank">ecb.europa.eu</a>.',
-            '<b>GDELT.</b> World headlines from the GDELT Project’s DOC 2.0 API. Headline, source domain and link only: no article text and no image is reproduced here.',
             '<b>Global Voices.</b> Headlines from Global Voices in Arabic, published under a Creative Commons Attribution licence and reproduced with attribution to Global Voices and to the author named on each item, linking to the original.',
             '<b>What this page is not.</b> It is not a trading signal and it does not predict what a headline will do to price. A frozen feed never renders as a confident page: if the snapshot stops refreshing, the line at the top of the page says so.',
         ],
@@ -92,7 +91,6 @@ T = {
             '<b>مجلس الاحتياطي الفيدرالي.</b> بيانات صحفية من الاحتياطي الفيدرالي. المعلومات المنشورة على موقعه ملك عام، يجوز نسخها وتوزيعها دون إذن، وتُنسب هنا إلى مجلس حكام نظام الاحتياطي الفيدرالي.',
             '<b>مكتب إحصاءات العمل الأمريكي.</b> أرقام من مكتب إحصاءات العمل، الذي ينشر بياناته في الملك العام ويطلب نسبتها إليه: U.S. Bureau of Labor Statistics، <a href="https://www.bls.gov/" rel="noopener" target="_blank">bls.gov</a>.',
             '<b>البنك المركزي الأوروبي.</b> بيانات صحفية من البنك المركزي الأوروبي، منشورة مع نسبة الفضل. المادة مجانية من البنك المركزي الأوروبي. العناوين منقولة حرفيًا دون تعديل، وهذه الصفحة لا تؤطّر موقع البنك. المصدر: European Central Bank، <a href="https://www.ecb.europa.eu/" rel="noopener" target="_blank">ecb.europa.eu</a>.',
-            '<b>GDELT.</b> عناوين عالمية من واجهة DOC 2.0 لمشروع GDELT. العنوان ونطاق المصدر والرابط فقط: لا نص مقال ولا صورة تُنقل هنا.',
             '<b>الأصوات العالمية.</b> عناوين من «الأصوات العالمية» بالعربية، منشورة تحت رخصة المشاع الإبداعي مع نسبة الفضل إلى الأصوات العالمية وإلى كاتب كل مادة، ورابطة بالأصل.',
             '<b>وما ليست هذه الصفحة.</b> ليست إشارة تداول ولا تتنبأ بما سيفعله عنوان بالسعر. والتغذية المتوقفة لا تُعرض صفحة واثقة: إن توقف التحديث، قال السطر في أعلى الصفحة ذلك.',
         ],
@@ -151,8 +149,6 @@ def when(iso, lang):
 def row(lang, it):
     """One headline: the body, the time, the headline, the link."""
     src = PUBLISHER.get(it['source'], {}).get(lang) or it['publisher']
-    if it['source'] == 'gdelt' and it.get('domain'):
-        src = it['domain']
     if it['source'] == 'gv' and it.get('author'):
         src = '%s · %s' % (src, it['author'])
     lang_tag = ''
@@ -195,8 +191,6 @@ def build_news_page(lang, depth):
     items = model['items']
     banks = [i for i in items if i['source'] in ('fed', 'ecb')]
     world = [i for i in items if i['source'] == 'gv']
-    if lang == 'en':
-        world = [i for i in items if i['source'] in ('gdelt', 'gv')]
     world.sort(key=lambda i: i['published_at'] or '', reverse=True)
     ok_sources = [k for k, v in model['sources'].items() if v.get('ok')]
     stamp_txt = stamp(model, lang)
@@ -236,7 +230,7 @@ def build_news_page(lang, depth):
     world_html = ''.join(row(lang, i) for i in world)
     if not world_html:
         world_html = '<p class="muted">%s</p>' % B.esc(
-            t['failed'] % ('GDELT' if lang == 'en' else 'الأصوات العالمية'))
+            t['failed'] % ('Global Voices' if lang == 'en' else 'الأصوات العالمية'))
 
     notes = ''.join('<p>%s</p>' % p for p in t['note'])
     js = JS.replace('%%LOCALE%%', 'en-GB' if lang == 'en' else 'ar-u-nu-latn') \
