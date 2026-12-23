@@ -15,6 +15,7 @@ Run:  python3 build.py
 """
 import html
 import json
+import re
 import os
 import shutil
 import urllib.parse
@@ -33,9 +34,8 @@ TELEGRAM = SITE['links']['telegram_personal']
 # One constant to change when the site moves to the old address.
 SITE_URL = 'https://samirarman1333-spec.github.io/samirarman-site-2'
 _PAGE = None
-# Product prices are not confirmed: nothing on the site asserts a figure.
-PRICE = SITE.get('product_pricing', {})
-PRICE_OK = bool(PRICE.get('confirmed'))
+# No price of any kind for an expert advisor appears on this site. The price,
+# the rental and the trial live on the MQL5 product page, which each card links to.
 
 
 # ---------------------------------------------------------------- helpers
@@ -72,6 +72,13 @@ def href(lang, path, depth, target_lang=None):
 
 def tg_link(text):
     return TELEGRAM + '?text=' + urllib.parse.quote(text)
+
+
+MARKET_LABEL = {
+    'gold': {'en': 'Gold', 'ar': 'الذهب'},
+    'forex': {'en': 'Forex', 'ar': 'الفوركس'},
+    'btc': {'en': 'Bitcoin', 'ar': 'بيتكوين'},
+}
 
 
 def money(amount, lang):
@@ -195,14 +202,14 @@ def card(lang, depth, ea, pick=False):
     name = ea['name']
     blurb = t({'en': ea['blurb_en'], 'ar': ea['blurb_ar']}, lang)
     art = asset('assets/img/plate/%s.webp' % ea['slug'], depth)
-    url = ea['url']
+    url = (rel(depth) + prefix(lang) + 'ea/%s/' % ea['slug']) if ea_available(lang, ea) else ea['url']
+    ext = '' if ea_available(lang, ea) else ' rel="noopener" target="_blank"'
     plat = ea['platform']
     tag_cls = 'tag' + (' tag-mt5' if plat == 'MT5' else '')
-    price = money(ea['price'], lang) if PRICE_OK else ''
     go = ('<span class="card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>')
     cls = 'card pick' if pick else 'card'
     flag = f'<span class="pick-flag">{"Pick" if lang == "en" else "اختيار"}</span>' if pick else ''
-    return f'''<a class="{cls}" href="{esc(url)}" rel="noopener" target="_blank"
+    return f'''<a class="{cls}" href="{esc(url)}"{ext}
    data-platform="{plat}" data-family="{ea['family']}" data-markets="{' '.join(ea['markets'])}"
    data-name="{esc(name.lower())}">
   <div class="plate">{flag}<img src="{art}" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
@@ -212,7 +219,35 @@ def card(lang, depth, ea, pick=False):
   </div>
   <div class="card-foot">
     <span class="{tag_cls}">{plat}</span>
-    {f'<span class="card-price">{esc(price)}</span>' if price else ''}
+    <span class="card-market">{esc(MARKET_LABEL[ea['markets'][0]][lang])}</span>
+    {go}
+  </div>
+</a>'''
+
+
+# ---------------------------------------------------------------- catalogue
+def card(lang, depth, ea, pick=False):
+    name = ea['name']
+    blurb = t({'en': ea['blurb_en'], 'ar': ea['blurb_ar']}, lang)
+    art = asset('assets/img/plate/%s.webp' % ea['slug'], depth)
+    url = (rel(depth) + prefix(lang) + 'ea/%s/' % ea['slug']) if ea_available(lang, ea) else ea['url']
+    ext = '' if ea_available(lang, ea) else ' rel="noopener" target="_blank"'
+    plat = ea['platform']
+    tag_cls = 'tag' + (' tag-mt5' if plat == 'MT5' else '')
+    go = ('<span class="card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>')
+    cls = 'card pick' if pick else 'card'
+    flag = f'<span class="pick-flag">{"Pick" if lang == "en" else "اختيار"}</span>' if pick else ''
+    return f'''<a class="{cls}" href="{esc(url)}"{ext}
+   data-platform="{plat}" data-family="{ea['family']}" data-markets="{' '.join(ea['markets'])}"
+   data-name="{esc(name.lower())}">
+  <div class="plate">{flag}<img src="{art}" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-name">{esc(name)}</h3>
+    <p class="card-line">{esc(blurb)}</p>
+  </div>
+  <div class="card-foot">
+    <span class="{tag_cls}">{plat}</span>
+    <span class="card-market">{esc(MARKET_LABEL[ea['markets'][0]][lang])}</span>
     {go}
   </div>
 </a>'''
@@ -222,7 +257,7 @@ def card(lang, depth, ea, pick=False):
 def build_catalogue(lang, depth):
     c = SITE['catalogue']
     title = t(c['title'], lang)
-    lede = t(c['lede'], lang) if PRICE_OK else t(PRICE['lede'], lang)
+    lede = t(c['lede'], lang)
     picks = [e for e in EAS if e['featured']]
     by_family = {f: [e for e in EAS if e['family'] == f] for f in FAMILY_ORDER}
 
@@ -257,10 +292,7 @@ def build_catalogue(lang, depth):
 
     n_mt4 = sum(1 for e in EAS if e['platform'] == 'MT4')
     n_mt5 = sum(1 for e in EAS if e['platform'] == 'MT5')
-    stats = [
-        f'{n_mt4} MT4', f'{n_mt5} MT5',
-        t(PRICE['stat'], lang),
-    ]
+    stats = [t(x, lang) for x in c['stats']]
     stats_html = ''.join(f'<li>{esc(s)}</li>' for s in stats)
 
     return (head(lang, depth, title + ' — ' + SITE['brand']['name'], t(c['lede'], lang), 'page-catalogue')
@@ -470,6 +502,152 @@ def build_strategies(lang, depth):
 
 
 # ---------------------------------------------------------------- home
+def load_strategies():
+    d = os.path.join(ROOT, 'data/strategies')
+    out = []
+    for fn in sorted(os.listdir(d)):
+        if fn.endswith('.json'):
+            out.append(json.load(open(os.path.join(d, fn), encoding='utf-8')))
+    return sorted(out, key=lambda s: s.get('order', 99))
+
+
+STRATS = load_strategies()
+
+
+def video_block(lang, depth, st):
+    v = st['video']
+    poster = asset(v['poster'], depth)
+    label = t({'en': 'Play the video', 'ar': 'شغّل الفيديو'}, lang)
+    return f'''<figure class="video-block">
+  <button class="video-facade" type="button" data-video="{v['id']}" aria-label="{esc(label)}: {esc(t(v['title'], lang))}">
+    <img src="{poster}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="video-play" aria-hidden="true"></span>
+    <span class="video-label">{esc(label)}</span>
+  </button>
+  <figcaption>{esc(t(v['caption'], lang))}</figcaption>
+</figure>'''
+
+
+def block_html(lang, b):
+    kind = b['type']
+    if kind == 'p':
+        return f'<p>{esc(t(b["text"], lang))}</p>'
+    if kind == 'h3':
+        return f'<h3>{esc(t(b["text"], lang))}</h3>'
+    if kind in ('ol', 'ul'):
+        items = ''.join(f'<li>{esc(t(i, lang))}</li>' for i in b['items'])
+        return f'<{kind}>{items}</{kind}>'
+    return ''
+
+
+def build_strategy(lang, depth, st):
+    title = t(st['title'], lang)
+    summary = t(st['summary'], lang)
+    sections = []
+    for i, sec in enumerate(st['sections']):
+        body = ''.join(block_html(lang, b) for b in sec['blocks'])
+        sections.append(f'<h2>{esc(t(sec["heading"], lang))}</h2>{body}')
+        if i == 1 and st.get('figures'):
+            fig = st['figures'][0]
+            sections.append(f'''<figure class="figure">
+  <img src="{asset(fig['src'], depth)}" alt="{esc(t(fig['alt'], lang))}" loading="lazy" decoding="async">
+  <figcaption>{esc(t(fig['caption'], lang))}</figcaption>
+</figure>''')
+    if len(st.get('figures', [])) > 1:
+        fig = st['figures'][1]
+        sections.append(f'''<figure class="figure">
+  <img src="{asset(fig['src'], depth)}" alt="{esc(t(fig['alt'], lang))}" loading="lazy" decoding="async">
+  <figcaption>{esc(t(fig['caption'], lang))}</figcaption>
+</figure>''')
+
+    by_slug = {e['slug']: e for e in EAS}
+    cards = ''.join(card(lang, depth, by_slug[s]) for s in st['eas'] if s in by_slug)
+    all_link = st.get('eas_all')
+    more = ''
+    if all_link:
+        more = f'<a class="more-link" href="{href(lang, all_link["href"], depth)}">{esc(t(all_link["label"], lang))} →</a>'
+
+    cta = st['cta']
+    msg = t(cta['message'], lang)
+    cta_html = f'''<aside class="cta-band">
+  <h2>{esc(t(cta['title'], lang))}</h2>
+  <p>{esc(t(cta['body'], lang))}</p>
+  <a class="btn" href="{esc(tg_link(msg))}" rel="noopener" target="_blank">{esc(t(cta['button'], lang))}</a>
+  <a class="secondary" href="{href(lang, 'request/', depth)}">{esc({'en':'Other ways to send it','ar':'طرق أخرى للإرسال'}[lang])}</a>
+</aside>'''
+
+    kicker = t(st['kicker'], lang)
+    meta = ' · '.join([
+        f'{st["read_minutes"]} ' + ('min read' if lang == 'en' else 'دقائق قراءة'),
+        ('video' if lang == 'en' else 'فيديو'),
+        ('updated ' if lang == 'en' else 'حُدّثت ') + st['updated'],
+    ])
+    body = (head(lang, depth, title + ' — ' + SITE['brand']['name'], summary, 'page-strategy')
+            + header(lang, depth, 'strategies', _PAGE or 'strategies/index.html')
+            + f'''<article>
+  <div class="wrap">
+    <div class="article-head">
+      <p class="crumbs"><a href="{href(lang, '', depth)}">{'Home' if lang == 'en' else 'الرئيسية'}</a><span aria-hidden="true">/</span><a href="{href(lang, 'strategies/', depth)}">{esc(t(SITE['nav'][0]['label'], lang))}</a><span aria-hidden="true">/</span><span>{esc(kicker)}</span></p>
+      <p class="eyebrow">{esc(kicker)}</p>
+      <h1>{esc(title)}</h1>
+      <p class="summary">{esc(summary)}</p>
+      <div class="article-meta"><span>{esc(meta)}</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    {video_block(lang, depth, st)}
+    <div class="prose">
+      {''.join(sections)}
+      <h2>{esc({'en':'In my expert advisors','ar':'في مستشاراتي'}[lang])}</h2>
+      <p>{esc({'en':'The same idea, with the settings already built and the protections on. Each one is sold on the MQL5 Market.','ar':'الفكرة نفسها، بالإعدادات جاهزة والحمايات مفعّلة. وكل واحد منها يُباع على سوق MQL5.'}[lang])}</p>
+      <div class="eas-row">{cards}</div>
+      {more}
+    </div>
+    {cta_html}
+  </div>
+</article>
+'''
+            + footer(lang, depth)
+            + script(lang, depth, 'video.js'))
+    return body
+
+
+def build_strategies(lang, depth):
+    cards = []
+    for st in STRATS:
+        poster = asset(st['video']['poster'].replace('hedging-video', 'hedging-video-ar') if lang == 'ar' else st['video']['poster'], depth)
+        cards.append(f'''<a class="strategy-card" href="{href(lang, 'strategies/' + st['slug'] + '/', depth)}">
+  <div class="sc-art"><img src="{poster}" alt="" loading="lazy" decoding="async"></div>
+  <div class="sc-body">
+    <span class="k">{esc(t(st['kicker'], lang))}</span>
+    <h3>{esc(t(st['title'], lang))}</h3>
+    <p>{esc(t(st['summary'], lang))}</p>
+    <span class="sc-meta">{st['read_minutes']} {'min read' if lang == 'en' else 'دقائق قراءة'} · {'video' if lang == 'en' else 'فيديو'}</span>
+  </div>
+</a>''')
+    title = {'en': 'Strategies, explained one by one.', 'ar': 'الاستراتيجيات، واحدة واحدة.'}[lang]
+    lede = {'en': 'Each strategy is a page of its own: how it works, where it breaks, the charts, a video, and the expert advisors that trade it. If you want one built for your own account, every page ends with one tap to Telegram.',
+            'ar': 'كل استراتيجية صفحة مستقلة: كيف تعمل، وأين تنكسر، والرسوم، والفيديو، والمستشارات التي تتداولها. وإن أردت واحدة مبنية لحسابك، فكل صفحة تنتهي بضغطة واحدة إلى تيليجرام.'}[lang]
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-strategies')
+            + header(lang, depth, 'strategies', _PAGE or 'strategies/index.html')
+            + f'''<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="{href(lang, '', depth)}">{'Home' if lang == 'en' else 'الرئيسية'}</a><span aria-hidden="true">/</span><span>{esc(t(SITE['nav'][0]['label'], lang))}</span></p>
+    <p class="eyebrow">{'The branch' if lang == 'en' else 'الفرع'}</p>
+    <h1>{esc(title)}</h1>
+    <p class="lede">{esc(lede)}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="strategy-list">{''.join(cards)}</div>
+  </div>
+</section>
+'''
+            + footer(lang, depth))
+
+
+# ---------------------------------------------------------------- home
 def build_home(lang, depth):
     h = SITE['hero']
     facts = ''.join(f'<li>{esc(t(f, lang))}</li>' for f in h['facts'])
@@ -499,6 +677,7 @@ def build_home(lang, depth):
         for q in SITE['questions']['items'])
 
     c = SITE['contact']
+    lede = t(c['lede'], lang)
     tg = ''.join(f'''<li><a href="{esc(item['url'])}" rel="noopener" target="_blank"><span class="l">{esc(t(item['label'], lang))}</span><span class="n">{esc(t(item['note'], lang))}</span></a></li>''' for item in c['tg'])
     pay = ''.join(f'<li>{esc(p)}</li>' for p in c['pay_methods'])
     br = SITE['broker']
@@ -586,7 +765,7 @@ def build_home(lang, depth):
 <section class="section band" id="contact">
   <div class="wrap">
     <h2>{esc(t(c['title'], lang))}</h2>
-    <p class="lede">{esc(t(c['lede'], lang))}</p>
+    <p class="lede">{esc(lede)}</p>
     <div class="contact-grid" style="margin-top:28px">
       <div>
         <h3>{esc(t(c['tg_title'], lang))}</h3>
@@ -673,7 +852,7 @@ def build_request(lang, depth):
     <p class="crumbs"><a href="{href(lang, '', depth)}">{'Home' if lang == 'en' else 'الرئيسية'}</a><span aria-hidden="true">/</span><span>{'Request' if lang == 'en' else 'الطلب'}</span></p>
     <p class="eyebrow">{'The request path' if lang == 'en' else 'مسار الطلب'}</p>
     <h1>{esc(title)}</h1>
-    <p class="lede">{esc(lede)}</p>
+    <p class="lede">{esc(t(c['lede'], lang))}</p>
     <div class="req-grid">{''.join(opts)}</div>
     <p class="req-note">{esc(note)}</p>
   </div>
@@ -693,7 +872,8 @@ def build_request(lang, depth):
 
 # ---------------------------------------------------------------- sitemap
 def build_sitemap():
-    pages = ['', 'ea/', 'strategies/', 'request/'] + ['strategies/%s/' % st['slug'] for st in STRATS]
+    pages = ['', 'ea/', 'strategies/', 'request/'] + ['strategies/%s/' % st['slug'] for st in STRATS] + \
+            ['ea/%s/' % e['slug'] for e in EAS if ea_available('en', e) and ea_available('ar', e)]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for pg in pages:
@@ -726,6 +906,12 @@ def main():
             full = prefix(lang) + path
             depth = full.count('/')
             written.append(write(full, fn(lang, depth)))
+        for ea in EAS:
+            if not ea_available(lang, ea):
+                continue
+            full = prefix(lang) + 'ea/%s/index.html' % ea['slug']
+            globals()['_PAGE'] = 'ea/%s/index.html' % ea['slug']
+            written.append(write(full, build_ea(lang, full.count('/'), ea)))
         for st in STRATS:
             full = prefix(lang) + 'strategies/%s/index.html' % st['slug']
             globals()['_PAGE'] = 'strategies/%s/index.html' % st['slug']
@@ -735,6 +921,128 @@ def main():
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
     for w in written:
         print('wrote', os.path.relpath(w, DIST))
+
+
+
+# ---------------------------------------------------------------- EA pages
+VIDEOS = json.load(open(os.path.join(ROOT, 'data/eas-video.json'), encoding='utf-8'))
+try:
+    EAS_AR = json.load(open(os.path.join(ROOT, 'data/eas-ar.json'), encoding='utf-8'))
+except FileNotFoundError:
+    EAS_AR = {}
+
+ALLOWED = {'p', 'ul', 'ol', 'li', 'strong', 'em', 'br', 'h2'}
+
+
+def clean_html(raw):
+    """His own product copy, kept as structure but stripped to a small, safe
+    tag set. Nothing is interpreted: it is content, not instructions."""
+    s = re.sub(r'<(script|style)[^>]*>.*?</\1>', '', raw, flags=re.S | re.I)
+    s = s.replace('\x01', '').replace('\x02', '')
+    s = re.sub(r'<h2[^>]*>', '\x01', s, flags=re.I)
+    s = re.sub(r'</h2>', '\x02', s, flags=re.I)
+    s = re.sub(r'<h3[^>]*>', '<h2>', s, flags=re.I)
+    s = re.sub(r'</h3>', '</h2>', s, flags=re.I)
+    # drop the plain-text product name that precedes the first block
+    s = re.sub(r'^\s*[^<]+', '', s, count=1)
+
+    def repl(m):
+        closing, tag = m.group(1), m.group(2).lower()
+        if tag not in ALLOWED:
+            return ''
+        return ('</%s>' % tag) if closing else ('<%s>' % tag)
+
+    s = re.sub(r'<\s*(/?)\s*([a-zA-Z0-9]+)[^>]*>', repl, s)
+    s = s.replace('\x01', '<p class="sub">').replace('\x02', '</p>')
+    s = re.sub(r'<p>\s*</p>', '', s)
+    return s.strip()
+
+
+def ea_content(lang, ea):
+    if lang == 'ar':
+        return EAS_AR.get(ea['slug'])
+    return {'html': clean_html(ea['desc_en_html'])}
+
+
+def ea_available(lang, ea):
+    if lang == 'en':
+        return True
+    return ea['slug'] in EAS_AR
+
+
+def build_ea(lang, depth, ea):
+    content = ea_content(lang, ea)
+    if not content:
+        return None
+    name = ea['name']
+    fam = t(SITE['families'][ea['family']]['name'], lang)
+    market = MARKET_LABEL[ea['markets'][0]][lang]
+    blurb = t({'en': ea['blurb_en'], 'ar': ea['blurb_ar']}, lang)
+    body = content.get('html') or ''
+    if lang == 'ar' and content.get('sections'):
+        body = ''.join(f'<h2>{esc(sec["h"])}</h2>' + ''.join(f'<p>{esc(p)}</p>' for p in sec['paras'])
+                       for sec in content['sections'])
+    vid = VIDEOS.get(ea['slug'])
+    video = ''
+    if vid:
+        poster = asset('assets/img/ea-video/%s.webp' % ea['slug'], depth)
+        label = {'en': 'Play the video', 'ar': 'شغّل الفيديو'}[lang]
+        video = f'''<figure class="video-block">
+  <button class="video-facade" type="button" data-video="{vid}" aria-label="{esc(label)}: {esc(name)}">
+    <img src="{poster}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="video-play" aria-hidden="true"></span>
+    <span class="video-label">{esc(label)}</span>
+  </button>
+</figure>'''
+    buy = {'en': 'See it on the MQL5 Market', 'ar': 'شاهده على سوق MQL5'}[lang]
+    buy_note = {'en': 'The price, the rental and the trial are on the product page, and the licence is handled by MQL5.',
+                'ar': 'السعر والإيجار والتجربة على صفحة المنتج، والرخصة تُدار من MQL5.'}[lang]
+    strat = next((st for st in STRATS if st.get('family') == ea['family']), None)
+    strat_link = ''
+    if strat:
+        strat_link = f'''<p class="aside-link"><a href="{href(lang, 'strategies/' + strat['slug'] + '/', depth)}">{esc(t(strat['title'], lang))} →</a><span>{'The strategy behind it' if lang == 'en' else 'الاستراتيجية التي تقف خلفه'}</span></p>'''
+    cta_title = {'en': 'Want it changed, or built for your own account?', 'ar': 'تريد تعديله، أو نسخة لحسابك؟'}[lang]
+    cta_body = {'en': 'Send me a message with what you want different, and I will answer within one working day with a price and a date.',
+                'ar': 'أرسل لي رسالة بما تريده مختلفًا، وأجيب خلال يوم عمل واحد بالسعر والموعد.'}[lang]
+    cta_msg = {'en': 'Hello Samir, I am looking at %s on your site. I would like: ...' % name,
+               'ar': 'مرحبًا سمير، أطّلع على %s في موقعك. وأريد: ...' % name}[lang]
+    cta_btn = {'en': 'Message me on Telegram', 'ar': 'راسلني على تيليجرام'}[lang]
+    return (head(lang, depth, name + ' — ' + SITE['brand']['name'], blurb, 'page-ea')
+            + header(lang, depth, 'eas', 'ea/%s/index.html' % ea['slug'])
+            + f'''<article>
+  <div class="wrap">
+    <div class="article-head">
+      <p class="crumbs"><a href="{href(lang, '', depth)}">{'Home' if lang == 'en' else 'الرئيسية'}</a><span aria-hidden="true">/</span><a href="{href(lang, 'ea/', depth)}">{esc(t(SITE['nav'][1]['label'], lang))}</a><span aria-hidden="true">/</span><span>{esc(name)}</span></p>
+      <h1>{esc(name)}</h1>
+      <p class="summary">{esc(blurb)}</p>
+      <div class="article-meta"><span>{ea['platform']}</span><span>{esc(fam)}</span><span>{esc(market)}</span></div>
+    </div>
+  </div>
+  <div class="wrap ea-layout">
+    <div>
+      {video}
+      <div class="prose">{body}</div>
+    </div>
+    <aside class="ea-aside">
+      <div class="aside-box">
+        <p class="aside-k">{'Where to get it' if lang == 'en' else 'من أين تحصل عليه'}</p>
+        <a class="btn" href="{esc(ea['url'])}" rel="noopener" target="_blank">{esc(buy)}</a>
+        <p class="aside-note">{esc(buy_note)}</p>
+        {strat_link}
+      </div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <aside class="cta-band">
+      <h2>{esc(cta_title)}</h2>
+      <p>{esc(cta_body)}</p>
+      <a class="btn" href="{esc(tg_link(cta_msg))}" rel="noopener" target="_blank">{esc(cta_btn)}</a>
+    </aside>
+  </div>
+</article>
+'''
+            + footer(lang, depth)
+            + script(lang, depth, 'video.js'))
 
 
 if __name__ == '__main__':

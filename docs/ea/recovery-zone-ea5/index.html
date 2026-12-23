@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovery Zone EA5 — Samir Arman</title>
+<meta name="description" content="EMA, ADX and ATR filters, then a recovery grid with a money target.">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="../../assets/img/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="page-ea">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../">
+      <span class="brand-name">Samir Arman</span>
+      <span class="brand-role">MQL4 / MQL5 developer</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+    <div class="head-tools">
+      <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="../../ar/ea/recovery-zone-ea5/index.html" hreflang="ar" lang="ar">AR</a></div>
+      <a class="btn btn-sm" href="../../request/">Send me the EA</a>
+    </div>
+  </div>
+  <nav class="nav-mobile" aria-label="Sections"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+</header>
+<main id="main">
+<article>
+  <div class="wrap">
+    <div class="article-head">
+      <p class="crumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../ea/">Expert advisors</a><span aria-hidden="true">/</span><span>Recovery Zone EA5</span></p>
+      <h1>Recovery Zone EA5</h1>
+      <p class="summary">EMA, ADX and ATR filters, then a recovery grid with a money target.</p>
+      <div class="article-meta"><span>MT4</span><span>Grid and recovery</span><span>Forex</span></div>
+    </div>
+  </div>
+  <div class="wrap ea-layout">
+    <div>
+      <figure class="video-block">
+  <button class="video-facade" type="button" data-video="6-gG0Pp3Lcc" aria-label="Play the video: Recovery Zone EA5">
+    <img src="../../assets/img/ea-video/recovery-zone-ea5.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="video-play" aria-hidden="true"></span>
+    <span class="video-label">Play the video</span>
+  </button>
+</figure>
+      <div class="prose"><h2>Overview</h2><p>Recovery Zone EA5 is an Expert Advisor for MetaTrader 4 that filters the market with several indicators before it takes a trade, then manages any position that goes against it with a recovery zone grid.</p><p>The filters are the first half of the system: fast and slow EMAs for direction, ADX for trend strength, the Choppiness Index to keep the EA out of sideways markets, and ATR to read volatility. The second half is the recovery logic, which adds orders at a configurable step and closes the managed trades at a profit or loss threshold in account currency.</p><p><strong>Test the EA on a demo account with your own broker before using real money.</strong></p><h2>How the strategy works</h2><p><strong>1. Trend and momentum filter</strong></p><p>A fast and a slow EMA establish direction and alignment. ADX measures how strong the move is, the Choppiness Index identifies ranging conditions, and ATR is used for volatility and candle body conditions. Entries are taken only when these readings allow it.</p><p><strong>2. Recovery zone grid</strong></p><p>When the market moves against the open position, the EA adds recovery orders at the Step distance, and the lot progression is controlled by Multiplication_Mode.</p><p><strong>3. Protection</strong></p><p>A spread filter blocks new entries above Max_SPREAD, the trading session limits the hours, a trailing stop manages the open profit, and win_USD and Loss_USD close the managed trades at the profit or loss threshold you set.</p><p><strong>4. Dashboard</strong></p><p>An on-chart panel shows balance, equity, drawdown, spread, profit information, trading statistics and server time.</p><h2>Main features</h2><ul><li>Multi-indicator entry filter: EMA, ADX, Choppiness Index and ATR.</li><li>Recovery zone grid with a configurable step and lot progression.</li><li>Spread filter and a trading session window.</li><li>Trailing stop with a configurable step.</li><li>Profit and loss thresholds in account currency.</li><li>Manual lot, or automatic lot sizing from a risk percentage.</li><li>On-chart dashboard with balance, equity, drawdown, spread and statistics.</li><li>Magic Number separation for several instances on one account.</li></ul><h2>Recommended trading setup</h2><ul><li>Platform: MetaTrader 4</li><li>Symbols: major forex pairs and Gold (XAUUSD)</li><li>Timeframe: M15</li><li>Suggested minimum capital: 5,000 USD</li><li>Suggested leverage: 1:400 or higher</li><li>Account: raw spread or ECN, with reliable execution</li></ul><p>These are starting values. Actual behaviour depends on the broker, the instrument, the spread and market volatility.</p><h2>Settings</h2><p><strong>Lot1</strong> (default 0.01)</p><p>The lot size of the first trade.</p><p><strong>Auto_Lots</strong> (default false)</p><p>Enables or disables automatic lot calculation.</p><p><strong>MaxRisk</strong> (default 0.01)</p><p>The risk parameter used when automatic lot sizing is enabled.</p><p><strong>TrailingStop</strong> (default 15) and <strong>TrailingStep</strong> (default 7)</p><p>Trailing stop distance, and the minimum step used to move it, in points.</p><p><strong>win_USD and Loss_USD</strong></p><p>Profit and loss thresholds in account currency that close the managed trades.</p><p><strong>Max_SPREAD</strong> (default 10)</p><p>Maximum spread allowed for new trades.</p><p><strong>Time_Start</strong> (default 07:00) and <strong>Time_End</strong> (default 18:00)</p><p>The trading session.</p><p><strong>Step</strong> (default 35)</p><p>Distance in points between recovery orders.</p><p><strong>Multiplication_Mode</strong> (default 1.8)</p><p>The lot progression multiplier used for recovery orders.</p><p><strong>MagicNumber</strong> (default 2027)</p><p>Identifies this EA's orders.</p><h2>Installation and setup</h2><ol><li>Buy or rent Recovery Zone EA5 in the MQL5 Market and install it in MetaTrader 4.</li><li>Attach it to an M15 chart of the symbol you want to trade.</li><li>Set Lot1 or enable Auto_Lots, and set Max_SPREAD for your broker.</li><li>Check the trading session against your broker's server time.</li><li>Review Step and Multiplication_Mode before the first run, then test on a demo account.</li></ol><h2>VPS and continuous operation</h2><p>A VPS keeps MetaTrader 4 running while your computer is off. Choose a host with a stable connection to your broker's server. A VPS improves continuity; it does not improve results or remove execution risk.</p><h2>Risk warning</h2><p>Recovery and grid methods carry significant risk during strong trends, unexpected volatility or long periods of unfavourable price movement. Increasing the number of recovery orders or the lot multiplier raises margin requirements and floating loss quickly.</p><p>Use conservative lot sizes, keep enough free margin, and test on a demo account before using real funds. Past performance does not guarantee future results, and no automated system can guarantee profit.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div>
+    </div>
+    <aside class="ea-aside">
+      <div class="aside-box">
+        <p class="aside-k">Where to get it</p>
+        <a class="btn" href="https://www.mql5.com/en/market/product/138526" rel="noopener" target="_blank">See it on the MQL5 Market</a>
+        <p class="aside-note">The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p>
+        
+      </div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <aside class="cta-band">
+      <h2>Want it changed, or built for your own account?</h2>
+      <p>Send me a message with what you want different, and I will answer within one working day with a price and a date.</p>
+      <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Recovery%20Zone%20EA5%20on%20your%20site.%20I%20would%20like%3A%20..." rel="noopener" target="_blank">Message me on Telegram</a>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="brand-name" style="margin:0 0 6px">Samir Arman</p>
+        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">MetaTrader expert advisors, built and fixed.</p>
+      </div>
+      <div><h4>The site</h4><ul class="foot-links"><li><a href="../../strategies/">Strategies</a></li><li><a href="../../ea/">Expert advisors</a></li><li><a href="../../#prices">Prices</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../#contact">Contact and payment</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul class="foot-links"><li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li><li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li><li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li><li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Samir Arman</span>
+      <span>Prices in US dollars. Expert advisors are sold on the MQL5 Market only.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/video.js" defer></script>
+</body>
+</html>

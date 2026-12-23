@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arman Flying Martingale — Samir Arman</title>
+<meta name="description" content="Pending entries with a trend filter, then a fixed-step martingale.">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="../../assets/img/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="page-ea">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../">
+      <span class="brand-name">Samir Arman</span>
+      <span class="brand-role">MQL4 / MQL5 developer</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+    <div class="head-tools">
+      <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="../../ar/ea/arman-flying-martingale/index.html" hreflang="ar" lang="ar">AR</a></div>
+      <a class="btn btn-sm" href="../../request/">Send me the EA</a>
+    </div>
+  </div>
+  <nav class="nav-mobile" aria-label="Sections"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+</header>
+<main id="main">
+<article>
+  <div class="wrap">
+    <div class="article-head">
+      <p class="crumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../ea/">Expert advisors</a><span aria-hidden="true">/</span><span>Arman Flying Martingale</span></p>
+      <h1>Arman Flying Martingale</h1>
+      <p class="summary">Pending entries with a trend filter, then a fixed-step martingale.</p>
+      <div class="article-meta"><span>MT4</span><span>Grid and recovery</span><span>Forex</span></div>
+    </div>
+  </div>
+  <div class="wrap ea-layout">
+    <div>
+      <figure class="video-block">
+  <button class="video-facade" type="button" data-video="IKtKBI9ql3I" aria-label="Play the video: Arman Flying Martingale">
+    <img src="../../assets/img/ea-video/arman-flying-martingale.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="video-play" aria-hidden="true"></span>
+    <span class="video-label">Play the video</span>
+  </button>
+</figure>
+      <div class="prose"><h2>Overview</h2><p>Arman Flying Martingale is an Expert Advisor for MetaTrader 4 that uses a martingale recovery only when the trend filters agree. It is not a grid that opens positions at any price: entries come from pending stop orders placed in the direction the filters confirm, and recovery positions follow at a fixed step.</p><p>The EA is built to protect capital first, which matters most on volatile instruments such as Gold (XAUUSD). It deletes pending orders that no longer match the direction, closes the open trades when the trend filter breaks, and accepts a controlled loss on a confirmed reversal instead of holding a losing basket indefinitely.</p><p><strong>Test the EA on a demo account with your own broker before using real money.</strong></p><h2>How the strategy works</h2><p><strong>1. Trend confirmation</strong></p><p>The EA reads Moving Average 200 on the High and the Low, a fast Moving Average 7, and a MACD filter. A direction is considered valid only when these agree.</p><p><strong>2. Pending entry</strong></p><p>Entries are placed as Buy Stop or Sell Stop orders, so the trade opens only after price moves in the confirmed direction.</p><p><strong>3. Martingale recovery</strong></p><p>When the market moves against the position, recovery orders open progressively at a fixed step.</p><p><strong>4. Exit and protection</strong></p><p>A trailing stop is applied when conditions allow. Opposite pending orders are deleted when the direction changes, active trades are closed when the main trend filter is broken, and losses are accepted on a confirmed reversal. Spread and time filters keep the EA out of unstable conditions.</p><h2>Main features</h2><ul><li>Trend-based martingale, filtered by MA200 on High and Low, MA7 and MACD.</li><li>Buy Stop and Sell Stop entry logic.</li><li>Recovery orders at a fixed step.</li><li>Trailing stop and trailing step.</li><li>Fixed lot, or automatic lot sizing with a risk-based option.</li><li>Spread-adaptive behaviour and a trading time filter.</li><li>Emergency exit logic on excessive drawdown.</li><li>Panel showing daily, weekly and monthly profit and drawdown.</li><li>Magic Number separation for several instances on one account.</li></ul><h2>Recommended trading setup</h2><ul><li>Platform: MetaTrader 4</li><li>Symbol: XAUUSD</li><li>Timeframe: M5 for gold; M15 to H1 for forex pairs</li><li>Lot mode: fixed lot, 0.01</li><li>Auto Lots: false for a small account</li><li>Step: 200 for moderate risk, 300 for a safer setting with lower drawdown</li><li>Pairs: XAUUSD, EURUSD, GBPUSD, USDJPY</li><li>Account: ECN or raw spread</li><li>Minimum balance: from 100 USD, with a higher balance recommended</li><li>VPS: strongly recommended</li></ul><p>A small step on gold is not recommended: gold moves far enough that a tight step fills the whole recovery sequence in one direction.</p><h2>Settings</h2><p><strong>Lot mode</strong></p><p>Fixed lot size, or automatic calculation from the account balance.</p><p><strong>Risk-based sizing</strong></p><p>The risk percentage used when automatic sizing is enabled.</p><p><strong>Step</strong></p><p>The distance between recovery orders. 200 is the moderate setting for gold, 300 the safer one.</p><p><strong>Trailing stop and trailing step</strong></p><p>The distance at which trailing starts, and the step used to move the stop.</p><p><strong>Spread filter</strong></p><p>The maximum spread allowed for entries.</p><p><strong>Trading time filter</strong></p><p>The hours in which the EA may trade.</p><p><strong>Magic Number</strong></p><p>Identifies the EA's orders on the account.</p><h2>Installation and setup</h2><ol><li>Buy or rent Arman Flying Martingale in the MQL5 Market and install it in MetaTrader 4.</li><li>Attach it to an XAUUSD M5 chart, or to a forex chart on M15 to H1.</li><li>Set the fixed lot, the step and the spread filter for your broker.</li><li>Check the trading hours against your broker's server time.</li><li>Run it on a demo account with your broker's gold spread before using real money.</li></ol><h2>Account and broker conditions</h2><p>An ECN or raw-spread account is recommended, because the recovery works on small distances where the spread is a large share of the result. Gold contract sizes and spreads differ between brokers, so check the margin your account needs for the number of recovery orders the step can produce.</p><h2>VPS and continuous operation</h2><p>A VPS keeps MetaTrader 4 running while your computer is off. A martingale cycle needs continuous management, so the terminal should stay online. Choose a host with a stable connection to your broker's server. A VPS improves continuity; it does not improve results or remove execution risk.</p><h2>Risk warning</h2><p>This EA uses a martingale recovery system. Each recovery order increases the total position size, and margin use grows with it. The trend filters and the reversal exit are designed to limit that, but they cannot remove the risk of a strong one-directional move.</p><p>Test on a demo account, keep the lot size small, and watch free margin while the EA runs. Past performance does not guarantee future results, and no trading system can guarantee profit.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div>
+    </div>
+    <aside class="ea-aside">
+      <div class="aside-box">
+        <p class="aside-k">Where to get it</p>
+        <a class="btn" href="https://www.mql5.com/en/market/product/164736" rel="noopener" target="_blank">See it on the MQL5 Market</a>
+        <p class="aside-note">The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p>
+        
+      </div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <aside class="cta-band">
+      <h2>Want it changed, or built for your own account?</h2>
+      <p>Send me a message with what you want different, and I will answer within one working day with a price and a date.</p>
+      <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Arman%20Flying%20Martingale%20on%20your%20site.%20I%20would%20like%3A%20..." rel="noopener" target="_blank">Message me on Telegram</a>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="brand-name" style="margin:0 0 6px">Samir Arman</p>
+        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">MetaTrader expert advisors, built and fixed.</p>
+      </div>
+      <div><h4>The site</h4><ul class="foot-links"><li><a href="../../strategies/">Strategies</a></li><li><a href="../../ea/">Expert advisors</a></li><li><a href="../../#prices">Prices</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../#contact">Contact and payment</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul class="foot-links"><li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li><li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li><li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li><li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Samir Arman</span>
+      <span>Prices in US dollars. Expert advisors are sold on the MQL5 Market only.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/video.js" defer></script>
+</body>
+</html>

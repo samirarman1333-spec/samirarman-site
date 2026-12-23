@@ -590,3 +590,27 @@ p { margin: 0 0 1em; }
   .video-play { width: 60px; height: 60px; }
   .video-play::before { border-inline-start-width: 15px; border-top-width: 9px; border-bottom-width: 9px; }
 }
+
+.card-market {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-faint); padding: 3px 2px;
+}
+
+/* ================= EA page ================= */
+.ea-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 44px; align-items: start; }
+.ea-layout .prose { max-width: none; }
+.ea-aside { position: sticky; top: calc(var(--head-h) + 24px); }
+.aside-box { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; padding: 20px; box-shadow: var(--shadow-card); }
+.aside-k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 12px; }
+.aside-box .btn { width: 100%; }
+.aside-note { font-size: 12.5px; color: var(--ink-faint); margin: 12px 0 0; line-height: 1.55; }
+.aside-link { display: flex; flex-direction: column; gap: 3px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+.aside-link a { font-size: 14px; font-weight: 600; }
+.aside-link span { font-size: 12px; color: var(--ink-faint); }
+.prose p.sub { font-size: 1.06rem; color: var(--ink-soft); font-family: var(--serif); margin: 0 0 22px; }
+[dir="rtl"] .prose p.sub { font-family: "Segoe UI", "Noto Naskh Arabic", Tahoma, sans-serif; }
+.prose h2:first-of-type { margin-top: 8px; }
+@media (max-width: 900px) {
+  .ea-layout { grid-template-columns: 1fr; gap: 30px; }
+  .ea-aside { position: static; }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arman Gold Sniper — Samir Arman</title>
+<meta name="description" content="SuperTrend direction and ATR stops on gold.">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="../../assets/img/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="page-ea">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../">
+      <span class="brand-name">Samir Arman</span>
+      <span class="brand-role">MQL4 / MQL5 developer</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+    <div class="head-tools">
+      <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="../../ar/ea/arman-gold-sniper/index.html" hreflang="ar" lang="ar">AR</a></div>
+      <a class="btn btn-sm" href="../../request/">Send me the EA</a>
+    </div>
+  </div>
+  <nav class="nav-mobile" aria-label="Sections"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+</header>
+<main id="main">
+<article>
+  <div class="wrap">
+    <div class="article-head">
+      <p class="crumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../ea/">Expert advisors</a><span aria-hidden="true">/</span><span>Arman Gold Sniper</span></p>
+      <h1>Arman Gold Sniper</h1>
+      <p class="summary">SuperTrend direction and ATR stops on gold.</p>
+      <div class="article-meta"><span>MT4</span><span>Gold and XAU</span><span>Gold</span></div>
+    </div>
+  </div>
+  <div class="wrap ea-layout">
+    <div>
+      <figure class="video-block">
+  <button class="video-facade" type="button" data-video="rFuXnD-l0rc" aria-label="Play the video: Arman Gold Sniper">
+    <img src="../../assets/img/ea-video/arman-gold-sniper.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="video-play" aria-hidden="true"></span>
+    <span class="video-label">Play the video</span>
+  </button>
+</figure>
+      <div class="prose"><h2>Overview</h2><p>Arman Gold Sniper is an Expert Advisor for MetaTrader 4 that trades Gold against the US Dollar (XAUUSD). It combines the SuperTrend indicator with ATR, an ADX trend-strength filter and Bollinger Bands conditions to find entries, and it manages each trade with a stop loss, a take profit, automatic lot sizing, break-even and a trailing stop.</p><p>The recommended timeframe is M5. The EA is built for traders who want a systematic approach to gold with configurable risk settings rather than fixed opinions about direction.</p><p><strong>Test the EA on a demo account with your own broker before using real money.</strong></p><h2>Product highlights</h2><ul><li>Designed for Gold (XAUUSD), recommended timeframe M5.</li><li>SuperTrend direction detection.</li><li>ATR-based volatility reading and trade distances.</li><li>ADX trend-strength filter.</li><li>Bollinger Bands entry conditions.</li><li>Automatic or fixed lot sizing.</li><li>ATR-based or fixed stop loss and take profit.</li><li>Break-even and trailing stop.</li><li>Configurable trading hours and a maximum spread filter.</li><li>On-chart panel showing the account balance, the profit of the EA's own positions and the current spread.</li></ul><h2>How the strategy works</h2><p><strong>1. SuperTrend direction</strong></p><p>The SuperTrend calculation uses ATR to build dynamic price levels. The EA reads the direction on completed candles, and a change from bearish to bullish is a buy signal, while a change from bullish to bearish is a sell signal. Signals are evaluated when a new candle begins, using the candles that have already closed.</p><p><strong>2. ATR</strong></p><p>ATR measures volatility. It is used inside the SuperTrend calculation and, by default, to set the initial stop loss and take profit distances, so the trade distances follow the measured volatility of the market instead of a fixed number of points.</p><p><strong>3. ADX filter</strong></p><p>The EA checks ADX against a minimum level before it opens a position. The defaults are a period of 14 and a minimum level of 20. A SuperTrend signal must also pass this filter to be eligible.</p><p><strong>4. Bollinger Bands</strong></p><p>Bollinger Bands, 20 periods with a deviation of 2.0 by default, form part of the price-position filtering.</p><p><strong>5. Entry management</strong></p><p>Signals are checked at the start of a new candle together with the trading hours, the spread limit and the trading permissions. The EA opens a position in a direction only when there is no existing position in that direction for the same symbol and Magic Number.</p><h2>Automatic money management</h2><p>With Auto_Lots enabled, the lot size is calculated from the account balance and MaxRisk. The current formula is:</p><p>Lot size = account balance x MaxRisk / 100 / 10</p><p>With a balance of 1,000 USD: MaxRisk 0.01 gives 0.01 lots, 0.02 gives 0.02 lots, 0.03 gives 0.03 lots. The result changes when the balance or MaxRisk changes, and it is subject to the broker's minimum lot, maximum lot and lot step.</p><p>With Auto_Lots disabled, the EA uses the fixed Lot1 value, for example 0.01 lots.</p><p>MaxRisk is an input to this calculation. It is not a precise percentage-of-equity risk calculation based on the stop loss distance. The real risk depends on the position size, the stop distance, the XAUUSD contract specification, spread, commission, slippage and execution.</p><h2>Stop loss and take profit</h2><p>By default Open_ATR_TP_SL is true, and the distances come from ATR: the stop loss is 2 x ATR and the take profit is 3 x ATR, a theoretical ratio of 1:1.5 before costs.</p><p>With Open_ATR_TP_SL set to false, the fixed TakeProfit and StopLoss values in points are used instead. A value of 0 does not create a fixed distance.</p><p>Always check that your broker accepts the stop loss and take profit levels. Broker restrictions and execution errors can affect order protection.</p><h2>Break-even and trailing stop</h2><p>Break-even moves the stop loss towards the entry price after a set favourable move. The defaults are BreakEven 100 and MoveStopTo 20, in the EA's internal point units. It reduces the open risk; it does not make a trade risk-free, because execution prices and costs differ.</p><p>The trailing stop adjusts the stop as the market moves favourably. The defaults are TrailingStop 100 and TrailingStep 70. Trailing applies to the EA's own matching market positions.</p><h2>Trading hours and spread filter</h2><p>Time_Start 00:30 and Time_End 20:00 define the entry window in broker server time. The filter controls new entries; it does not close open trades when the end time is reached.</p><p>Max_SPREAD, default 10, is the maximum spread in broker points for a new position. Read the value against your broker's XAUUSD quote format and check the spread your platform actually shows. The filter does not remove slippage, commission or a spread widening after the position is open.</p><h2>Opposite-signal handling</h2><p>Close_At_Next, default false, controls whether the EA closes an existing position in the opposite direction when a qualifying new signal appears. Test the behaviour on a demo account before you use it live.</p><h2>Settings</h2><p><strong>Risk management</strong></p><ul><li>Lot1 = 0.01: fixed lot size when automatic lot sizing is disabled.</li><li>Auto_Lots = true: enables automatic lot calculation.</li><li>MaxRisk = 0.01: input used by the lot-size formula.</li><li>Max_SPREAD = 10: maximum spread in broker points for new entries.</li></ul><p><strong>Strategy</strong></p><ul><li>ATR_Period = 14: ATR calculation period.</li><li>SuperTrend_Multiplier = 2.0: multiplier used in the SuperTrend calculation.</li><li>ADX_Period = 14: ADX calculation period.</li><li>ADX_Min_Level = 20: minimum ADX for an entry.</li></ul><p><strong>Stop loss and take profit</strong></p><ul><li>Open_ATR_TP_SL = true: ATR-based stop loss and take profit.</li><li>TakeProfit = 0: fixed take profit when the ATR mode is disabled.</li><li>StopLoss = 0: fixed stop loss when the ATR mode is disabled.</li></ul><p><strong>Trailing and break-even</strong></p><ul><li>TrailingStop = 100: trailing activation distance.</li><li>TrailingStep = 70: trailing adjustment distance.</li><li>BreakEven = 100: break-even activation distance.</li><li>MoveStopTo = 20: stop loss offset relative to the entry price.</li></ul><p><strong>Time</strong></p><ul><li>Time_Start = 00:30: start of the entry window.</li><li>Time_End = 20:00: end of the entry window.</li><li>Close_At_Next = false: close a position on an opposite signal.</li></ul><p><strong>System</strong></p><ul><li>MagicNumber = 2027: identifies the EA's positions.</li><li>comment = Arman Gold Sniper: order comment.</li></ul><h2>Recommended trading conditions</h2><ul><li>Platform: MetaTrader 4</li><li>Symbol: XAUUSD</li><li>Timeframe: M5</li><li>Strategy: SuperTrend and ATR with ADX and Bollinger Bands conditions</li><li>Leverage: 1:400 where available</li><li>Starting capital: 100 USD may be possible under suitable conditions, but that amount is not guaranteed to be enough for every broker or configuration</li></ul><h2>Starting capital</h2><p>The right starting balance depends on the lot size, the stop loss distance, the broker's margin requirements, the contract specification and volatility. A 100 USD account has limited room to absorb an adverse move. Use conservative settings and check the required margin before you go live. A leverage of 1:400 does not guarantee that a trade can be opened or held safely with a small balance.</p><h2>Installation and setup on MetaTrader 4</h2><ol><li>Install MetaTrader 4 and log in to your trading account.</li><li>Buy or rent Arman Gold Sniper in the MQL5 Market, then let it install into the terminal.</li><li>Open an XAUUSD chart and set the timeframe to M5.</li><li>Attach the EA to the chart from the Navigator, under Expert Advisors.</li><li>In the EA properties, enable Allow live trading, and enable the AutoTrading button in the terminal toolbar.</li><li>Review every input: lot mode, spread limit, stop loss and take profit, trading hours.</li><li>Check that the trading hours match your broker's server time.</li><li>Watch the Experts and Journal tabs for errors or rejected modifications.</li><li>Run a demo test and review the results before you consider live trading.</li></ol><p>For the first test, keep the default strategy settings and change only what your broker and account require.</p><h2>On-chart information panel</h2><p>The panel shows the EA name, the account balance, the current profit or loss of the EA's own open positions including commission and swap where reported, and the current spread. The displayed profit is not realised profit and changes as prices move.</p><h2>Account and broker conditions</h2><p>Gold spreads, commissions, swap and margin requirements differ between brokers, and so do the results. Check the XAUUSD contract size, the minimum and maximum lot, the stop level and the spread on your own account before you compare results with anyone else's.</p><h2>Risk warning</h2><p>Trading gold and forex carries substantial risk. Gold can move very fast during economic announcements, unexpected news, thin liquidity and changing conditions. Arman Gold Sniper does not guarantee profit, a win rate, or protection from loss.</p><p>A stop loss can be filled at a worse price than its level during gaps, slippage or high volatility. Spread, commission, swap, margin and execution conditions all affect the result. Automatic lot sizing does not remove risk, and MaxRisk is an input to the calculation, not a precise risk percentage.</p><p>Test on a demo account, understand the settings you select, and never trade money you cannot afford to lose. Past performance does not guarantee future results.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div>
+    </div>
+    <aside class="ea-aside">
+      <div class="aside-box">
+        <p class="aside-k">Where to get it</p>
+        <a class="btn" href="https://www.mql5.com/en/market/product/202416" rel="noopener" target="_blank">See it on the MQL5 Market</a>
+        <p class="aside-note">The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p>
+        
+      </div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <aside class="cta-band">
+      <h2>Want it changed, or built for your own account?</h2>
+      <p>Send me a message with what you want different, and I will answer within one working day with a price and a date.</p>
+      <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Arman%20Gold%20Sniper%20on%20your%20site.%20I%20would%20like%3A%20..." rel="noopener" target="_blank">Message me on Telegram</a>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="brand-name" style="margin:0 0 6px">Samir Arman</p>
+        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">MetaTrader expert advisors, built and fixed.</p>
+      </div>
+      <div><h4>The site</h4><ul class="foot-links"><li><a href="../../strategies/">Strategies</a></li><li><a href="../../ea/">Expert advisors</a></li><li><a href="../../#prices">Prices</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../#contact">Contact and payment</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul class="foot-links"><li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li><li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li><li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li><li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Samir Arman</span>
+      <span>Prices in US dollars. Expert advisors are sold on the MQL5 Market only.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/video.js" defer></script>
+</body>
+</html>

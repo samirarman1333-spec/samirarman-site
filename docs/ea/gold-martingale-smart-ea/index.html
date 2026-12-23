@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Martingale Smart EA — Samir Arman</title>
+<meta name="description" content="A trend-filtered gold grid with a martingale basket.">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="../../assets/img/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="page-ea">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../">
+      <span class="brand-name">Samir Arman</span>
+      <span class="brand-role">MQL4 / MQL5 developer</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+    <div class="head-tools">
+      <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="../../ar/ea/gold-martingale-smart-ea/index.html" hreflang="ar" lang="ar">AR</a></div>
+      <a class="btn btn-sm" href="../../request/">Send me the EA</a>
+    </div>
+  </div>
+  <nav class="nav-mobile" aria-label="Sections"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+</header>
+<main id="main">
+<article>
+  <div class="wrap">
+    <div class="article-head">
+      <p class="crumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../ea/">Expert advisors</a><span aria-hidden="true">/</span><span>Gold Martingale Smart EA</span></p>
+      <h1>Gold Martingale Smart EA</h1>
+      <p class="summary">A trend-filtered gold grid with a martingale basket.</p>
+      <div class="article-meta"><span>MT4</span><span>Gold and XAU</span><span>Gold</span></div>
+    </div>
+  </div>
+  <div class="wrap ea-layout">
+    <div>
+      <figure class="video-block">
+  <button class="video-facade" type="button" data-video="Y2NuwIPcfYI" aria-label="Play the video: Gold Martingale Smart EA">
+    <img src="../../assets/img/ea-video/gold-martingale-smart-ea.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="video-play" aria-hidden="true"></span>
+    <span class="video-label">Play the video</span>
+  </button>
+</figure>
+      <div class="prose"><p>Gold Martingale Smart EA is a fully automated Expert Advisor that trades with the trend. It is calibrated for the volatility of Gold (XAUUSD), and it also runs on the major Forex pairs.</p> <p>Unlike a traditional martingale system, the entries are filtered. The EA uses moving averages, RSI and price action breakout analysis, and it takes the initial entry only in the direction of strong momentum. If the market moves against that position, the basket of trades is managed with a calculated step grid and dynamic profit targets.</p> <p class="sub">How Does the Strategy Work?</p> <p>The trend filters decide the direction of the first trade. When the momentum conditions agree, the EA opens the initial position.</p> <p>If price moves against that position, additional trades are opened at a configurable distance, the Step. The EA monitors the combined result of the whole basket and closes it when the total reaches the mathematical break-even or a profit.</p> <p class="sub">Main Features</p> <ul> <li>Trend following entry: moving averages and RSI across multiple timeframes are used to locate entry zones.</li> <li>Grid and martingale management: positions are averaged with an adjustable Step, which avoids opening too many trades in a tight range.</li> <li>Dynamic basket closure: the total profit of the open trades is calculated and the whole basket is closed at mathematical break-even or in profit.</li> <li>Fast execution: built-in slippage handling for Gold, designed for closures during high volatility.</li> <li>Advanced trailing stop: trails the price once it moves in favour of the position.</li> <li>Time and day filtering: trading hours can be set, and new cycles are not started late on Fridays, which avoids carrying a basket through the weekend gap.</li> <li>On-chart information panel: account status, daily, weekly and monthly profit, current spread and drawdown percentage.</li> </ul> <p class="sub">Recommended Trading Setup</p> <p>Minimum capital: $1,000 per trading pair, to keep safe margin levels.</p> <p>Leverage: 1:400 or higher.</p> <p>Timeframe: M5.</p> <p>VPS: a reliable, low latency VPS is recommended for continuous 24/5 operation.</p> <p class="sub">Parameters and Settings Explanation</p> <p>Auto_Lots: true or false. Enables automatic compounding of the lot size based on the account equity.</p> <p>Lot1: the starting lot size, used when Auto_Lots is false.</p> <p>MaxRisk: the percentage of risk used to calculate the starting lot size.</p> <p>TakeProfit and StopLoss: fixed take profit and stop loss, optional.</p> <p>TrailingStop and TrailingStep: trailing values in points, used to secure profit.</p> <p>Step: distance in points between the recovery grid orders.</p> <p>Time_Start and Time_End: the trading hours, used to avoid quiet market periods.</p> <p>MagicNumber: unique identifier so the EA manages only its own trades.</p> <p class="sub">Installation and Setup</p> <ol> <li>Open MetaTrader 4 and enable automated trading in Tools, Options, Expert Advisors, Allow automated trading.</li> <li>Copy the EA file into the MQL4/Experts folder of the terminal.</li> <li>Restart the terminal or refresh the Navigator so the EA appears in the list.</li> <li>Open the chart of the instrument and set the timeframe to M5.</li> <li>Attach the EA, set Auto_Lots, Lot1, MaxRisk, Step and the trading hours.</li> <li>Turn on the AutoTrading button in the toolbar and check the information panel on the chart.</li> </ol> <p class="sub">VPS and Continuous Operation</p> <p>The basket management, the grid entries and the trailing stop all run inside the terminal. If the terminal is closed or loses its connection, none of that management continues. Run the EA on a VPS or on a computer that stays on and connected through the trading week.</p> <p class="sub">Risk Warning and Disclaimer</p> <p>Grid and martingale strategies carry a high level of risk. The number of open trades can grow while the market moves against the basket, and that can produce a large drawdown. Test the EA on a demo account for at least two to four weeks to understand its behaviour, and set the risk parameters before running it on a live account. Past performance does not indicate future results. Use only money you can afford to lose.</p> <p class="sub">Support</p> <p>For questions about settings, installation or the recovery logic, use the Comments tab of this product page or send a message through MQL5. I answer there directly.</p></div>
+    </div>
+    <aside class="ea-aside">
+      <div class="aside-box">
+        <p class="aside-k">Where to get it</p>
+        <a class="btn" href="https://www.mql5.com/en/market/product/191070" rel="noopener" target="_blank">See it on the MQL5 Market</a>
+        <p class="aside-note">The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p>
+        
+      </div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <aside class="cta-band">
+      <h2>Want it changed, or built for your own account?</h2>
+      <p>Send me a message with what you want different, and I will answer within one working day with a price and a date.</p>
+      <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Gold%20Martingale%20Smart%20EA%20on%20your%20site.%20I%20would%20like%3A%20..." rel="noopener" target="_blank">Message me on Telegram</a>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="brand-name" style="margin:0 0 6px">Samir Arman</p>
+        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">MetaTrader expert advisors, built and fixed.</p>
+      </div>
+      <div><h4>The site</h4><ul class="foot-links"><li><a href="../../strategies/">Strategies</a></li><li><a href="../../ea/">Expert advisors</a></li><li><a href="../../#prices">Prices</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../#contact">Contact and payment</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul class="foot-links"><li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li><li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li><li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li><li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Samir Arman</span>
+      <span>Prices in US dollars. Expert advisors are sold on the MQL5 Market only.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/video.js" defer></script>
+</body>
+</html>

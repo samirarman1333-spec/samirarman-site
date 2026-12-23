@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hedging Forex EA4 — Samir Arman</title>
+<meta name="description" content="Two-sided hedge that takes its profit from ATR.">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="../../assets/img/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="page-ea">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../">
+      <span class="brand-name">Samir Arman</span>
+      <span class="brand-role">MQL4 / MQL5 developer</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+    <div class="head-tools">
+      <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="../../ar/ea/hedging-forex-ea4/index.html" hreflang="ar" lang="ar">AR</a></div>
+      <a class="btn btn-sm" href="../../request/">Send me the EA</a>
+    </div>
+  </div>
+  <nav class="nav-mobile" aria-label="Sections"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+</header>
+<main id="main">
+<article>
+  <div class="wrap">
+    <div class="article-head">
+      <p class="crumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../ea/">Expert advisors</a><span aria-hidden="true">/</span><span>Hedging Forex EA4</span></p>
+      <h1>Hedging Forex EA4</h1>
+      <p class="summary">Two-sided hedge that takes its profit from ATR.</p>
+      <div class="article-meta"><span>MT4</span><span>Hedging and basket</span><span>Forex</span></div>
+    </div>
+  </div>
+  <div class="wrap ea-layout">
+    <div>
+      
+      <div class="prose"><h2>Overview</h2><p>Hedging Forex EA4 is an Expert Advisor for MetaTrader 4 that opens a Buy and a Sell position at the same time. It then manages the pair with a fixed profit step and a lot multiplier, and it can set the take profit from the ATR indicator instead of a fixed number of points.</p><p>The EA is meant for traders who understand hedging and lot multiplication, and who are prepared for the margin that a growing number of positions requires.</p><p><strong>Test the EA on a demo account with your own broker before using real money.</strong></p><h2>How the strategy works</h2><p><strong>1. Initial positions</strong></p><p>The EA opens one Buy and one Sell on the same symbol.</p><p><strong>2. Profit step</strong></p><p>When the pair reaches a profit of 20 points, the EA opens another Buy and another Sell.</p><p><strong>3. Cooling and lot multiplication</strong></p><p>When the market moves against the positions, the EA cools the trade by multiplying the lot combination by 3. The video on this page shows the sequence in full.</p><p><strong>4. ATR take profit</strong></p><p>With Open_ATR set to true, the take profit is calculated from the ATR indicator, and you control the indicator period and the timeframe it reads. With Open_ATR set to false, a manual take profit in points is used.</p><h2>Main features</h2><ul><li>Simultaneous Buy and Sell entry.</li><li>Fixed 20-point profit step that opens the next pair of orders.</li><li>Lot multiplication by 3 while the basket is cooled.</li><li>ATR-based take profit, with configurable period and timeframe, or a manual take profit.</li><li>Fixed lot, or automatic lot sizing from a risk percentage.</li><li>Maximum number of open deals.</li><li>Trading hours window in GMT.</li><li>Optional continuous trading after the basket closes.</li><li>Magic Number separation.</li></ul><h2>Recommended trading setup</h2><ul><li>Platform: MetaTrader 4</li><li>Timeframe: M5</li><li>Symbols: EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair whose spread is below 8 pips</li><li>Minimum deposit: 1,000 USD, or the equivalent in your account currency</li><li>Minimum leverage: 1:400</li><li>Starting lot: 0.01</li></ul><h2>Settings</h2><p><strong>Lot1</strong></p><p>Manual lot size, used when Auto_Lot is false.</p><p><strong>Auto_Lot</strong></p><p>true: the lot size is calculated from the risk settings. false: Lot1 is used.</p><p><strong>Max_Risk</strong></p><p>Maximum risk as a percentage of equity. A higher value produces a larger lot when Auto_Lot is enabled.</p><p><strong>Open_ATR</strong></p><p>true: the take profit comes from the ATR indicator. false: the manual Take_Profit value is used.</p><p><strong>Take_Profit</strong></p><p>Take profit in points, adjusted for the broker's digit format. It applies when Open_ATR is false.</p><p><strong>Stop_Loss</strong></p><p>Stop loss in points, adjusted for the broker's digit format. The default configuration does not use a fixed stop loss.</p><p><strong>Start_Time and End_Time</strong></p><p>The trading window, in GMT.</p><p><strong>Max_Open</strong></p><p>Maximum number of open deals.</p><p><strong>Continuous_trading</strong></p><p>true: the EA keeps working after the total profit of the positions is reached. false: the EA stops and removes itself from the chart.</p><p><strong>Magic_Number</strong></p><p>Identifies this EA's trades on the account.</p><h2>Installation and setup</h2><ol><li>Buy or rent Hedging Forex EA4 in the MQL5 Market and install it in MetaTrader 4.</li><li>Attach it to an M5 chart of one of the recommended pairs.</li><li>Set Lot1 or enable Auto_Lot, and set Max_Open to a number your margin can carry.</li><li>Check Start_Time and End_Time against your broker's GMT offset.</li><li>Watch the video on this page, then run the EA on a demo account before using real money.</li></ol><h2>VPS and continuous operation</h2><p>A VPS keeps MetaTrader 4 running while your computer is off. Choose a host with a stable connection to your broker's server. A VPS improves continuity; it does not improve results or remove execution risk.</p><h2>Risk warning</h2><p>Hedging with lot multiplication grows the position size quickly when the market moves against the basket, and margin use grows with it. A take profit from ATR adapts to volatility; it does not guarantee that the basket closes in profit.</p><p>Test on a demo account, review Max_Open and the lot settings, and watch free margin while the EA runs. Past performance does not guarantee future results, and no trading system can guarantee profit.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div>
+    </div>
+    <aside class="ea-aside">
+      <div class="aside-box">
+        <p class="aside-k">Where to get it</p>
+        <a class="btn" href="https://www.mql5.com/en/market/product/38336" rel="noopener" target="_blank">See it on the MQL5 Market</a>
+        <p class="aside-note">The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p>
+        <p class="aside-link"><a href="../../strategies/hedging-basket/">Two directions, one basket. →</a><span>The strategy behind it</span></p>
+      </div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <aside class="cta-band">
+      <h2>Want it changed, or built for your own account?</h2>
+      <p>Send me a message with what you want different, and I will answer within one working day with a price and a date.</p>
+      <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Hedging%20Forex%20EA4%20on%20your%20site.%20I%20would%20like%3A%20..." rel="noopener" target="_blank">Message me on Telegram</a>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="brand-name" style="margin:0 0 6px">Samir Arman</p>
+        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">MetaTrader expert advisors, built and fixed.</p>
+      </div>
+      <div><h4>The site</h4><ul class="foot-links"><li><a href="../../strategies/">Strategies</a></li><li><a href="../../ea/">Expert advisors</a></li><li><a href="../../#prices">Prices</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../#contact">Contact and payment</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul class="foot-links"><li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li><li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li><li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li><li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Samir Arman</span>
+      <span>Prices in US dollars. Expert advisors are sold on the MQL5 Market only.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/video.js" defer></script>
+</body>
+</html>

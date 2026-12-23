@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAU Smart Trend EA X1 — Samir Arman</title>
+<meta name="description" content="ZigZag direction on gold, with a grid recovery behind it.">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="../../assets/img/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="page-ea">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../">
+      <span class="brand-name">Samir Arman</span>
+      <span class="brand-role">MQL4 / MQL5 developer</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+    <div class="head-tools">
+      <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="../../ar/ea/xau-smart-trend-ea-x1/index.html" hreflang="ar" lang="ar">AR</a></div>
+      <a class="btn btn-sm" href="../../request/">Send me the EA</a>
+    </div>
+  </div>
+  <nav class="nav-mobile" aria-label="Sections"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+</header>
+<main id="main">
+<article>
+  <div class="wrap">
+    <div class="article-head">
+      <p class="crumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../ea/">Expert advisors</a><span aria-hidden="true">/</span><span>XAU Smart Trend EA X1</span></p>
+      <h1>XAU Smart Trend EA X1</h1>
+      <p class="summary">ZigZag direction on gold, with a grid recovery behind it.</p>
+      <div class="article-meta"><span>MT4</span><span>Gold and XAU</span><span>Gold</span></div>
+    </div>
+  </div>
+  <div class="wrap ea-layout">
+    <div>
+      
+      <div class="prose"><p>XAU Smart Trend EA X1 is a fully automated Expert Advisor for XAUUSD (Gold) on the MT4 platform. It combines ZigZag swing detection, price action analysis and a grid recovery system to look for reversals and trend continuations, and to manage positions while the market retraces.</p> <p>The EA is built around the behaviour of the gold market: precise entries, controlled recovery and basket management.</p> <p class="sub">How Does the Strategy Work?</p> <p>The EA analyses market structure with the ZigZag indicator to find significant swing highs and swing lows. Once a valid opportunity is confirmed, it opens a buy or a sell position in the direction it has detected.</p> <p>If price moves against that position, the recovery logic opens additional positions at predefined price intervals. This improves the average entry price of the basket, so the basket can recover when the market retraces.</p> <p>Instead of closing each trade separately, the EA monitors the total floating result of the whole basket and closes all positions together once the profit target is reached.</p> <p class="sub">Main Features</p> <ul> <li>ZigZag trend detection: finds significant swing highs and lows, filters market noise and looks for probable trend reversals and continuations.</li> <li>Grid recovery: opens recovery positions during a temporary drawdown, with a configurable grid distance and basket based position management.</li> <li>Basket profit closing: calculates the combined profit of all buy or sell positions and closes the whole basket once the profit target is reached.</li> <li>Profit protection: trailing stop, break-even function and automatic profit locking during strong trends.</li> <li>Slippage protection: order execution handling designed to reduce execution problems during high gold volatility.</li> <li>Automatic risk management: lot size calculated from the account balance, with a fixed lot mode and a configurable risk percentage.</li> <li>Time filter: adjustable trading sessions and separate Friday settings, used to avoid unfavourable market periods.</li> <li>On-chart information panel: account balance, equity, floating profit and loss, drawdown percentage, daily, weekly and monthly profit, and current spread.</li> </ul> <p class="sub">Recommended Trading Setup</p> <p>Symbol: XAUUSD (Gold).</p> <p>Platform: MetaTrader 4.</p> <p>Timeframe: M5.</p> <p>Recommended minimum deposit: $1,000.</p> <p>Recommended leverage: 1:400 or higher.</p> <p>Recommended account type: ECN, raw spread or low spread.</p> <p>VPS: a low latency VPS is recommended for continuous operation and stable execution, see below.</p> <p class="sub">Parameters and Settings Explanation</p> <p>ZigZag settings:</p> <ul> <li>Depth: the ZigZag depth used to detect swings.</li> <li>Deviation: the ZigZag deviation setting.</li> <li>Backstep: the ZigZag backstep setting.</li> </ul> <p>Risk management:</p> <ul> <li>Auto Lots: enables automatic lot calculation from the account balance.</li> <li>Fixed Lot Size: the lot size used when automatic calculation is off.</li> <li>Maximum Risk %: the risk percentage used for the lot calculation.</li> </ul> <p>Trade management:</p> <ul> <li>Take Profit: the basket profit target.</li> <li>Stop Loss: the stop loss setting.</li> <li>Grid Step Distance: the distance between recovery positions.</li> </ul> <p>Profit protection:</p> <ul> <li>Trailing Stop and Trailing Step: the trailing distance and the step of the trailing.</li> <li>Break Even: enables moving the stop to the entry price.</li> <li>Move Stop To: the level the stop is moved to when break-even triggers.</li> </ul> <p>Trading time:</p> <ul> <li>Start Hour and End Hour: the trading session.</li> <li>Friday Session Filter: separate handling of Friday trading.</li> </ul> <p>Other settings:</p> <ul> <li>Magic Number: identifies the EA's own trades.</li> <li>Slippage: the allowed slippage for order execution.</li> </ul> <p class="sub">Installation and Setup</p> <ol> <li>Open MetaTrader 4 and enable automated trading in Tools, Options, Expert Advisors, Allow automated trading.</li> <li>Copy the EA file into the MQL4/Experts folder of the terminal.</li> <li>Restart the terminal or refresh the Navigator so the EA appears in the list.</li> <li>Open the XAUUSD chart and set the timeframe to M5.</li> <li>Attach the EA and set the risk, the grid distance, the profit protection and the trading hours.</li> <li>Turn on the AutoTrading button in the toolbar and confirm that the information panel appears on the chart.</li> </ol> <p class="sub">VPS and Continuous Operation</p> <p>The recovery entries, the basket closure and the trailing stop all run inside the terminal. If the terminal is closed or disconnected, the basket is left unmanaged. Run the EA on a low latency VPS or on a computer that stays on and connected through the trading week.</p> <p class="sub">Risk Warning and Disclaimer</p> <p>Trading leveraged instruments involves substantial risk and may not be suitable for every investor. Grid recovery opens additional positions while the market moves against the basket, which can produce a large drawdown. Past performance does not guarantee future results. Test the EA on a demo account before using it on a live account, and use proper risk management. Use only money you can afford to lose.</p> <p class="sub">Support</p> <p>For questions about settings, installation or the recovery logic, use the Comments tab of this product page or send a message through MQL5. I answer there directly.</p></div>
+    </div>
+    <aside class="ea-aside">
+      <div class="aside-box">
+        <p class="aside-k">Where to get it</p>
+        <a class="btn" href="https://www.mql5.com/en/market/product/186046" rel="noopener" target="_blank">See it on the MQL5 Market</a>
+        <p class="aside-note">The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p>
+        
+      </div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <aside class="cta-band">
+      <h2>Want it changed, or built for your own account?</h2>
+      <p>Send me a message with what you want different, and I will answer within one working day with a price and a date.</p>
+      <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20XAU%20Smart%20Trend%20EA%20X1%20on%20your%20site.%20I%20would%20like%3A%20..." rel="noopener" target="_blank">Message me on Telegram</a>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="brand-name" style="margin:0 0 6px">Samir Arman</p>
+        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">MetaTrader expert advisors, built and fixed.</p>
+      </div>
+      <div><h4>The site</h4><ul class="foot-links"><li><a href="../../strategies/">Strategies</a></li><li><a href="../../ea/">Expert advisors</a></li><li><a href="../../#prices">Prices</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../#contact">Contact and payment</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul class="foot-links"><li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li><li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li><li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li><li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Samir Arman</span>
+      <span>Prices in US dollars. Expert advisors are sold on the MQL5 Market only.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/video.js" defer></script>
+</body>
+</html>

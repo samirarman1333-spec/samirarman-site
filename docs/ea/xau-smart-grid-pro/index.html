@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAU Smart Grid Pro — Samir Arman</title>
+<meta name="description" content="A gold grid that only runs with the trend.">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="../../assets/img/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="page-ea">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../">
+      <span class="brand-name">Samir Arman</span>
+      <span class="brand-role">MQL4 / MQL5 developer</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+    <div class="head-tools">
+      <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="../../ar/ea/xau-smart-grid-pro/index.html" hreflang="ar" lang="ar">AR</a></div>
+      <a class="btn btn-sm" href="../../request/">Send me the EA</a>
+    </div>
+  </div>
+  <nav class="nav-mobile" aria-label="Sections"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+</header>
+<main id="main">
+<article>
+  <div class="wrap">
+    <div class="article-head">
+      <p class="crumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../ea/">Expert advisors</a><span aria-hidden="true">/</span><span>XAU Smart Grid Pro</span></p>
+      <h1>XAU Smart Grid Pro</h1>
+      <p class="summary">A gold grid that only runs with the trend.</p>
+      <div class="article-meta"><span>MT4</span><span>Gold and XAU</span><span>Gold</span></div>
+    </div>
+  </div>
+  <div class="wrap ea-layout">
+    <div>
+      <figure class="video-block">
+  <button class="video-facade" type="button" data-video="fiUQaDYSbDs" aria-label="Play the video: XAU Smart Grid Pro">
+    <img src="../../assets/img/ea-video/xau-smart-grid-pro.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="video-play" aria-hidden="true"></span>
+    <span class="video-label">Play the video</span>
+  </button>
+</figure>
+      <div class="prose"><h2>Overview</h2><p>XAU Smart Grid Pro is an Expert Advisor for MetaTrader 4 that trades Gold (XAUUSD) with a recovery grid, but only when the market is trending. Traditional grids open orders at any price and collect drawdown in a range; this one confirms the trend on a higher timeframe and filters momentum before it allows the grid to start.</p><p>When the grid is running, the EA closes the trades as a basket once the profit target is reached, and it uses a fast custom close routine built for gold's price speed.</p><p><strong>Test the EA on a demo account with your own broker before using real money.</strong></p><h2>How the strategy works</h2><p><strong>1. Multi-timeframe trend check</strong></p><p>Entries are based on closed candles, so the signal does not repaint, and the trend is confirmed on H1 before anything is executed on the M5 chart.</p><p><strong>2. Momentum filter</strong></p><p>An ADX filter keeps the EA out of low-volatility and sideways markets, which are the conditions that hurt a grid most.</p><p><strong>3. Dynamic recovery grid</strong></p><p>If the market moves against the first position, the EA adds orders at the configured step distance and manages the floating drawdown as a group.</p><p><strong>4. Basket closure</strong></p><p>The trades are grouped and closed together once the basket reaches its profit target. A custom closure routine handles the exit quickly, so the basket is closed without waiting on server-side rejection during a fast gold move.</p><h2>Main features</h2><ul><li>Entry logic based on closed candles, without repainting.</li><li>H1 trend confirmation with execution on M5.</li><li>ADX momentum filter against sideways markets.</li><li>Recovery grid with a configurable step.</li><li>Basket profit closure with a fast custom exit routine.</li><li>Automatic lot sizing that scales with the account balance.</li><li>Trailing stop and trailing step for strong one-way trends.</li><li>On-chart panel: daily, weekly and monthly profit, drawdown and account status.</li><li>Magic Number separation for several instances on one account.</li></ul><h2>Recommended trading setup</h2><ul><li>Platform: MetaTrader 4</li><li>Symbol: XAUUSD (Gold)</li><li>Timeframe: M5</li><li>Minimum balance: 1,000 USD, needed to carry the grid distance</li><li>Leverage: 1:400 or higher, with 1:500 recommended</li><li>Account: low spread or ECN</li><li>VPS: a reliable low-latency VPS is recommended for continuous operation and fast basket closures</li></ul><h2>Settings</h2><p><strong>Lot1</strong></p><p>The manual starting lot size, used when Auto_Lots is false.</p><p><strong>Auto_Lots</strong></p><p>true: the lot size is calculated from the account balance. false: Lot1 is used.</p><p><strong>MaxRisk</strong></p><p>The risk percentage used for the automatic lot size. As the balance grows, the lot size grows with it.</p><p><strong>TakeProfit</strong></p><p>Take profit per order in points. It is optional, since the basket closure usually manages the exit.</p><p><strong>StopLoss</strong></p><p>Stop loss per order in points. Optional.</p><p><strong>TrailingStop and TrailingStep</strong></p><p>Trailing stop distance and the step used to move it during a strong trend.</p><p><strong>Time_Start and Time_End</strong></p><p>The daily trading window, used to avoid the most unpredictable openings and rollovers.</p><p><strong>Step</strong></p><p>The distance in points between recovery orders when the market moves against the first position.</p><p><strong>MagicNumber</strong></p><p>Identifies the EA's trades. Change it only when several EAs run on the same account.</p><h2>Installation and setup</h2><ol><li>Buy or rent XAU Smart Grid Pro in the MQL5 Market and install it in MetaTrader 4.</li><li>Open an XAUUSD M5 chart and attach the EA.</li><li>Let the H1 history download, because the trend filter reads it.</li><li>Set the lot mode, the step distance and the trading hours.</li><li>Run it on a demo account with your broker's gold spread before using real money.</li></ol><h2>Account and broker conditions</h2><p>Gold spreads and contract sizes differ between brokers, and the grid's margin requirement depends on both. A low-spread or ECN account gives the closest match to the intended entries. Check the margin your account needs for the number of grid orders the step can produce.</p><h2>VPS and continuous operation</h2><p>A VPS keeps MetaTrader 4 running while your computer is off. The grid needs continuous management and the basket exit needs a fast connection to the broker, so the terminal should stay online. A VPS improves continuity; it does not improve results or remove execution risk.</p><h2>Risk warning</h2><p>A recovery grid adds positions while the market moves against the basket, so margin use and floating loss can grow well beyond the first order. The ADX filter and the H1 trend confirmation reduce the number of cycles, they do not remove the risk of a strong move against an open basket.</p><p>Use the recommended balance, test on a demo account, and watch free margin while the EA runs. Past performance does not guarantee future results, and no trading system can guarantee profit.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div>
+    </div>
+    <aside class="ea-aside">
+      <div class="aside-box">
+        <p class="aside-k">Where to get it</p>
+        <a class="btn" href="https://www.mql5.com/en/market/product/194659" rel="noopener" target="_blank">See it on the MQL5 Market</a>
+        <p class="aside-note">The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p>
+        
+      </div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <aside class="cta-band">
+      <h2>Want it changed, or built for your own account?</h2>
+      <p>Send me a message with what you want different, and I will answer within one working day with a price and a date.</p>
+      <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20XAU%20Smart%20Grid%20Pro%20on%20your%20site.%20I%20would%20like%3A%20..." rel="noopener" target="_blank">Message me on Telegram</a>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="brand-name" style="margin:0 0 6px">Samir Arman</p>
+        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">MetaTrader expert advisors, built and fixed.</p>
+      </div>
+      <div><h4>The site</h4><ul class="foot-links"><li><a href="../../strategies/">Strategies</a></li><li><a href="../../ea/">Expert advisors</a></li><li><a href="../../#prices">Prices</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../#contact">Contact and payment</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul class="foot-links"><li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li><li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li><li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li><li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Samir Arman</span>
+      <span>Prices in US dollars. Expert advisors are sold on the MQL5 Market only.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/video.js" defer></script>
+</body>
+</html>

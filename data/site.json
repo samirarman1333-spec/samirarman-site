@@ -158,8 +158,8 @@
    "ar": "خمسة وثلاثون مستشارًا خبيرًا في كتالوج واحد."
   },
   "lede": {
-   "en": "Every one is published on the MQL5 Market, where the licence, the activation limit and the reviews are handled by MQL5. Each is US$99 to buy, or US$30 a month to rent, and most can be tried in the Strategy Tester first.",
-   "ar": "كل واحد منها منشور على سوق MQL5، حيث تُدار الرخصة وحد التنشيط والتقييمات. سعر كل واحد 99 دولارًا أمريكيًا للشراء، أو 30 دولارًا أمريكيًا شهريًا للإيجار، ومعظمها يمكن تجربته في Strategy Tester أولًا."
+   "en": "Every one is published on the MQL5 Market, where the licence, the activation limit and the reviews are handled by MQL5. The price, the rental and the trial are on the product page.",
+   "ar": "كل واحد منها منشور على سوق MQL5، حيث تُدار الرخصة وحد التنشيط والتقييمات. والسعر والإيجار والتجربة على صفحة المنتج."
   },
   "filters_label": {
    "en": "Filter",
@@ -192,7 +192,25 @@
   "details": {
    "en": "Details",
    "ar": "التفاصيل"
-  }
+  },
+  "stats": [
+   {
+    "en": "28 for MT4",
+    "ar": "28 لـ MT4"
+   },
+   {
+    "en": "7 for MT5",
+    "ar": "7 لـ MT5"
+   },
+   {
+    "en": "six families",
+    "ar": "ست عائلات"
+   },
+   {
+    "en": "price on the MQL5 page",
+    "ar": "السعر على صفحة MQL5"
+   }
+  ]
  },
  "families": {
   "hedging": {
@@ -645,22 +663,5 @@
   "youtube": "https://www.youtube.com/@samrarman",
   "forexfactory": "https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea",
   "broker_affiliate": "https://one.toexness.com/a/lmeqq9b7"
- },
- "product_pricing": {
-  "confirmed": false,
-  "buy": 99,
-  "rent": 30,
-  "note": {
-   "en": "The price of each expert advisor is the one shown on its MQL5 Market page. Open the product page for the current price, the licence and the rental.",
-   "ar": "سعر كل مستشار هو السعر المعروض على صفحته في سوق MQL5. افتح صفحة المنتج لمعرفة السعر الحالي والرخصة والإيجار."
-  },
-  "stat": {
-   "en": "prices on the MQL5 page",
-   "ar": "الأسعار على صفحة MQL5"
-  },
-  "lede": {
-   "en": "Every one is published on the MQL5 Market, where the licence, the activation limit and the reviews are handled by MQL5. The price, the rental and the trial are on the product page.",
-   "ar": "كل واحد منها منشور على سوق MQL5، حيث تُدار الرخصة وحد التنشيط والتقييمات. والسعر والإيجار والتجربة على صفحة المنتج."
-  }
  }
 }

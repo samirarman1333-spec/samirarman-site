@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Gap Hunter — Samir Arman</title>
+<meta name="description" content="Gap trades on gold, closed in tiers as the group fills.">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="../../assets/img/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="page-ea">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../">
+      <span class="brand-name">Samir Arman</span>
+      <span class="brand-role">MQL4 / MQL5 developer</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+    <div class="head-tools">
+      <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="../../ar/ea/golden-gap-hunter/index.html" hreflang="ar" lang="ar">AR</a></div>
+      <a class="btn btn-sm" href="../../request/">Send me the EA</a>
+    </div>
+  </div>
+  <nav class="nav-mobile" aria-label="Sections"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
+</header>
+<main id="main">
+<article>
+  <div class="wrap">
+    <div class="article-head">
+      <p class="crumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../ea/">Expert advisors</a><span aria-hidden="true">/</span><span>Golden Gap Hunter</span></p>
+      <h1>Golden Gap Hunter</h1>
+      <p class="summary">Gap trades on gold, closed in tiers as the group fills.</p>
+      <div class="article-meta"><span>MT5</span><span>Gold and XAU</span><span>Gold</span></div>
+    </div>
+  </div>
+  <div class="wrap ea-layout">
+    <div>
+      <figure class="video-block">
+  <button class="video-facade" type="button" data-video="yN2wtulhsNk" aria-label="Play the video: Golden Gap Hunter">
+    <img src="../../assets/img/ea-video/golden-gap-hunter.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="video-play" aria-hidden="true"></span>
+    <span class="video-label">Play the video</span>
+  </button>
+</figure>
+      <div class="prose"><h2>Overview</h2><p>Golden Gap Hunter is an Expert Advisor for XAUUSD that combines gap theory with a moving average trend filter, and it manages the trades with a tiered grid that closes in groups instead of waiting for every position to turn positive.</p><p>The group closing is the part that separates it from an ordinary grid: the EA takes the combined profit of the latest heavier orders against the earliest losing orders, and closes that group once the required profit is reached.</p><p><strong>Test the EA on a demo account with your own broker before using real money.</strong></p><h2>How the strategy works</h2><p><strong>1. Gap entry</strong></p><p>The EA watches for price gaps on M5, measured between the close of the previous candle and the open of the current one.</p><p><strong>2. Trend confirmation</strong></p><p>A multi-timeframe moving average filter on M1, M15 and M30 checks that the gap trade is in the direction of the larger trend.</p><p><strong>3. Grid recovery</strong></p><p>If the market moves against the first position, the EA adds orders at fixed step distances.</p><p><strong>4. Group closing</strong></p><p>Instead of holding the whole basket until every trade is positive, the EA groups the trades (for example trades 4 to 7, then 8 to 12) and calculates the combined profit of the heavier recent orders against the earliest losing ones. When a group reaches the required profit, those trades are closed, which reduces drawdown and frees margin while the rest of the cycle continues.</p><h2>Main features</h2><ul><li>Trend-following gap entries on XAUUSD.</li><li>Moving average confirmation across M1, M15 and M30.</li><li>Tiered grid with group closing.</li><li>High-impact news filter that pauses trading around volatile events.</li><li>Trailing stop to hold profit during strong trends.</li><li>Entry arrows and an on-chart dashboard.</li><li>Adjustable step distance and maximum spread.</li><li>Configurable minimum gap size and Magic Number.</li><li>Automatic lot sizing from risk, or fixed lots.</li></ul><h2>Recommended trading setup</h2><ul><li>Platform: MetaTrader 5</li><li>Symbol: XAUUSD (Gold)</li><li>Timeframe: M5, strictly recommended</li><li>Minimum balance: 1,000 USD, needed to carry the grid</li><li>Leverage: 1:500 or higher, to handle the grid margin</li><li>Account: ECN or low spread</li><li>VPS: a low-latency VPS is recommended for continuous operation</li></ul><h2>Settings</h2><p><strong>Money management</strong></p><p>Automatic lot sizing from a risk percentage, or fixed lots.</p><p><strong>Grid settings</strong></p><p>The step distance between orders, and the maximum spread allowed for new entries.</p><p><strong>News filter</strong></p><p>How long before and after a high-impact event the EA stops trading.</p><p><strong>Strategy settings</strong></p><p>The minimum gap size that counts as a signal, and the Magic Number used for the EA's orders.</p><h2>Installation and setup</h2><ol><li>Buy or rent Golden Gap Hunter in the MQL5 Market and install it in MetaTrader 5.</li><li>Open an XAUUSD M5 chart and attach the EA.</li><li>Let the M1, M15 and M30 history download, because the trend filter reads those timeframes.</li><li>Set the lot mode, the step distance, the minimum gap size and the maximum spread for your broker.</li><li>Check that the news filter has access to the calendar, then run the EA on a demo account.</li></ol><h2>VPS and continuous operation</h2><p>A VPS keeps MetaTrader 5 running while your computer is off. This strategy depends on gaps and on a news filter, so the terminal needs to stay online. Choose a low-latency host with a stable connection to your broker's server. A VPS improves continuity; it does not improve results or remove execution risk.</p><h2>Risk warning</h2><p>This EA uses a grid and martingale-style recovery. It closes trades in groups to keep drawdown down, but a strong one-directional move can still build a large floating loss and a large margin requirement. Past performance does not guarantee future results.</p><p>Use the recommended balance, keep the lot sizes conservative, and test on a demo account before using real money. No trading system can guarantee profit.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div>
+    </div>
+    <aside class="ea-aside">
+      <div class="aside-box">
+        <p class="aside-k">Where to get it</p>
+        <a class="btn" href="https://www.mql5.com/en/market/product/160732" rel="noopener" target="_blank">See it on the MQL5 Market</a>
+        <p class="aside-note">The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p>
+        
+      </div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <aside class="cta-band">
+      <h2>Want it changed, or built for your own account?</h2>
+      <p>Send me a message with what you want different, and I will answer within one working day with a price and a date.</p>
+      <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Golden%20Gap%20Hunter%20on%20your%20site.%20I%20would%20like%3A%20..." rel="noopener" target="_blank">Message me on Telegram</a>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="brand-name" style="margin:0 0 6px">Samir Arman</p>
+        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">MetaTrader expert advisors, built and fixed.</p>
+      </div>
+      <div><h4>The site</h4><ul class="foot-links"><li><a href="../../strategies/">Strategies</a></li><li><a href="../../ea/">Expert advisors</a></li><li><a href="../../#prices">Prices</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../#contact">Contact and payment</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul class="foot-links"><li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li><li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li><li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li><li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Samir Arman</span>
+      <span>Prices in US dollars. Expert advisors are sold on the MQL5 Market only.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/video.js" defer></script>
+</body>
+</html>

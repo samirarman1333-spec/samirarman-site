@@ -4,9 +4,6 @@
   "slug": "hedging-forex-ea1",
   "name": "Hedging Forex EA1",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/37433",
   "family": "hedging",
   "markets": [
@@ -24,9 +21,6 @@
   "slug": "smart-hedging-armor",
   "name": "Smart Hedging Armor",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/186397",
   "family": "hedging",
   "markets": [
@@ -44,9 +38,6 @@
   "slug": "golden-gap-zone-recovery",
   "name": "Golden Gap Zone Recovery",
   "platform": "MT5",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/160963",
   "family": "gold",
   "markets": [
@@ -64,9 +55,6 @@
   "slug": "forex-safety",
   "name": "Forex Safety",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/77914",
   "family": "protect",
   "markets": [
@@ -84,9 +72,6 @@
   "slug": "gold-hedging-ea",
   "name": "Gold Hedging EA",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/174088",
   "family": "hedging",
   "markets": [
@@ -104,9 +89,6 @@
   "slug": "hedge-gold-smart-arman",
   "name": "Hedge Gold Smart Arman",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/201949",
   "family": "hedging",
   "markets": [
@@ -124,9 +106,6 @@
   "slug": "hedging-forex-ea1-mt5-ar",
   "name": "Hedging Forex EA1 MT5 AR",
   "platform": "MT5",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/169576",
   "family": "hedging",
   "markets": [
@@ -144,9 +123,6 @@
   "slug": "hedging-forex-ea4",
   "name": "Hedging Forex EA4",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/38336",
   "family": "hedging",
   "markets": [
@@ -164,9 +140,6 @@
   "slug": "ninja-forex-ea",
   "name": "Ninja Forex EA",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/92363",
   "family": "hedging",
   "markets": [
@@ -184,9 +157,6 @@
   "slug": "smart-hedging-armor-mt5",
   "name": "Smart Hedging Armor MT5",
   "platform": "MT5",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/186707",
   "family": "hedging",
   "markets": [
@@ -204,9 +174,6 @@
   "slug": "the-king-hedging-forex",
   "name": "The King Hedging Forex",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/58170",
   "family": "hedging",
   "markets": [
@@ -224,9 +191,6 @@
   "slug": "the-king-hedging-forex-2r",
   "name": "The King Hedging Forex 2R",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/139034",
   "family": "hedging",
   "markets": [
@@ -244,9 +208,6 @@
   "slug": "the-king-hedging-forex-2r-mt5",
   "name": "The King Hedging Forex 2R MT5",
   "platform": "MT5",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/175501",
   "family": "hedging",
   "markets": [
@@ -264,9 +225,6 @@
   "slug": "the-top-king-hedging-forex",
   "name": "The Top King Hedging Forex",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/139972",
   "family": "hedging",
   "markets": [
@@ -284,9 +242,6 @@
   "slug": "arman-gold-sniper",
   "name": "Arman Gold Sniper",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/202416",
   "family": "gold",
   "markets": [
@@ -304,9 +259,6 @@
   "slug": "arman-gold-sniper-mt5",
   "name": "Arman Gold Sniper MT5",
   "platform": "MT5",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/203003",
   "family": "gold",
   "markets": [
@@ -324,9 +276,6 @@
   "slug": "gold-gap-trading-ea",
   "name": "Gold Gap Trading EA",
   "platform": "MT5",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/160392",
   "family": "gold",
   "markets": [
@@ -344,9 +293,6 @@
   "slug": "gold-martingale-smart-ea",
   "name": "Gold Martingale Smart EA",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/191070",
   "family": "gold",
   "markets": [
@@ -364,9 +310,6 @@
   "slug": "gold-smart-ea-x2",
   "name": "Gold Smart EA X2",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/168758",
   "family": "gold",
   "markets": [
@@ -384,9 +327,6 @@
   "slug": "gold-synergy-pro",
   "name": "Gold Synergy Pro",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/174309",
   "family": "gold",
   "markets": [
@@ -404,9 +344,6 @@
   "slug": "golden-gap-hunter",
   "name": "Golden Gap Hunter",
   "platform": "MT5",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/160732",
   "family": "gold",
   "markets": [
@@ -424,9 +361,6 @@
   "slug": "xau-smart-grid-pro",
   "name": "XAU Smart Grid Pro",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/194659",
   "family": "gold",
   "markets": [
@@ -444,9 +378,6 @@
   "slug": "xau-smart-trend-ea-x1",
   "name": "XAU Smart Trend EA X1",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/186046",
   "family": "gold",
   "markets": [
@@ -464,9 +395,6 @@
   "slug": "arman-flying-martingale",
   "name": "Arman Flying Martingale",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/164736",
   "family": "grid",
   "markets": [
@@ -485,9 +413,6 @@
   "slug": "mosalah-ea",
   "name": "MoSalah EA",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/73528",
   "family": "grid",
   "markets": [
@@ -505,9 +430,6 @@
   "slug": "recovery-zone-ea5",
   "name": "Recovery Zone EA5",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/138526",
   "family": "grid",
   "markets": [
@@ -525,9 +447,6 @@
   "slug": "smart-counter-grid-pro",
   "name": "Smart Counter Grid Pro",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/143392",
   "family": "grid",
   "markets": [
@@ -545,9 +464,6 @@
   "slug": "arman-flying-different",
   "name": "Arman Flying Different",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/115993",
   "family": "breakout",
   "markets": [
@@ -565,9 +481,6 @@
   "slug": "arman-flying-ea-x3",
   "name": "Arman Flying EA X3",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/92625",
   "family": "breakout",
   "markets": [
@@ -585,9 +498,6 @@
   "slug": "btc-usd-smart-ea-x1",
   "name": "BTCUSD Smart EA X1",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/215405",
   "family": "breakout",
   "markets": [
@@ -605,9 +515,6 @@
   "slug": "smart-pending-breakout-ea",
   "name": "Smart Pending Breakout EA",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/147896",
   "family": "breakout",
   "markets": [
@@ -625,9 +532,6 @@
   "slug": "currency-strength-master-ea",
   "name": "Currency Strength Master EA",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/152409",
   "family": "trend",
   "markets": [
@@ -645,9 +549,6 @@
   "slug": "forex-dream-x",
   "name": "Forex Dream X",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/164397",
   "family": "trend",
   "markets": [
@@ -665,9 +566,6 @@
   "slug": "market-pressure-sensor-pro",
   "name": "Market Pressure Sensor Pro",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/163936",
   "family": "trend",
   "markets": [
@@ -685,9 +583,6 @@
   "slug": "forex-safety-ea2",
   "name": "Forex Safety EA2",
   "platform": "MT4",
-  "price": 99,
-  "rent": 30,
-  "currency": "USD",
   "url": "https://www.mql5.com/en/market/product/78655",
   "family": "protect",
   "markets": [

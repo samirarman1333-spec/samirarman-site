@@ -97,3 +97,42 @@ if __name__ == '__main__':
            'WATCH NEXT  ·  RISK',
            ['The hedging mistakes', 'that cost thousands.'],
            'Samir Arman   ·   YouTube')
+
+
+def ea_posters():
+    """One title card per EA that has a video. Same ground, same rule, so the
+    pages look like one set even though the EAs are different products."""
+    import json
+    root = ROOT
+    vids = json.load(open(os.path.join(root, 'data/eas-video.json'), encoding='utf-8'))
+    eas = {e['slug']: e for e in json.load(open(os.path.join(root, 'data/eas.json'), encoding='utf-8'))}
+    fam = {'hedging': 'HEDGING', 'gold': 'GOLD', 'grid': 'GRID', 'breakout': 'BREAKOUT',
+           'trend': 'TREND', 'protect': 'PROTECTION'}
+    out = os.path.join(root, 'assets/img/ea-video')
+    os.makedirs(out, exist_ok=True)
+    for slug, vid in vids.items():
+        e = eas.get(slug)
+        if not e:
+            continue
+        name = e['name']
+        # split a long name over two lines at the last space before the middle
+        if len(name) > 22 and ' ' in name:
+            words = name.split()
+            mid = len(words) // 2
+            lines = [' '.join(words[:mid]), ' '.join(words[mid:])]
+        else:
+            lines = [name]
+        img = ground()
+        d = ImageDraw.Draw(img)
+        f_eye = ImageFont.truetype(MONO, 21)
+        f_t = ImageFont.truetype(SERIF, 74 if len(lines) > 1 else 84)
+        f_f = ImageFont.truetype(MONO, 19)
+        d.text((86, 210), '%s  ·  %s  ·  VIDEO' % (e['platform'], fam[e['family']]), font=f_eye, fill=GOLD)
+        d.line([(86, 258), (204, 258)], fill=(176, 138, 62), width=2)
+        y = 300
+        for ln in lines:
+            d.text((86, y), ln, font=f_t, fill=PAPER)
+            y += int((74 if len(lines) > 1 else 84) * 1.16)
+        d.text((86, H - 96), 'Samir Arman  ·  %s' % e['platform'], font=f_f, fill=FAINT)
+        img.save(os.path.join(out, slug + '.webp'), 'WEBP', quality=86, method=6)
+    print('ea posters:', len(vids))
