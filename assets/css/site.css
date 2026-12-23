@@ -442,6 +442,15 @@ p { margin: 0 0 1em; }
 /* ---------- beat or miss, against biquote's own forecast ---------- */
 .cal td.act.sur-up, .prints td.act.sur-up { color: #1c6b4f; }
 .cal td.act.sur-down, .prints td.act.sur-down { color: #a4342a; }
+.nm-en {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--ink-faint);
+}
+.num-card .nm-en { margin-top: 3px; }
 .cal .evn { color: var(--ink); }
 .cal .evn:hover { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -477,16 +486,6 @@ p { margin: 0 0 1em; }
   white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 .prints td.s { text-align: end; }
-.door {
-  margin-top: 44px; padding: 24px 26px; border: 1px solid var(--line); border-radius: 14px;
-  background: var(--paper-2); max-width: 70ch;
-}
-.door-k {
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--ink-faint); margin: 0 0 8px;
-}
-.door h2 { font-family: var(--serif); font-size: 23px; font-weight: 600; margin: 0 0 10px; color: var(--ink); }
-.door p { font-size: 15.5px; line-height: 1.66; color: var(--ink-soft); margin: 0 0 16px; }
 .stale-note {
   margin: 0 0 14px; padding: 11px 15px; border: 1px solid rgba(168, 125, 36, .35);
   border-radius: 8px; background: var(--gold-wash); font-size: 14px; line-height: 1.55;
@@ -512,7 +511,6 @@ p { margin: 0 0 1em; }
     font-family: var(--mono); font-size: 10px; letter-spacing: .1em;
     text-transform: uppercase; color: var(--ink-faint);
   }
-  .door { padding: 18px; }
 }
 
 /* Countdowns are written by the script. Without it they stay empty, and an

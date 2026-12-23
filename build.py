@@ -1445,11 +1445,9 @@ def cal_table(lang, T, shown):
             imp = r['imp'] if r['imp'] in ('high', 'medium') else 'medium'
             src = r.get('source') or ''
             cur_ev = cal_by_id().get(r.get('id') or '')
-            shown_name = (cur_ev[lang]['name'] if cur_ev else r['name'])
+            name_cell = cal_name_html(lang, r, cur_ev)
             if cur_ev:
-                name_cell = '<a class="evn" href="%s/">%s</a>' % (esc(cur_ev['slug']), esc(shown_name))
-            else:
-                name_cell = '<bdi dir="ltr">%s</bdi>' % esc(shown_name)
+                name_cell = '<a class="evn" href="%s/">%s</a>' % (esc(cur_ev['slug']), name_cell)
             sur = cal_surprise(r, cur_ev)
             out.append(
                 '<tr class="ev" data-utc="%s" data-imp="%s" data-cur="%s">' % (utc, imp, esc(r['cur'])) +
@@ -1520,7 +1518,7 @@ def build_calendar_page(lang, depth):
             '<div class="what">%s</div>'
             '<div class="cd" data-count="%s" data-long></div>'
             '</div>') % (esc(T['next_k']), nxt['utc'], d.strftime('%H:%M'), esc(nxt['cur']),
-                         esc(nxt['name']), nxt['utc'])
+                         cal_name_html(lang, nxt, cal_by_id().get(nxt.get('id') or '')), nxt['utc'])
 
     notes = ''.join('<p>%s</p>' % p for p in T['note'])
     stale_html = ('<p class="stale-note" id="stalewarn" data-fetched="%s" hidden>%s</p>'
@@ -1568,6 +1566,7 @@ def build_calendar_page(lang, depth):
 # numbers: the next print, the prints we hold, and the beat or miss colour.
 CAL_EVENTS = os.path.join(ROOT, 'data/calendar_events.json')
 CAL_HISTORY = os.path.join(ROOT, 'data/calendar_history.json')
+CAL_AR_NAMES = os.path.join(ROOT, 'data/calendar_ar_names.json')
 _CURATED = None
 _HISTORY = None
 
@@ -1596,6 +1595,42 @@ def cal_history():
         except (FileNotFoundError, ValueError):
             _HISTORY = {}
     return _HISTORY
+
+
+_AR_NAMES = None
+
+
+def cal_ar_names():
+    """Arabic names for the rows that are not among the twenty curated series,
+    keyed by the feed's own event id so an upstream rename cannot break them."""
+    global _AR_NAMES
+    if _AR_NAMES is None:
+        try:
+            _AR_NAMES = json.load(open(CAL_AR_NAMES, encoding='utf-8')).get('names') or {}
+        except (FileNotFoundError, ValueError):
+            _AR_NAMES = {}
+    return _AR_NAMES
+
+
+def cal_name_html(lang, row, cur_ev=None):
+    """A row's name in the page's language. The twenty curated series carry
+    their own Arabic; every other row takes its Arabic from the names file. A
+    row with no Arabic name keeps the feed's English rather than an invented
+    one, and a name that is a transliteration or keeps an abbreviation carries
+    the English underneath it."""
+    if cur_ev and (cur_ev.get(lang) or {}).get('name'):
+        return esc(cur_ev[lang]['name'])
+    en = row.get('name') or ''
+    if lang != 'ar':
+        return '<bdi dir="ltr">%s</bdi>' % esc(en)
+    ent = cal_ar_names().get(row.get('id') or '') or {}
+    ar = ent.get('ar')
+    if not ar:
+        return '<bdi dir="ltr">%s</bdi>' % esc(en)
+    out = esc(ar)
+    if ent.get('en'):
+        out += '<small class="nm-en"><bdi dir="ltr">%s</bdi></small>' % esc(en)
+    return out
 
 
 def cal_surprise(row, ev):
@@ -1633,10 +1668,6 @@ EV_T = {
         none_soon='No print of this series in the next seven days.',
         no_prints='The feed has not released a print of this series since this page started keeping them.',
         keep='This page keeps the last six prints it sees. The feed returns three released prints per series, so the table fills as the months pass and never shows a print it did not receive.',
-        door_k='If one of these is the reason a live EA misbehaves',
-        door_h='Have an EA that needs fixing or changing?',
-        door_p='Send me what it does now and what you want it to do instead. I read every message myself, and I answer with what can be changed and what cannot.',
-        door_b=SITE['cta']['en'],
         imp={'high': 'high impact', 'medium': 'medium impact'},
         stale='The feed stopped answering after %s. This is the last good copy, more than ninety minutes old: a print may have landed since, and the countdown is switched off.',
         note=(
@@ -1658,10 +1689,6 @@ EV_T = {
         none_soon='لا يوجد بيان لهذه السلسلة في الأيام السبعة القادمة.',
         no_prints='لم تصدر هذه التغذية رقمًا لهذه السلسلة منذ أن بدأت الصفحة تحفظها.',
         keep='تحفظ الصفحة آخر ستة أرقام تراها. والتغذية ترجع ثلاثة أرقام صادرة لكل سلسلة، فالجدول يكتمل مع الشهور ولا يعرض رقمًا لم يصله.',
-        door_k='إن كان أحد هذه هو سبب خلل مستشار يعمل عندك الآن',
-        door_h='عندك مستشار يحتاج إصلاحًا أو تعديلًا؟',
-        door_p='أرسل لي ما يفعله الآن وما تريده منه بدلًا من ذلك. أقرأ كل رسالة بنفسي، وأجيب بما يمكن تغييره وما لا يمكن.',
-        door_b=SITE['cta']['ar'],
         imp={'high': 'عالي التأثير', 'medium': 'متوسط التأثير'},
         stale='توقفت التغذية عن الإجابة بعد %s. هذه آخر نسخة سليمة، وأقدم من تسعين دقيقة: قد يكون رقم صدر منذ ذلك الحين، والعدّاد موقوف.',
         note=(
@@ -1800,8 +1827,6 @@ def build_event_page(lang, depth, ev):
         '<section class="ev-sec"><h2>%s</h2><ul class="pairs">%s</ul><p class="muted">%s</p></section>'
         '<section class="ev-sec"><h2>%s</h2>%s<p class="muted prints-note">%s</p></section>'
         '<section class="ev-sec"><h2>%s</h2><p>%s</p></section>'
-        '<div class="door"><p class="door-k">%s</p><h2>%s</h2><p>%s</p>'
-        '<a class="btn" href="%s">%s</a></div>'
         '<div class="foot-note">%s</div>'
         '</div>') % (
             href(lang, '', depth), esc(T['crumb'][0]),
@@ -1813,9 +1838,7 @@ def build_event_page(lang, depth, ev):
             esc(T['k_why']), esc(txt['why']),
             esc(T['k_pairs']), pairs, esc(txt.get('pairs_note') or ''),
             esc(T['k_prints']), prints_html, esc(T['keep']),
-            esc(T['k_ea']), esc(txt['ea']),
-            esc(T['door_k']), esc(T['door_h']), esc(T['door_p']),
-            href(lang, 'request/', depth), esc(T['door_b']), notes)
+            esc(T['k_ea']), esc(txt['ea']), notes)
 
     js = (EV_JS.replace('%%COUNT%%', COUNT_JS)
           .replace('%%STALE_MS%%', str(SNAPSHOT_STALE_MS))
@@ -2013,7 +2036,7 @@ def week_stat_up(T, lang, n):
     return T['stat_up'] % week_count(lang, n)
 
 
-def week_table(T, up):
+def week_table(T, up, lang='en'):
     if not up:
         return '<p class="muted">%s</p>' % esc(T['none'])
     out = ['<table class="wk"><thead><tr>']
@@ -2028,7 +2051,7 @@ def week_table(T, up):
             '<tr><td class="t"><time data-utc="%s">%s</time><small>%s</small></td>'
             % (e['utc'], d.strftime('%H:%M'), d.strftime('%a %d %b')) +
             '<td class="c"><span class="cur">%s</span></td>' % esc(e['cur']) +
-            '<td class="n"><bdi dir="ltr">%s</bdi></td>' % esc(e['name']) +
+            '<td class="n">%s</td>' % cal_name_html(lang, e, cal_by_id().get(e.get('id') or '')) +
             '<td class="num">%s</td>' % ('<bdi dir="ltr">%s</bdi>' % esc(e['forecast']) if e['forecast'] else '—') +
             '<td class="num">%s</td>' % ('<bdi dir="ltr">%s</bdi>' % esc(e['previous']) if e['previous'] else '—') +
             '<td class="s">%s</td>' % (
@@ -2039,7 +2062,7 @@ def week_table(T, up):
     return ''.join(out)
 
 
-def week_card(T, e):
+def week_card(T, e, lang='en'):
     released = e['released'] and e['actual']
     value = e['actual'] if released else e['forecast']
     bits = [esc(T['released'] if released else T['due'])]
@@ -2050,11 +2073,11 @@ def week_card(T, e):
     src = e.get('source') or ''
     return (
         '<div class="num-card">'
-        '<div class="k"><bdi dir="ltr">%s · %s</bdi></div>'
+        '<div class="k"><bdi dir="ltr">%s</bdi> · %s</div>'
         '<div class="v"><bdi dir="ltr">%s</bdi></div>'
         '<div class="d">%s</div>'
         '%s</div>') % (
-        esc(e['cur']), esc(e['name']),
+        esc(e['cur']), cal_name_html(lang, e, cal_by_id().get(e.get('id') or '')),
         esc(value) if value else '—',
         ' · '.join(bits),
         '<div class="h"><a href="%s" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">%s</bdi></a></div>'
@@ -2084,10 +2107,10 @@ def build_week_page(lang, depth):
         strip = (
             '<div class="nextup week-strip"><div><div class="who">%s</div>'
             '<div class="when"><time data-utc="%s">%s</time> · %s</div></div>'
-            '<div class="what"><bdi dir="ltr">%s</bdi></div>'
+            '<div class="what">%s</div>'
             '<div class="cd" data-count="%s" data-long></div></div>') % (
             esc(T['next_k']), nxt['utc'], d.strftime('%H:%M'), esc(nxt['cur']),
-            esc(nxt['name']), nxt['utc'])
+            cal_name_html(lang, nxt, cal_by_id().get(nxt.get('id') or '')), nxt['utc'])
 
     stale = ('<p class="stale-note" id="stalewarn" data-fetched="%s" hidden>%s</p>'
              % (model['fetched_at'], esc(T['stale'] % cal_stamp(model, lang))))
@@ -2113,9 +2136,9 @@ def build_week_page(lang, depth):
         href(lang, '', depth), esc(T['crumb'][0]), esc(T['crumb'][1]),
         esc(T['eyebrow']), esc(T['h1']), esc(T['lede']), stats_html, stale,
         esc(week_verdict(T, lang, len(up), cluster)), esc(T['verdict_note']),
-        esc(T['numbers']), ''.join(week_card(T, e) for e in cards), esc(T['numbers_note']),
+        esc(T['numbers']), ''.join(week_card(T, e, lang) for e in cards), esc(T['numbers_note']),
         esc(T['mech_h']), mech,
-        esc(T['still']), T['tz'], week_table(T, up), strip, notes)
+        esc(T['still']), T['tz'], week_table(T, up, lang), strip, notes)
 
     title = '%s — %s' % (T['h1'], 'Samir Arman' if lang == 'en' else 'سمير أرمان')
     path = prefix(lang) + 'week/index.html'
