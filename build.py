@@ -33,6 +33,9 @@ TELEGRAM = SITE['links']['telegram_personal']
 # One constant to change when the site moves to the old address.
 SITE_URL = 'https://samirarman1333-spec.github.io/samirarman-site-2'
 _PAGE = None
+# Product prices are not confirmed: nothing on the site asserts a figure.
+PRICE = SITE.get('product_pricing', {})
+PRICE_OK = bool(PRICE.get('confirmed'))
 
 
 # ---------------------------------------------------------------- helpers
@@ -195,7 +198,7 @@ def card(lang, depth, ea, pick=False):
     url = ea['url']
     plat = ea['platform']
     tag_cls = 'tag' + (' tag-mt5' if plat == 'MT5' else '')
-    price = money(ea['price'], lang)
+    price = money(ea['price'], lang) if PRICE_OK else ''
     go = ('<span class="card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>')
     cls = 'card pick' if pick else 'card'
     flag = f'<span class="pick-flag">{"Pick" if lang == "en" else "اختيار"}</span>' if pick else ''
@@ -209,7 +212,7 @@ def card(lang, depth, ea, pick=False):
   </div>
   <div class="card-foot">
     <span class="{tag_cls}">{plat}</span>
-    <span class="card-price">{esc(price)}</span>
+    {f'<span class="card-price">{esc(price)}</span>' if price else ''}
     {go}
   </div>
 </a>'''
@@ -219,6 +222,7 @@ def card(lang, depth, ea, pick=False):
 def build_catalogue(lang, depth):
     c = SITE['catalogue']
     title = t(c['title'], lang)
+    lede = t(c['lede'], lang) if PRICE_OK else t(PRICE['lede'], lang)
     picks = [e for e in EAS if e['featured']]
     by_family = {f: [e for e in EAS if e['family'] == f] for f in FAMILY_ORDER}
 
@@ -255,8 +259,7 @@ def build_catalogue(lang, depth):
     n_mt5 = sum(1 for e in EAS if e['platform'] == 'MT5')
     stats = [
         f'{n_mt4} MT4', f'{n_mt5} MT5',
-        ('every one US$99' if lang == 'en' else 'كل واحد 99 دولارًا أمريكيًا'),
-        ('rent US$30 a month' if lang == 'en' else 'إيجار 30 دولارًا أمريكيًا شهريًا'),
+        t(PRICE['stat'], lang),
     ]
     stats_html = ''.join(f'<li>{esc(s)}</li>' for s in stats)
 
@@ -267,7 +270,7 @@ def build_catalogue(lang, depth):
     <p class="crumbs"><a href="{href(lang, '', depth)}">{'Home' if lang == 'en' else 'الرئيسية'}</a><span aria-hidden="true">/</span><span>{esc(t(c['eyebrow'], lang))}</span></p>
     <p class="eyebrow">{esc(t(c['eyebrow'], lang))}</p>
     <h1>{esc(title)}</h1>
-    <p class="lede">{esc(t(c['lede'], lang))}</p>
+    <p class="lede">{esc(lede)}</p>
     <ul class="stats">{stats_html}</ul>
   </div>
 </section>
@@ -528,7 +531,7 @@ def build_home(lang, depth):
       <a class="branch" href="{href(lang, 'ea/', depth)}">
         <span class="k">{'Branch two' if lang == 'en' else 'الفرع الثاني'}</span>
         <h3>{esc(branch_eas)}</h3>
-        <p>{'Thirty-five published on the MQL5 Market, grouped by what they do, every one US$99 or US$30 a month.' if lang == 'en' else 'خمسة وثلاثون منشورًا على سوق MQL5، مجموعة حسب ما تفعله، كل واحد بـ99 دولارًا أمريكيًا أو 30 شهريًا.'}</p>
+        <p>{'Thirty-five published on the MQL5 Market, grouped by what they do, with the price and the rental on each product page.' if lang == 'en' else 'خمسة وثلاثون منشورًا على سوق MQL5، مجموعة حسب ما تفعله، والسعر والإيجار على صفحة كل منتج.'}</p>
         <span class="more">{'Open the catalogue' if lang == 'en' else 'افتح الكتالوج'} →</span>
       </a>
     </div>
