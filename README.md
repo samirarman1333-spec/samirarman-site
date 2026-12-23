@@ -32,8 +32,9 @@ data entry, not new markup:
     data/ea-finished.json   the pages that are finished, with the video id and
                             the local poster for each
 
-To finish a page: add its slug to data/ea-finished.json with its video id and a
-1280x720 poster at assets/img/ea-video/<slug>.webp, then run python3 build.py.
+To finish a page: add its slug to data/ea-finished.json with its video id, run
+python3 tools/make_poster.py --all (it crops the video's thumbnail to 16:9, so
+no letterbox bars show), then run python3 build.py.
 The settings table and the video appear on that page in both languages and
 nowhere else. data/ea-videos-all.json records the video id of every product, as
 scraped from its MQL5 page.
