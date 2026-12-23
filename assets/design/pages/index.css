@@ -25,3 +25,16 @@
   .row-name { font-size: 17px; }
   .row-line { white-space: normal; }
 }
+
+/* --- added for the build: rows that run the full width of the grid ------ */
+.row-wide { grid-column: 1 / -1; }
+
+/* --- request page: one left edge, the message box is the only inset ----- */
+.req-body { margin-top: 26px; max-width: calc(var(--measure) + 24px); }
+.req-body > p { margin: 0 0 16px; max-width: var(--measure); }
+.req-body > h3 { margin: 32px 0 8px; }
+.req-body > h3:first-child { margin-top: 0; }
+.msg { font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--ink-2);
+  background: var(--sand); border: var(--b-hair); border-radius: 2px;
+  padding: 14px 16px; margin: 0 0 16px; margin-inline-start: 24px;
+  white-space: pre-wrap; overflow-wrap: anywhere; }

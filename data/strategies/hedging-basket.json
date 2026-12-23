@@ -15,6 +15,10 @@
   "en": "Open both sides of the same symbol, then close the pair as one position when the market gives back what it took. Twelve of my expert advisors are built on this idea, and it is the one I am asked about most.",
   "ar": "افتح الجهتين على الرمز نفسه، ثم أغلق المجموع كمركز واحد حين يعيد السوق ما أخذه. اثنا عشر من مستشاراتي مبنية على هذه الفكرة، وهي أكثر ما يُسألني عنه."
  },
+ "line": {
+  "en": "Open both sides of the same symbol, then close the pair as one position.",
+  "ar": "افتح الجهتين على الرمز نفسه، ثم أغلق المجموع كمركز واحد."
+ },
  "read_minutes": 7,
  "updated": "2026-12-23",
  "video": {
