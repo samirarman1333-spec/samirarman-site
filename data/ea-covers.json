@@ -2,11 +2,12 @@
  "_note": "Which cover each product carries. 'box-3d' is the 3D product-box render Samir is replacing covers with, one a day; 'mql5-logo' is the original MQL5 artwork; 'none' is a product with no approved cover yet. Whatever the value, the file the site uses is assets/img/cover/<slug>.webp.",
  "updated": "2026-12-23",
  "counts": {
-  "mql5-logo": 34,
+  "box-3d": 1,
+  "mql5-logo": 33,
   "none": 1
  },
  "covers": {
-  "hedging-forex-ea1": "mql5-logo",
+  "hedging-forex-ea1": "box-3d",
   "smart-hedging-armor": "mql5-logo",
   "golden-gap-zone-recovery": "mql5-logo",
   "forex-safety": "none",
