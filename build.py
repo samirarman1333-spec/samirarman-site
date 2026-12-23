@@ -264,6 +264,7 @@ def footer(lang, depth):
         (t(SITE['nav'][1]['label'], lang), href(lang, 'ea/', depth)),
         ('Economic calendar' if lang == 'en' else 'التقويم الاقتصادي',
          href(lang, 'calendar/', depth)),
+        ('The week' if lang == 'en' else 'الأسبوع', href(lang, 'week/', depth)),
         (t(SITE['prices']['title'], lang), href(lang, '', depth) + '#prices'),
         (t(SITE['how']['title'], lang), href(lang, '', depth) + '#how'),
         (t(SITE['contact']['title'], lang), href(lang, '', depth) + '#contact'),
@@ -1282,10 +1283,43 @@ CAL_T = {
     ),
 }
 
+# One countdown formatter for both pages. Arabic is spelled out and agrees with
+# the number (يوم، يومين، 4 أيام، 20 يومًا); English keeps its short units.
+COUNT_JS = """
+  var AR = loc.indexOf('ar') === 0;
+  var PRE = AR ? 'بعد ' : 'in ';
+  function arUnit(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n <= 10) return n + ' ' + few;
+    return n + ' ' + many;
+  }
+  function unit(n, kind) {
+    if (!AR) return n + kind;
+    if (kind === 'd') return arUnit(n, 'يوم', 'يومين', 'أيام', 'يومًا');
+    if (kind === 'h') return arUnit(n, 'ساعة', 'ساعتين', 'ساعات', 'ساعة');
+    return arUnit(n, 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة');
+  }
+  function leftShort(ms) {
+    var m = Math.max(0, Math.round(ms / 60000));
+    if (m >= 1440) return PRE + unit(Math.floor(m / 1440), 'd');
+    if (m >= 60) return PRE + unit(Math.floor(m / 60), 'h');
+    return PRE + unit(m, 'm');
+  }
+  function leftLong(ms) {
+    var m = Math.max(0, Math.round(ms / 60000)), d = Math.floor(m / 1440),
+        h = Math.floor((m % 1440) / 60);
+    if (d) return PRE + unit(d, 'd') + (h ? (AR ? ' و' : ' ') + unit(h, 'h') : '');
+    if (h) return PRE + unit(h, 'h') + ((m % 60) ? (AR ? ' و' : ' ') + unit(m % 60, 'm') : '');
+    return PRE + unit(m, 'm');
+  }
+"""
+
 CAL_JS = """
 (function () {
   var T = {today: '%%TODAY%%', releases: '%%RELEASES%%', nomatch: '%%NOMATCH%%'};
   var loc = '%%LOCALE%%';
+%%COUNT%%
   var tz = 'UTC';
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
   var el = document.getElementById('tzname');
@@ -1348,19 +1382,13 @@ CAL_JS = """
     if (empty) empty.className = shown ? 'empty' : 'empty is-on';
   }
 
-  var fmtLeft = function (ms) {
-    var m = Math.max(0, Math.round(ms / 60000)), d = Math.floor(m / 1440),
-        h = Math.floor((m % 1440) / 60), mm = m % 60, ar = loc.indexOf('ar') === 0;
-    if (d) return d + (ar ? 'ي ' : 'd ') + h + (ar ? 'س' : 'h');
-    if (h) return h + (ar ? 'س ' : 'h ') + mm + (ar ? 'د' : 'm');
-    return mm + (ar ? ' دقيقة' : ' min');
-  };
   var now = Date.now();
   Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (c) {
     var d = new Date(c.getAttribute('data-count'));
     if (isNaN(d)) return;
     if (d.getTime() <= now) { c.remove(); return; }
-    c.textContent = (loc.indexOf('ar') === 0 ? 'بعد ' : 'in ') + fmtLeft(d.getTime() - now);
+    var left = d.getTime() - now;
+    c.textContent = c.hasAttribute('data-long') ? leftLong(left) : leftShort(left);
   });
 
   Array.prototype.forEach.call(document.querySelectorAll('.chip[data-f]'), function (b) {
@@ -1472,13 +1500,13 @@ def build_calendar_page(lang, depth):
             '<div class="nextup">'
             '<div><div class="who">%s</div><div class="when"><time data-utc="%s">%s</time> · %s</div></div>'
             '<div class="what">%s</div>'
-            '<div class="cd" data-count="%s"></div>'
+            '<div class="cd" data-count="%s" data-long></div>'
             '</div>') % (esc(T['next_k']), nxt['utc'], d.strftime('%H:%M'), esc(nxt['cur']),
                          esc(nxt['name']), nxt['utc'])
 
     notes = ''.join('<p>%s</p>' % p for p in T['note'])
     js = (CAL_JS.replace('%%TODAY%%', T['today']).replace('%%RELEASES%%', T['releases'])
-          .replace('%%NOMATCH%%', T['nomatch'])
+          .replace('%%NOMATCH%%', T['nomatch']).replace('%%COUNT%%', COUNT_JS)
           .replace('%%LOCALE%%', 'en-GB' if lang == 'en' else 'ar-u-nu-latn'))
 
     body = (
@@ -1512,10 +1540,309 @@ def build_calendar_page(lang, depth):
     return html_out
 
 
+# ---------------------------------------------------------------- the week
+# /week/ and /ar/week/: a short briefing on what a release week does to an EA.
+#
+# The rule this page keeps: every sentence about behaviour is mechanism, true
+# in any week, and nobody has to touch it. Every figure and every count is
+# computed from the same snapshot the calendar uses, so the page stays true on
+# its own. No sentence on it says anything about this particular week.
+
+WEEK_T = {
+    'en': dict(
+        crumb=('Home', 'The week'),
+        eyebrow='A weekly briefing, not a calendar',
+        h1='What the week does to your EA.',
+        lede='The releases that move gold, and what a print in the same minute does to a grid or a hedge basket. The times follow your device’s clock.',
+        stat_up='%s still to come',
+        stat_cluster='%s of them in the same minute',
+        stat_stale='fetched %s',
+        verdict_none='No high-impact releases left in this snapshot.',
+        verdict_plain='%s still to come this week.',
+        verdict_cluster='%s still to come this week, and %s of them land in the same minute.',
+        verdict_note='The rest of this page is about the mechanism, not the forecast: what these EAs do in the seconds around a release, and the cheapest change that stops them doing it.',
+        numbers='Three numbers from the week',
+        numbers_note='As the feed published them. The agency that issued each figure is linked on the card.',
+        mech_h='A grid and a hedge are not the same animal around a release.',
+        mech=[
+            'A grid EA that opens a trade every twenty points opens three of them in the seconds around a release, because the price covers the distance in one move instead of twenty steps. That is not a fault in the EA. It is the EA doing what it was told, in conditions its backtest rarely contains. A hedge basket behaves differently: a hedge survives a candle, a grid does not survive a gap. And the spread widens before the release and stays wide after it, so the entry is worse than the price on the chart and worse than the test assumed.',
+            'A time filter that stops new entries a few minutes before a release, and for a few minutes after, is the cheapest change you can make to any of these EAs. It is a few lines of MQL, and it takes out of the test the trades nobody can explain afterwards. It does not turn a losing strategy into a winning one, and it does not fix bad settings. It removes what was never in the test.',
+        ],
+        still='Still to come',
+        tz='Times in <b id="tzname">UTC</b>, your device’s zone, not the server’s.',
+        th=('Time', 'Cur', 'Release', 'Forecast', 'Previous'),
+        none='No high-impact release is left in this snapshot.',
+        next_k='Next high impact',
+        released='released',
+        due='due',
+        prev='previous',
+        fc='forecast',
+        act='actual',
+        stale='This page was built from a snapshot taken at %s and the feed has not refreshed since, so the figures below may be behind.',
+        note=(
+            '<b>Where the numbers come from.</b> The same free feed as the calendar, biquote.io, pulled every half hour by a GitHub Action that rebuilds this page from the saved file. The figures are baked into the page, so no visitor calls a third party, and every one links to the agency that published it.',
+            '<b>What is written and what is computed.</b> The verdict, the three numbers and the table are computed from the snapshot and change with it. The paragraphs about how these EAs behave are mechanism: they are true in any week and are not a comment on this one.',
+            '<b>What it does not do.</b> It does not colour a print green or red. Consensus figures differ between providers, so actual, forecast and previous sit side by side instead. It is not a trading signal, it does not predict what a release will do to price, and nothing here promises a profit.',
+            '<b>Source and limits.</b> Figures are biquote.io’s, as published; the agency linked in each row is the authority. The feed has no SLA. If it stops, this page keeps its last good snapshot and says so at the top.',
+        ),
+    ),
+    'ar': dict(
+        crumb=('الرئيسية', 'الأسبوع'),
+        eyebrow='قراءة أسبوعية، لا تقويم',
+        h1='ماذا يفعل الأسبوع بمستشارك؟',
+        lede='البيانات التي تحرّك الذهب، وما تفعله بيانات تصدر في الدقيقة نفسها بشبكة أو بسلة هيدج. الأوقات تتبع ساعة جهازك.',
+        stat_up='%s',
+        stat_cluster='%s منها في الدقيقة نفسها',
+        stat_stale='محدَّث %s',
+        verdict_none='لا أحداث عالية التأثير باقية في هذه النسخة.',
+        verdict_plain='باقي هذا الأسبوع %s.',
+        verdict_cluster='باقي هذا الأسبوع %s، و%s منها في الدقيقة نفسها.',
+        verdict_note='بقية الصفحة عن الميكانيكا لا عن التوقع: ماذا تفعل هذه المستشارات في الثواني المحيطة بالبيانات، وأرخص تعديل يمنعها من ذلك.',
+        numbers='ثلاثة أرقام من الأسبوع',
+        numbers_note='كما نشرتها التغذية. الجهة التي أصدرت كل رقم مرتبطة على البطاقة.',
+        mech_h='الشبكة والهيدج ليسا الشيء نفسه حول البيانات.',
+        mech=[
+            'المستشار الذي يفتح صفقة كل عشرين نقطة يفتح ثلاثًا في الثواني المحيطة بالبيانات، لأن السعر يقطع المسافة في حركة واحدة لا في عشرين خطوة. هذا ليس عيبًا في المستشار، بل هو ينفّذ ما طُلب منه في ظروف قلّما يحضرها اختباره. والهيدج يختلف: الهيدج ينجو من الشمعة، والشبكة لا تنجو من الفجوة. والسبريد يتّسع قبل البيانات ويبقى واسعًا بعدها، فيصبح الدخول أسوأ من السعر الذي على الشارت، وأسوأ مما افترضه الاختبار.',
+            'وفلتر زمني يوقف الدخول الجديد قبل البيانات بدقائق وبعدها بدقائق هو أرخص تعديل في أي مستشار من هذه: بضعة أسطر من MQL، ويحذف من الاختبار صفقات لا يستطيع أحد تفسيرها بعدها. لا يجعل الاستراتيجية الخاسرة تكسب، ولا يصلح إعدادات خاطئة، لكنه يحذف ما لم يكن في الاختبار أصلًا.',
+        ],
+        still='ما بقي',
+        tz='الأوقات بتوقيت <b id="tzname">UTC</b>، توقيت جهازك، لا توقيت الخادم.',
+        th=('الوقت', 'العملة', 'البيان', 'المتوقع', 'السابق'),
+        none='لا يوجد بيان عالي التأثير باقٍ في هذه النسخة.',
+        next_k='التالي عالي التأثير',
+        released='صدر',
+        due='متوقع',
+        prev='سابق',
+        fc='متوقع',
+        act='فعلي',
+        stale='بُنيت هذه الصفحة على نسخة سُحبت في %s ولم تتحدّث التغذية بعدها، فالأرقام أدناه قد تكون متأخرة.',
+        note=(
+            '<b>من أين تأتي الأرقام.</b> نفس التغذية المجانية التي يستخدمها التقويم، biquote.io، تُسحب كل نصف ساعة عبر GitHub Action يعيد بناء هذه الصفحة من الملف المحفوظ. الأرقام مدمجة في الصفحة، فلا يتصل زائر بأي طرف ثالث، وكل رقم مرتبط بالجهة التي نشرته.',
+            '<b>ما هو مكتوب وما هو محسوب.</b> الحكم والأرقام الثلاثة والجدول محسوبة من النسخة وتتغيّر معها. الفقرتان عن سلوك هذه المستشارات ميكانيكا: صحيحتان في أي أسبوع، وليستا تعليقًا على هذا الأسبوع.',
+            '<b>وما لا تفعله.</b> لا تُلوّن الرقم أخضر أو أحمر. أرقام التوقعات تختلف بين المصادر، فالفعلي والمتوقع والسابق جنبًا إلى جنب. ليست إشارة تداول، ولا تتنبأ بما سيفعله السعر بعد البيانات، ولا شيء فيها يوعد بربح.',
+            '<b>المصدر والحدود.</b> الأرقام من biquote.io كما نُشرت، والجهة المرتبطة في كل سطر هي المرجع. لا يوجد التزام بحدود الخدمة في التغذية. وإن توقفت، تحتفظ الصفحة بآخر نسخة سليمة وتقول ذلك في أعلاها.',
+        ),
+    ),
+}
+
+WEEK_JS = """
+(function () {
+  var loc = '%%LOCALE%%';
+  var tz = 'UTC';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+%%COUNT%%
+  var el = document.getElementById('tzname');
+  if (el) el.textContent = tz;
+  function fmt(o) {
+    try { o.timeZone = tz; return new Intl.DateTimeFormat(loc, o); } catch (e) { return null; }
+  }
+  var fTime = fmt({hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+  var fDay = fmt({weekday: 'short', day: 'numeric', month: 'short'});
+  Array.prototype.forEach.call(document.querySelectorAll('time[data-utc]'), function (t) {
+    var d = new Date(t.getAttribute('data-utc'));
+    if (isNaN(d) || !fTime) return;
+    t.textContent = fTime.format(d);
+    var s = t.parentNode.querySelector('small');
+    if (s && fDay) s.textContent = fDay.format(d);
+  });
+  var now = Date.now();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (c) {
+    var d = new Date(c.getAttribute('data-count'));
+    if (isNaN(d)) return;
+    if (d.getTime() <= now) { c.remove(); return; }
+    var left = d.getTime() - now;
+    c.textContent = c.hasAttribute('data-long') ? leftLong(left) : leftShort(left);
+  });
+  var stale = document.getElementById('stalewarn');
+  if (stale) {
+    var at = new Date(stale.getAttribute('data-fetched'));
+    if (!isNaN(at) && (now - at.getTime()) > %%STALE_MS%%) stale.hidden = false;
+  }
+})();
+"""
+
+WEEK_STALE_MS = 3 * 60 * 60 * 1000
+
+
+def ar_events(n):
+    """The whole phrase, so the number and its noun agree: حدث واحد، حدثان،
+    3 أحداث، 15 حدثًا."""
+    if n == 1:
+        return 'حدث واحد عالي التأثير'
+    if n == 2:
+        return 'حدثان عاليا التأثير'
+    if 3 <= n <= 10:
+        return '%d أحداث عالية التأثير' % n
+    return '%d حدثًا عالي التأثير' % n
+
+
+def week_count(lang, n):
+    if lang == 'ar':
+        return ar_events(n)
+    return '%d high-impact release%s' % (n, '' if n == 1 else 's')
+
+
+def ar_num(n, one, two, few, many):
+    """Arabic agrees with the number: 1 حدث, 2 حدثان, 4 أحداث, 20 حدثًا."""
+    if n == 1:
+        return one
+    if n == 2:
+        return two
+    if 3 <= n <= 10:
+        return few
+    return many
+
+
+def week_parts(model):
+    now = cal_dt(model['fetched_at'])
+    high = [e for e in model['events'] if e['imp'] == 'high']
+    up = sorted([e for e in high if cal_dt(e['utc']) > now], key=lambda e: e['utc'])
+    mins = collections.Counter(e['utc'] for e in up)
+    cluster = max(mins.values()) if mins else 0
+    past = sorted([e for e in high if e['released'] and e['actual']],
+                  key=lambda e: e['utc'], reverse=True)
+    return now, high, up, cluster, past
+
+
+def week_cards(high, past):
+    future = sorted([e for e in high if not e['released']], key=lambda e: e['utc'])
+    return (past + future)[:3]
+
+
+def week_verdict(T, lang, n_up, cluster):
+    if n_up == 0:
+        return T['verdict_none']
+    if cluster >= 2:
+        return T['verdict_cluster'] % (week_count(lang, n_up), cluster)
+    return T['verdict_plain'] % week_count(lang, n_up)
+
+
+def week_stat_up(T, lang, n):
+    return T['stat_up'] % week_count(lang, n)
+
+
+def week_table(T, up):
+    if not up:
+        return '<p class="muted">%s</p>' % esc(T['none'])
+    out = ['<table class="wk"><thead><tr>']
+    for i, h in enumerate(T['th']):
+        cls = ' class="num"' if i >= 3 else ''
+        out.append('<th%s>%s</th>' % (cls, esc(h)))
+    out.append('<th></th></tr></thead><tbody>')
+    for e in up[:4]:
+        d = cal_dt(e['utc'])
+        src = e.get('source') or ''
+        out.append(
+            '<tr><td class="t"><time data-utc="%s">%s</time><small>%s</small></td>'
+            % (e['utc'], d.strftime('%H:%M'), d.strftime('%a %d %b')) +
+            '<td class="c"><span class="cur">%s</span></td>' % esc(e['cur']) +
+            '<td class="n"><bdi dir="ltr">%s</bdi></td>' % esc(e['name']) +
+            '<td class="num">%s</td>' % ('<bdi dir="ltr">%s</bdi>' % esc(e['forecast']) if e['forecast'] else '—') +
+            '<td class="num">%s</td>' % ('<bdi dir="ltr">%s</bdi>' % esc(e['previous']) if e['previous'] else '—') +
+            '<td class="s">%s</td>' % (
+                '<a class="src" href="%s" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">%s</bdi></a>'
+                % (esc(src), esc(cal_agency(src))) if src else '') +
+            '</tr>')
+    out.append('</tbody></table>')
+    return ''.join(out)
+
+
+def week_card(T, e):
+    released = e['released'] and e['actual']
+    value = e['actual'] if released else e['forecast']
+    bits = [esc(T['released'] if released else T['due'])]
+    if released and e['forecast']:
+        bits.append(esc(T['fc']) + ' <bdi dir="ltr">%s</bdi>' % esc(e['forecast']))
+    if e['previous']:
+        bits.append(esc(T['prev']) + ' <bdi dir="ltr">%s</bdi>' % esc(e['previous']))
+    src = e.get('source') or ''
+    return (
+        '<div class="num-card">'
+        '<div class="k"><bdi dir="ltr">%s · %s</bdi></div>'
+        '<div class="v"><bdi dir="ltr">%s</bdi></div>'
+        '<div class="d">%s</div>'
+        '%s</div>') % (
+        esc(e['cur']), esc(e['name']),
+        esc(value) if value else '—',
+        ' · '.join(bits),
+        '<div class="h"><a href="%s" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">%s</bdi></a></div>'
+        % (esc(src), esc(cal_agency(src))) if src else '')
+
+
+def build_week_page(lang, depth):
+    model = load_calendar()
+    if not model or not model.get('events'):
+        return None
+    T = WEEK_T[lang]
+    now, high, up, cluster, past = week_parts(model)
+    cards = week_cards(high, past)
+    if not cards:
+        return None
+
+    stats = [week_stat_up(T, lang, len(up))]
+    if cluster >= 2:
+        stats.append(T['stat_cluster'] % cluster)
+    stats.append(T['stat_stale'] % cal_stamp(model, lang))
+    stats_html = ''.join('<li>%s</li>' % esc(s) for s in stats)
+
+    nxt = up[0] if up else None
+    strip = ''
+    if nxt:
+        d = cal_dt(nxt['utc'])
+        strip = (
+            '<div class="nextup week-strip"><div><div class="who">%s</div>'
+            '<div class="when"><time data-utc="%s">%s</time> · %s</div></div>'
+            '<div class="what"><bdi dir="ltr">%s</bdi></div>'
+            '<div class="cd" data-count="%s" data-long></div></div>') % (
+            esc(T['next_k']), nxt['utc'], d.strftime('%H:%M'), esc(nxt['cur']),
+            esc(nxt['name']), nxt['utc'])
+
+    stale = ('<p class="stale-note" id="stalewarn" data-fetched="%s" hidden>%s</p>'
+             % (model['fetched_at'], esc(T['stale'] % cal_stamp(model, lang))))
+
+    mech = ''.join('<p>%s</p>' % esc(p) for p in T['mech'])
+    notes = ''.join('<p>%s</p>' % p for p in T['note'])
+
+    body = (
+        '<section class="page-head"><div class="wrap">'
+        '<p class="crumbs"><a href="%s">%s</a><span aria-hidden="true">/</span><span>%s</span></p>'
+        '<p class="eyebrow">%s</p><h1>%s</h1><p class="lede">%s</p>'
+        '<ul class="stats">%s</ul></div></section>'
+        '<div class="wrap">%s'
+        '<div class="verdict"><h2>%s</h2><p>%s</p></div>'
+        '<h2 class="week-h">%s</h2>'
+        '<div class="three">%s</div>'
+        '<p class="muted week-note">%s</p>'
+        '<div class="prose-note"><h2 class="week-h">%s</h2>%s</div>'
+        '<h2 class="week-h week-still">%s</h2><p class="muted week-note">%s</p>'
+        '%s%s'
+        '<div class="foot-note">%s</div>'
+        '</div>') % (
+        href(lang, '', depth), esc(T['crumb'][0]), esc(T['crumb'][1]),
+        esc(T['eyebrow']), esc(T['h1']), esc(T['lede']), stats_html, stale,
+        esc(week_verdict(T, lang, len(up), cluster)), esc(T['verdict_note']),
+        esc(T['numbers']), ''.join(week_card(T, e) for e in cards), esc(T['numbers_note']),
+        esc(T['mech_h']), mech,
+        esc(T['still']), T['tz'], week_table(T, up), strip, notes)
+
+    title = '%s — %s' % (T['h1'], 'Samir Arman' if lang == 'en' else 'سمير أرمان')
+    path = prefix(lang) + 'week/index.html'
+    out = head(lang, depth, title, T['lede'], page_class='page-week', sheet='catalogue', path=path)
+    out += header(lang, depth, current='', page='week/index.html')
+    out += body
+    out += footer(lang, depth)
+    js = (WEEK_JS.replace('%%COUNT%%', COUNT_JS)
+          .replace('%%STALE_MS%%', str(WEEK_STALE_MS))
+          .replace('%%LOCALE%%', 'en-GB' if lang == 'en' else 'ar-u-nu-latn'))
+    out += '<script>%s</script>\n</body>\n</html>\n' % js
+    return out
+
+
 def build_sitemap():
+
     cal = load_calendar()
     pages = ['', 'ea/', 'strategies/', 'request/'] + \
-            (['calendar/'] if cal and cal.get('events') else []) + \
+            (['calendar/', 'week/'] if cal and cal.get('events') else []) + \
             ['%s/' % d for d in LEGAL_DOCS] + \
             ['strategies/%s/' % st['slug'] for st in STRATS] + \
             ['ea/%s/' % e['slug'] for e in EAS if ea_available('en', e) and ea_available('ar', e)]
@@ -1541,12 +1868,14 @@ def main():
         # The half-hourly Action runs only this: it must not touch a single
         # file outside the two calendar pages.
         for lang in LANGS:
-            full = prefix(lang) + 'calendar/index.html'
-            page = build_calendar_page(lang, full.count('/'))
-            if page is None:
-                print('no snapshot: left %s alone' % full)
-                continue
-            print('wrote', os.path.relpath(write(full, page), DIST))
+            for name, fn in (('calendar/index.html', build_calendar_page),
+                             ('week/index.html', build_week_page)):
+                full = prefix(lang) + name
+                page = fn(lang, full.count('/'))
+                if page is None:
+                    print('no snapshot: left %s alone' % full)
+                    continue
+                print('wrote', os.path.relpath(write(full, page), DIST))
         return
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
@@ -1560,6 +1889,7 @@ def main():
             ('strategies/index.html', build_strategies_v2),
             ('request/index.html', build_request_v2),
             ('calendar/index.html', build_calendar_page),
+            ('week/index.html', build_week_page),
         ]
         for path, fn in pages:
             full = prefix(lang) + path

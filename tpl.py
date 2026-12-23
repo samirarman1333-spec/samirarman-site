@@ -61,6 +61,8 @@ def footer(lang, depth, labels):
     email = SITE['links']['email']
     legal = ('<a href="%s">%s</a>' % (href(lang, 'calendar/', depth),
                                       'Economic calendar' if lang == 'en' else 'التقويم الاقتصادي')
+             + '<a href="%s">%s</a>' % (href(lang, 'week/', depth),
+                                        'The week' if lang == 'en' else 'الأسبوع')
              + ''.join('<a href="%s">%s</a>' % (href(lang, '%s/' % k, depth), esc(t(v, lang)))
                        for k, v in f['legal'].items()))
     return f'''<footer class="site-foot"><div class="wrap">
