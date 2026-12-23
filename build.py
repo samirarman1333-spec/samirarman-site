@@ -1866,7 +1866,7 @@ def main():
     only = argv[argv.index('--only') + 1] if '--only' in argv else None
     if only == 'calendar':
         # The half-hourly Action runs only this: it must not touch a single
-        # file outside the two calendar pages.
+        # file outside the four pages built from the snapshot.
         for lang in LANGS:
             for name, fn in (('calendar/index.html', build_calendar_page),
                              ('week/index.html', build_week_page)):
