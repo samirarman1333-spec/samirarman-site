@@ -1255,7 +1255,7 @@ CAL_T = {
         nomatch='No release matches that filter.',
         note=(
             '<b>Where the numbers come from.</b> The calendar is biquote.io’s free feed, pulled every half hour by a GitHub Action that rebuilds this page from the saved file. The numbers are baked into the page, so no visitor calls a third party, and each release links to the agency that published it.',
-            '<b>What it does not do.</b> It does not paint a print green or red as a beat or a miss. Consensus figures differ between providers: the same release can carry a different forecast in two calendars, so a coloured arrow would sometimes contradict the calendar the reader already trusts. Actual, forecast and previous sit side by side.',
+            '<b>What the colour means.</b> Where the direction of a series is known, a print lands green when it is on the strong side of the forecast for the dollar and red when it is on the weak side. Both figures are biquote.io’s own, from the same feed, so the comparison is like for like and no second source is mixed in. Jobless claims and the unemployment rate run the other way: higher is the weaker number. A colour says nothing about what price did next.',
             '<b>If the feed dies.</b> The page keeps the last good copy and the stamp above stops moving. It never shows an empty table.',
             '<b>Source and limits.</b> Figures are biquote.io’s, as published; the agency linked in each row is the authority. This page is information, not a trading signal, and it does not predict what a release will do to price.',
         ),
@@ -1276,7 +1276,7 @@ CAL_T = {
         nomatch='لا يوجد بيان يطابق هذا الفلتر.',
         note=(
             '<b>من أين تأتي الأرقام.</b> التقويم من تغذية biquote.io المجانية، تُسحب كل نصف ساعة عبر GitHub Action يعيد بناء هذه الصفحة من الملف المحفوظ. الأرقام مدمجة في الصفحة، فلا يتصل زائر بأي طرف ثالث، وكل بيان يربط بالجهة التي نشرته.',
-            '<b>وما لا تفعله.</b> لا تُلوّن الرقم أخضر أو أحمر كـ«أفضل أو أسوأ من المتوقع». أرقام التوقعات تختلف بين المصادر: البيان الواحد قد يحمل توقعين مختلفين في تقويمين، فسهم ملوّن قد يناقض التقويم الذي يثق به القارئ. الفعلي والمتوقع والسابق جنبًا إلى جنب.',
+            '<b>وماذا يعني اللون.</b> حيث يكون اتجاه السلسلة معروفًا، يظهر الرقم أخضر إذا جاء على الجانب القوي من المتوقع بالنسبة للدولار، وأحمر إذا جاء على الجانب الضعيف. والرقمان رقمًا biquote.io من التغذية نفسها، فالمقارنة بينهما صادقة ولا مصدر ثانٍ مخلوط. وطلبات إعانة البطالة ومعدل البطالة يسيران بالعكس: الأعلى هو الأضعف. واللون لا يقول شيئًا عما فعله السعر بعدها.',
             '<b>وإن انقطعت التغذية.</b> تبقى آخر نسخة سليمة، ويتوقف ختم التحديث عن الحركة. لا تظهر الصفحة فارغة أبدًا.',
             '<b>المصدر والحدود.</b> الأرقام من biquote.io كما نُشرت، والجهة المرتبطة في آخر كل سطر هي المرجع. هذه الصفحة معلومة لا إشارة تداول، ولا تتنبأ بما سيفعله السعر بعد الخبر.',
         ),
@@ -1434,15 +1434,23 @@ def cal_table(lang, T, shown):
             utc = r['utc']
             imp = r['imp'] if r['imp'] in ('high', 'medium') else 'medium'
             src = r.get('source') or ''
+            cur_ev = cal_by_id().get(r.get('id') or '')
+            shown_name = (cur_ev[lang]['name'] if cur_ev else r['name'])
+            if cur_ev:
+                name_cell = '<a class="evn" href="%s/">%s</a>' % (esc(cur_ev['slug']), esc(shown_name))
+            else:
+                name_cell = '<bdi dir="ltr">%s</bdi>' % esc(shown_name)
+            sur = cal_surprise(r, cur_ev)
             out.append(
                 '<tr class="ev" data-utc="%s" data-imp="%s" data-cur="%s">' % (utc, imp, esc(r['cur'])) +
                 '<td class="t"><time data-utc="%s">%s</time>' % (utc, d.strftime('%H:%M')) +
                 ('<small data-count="%s"></small>' % utc if pending else '') + '</td>' +
                 '<td class="c"><span class="cur">%s</span></td>' % esc(r['cur']) +
-                '<td class="n name"><bdi dir="ltr">%s</bdi></td>' % esc(r['name']) +
+                '<td class="n name">%s</td>' % name_cell +
                 '<td class="i"><span class="imp imp-%s">%s</span></td>' % (imp[0], esc(T['imp'][imp])) +
                 '<td class="num act%s" data-l="%s">%s</td>' % (
-                    ' pending' if pending else '', esc(T['lbl_act']),
+                    (' pending' if pending else '') + (' sur-%s' % sur if sur else ''),
+                    esc(T['lbl_act']),
                     '<bdi dir="ltr">%s</bdi>' % esc(r['actual']) if r['actual'] else '\u2014') +
                 '<td class="num" data-l="%s">%s</td>' % (
                     esc(T['lbl_fc']),
@@ -1540,6 +1548,272 @@ def build_calendar_page(lang, depth):
     return html_out
 
 
+# ---------------------------------------------------------------- one release
+# /calendar/<slug>/ and /ar/calendar/<slug>/: the page behind one row.
+# The prose is written and checked by hand in data/calendar_events.json, one
+# entry per series, English and Arabic written separately. The build adds the
+# numbers: the next print, the prints we hold, and the beat or miss colour.
+CAL_EVENTS = os.path.join(ROOT, 'data/calendar_events.json')
+CAL_HISTORY = os.path.join(ROOT, 'data/calendar_history.json')
+_CURATED = None
+_HISTORY = None
+
+
+def cal_curated():
+    global _CURATED
+    if _CURATED is None:
+        try:
+            model = json.load(open(CAL_EVENTS, encoding='utf-8'))
+            _CURATED = [e for e in model.get('events', [])
+                        if e.get('slug') and e.get('id') and e.get('en') and e.get('ar')]
+        except (FileNotFoundError, ValueError):
+            _CURATED = []
+    return _CURATED
+
+
+def cal_by_id():
+    return {e['id']: e for e in cal_curated()}
+
+
+def cal_history():
+    global _HISTORY
+    if _HISTORY is None:
+        try:
+            _HISTORY = json.load(open(CAL_HISTORY, encoding='utf-8'))
+        except (FileNotFoundError, ValueError):
+            _HISTORY = {}
+    return _HISTORY
+
+
+def cal_surprise(row, ev):
+    """Green when the print lands on the strong side of the forecast for the
+    dollar, red on the weak side. Both figures are biquote's own, from the same
+    series, so the comparison is like for like. None when we cannot say."""
+    if not ev or ev.get('dir') not in ('up-good', 'up-bad'):
+        return None
+    a, f = row.get('a'), row.get('f')
+    if a is None or f is None:
+        return None
+    if a == f:
+        return 'flat'
+    up = a > f
+    if ev['dir'] == 'up-bad':
+        up = not up
+    return 'up' if up else 'down'
+
+
+def cal_print_date(utc, lang):
+    d = cal_dt(utc)
+    return '%d %s %d' % (d.day, CAL_MONTHS[lang][d.month - 1], d.year)
+
+
+EV_T = {
+    'en': dict(
+        crumb=('Home', 'Economic calendar'),
+        k_measures='What it measures',
+        k_why='Why it moves gold and the dollar',
+        k_pairs='The pairs it hits hardest',
+        k_prints='The last prints',
+        k_ea='Which of these EAs it matters for',
+        th=('Released', 'Actual', 'Forecast', 'Previous', 'Source'),
+        next_k='Next print',
+        none_soon='No print of this series in the next seven days.',
+        no_prints='The feed has not released a print of this series since this page started keeping them.',
+        keep='This page keeps the last six prints it sees. The feed returns three released prints per series, so the table fills as the months pass and never shows a print it did not receive.',
+        door_k='If one of these is the reason a live EA misbehaves',
+        door_h='Have an EA that needs fixing or changing?',
+        door_p='Send me what it does now and what you want it to do instead. I read every message myself, and I answer with what can be changed and what cannot.',
+        door_b=SITE['cta']['en'],
+        imp={'high': 'high impact', 'medium': 'medium impact'},
+        stale='The prints below are older than three hours. The feed has not answered since, so read them as the last good copy.',
+        note=(
+            '<b>Where these numbers come from.</b> The actual and the forecast in this table are both biquote.io figures, for the same series, from the same feed. That is what makes the comparison between them honest: the forecast is not borrowed from another calendar, and no second source is mixed in.',
+            '<b>What the colour means.</b> Green is a print on the strong side of the forecast for the dollar, red on the weak side. For jobless claims a higher number is the weaker one, so the colour runs the other way. It says nothing about what price did next, and it is not a forecast of the next print.',
+            '<b>How the page stays current.</b> A GitHub Action rebuilds it every half an hour from the saved feed, so no visitor calls a third party. If the feed stops, the page keeps its last good copy and says so at the top.',
+            '<b>Source and limits.</b> Figures are biquote.io’s, as published; the agency linked in each row is the authority for that figure. This page is information, not a trading signal.',
+        ),
+    ),
+    'ar': dict(
+        crumb=('الرئيسية', 'التقويم الاقتصادي'),
+        k_measures='ماذا يقيس',
+        k_why='لماذا يحرّك الذهب والدولار',
+        k_pairs='أكثر الأزواج تأثرًا به',
+        k_prints='آخر الأرقام',
+        k_ea='أي المستشارات يهمها هذا البيان',
+        th=('صدر في', 'الفعلي', 'المتوقع', 'السابق', 'المصدر'),
+        next_k='البيان القادم',
+        none_soon='لا يوجد بيان لهذه السلسلة في الأيام السبعة القادمة.',
+        no_prints='لم تصدر هذه التغذية رقمًا لهذه السلسلة منذ أن بدأت الصفحة تحفظها.',
+        keep='تحفظ الصفحة آخر ستة أرقام تراها. والتغذية ترجع ثلاثة أرقام صادرة لكل سلسلة، فالجدول يكتمل مع الشهور ولا يعرض رقمًا لم يصله.',
+        door_k='إن كان أحد هذه هو سبب خلل مستشار يعمل عندك الآن',
+        door_h='عندك مستشار يحتاج إصلاحًا أو تعديلًا؟',
+        door_p='أرسل لي ما يفعله الآن وما تريده منه بدلًا من ذلك. أقرأ كل رسالة بنفسي، وأجيب بما يمكن تغييره وما لا يمكن.',
+        door_b=SITE['cta']['ar'],
+        imp={'high': 'عالي التأثير', 'medium': 'متوسط التأثير'},
+        stale='الأرقام أدناه أقدم من ثلاث ساعات. لم تجب التغذية منذ ذلك الحين، فاقرأها كآخر نسخة سليمة.',
+        note=(
+            '<b>من أين تأتي هذه الأرقام.</b> الفعلي والمتوقع في هذا الجدول رقمًا biquote.io، للسلسلة نفسها، من التغذية نفسها. وهذا ما يجعل المقارنة بينهما صادقة: المتوقع ليس مستعارًا من تقويم آخر، ولا مصدر ثانٍ مخلوط هنا.',
+            '<b>وماذا يعني اللون.</b> الأخضر رقم على الجانب القوي من المتوقع بالنسبة للدولار، والأحمر على الجانب الضعيف. وفي طلبات إعانة البطالة الرقم الأعلى هو الأضعف، فينعكس اللون. واللون لا يقول شيئًا عما فعله السعر بعدها، وليس توقعًا للرقم القادم.',
+            '<b>وكيف تبقى الصفحة محدثة.</b> يعيد GitHub Action بناءها كل نصف ساعة من التغذية المحفوظة، فلا يتصل زائر بأي طرف ثالث. وإن انقطعت التغذية بقيت آخر نسخة سليمة وقالت ذلك في الأعلى.',
+            '<b>المصدر والحدود.</b> الأرقام من biquote.io كما نُشرت، والجهة المرتبطة في كل سطر هي المرجع في رقمه. هذه الصفحة معلومة لا إشارة تداول.',
+        ),
+    ),
+}
+
+# One clock for the detail pages: the next print in the reader's own zone and
+# how long is left, using the same countdown formatter as the calendar.
+EV_JS = """
+(function () {
+  var loc = '%%LOCALE%%';
+  var tz = 'UTC';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+%%COUNT%%
+  var tzn = document.getElementById('tzname');
+  if (tzn) tzn.textContent = tz;
+  var els = document.querySelectorAll('[data-utc]');
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i], d = new Date(el.getAttribute('data-utc'));
+    if (isNaN(d.getTime())) continue;
+    if (el.hasAttribute('data-count')) { el.textContent = leftLong(d - Date.now()); continue; }
+    try {
+      el.textContent = new Intl.DateTimeFormat(loc, {weekday: 'short', day: 'numeric', month: 'short',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz}).format(d);
+    } catch (e) {}
+  }
+})();
+"""
+
+
+def ev_next(ev, model):
+    """The next scheduled print: the snapshot first, then the date the history
+    call reported for a series whose next print is outside the snapshot window."""
+    if model:
+        now = cal_dt(model['fetched_at'])
+        for r in model.get('events') or []:
+            if r.get('id') == ev['id'] and cal_dt(r['utc']) > now:
+                return r
+    nxt = (cal_history().get('next') or {}).get(ev['id'])
+    if nxt and nxt.get('utc'):
+        return {'utc': nxt['utc'], 'forecast': nxt.get('forecast')}
+    return None
+
+
+def ev_prints(ev, limit=6):
+    rows = (cal_history().get('series') or {}).get(ev['id']) or []
+    rows = [r for r in rows if r.get('released')]
+    rows.sort(key=lambda r: r['utc'], reverse=True)
+    return rows[:limit]
+
+
+def build_event_page(lang, depth, ev):
+    T = EV_T[lang]
+    txt = ev[lang]
+    model = load_calendar()
+    by_id = cal_by_id()
+    hist = cal_history()
+    prints = ev_prints(ev)
+    nxt = ev_next(ev, model)
+
+    name = txt['name']
+    # Every series with a page here is a high impact one; the snapshot refines
+    # it when the row is inside the window it keeps.
+    impact = 'high'
+    for r in (model or {}).get('events') or []:
+        if r.get('id') == ev['id'] and r.get('imp') in ('high', 'medium'):
+            impact = r['imp']
+            break
+    head_meta = [m for m in (ev.get('cur') or '', T['imp'][impact]) if m]
+    meta_html = ' · '.join('<bdi dir="ltr">%s</bdi>' % esc(m) if re.match(r'^[A-Z]{3}$', m) else esc(m)
+                           for m in head_meta)
+
+    if nxt:
+        d = cal_dt(nxt['utc'])
+        next_html = ('<div class="nextup"><div><div class="who">%s</div>'
+                     '<div class="when"><time data-utc="%s">%s</time></div></div>'
+                     '<div class="cd" data-utc="%s" data-count></div></div>'
+                     % (esc(T['next_k']), nxt['utc'], esc(d.strftime('%Y-%m-%d %H:%M')),
+                        nxt['utc']))
+    else:
+        next_html = '<p class="muted ev-none">%s</p>' % esc(T['none_soon'])
+
+    pairs = ''.join('<li><bdi dir="ltr">%s</bdi></li>' % esc(p) for p in txt.get('pairs') or [])
+
+    if prints:
+        rows = []
+        for r in prints:
+            sur = cal_surprise(r, ev)
+            cls = ' class="act sur-%s"' % sur if sur else ' class="act"'
+            rows.append(
+                '<tr><td class="d">%s</td>'
+                '<td%s data-l="%s"><bdi dir="ltr">%s</bdi></td>'
+                '<td class="num" data-l="%s"><bdi dir="ltr">%s</bdi></td>'
+                '<td class="num" data-l="%s"><bdi dir="ltr">%s</bdi></td>'
+                '<td class="s">%s</td></tr>'
+                % (esc(cal_print_date(r['utc'], lang)), cls, esc(T['th'][1]),
+                   esc(r['actual'] or '—'), esc(T['th'][2]),
+                   esc(r['forecast'] or '—'), esc(T['th'][3]),
+                   esc(r['previous'] or '—'),
+                   ('<a class="src" href="%s" target="_blank" rel="noopener noreferrer">'
+                    '<bdi dir="ltr">%s</bdi></a>' % (esc(r['source']), esc(cal_agency(r['source'])))
+                    if r.get('source') else '')))
+        prints_html = ('<table class="prints"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>'
+                       % (''.join('<th%s>%s</th>' % (' class="num"' if i in (2, 3) else '', esc(h))
+                                  for i, h in enumerate(T['th'])), ''.join(rows)))
+    else:
+        prints_html = '<p class="muted">%s</p>' % esc(T['no_prints'])
+
+    stale = ''
+    stamp = hist.get('fetched_at')
+    if stamp and model:
+        age = cal_dt(model['fetched_at']) - cal_dt(stamp)
+        if age > dt.timedelta(hours=3):
+            stale = '<p class="cal-stale">%s</p>' % esc(T['stale'])
+
+    notes = ''.join('<p>%s</p>' % p for p in T['note'])
+
+    body = (
+        '<section class="page-head"><div class="wrap">'
+        '<p class="crumbs"><a href="%s">%s</a><span aria-hidden="true">/</span>'
+        '<a href="%s">%s</a><span aria-hidden="true">/</span><span>%s</span></p>'
+        '<p class="eyebrow">%s</p><h1>%s</h1>'
+        '%s'
+        '</div></section>'
+        '<div class="wrap">%s'
+        '<section class="ev-sec"><h2>%s</h2><p>%s</p></section>'
+        '<section class="ev-sec"><h2>%s</h2><p>%s</p></section>'
+        '<section class="ev-sec"><h2>%s</h2><ul class="pairs">%s</ul><p class="muted">%s</p></section>'
+        '<section class="ev-sec"><h2>%s</h2>%s<p class="muted prints-note">%s</p></section>'
+        '<section class="ev-sec"><h2>%s</h2><p>%s</p></section>'
+        '<div class="door"><p class="door-k">%s</p><h2>%s</h2><p>%s</p>'
+        '<a class="btn" href="%s">%s</a></div>'
+        '<div class="foot-note">%s</div>'
+        '</div>') % (
+            href(lang, '', depth), esc(T['crumb'][0]),
+            href(lang, 'calendar/', depth), esc(T['crumb'][1]), esc(name),
+            meta_html, esc(name),
+            ('<p class="ev-alt"><bdi dir="ltr">%s</bdi></p>' % esc(ev['en']['name'])) if lang == 'ar' else '',
+            stale + next_html,
+            esc(T['k_measures']), esc(txt['measures']),
+            esc(T['k_why']), esc(txt['why']),
+            esc(T['k_pairs']), pairs, esc(txt.get('pairs_note') or ''),
+            esc(T['k_prints']), prints_html, esc(T['keep']),
+            esc(T['k_ea']), esc(txt['ea']),
+            esc(T['door_k']), esc(T['door_h']), esc(T['door_p']),
+            href(lang, 'request/', depth), esc(T['door_b']), notes)
+
+    js = (EV_JS.replace('%%COUNT%%', COUNT_JS)
+          .replace('%%LOCALE%%', 'en-GB' if lang == 'en' else 'ar-u-nu-latn'))
+    title = '%s — %s' % (name, 'Samir Arman' if lang == 'en' else 'سمير أرمان')
+    path = prefix(lang) + 'calendar/%s/index.html' % ev['slug']
+    out = head(lang, depth, title, txt['measures'][:150], page_class='page-calendar',
+               sheet='catalogue', path=path)
+    out += header(lang, depth, current='calendar', page='calendar/%s/index.html' % ev['slug'])
+    out += body
+    out += footer(lang, depth)
+    out += '<script>%s</script>\n</body>\n</html>\n' % js
+    return out
+
+
 # ---------------------------------------------------------------- the week
 # /week/ and /ar/week/: a short briefing on what a release week does to an EA.
 #
@@ -1582,7 +1856,7 @@ WEEK_T = {
         note=(
             '<b>Where the numbers come from.</b> The same free feed as the calendar, biquote.io, pulled every half hour by a GitHub Action that rebuilds this page from the saved file. The figures are baked into the page, so no visitor calls a third party, and every one links to the agency that published it.',
             '<b>What is written and what is computed.</b> The verdict, the three numbers and the table are computed from the snapshot and change with it. The paragraphs about how these EAs behave are mechanism: they are true in any week and are not a comment on this one.',
-            '<b>What it does not do.</b> It does not colour a print green or red. Consensus figures differ between providers, so actual, forecast and previous sit side by side instead. It is not a trading signal, it does not predict what a release will do to price, and nothing here promises a profit.',
+            '<b>What it does not do.</b> It does not colour the figures, because a week is not a trade: the calendar page carries the colour, against biquote.io’s own forecast, and this page keeps actual, forecast and previous side by side. It is not a trading signal, it does not predict what a release will do to price, and nothing here promises a profit.',
             '<b>Source and limits.</b> Figures are biquote.io’s, as published; the agency linked in each row is the authority. The feed has no SLA. If it stops, this page keeps its last good snapshot and says so at the top.',
         ),
     ),
@@ -1619,7 +1893,7 @@ WEEK_T = {
         note=(
             '<b>من أين تأتي الأرقام.</b> نفس التغذية المجانية التي يستخدمها التقويم، biquote.io، تُسحب كل نصف ساعة عبر GitHub Action يعيد بناء هذه الصفحة من الملف المحفوظ. الأرقام مدمجة في الصفحة، فلا يتصل زائر بأي طرف ثالث، وكل رقم مرتبط بالجهة التي نشرته.',
             '<b>ما هو مكتوب وما هو محسوب.</b> الحكم والأرقام الثلاثة والجدول محسوبة من النسخة وتتغيّر معها. الفقرتان عن سلوك هذه المستشارات ميكانيكا: صحيحتان في أي أسبوع، وليستا تعليقًا على هذا الأسبوع.',
-            '<b>وما لا تفعله.</b> لا تُلوّن الرقم أخضر أو أحمر. أرقام التوقعات تختلف بين المصادر، فالفعلي والمتوقع والسابق جنبًا إلى جنب. ليست إشارة تداول، ولا تتنبأ بما سيفعله السعر بعد البيانات، ولا شيء فيها يوعد بربح.',
+            '<b>وما لا تفعله.</b> لا تُلوّن الأرقام، لأن الأسبوع ليس صفقة: صفحة التقويم هي التي تحمل اللون، مقابل توقع biquote.io نفسه، وهذه الصفحة تبقي الفعلي والمتوقع والسابق جنبًا إلى جنب. ليست إشارة تداول، ولا تتنبأ بما سيفعله السعر بعد البيانات، ولا شيء فيها يوعد بربح.',
             '<b>المصدر والحدود.</b> الأرقام من biquote.io كما نُشرت، والجهة المرتبطة في كل سطر هي المرجع. لا يوجد التزام بحدود الخدمة في التغذية. وإن توقفت، تحتفظ الصفحة بآخر نسخة سليمة وتقول ذلك في أعلاها.',
         ),
     ),
@@ -1843,6 +2117,7 @@ def build_sitemap():
     cal = load_calendar()
     pages = ['', 'ea/', 'strategies/', 'request/'] + \
             (['calendar/', 'week/'] if cal and cal.get('events') else []) + \
+            (['calendar/%s/' % e['slug'] for e in cal_curated()] if cal and cal.get('events') else []) + \
             ['%s/' % d for d in LEGAL_DOCS] + \
             ['strategies/%s/' % st['slug'] for st in STRATS] + \
             ['ea/%s/' % e['slug'] for e in EAS if ea_available('en', e) and ea_available('ar', e)]
@@ -1876,6 +2151,9 @@ def main():
                     print('no snapshot: left %s alone' % full)
                     continue
                 print('wrote', os.path.relpath(write(full, page), DIST))
+            for ev in cal_curated():
+                full = prefix(lang) + 'calendar/%s/index.html' % ev['slug']
+                print('wrote', os.path.relpath(write(full, build_event_page(lang, full.count('/'), ev)), DIST))
         return
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
@@ -1912,6 +2190,9 @@ def main():
         for slug in LEGAL_DOCS:
             full = prefix(lang) + '%s/index.html' % slug
             written.append(write(full, build_legal(lang, full.count('/'), slug)))
+        for ev in cal_curated():
+            full = prefix(lang) + 'calendar/%s/index.html' % ev['slug']
+            written.append(write(full, build_event_page(lang, full.count('/'), ev)))
     write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE_URL)
     write('sitemap.xml', build_sitemap())
     open(os.path.join(DIST, '.nojekyll'), 'w').close()

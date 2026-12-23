@@ -438,6 +438,77 @@ p { margin: 0 0 1em; }
 .cal-cur { margin-inline-end: 0; }
 .cal-tz { flex-basis: 100%; font-size: 12.5px; margin: 0; }
 .cal-noscript { font-size: 13px; color: var(--ink-faint); margin: 0 0 14px; }
+
+/* ---------- beat or miss, against biquote's own forecast ---------- */
+.cal td.act.sur-up, .prints td.act.sur-up { color: #1c6b4f; }
+.cal td.act.sur-down, .prints td.act.sur-down { color: #a4342a; }
+.cal .evn { color: var(--ink); }
+.cal .evn:hover { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- one release, on its own page ---------- */
+.ev-alt {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-faint); margin: 10px 0 0;
+}
+.ev-sec { margin-top: 34px; }
+.ev-sec h2 {
+  font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -.01em;
+  margin: 0 0 10px; color: var(--ink);
+}
+.ev-sec p { font-size: 16px; line-height: 1.7; color: var(--ink-soft); max-width: 70ch; margin: 0; }
+.ev-sec p.muted { font-size: 13px; margin-top: 10px; max-width: 70ch; }
+.pairs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
+.pairs li {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; background: #fff;
+}
+.prints { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.prints thead th {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-faint); text-align: start; padding: 0 10px 9px;
+  border-bottom: 1px solid var(--line); font-weight: 500; white-space: nowrap;
+}
+.prints thead th.num { text-align: end; }
+.prints td { padding: 10px; border-bottom: 1px solid var(--line-soft); font-size: 14px; color: var(--ink-soft); }
+.prints td.d { font-family: var(--mono); font-size: 12.5px; color: var(--ink); white-space: nowrap; }
+.prints td.act { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.prints td.num {
+  text-align: end; font-family: var(--mono); font-size: 13px; color: var(--ink-faint);
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.prints td.s { text-align: end; }
+.door {
+  margin-top: 44px; padding: 24px 26px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--paper-2); max-width: 70ch;
+}
+.door-k {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-faint); margin: 0 0 8px;
+}
+.door h2 { font-family: var(--serif); font-size: 23px; font-weight: 600; margin: 0 0 10px; color: var(--ink); }
+.door p { font-size: 15.5px; line-height: 1.66; color: var(--ink-soft); margin: 0 0 16px; }
+.cal-stale {
+  margin: 0 0 14px; padding: 10px 14px; border: 1px solid rgba(168, 125, 36, .35);
+  border-radius: 8px; background: var(--gold-wash); font-size: 13.5px; color: #7a5713;
+}
+.ev-none { font-size: 13.5px; margin: 0 0 8px; }
+@media (max-width: 720px) {
+  .prints thead { display: none; }
+  .prints, .prints tbody, .prints tr, .prints td { display: block; }
+  .prints tr { padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+  .prints td { border: 0; padding: 2px 0; }
+  .prints td.d { font-size: 12px; color: var(--ink-faint); }
+  .prints td.num { text-align: start; }
+  .prints td.s { text-align: start; }
+  /* Without the header row a stacked number has no name, so it carries one. */
+  .prints td[data-l]::before {
+    content: attr(data-l) ' ';
+    font-family: var(--mono); font-size: 10px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+  .door { padding: 18px; }
+}
+
 /* Countdowns are written by the script. Without it they stay empty, and an
    empty pill or an empty time cell would just be a gap. */
 [data-count]:empty { display: none; }

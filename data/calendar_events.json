@@ -1,0 +1,606 @@
+{
+ "events": [
+  {
+   "slug": "nonfarm-payrolls",
+   "id": "a:840030016",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "Nonfarm Payrolls",
+    "measures": "The monthly change in the number of paid employees in the United States outside farming, from the establishment survey of businesses and government agencies. The Bureau of Labor Statistics publishes it on the first Friday of the month, in the same release as the unemployment rate and average hourly earnings.",
+    "why": "It is the fastest read on whether the American labour market is still adding jobs, and the Fed has an employment half to its mandate. A strong print pushes rate cuts further out, lifts the two year yield and the dollar, and gold usually pays for that with a lower price, because gold pays no yield and a stronger dollar makes it dearer outside America. A weak print does the reverse. The size of the move depends less on the number than on the distance between the number and the forecast.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY",
+     "GBP/USD"
+    ],
+    "pairs_note": "Gold and the dollar pairs move together here. USD/JPY is the fastest because it tracks the yield gap directly.",
+    "ea": "A grid EA that opens a trade every twenty points can open three of them in the minute after this print, into a spread that has just widened. A hedging basket survives the candle but pays that spread twice. Scalpers get the widest spread of the month, so the cheapest change you can make is a time filter that stops new entries around the release."
+   },
+   "ar": {
+    "name": "التوظيف غير الزراعي",
+    "measures": "التغيّر الشهري في عدد العاملين بأجر في الولايات المتحدة خارج القطاع الزراعي، من مسح المنشآت الذي يغطي شركات وجهات حكومية. ينشره مكتب إحصاءات العمل في أول جمعة من الشهر، وفي البيان نفسه معدل البطالة ومتوسط الأجر في الساعة.",
+    "why": "هو أسرع قراءة لما إذا كان سوق العمل الأمريكي ما زال يضيف وظائف، ولدى الفيدرالي نصف من تكليفه متعلق بالتوظيف. رقم قوي يؤجل خفض الفائدة، يرفع عائد السنتين والدولار، ويأخذ من الذهب عادةً ثمن ذلك، لأن الذهب لا يدفع عائدًا ولأن الدولار الأقوى يجعله أغلى خارج أمريكا. الرقم الضعيف يفعل العكس. وحجم الحركة لا يعتمد على الرقم نفسه بقدر ما يعتمد على المسافة بينه وبين المتوقع.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY",
+     "GBP/USD"
+    ],
+    "pairs_note": "الذهب وأزواج الدولار تتحرك معًا هنا. وأسرعها USD/JPY لأنه يتبع فرق العائد مباشرة.",
+    "ea": "مستشار الشبكة الذي يفتح صفقة كل عشرين نقطة قد يفتح ثلاثًا في الدقيقة التي تلي البيان، على سبريد اتسع للتو. وسلة الهيدج تنجو من الشمعة لكنها تدفع السبريد مرتين. أما السكالبنج فيأخذ أوسع سبريد في الشهر، وأرخص تعديل هو فلتر زمني يمنع الدخول الجديد حول البيان."
+   }
+  },
+  {
+   "slug": "unemployment-rate",
+   "id": "a:840030015",
+   "cur": "USD",
+   "dir": "up-bad",
+   "en": {
+    "name": "Unemployment Rate",
+    "measures": "The share of the labour force that has no job and is actively looking for one, from the household survey that runs alongside the payrolls report. It comes from a different sample than the payroll number, which is why the two can move in opposite directions in the same release.",
+    "why": "The Fed watches this as the other half of its mandate. A rise of two tenths changes the conversation more than a payroll miss of fifty thousand, because it is the figure that turns into a recession argument. A higher rate pulls cut expectations forward, weakens the dollar and supports gold. A lower rate does the opposite.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "The dollar pairs react first, and gold follows with the real yield move.",
+    "ea": "It lands in the same second as payrolls, so treat the two as one event rather than two. The first spike is often the wrong one, and a grid EA that opens on that spike is opening on the widest spread of the day."
+   },
+   "ar": {
+    "name": "معدل البطالة",
+    "measures": "نسبة القوى العاملة التي لا تعمل وتبحث فعليًا عن عمل، من مسح الأسر الذي يصدر مع تقرير التوظيف. عينته مختلفة عن عينة رقم التوظيف، ولهذا قد يتحرك الرقمان في اتجاهين متعاكسين داخل البيان نفسه.",
+    "why": "الفيدرالي ينظر إليه كنصف ثانٍ من تكليفه. ارتفاع بعشرين جزءًا من واحد يغيّر الحديث أكثر من نقص خمسين ألفًا في التوظيف، لأنه الرقم الذي يتحول إلى حجة ركود. المعدل الأعلى يقدّم توقعات الخفض، يضعف الدولار ويدعم الذهب. والأدنى يفعل العكس.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "أزواج الدولار تتفاعل أولًا، ثم يلحق الذهب بحركة العائد الحقيقي.",
+    "ea": "يصدر في الثانية نفسها مع التوظيف، فاعتبرهما بيانًا واحدًا لا بيانين. أول قفزة غالبًا خاطئة، ومستشار الشبكة الذي يفتح عليها يفتح على أوسع سبريد في اليوم."
+   }
+  },
+  {
+   "slug": "average-hourly-earnings",
+   "id": "a:840030018",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "Average Hourly Earnings m/m",
+    "measures": "The month-on-month change in average hourly earnings of private employees, from the same establishment survey as payrolls. It is the wage half of the report, and the number the Fed reads to see whether pay is still feeding inflation.",
+    "why": "A hot wage number keeps the Fed cautious even when payrolls are soft, so it can lift the dollar on a day when the jobs number looked weak. That combination, weak jobs and hot wages, is the one that moves gold hardest, because it leaves the Fed with nothing comfortable to say while real yields fall and the dollar is unsure.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "Wages move the front end of the curve, which is what USD/JPY and gold read.",
+    "ea": "It is one release with payrolls and the unemployment rate, so a filter that blocks the whole 8:30 window covers all three. Blocking one and not the others catches nothing."
+   },
+   "ar": {
+    "name": "متوسط الأجر في الساعة، شهري",
+    "measures": "التغيّر الشهري في متوسط أجر الساعة للعاملين في القطاع الخاص، من مسح المنشآت نفسه الذي يصدر عنه التوظيف. هو نصف البيان المتعلق بالأجور، والرقم الذي يقرأه الفيدرالي ليعرف هل ما زالت الأجور تغذي التضخم.",
+    "why": "رقم أجور ساخن يُبقي الفيدرالي حذرًا حتى لو كان التوظيف ضعيفًا، فقد يرفع الدولار في يوم بدا فيه رقم الوظائف ضعيفًا. وهذا التركيب، وظائف ضعيفة وأجور ساخنة، هو الذي يحرّك الذهب بأقصى ما يستطيع، لأنه يترك الفيدرالي بلا كلام مريح بينما ينزل العائد الحقيقي ويتحيّر الدولار.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "الأجور تحرّك الطرف القصير من المنحنى، وهو ما يقرأه USD/JPY والذهب.",
+    "ea": "هو بيان واحد مع التوظيف ومعدل البطالة، فالفلتر الذي يمنع نافذة الثامنة والنصف كلها يغطي الثلاثة. منع رقم واحد وترك الباقي لا يمنع شيئًا."
+   }
+  },
+  {
+   "slug": "cpi-mom",
+   "id": "a:840030005",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "CPI m/m",
+    "measures": "The monthly change in the consumer price index for all urban consumers, all items, seasonally adjusted, from the Bureau of Labor Statistics. It is a fixed basket of what households buy, weighted by what they spend on it.",
+    "why": "Inflation is the input to the rate path, and the rate path is the input to the dollar and to real yields. A print above forecast pushes cuts out, lifts real yields and takes gold down, even though gold is the classic inflation hedge, because within the day the yield effect wins. Core matters more than headline for the same reason the Fed looks through food and energy: both are volatile and neither says much about the next six months.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY",
+     "GBP/USD"
+    ],
+    "pairs_note": "Every dollar pair reprices, and gold usually moves furthest in percentage terms.",
+    "ea": "It lands at 8:30 in New York, which is the thinnest hour of the trading day and the widest spread of the London morning. A time filter around the release is the cheapest change you can make to any of these EAs, and it is a few lines of MQL."
+   },
+   "ar": {
+    "name": "مؤشر أسعار المستهلك، شهري",
+    "measures": "التغيّر الشهري في مؤشر أسعار المستهلك لكل سكان المدن، جميع السلع، بعد التعديل الموسمي، من مكتب إحصاءات العمل. هو سلة ثابتة مما تشتريه الأسر موزونة بما تنفقه عليه.",
+    "why": "التضخم مدخل مسار الفائدة، ومسار الفائدة مدخل الدولار والعائد الحقيقي. رقم فوق المتوقع يؤجل الخفض، يرفع العائد الحقيقي ويأخذ الذهب إلى الأسفل، مع أن الذهب هو التحوّط الكلاسيكي ضد التضخم، لأن أثر العائد يغلب داخل اليوم. والأساسي أهم من العنواني للسبب نفسه الذي يجعل الفيدرالي يتجاوز الغذاء والطاقة: كلاهما متقلب ولا يقول كثيرًا عن الأشهر الستة القادمة.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY",
+     "GBP/USD"
+    ],
+    "pairs_note": "كل أزواج الدولار تعيد التسعير، والذهب عادةً يتحرك أكثر من غيره كنسبة مئوية.",
+    "ea": "يصدر الثامنة والنصف بتوقيت نيويورك، وهي أضعف ساعة في يوم التداول وأوسع سبريد في صباح لندن. الفلتر الزمني حول البيان أرخص تعديل يمكنك إدخاله على أي من هذه المستشارات، وهو أسطر قليلة من MQL."
+   }
+  },
+  {
+   "slug": "core-cpi-mom",
+   "id": "a:840030006",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "Core CPI m/m",
+    "measures": "The same consumer price index with food and energy removed, month on month. The Bureau of Labor Statistics strips those two because they swing on weather and on oil, and what is left is the part of inflation that changes slowly.",
+    "why": "This is the number the market trades more than headline, because it is the part the Fed cannot dismiss as temporary. Services inflation sits in here, and services are where wages turn into prices. A hot core pushes cuts out and lifts the dollar. Gold falls on the real yield move, and falls further when the dollar rises with it.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "Gold is the cleanest expression, because the yield and the dollar push it the same way.",
+    "ea": "Core and headline arrive together, so one filter covers both. The second leg, ten to twenty minutes after the print, is usually where the direction of the day settles, and a grid EA that survived the first spike often dies in the second."
+   },
+   "ar": {
+    "name": "المؤشر الأساسي لأسعار المستهلك، شهري",
+    "measures": "مؤشر أسعار المستهلك نفسه بعد استبعاد الغذاء والطاقة، شهريًا. يستبعدهما مكتب إحصاءات العمل لأنهما يتأرجحان مع الطقس ومع النفط، وما يبقى هو الجزء البطيء من التضخم.",
+    "why": "هذا هو الرقم الذي يتداوله السوق أكثر من العنواني، لأنه الجزء الذي لا يستطيع الفيدرالي وصفه بالعابر. تضخم الخدمات داخله، والخدمات هي حيث تتحول الأجور إلى أسعار. أساسي ساخن يؤجل الخفض ويرفع الدولار، والذهب ينزل مع العائد الحقيقي وينزل أكثر عندما يرتفع الدولار معه.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "الذهب أوضح تعبير، لأن العائد والدولار يدفعانه في الاتجاه نفسه.",
+    "ea": "الأساسي والعنواني يصدران معًا، ففلتر واحد يغطيهما. والحركة الثانية، بعد عشر إلى عشرين دقيقة، هي عادةً حيث يستقر اتجاه اليوم، ومستشار الشبكة الذي نجا من القفزة الأولى يموت غالبًا في الثانية."
+   }
+  },
+  {
+   "slug": "cpi-yoy",
+   "id": "a:840030007",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "CPI y/y",
+    "measures": "The change in the consumer price index against the same month a year earlier. It is the number news reports quote as inflation, and it is the slowest moving of the three CPI figures because each month drops out of the comparison a year later.",
+    "why": "It matters less for the trade than the monthly figures and more for the story, because it is what the public and the political cycle look at. A year-on-year print that crosses a round number, back above three percent for example, changes how the Fed is expected to speak even when the monthly figure was in line. That expectation is what moves the dollar, and gold with it.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "Same pairs as the monthly figures, usually a smaller move unless the annual number crosses a line.",
+    "ea": "It arrives with the other CPI figures, so there is nothing new to filter. Its effect on a swing EA is the one that lasts, because it changes the story the position is built on."
+   },
+   "ar": {
+    "name": "التضخم السنوي",
+    "measures": "تغيّر مؤشر أسعار المستهلك مقارنة بالشهر نفسه من العام الماضي. هو الرقم الذي تنقله الأخبار باسم التضخم، وهو أبطأ أرقام المؤشر الثلاثة حركةً لأن كل شهر يخرج من المقارنة بعد سنة.",
+    "why": "أثره على الصفقة أقل من أثر الأرقام الشهرية، وأثره على الرواية أكبر، لأنه الرقم الذي ينظر إليه الناس والسياسة. رقم سنوي يعبر رقمًا مستديرًا، عودة فوق ثلاثة بالمئة مثلًا، يغيّر الطريقة التي يُتوقع أن يتحدث بها الفيدرالي حتى لو كان الشهري مطابقًا. هذا التوقع هو ما يحرّك الدولار، والذهب معه.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "الأزواج نفسها كالأرقام الشهرية، والحركة عادةً أصغر إلا إذا عبر الرقم السنوي خطًا ما.",
+    "ea": "يصدر مع بقية أرقام المؤشر، فلا شيء جديد يُفلتر. أما أثره على مستشار السوينغ فهو الأطول بقاءً، لأنه يغيّر الرواية التي بُنيت عليها الصفقة."
+   }
+  },
+  {
+   "slug": "core-pce-mom",
+   "id": "a:840010001",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "Core PCE Price Index m/m",
+    "measures": "The monthly change in the personal consumption expenditures price index, food and energy removed, from the Bureau of Economic Analysis, inside the personal income and outlays report at the end of the month. It is the measure the Fed actually targets when it says two percent.",
+    "why": "This is the preferred inflation gauge of the Fed, so a surprise here moves the rate path more than a CPI surprise of the same size. The chain is short: core PCE up, cuts out, real yields up, dollar up, gold down. It is also the last inflation data of the month, which means it can confirm or undo what CPI set two weeks earlier.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "The dollar pairs move on the rate path, and gold moves on the real yield, which is the same thing measured differently.",
+    "ea": "It is a quieter release than CPI with a similar payload, so spreads widen less and the move lasts longer. That makes it the friendlier of the two for a swing EA and the less dangerous one for a grid."
+   },
+   "ar": {
+    "name": "مؤشر أسعار نفقات الاستهلاك الشخصي الأساسي، شهري",
+    "measures": "التغيّر الشهري في مؤشر أسعار نفقات الاستهلاك الشخصي بعد استبعاد الغذاء والطاقة، من مكتب التحليل الاقتصادي، داخل تقرير الدخل والإنفاق في نهاية الشهر. هو المقياس الذي يستهدفه الفيدرالي فعلًا حين يقول اثنين بالمئة.",
+    "why": "هو مقياس التضخم المفضل لدى الفيدرالي، فالمفاجأة فيه تحرّك مسار الفائدة أكثر من مفاجأة مماثلة في مؤشر أسعار المستهلك. السلسلة قصيرة: الأساسي يرتفع، الخفض يتأخر، العائد الحقيقي يرتفع، الدولار يرتفع، الذهب ينزل. وهو آخر بيانات التضخم في الشهر، أي أنه يثبّت ما رسمه مؤشر أسعار المستهلك قبل أسبوعين أو يلغيه.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "أزواج الدولار تتحرك على مسار الفائدة، والذهب على العائد الحقيقي، وهو الشيء نفسه مقيسًا بطريقة أخرى.",
+    "ea": "بيان أهدأ من مؤشر أسعار المستهلك بحمولة مشابهة، فالسبريد يتسع أقل والحركة تدوم أطول. لذلك هو الأرفق بمستشار السوينغ والأقل خطرًا على الشبكة."
+   }
+  },
+  {
+   "slug": "core-pce-yoy",
+   "id": "a:840010002",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "Core PCE Price Index y/y",
+    "measures": "The same core measure against the same month a year earlier. This is the number quoted when someone says inflation is at two point something, and the one the two percent target is measured against.",
+    "why": "Because the target is written in this unit, a tenth here carries more weight in Fed communication than a tenth in any monthly figure. A print that stalls above target keeps the Fed from cutting, which keeps the dollar bid and gold capped. A print that resumes falling opens the door to cuts and does the opposite.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "Same pairs, and the reaction is usually slower and longer than the monthly figure gets.",
+    "ea": "Slower reactions suit swing EAs and punish scalpers who fade them. If an EA is built to trade the first minute, this is not the release it was built for."
+   },
+   "ar": {
+    "name": "مؤشر أسعار نفقات الاستهلاك الشخصي الأساسي، سنوي",
+    "measures": "المقياس الأساسي نفسه مقارنة بالشهر نفسه من العام الماضي. هو الرقم الذي يُنقل حين يقول أحدهم إن التضخم عند اثنين فاصلة شيء، وهو الذي يُقاس عليه هدف الفيدرالي عند اثنين بالمئة.",
+    "why": "لأن الهدف مكتوب بهذه الوحدة، فإن عُشرًا هنا يزن في خطاب الفيدرالي أكثر من عُشر في أي رقم شهري. رقم يتوقف فوق الهدف يمنع الفيدرالي من الخفض، فيبقى الدولار مدعومًا والذهب محدودًا. ورقم يعود إلى الانخفاض يفتح باب الخفض ويفعل العكس.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "الأزواج نفسها، والتفاعل عادةً أبطأ وأطول من تفاعل الرقم الشهري.",
+    "ea": "التفاعل الأبطأ يناسب مستشارات السوينغ ويعاقب من يتاجر عكسه بسرعة. فإن كانت المستشارة مبنية على الدقيقة الأولى، فهذا ليس البيان الذي بُنيت له."
+   }
+  },
+  {
+   "slug": "fed-rate-decision",
+   "id": "a:840050014",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "Fed Interest Rate Decision",
+    "measures": "The target range for the federal funds rate, decided by the Federal Open Market Committee and published in a statement at two in the afternoon New York time, eight times a year. The number itself is usually known in advance. The language of the statement and the projections of the committee are not.",
+    "why": "This is the release that sets the price of dollars for everything else. A cut, or a signal that cuts are coming, lowers real yields and lifts gold. A hold with hawkish language does the reverse. The rate on the day matters less than the path the statement implies, which is why gold can fall on a cut and rise on a hold.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY",
+     "GBP/USD"
+    ],
+    "pairs_note": "Everything reprices at once. USD/JPY and gold are the two that show the real yield move most clearly.",
+    "ea": "There are two spikes, one at the statement and one at the press conference half an hour later, and they often point in different directions. A grid EA can open on both. A filter that covers the whole ninety minutes is the only one that helps."
+   },
+   "ar": {
+    "name": "قرار الفائدة الفيدرالي",
+    "measures": "النطاق المستهدف لسعر الفائدة على الأموال الفيدرالية، تقرره لجنة السوق المفتوحة وتنشره في بيان الثانية بعد الظهر بتوقيت نيويورك، ثماني مرات في السنة. الرقم نفسه معروف عادةً مسبقًا، أما لغة البيان وتوقعات اللجنة فلا.",
+    "why": "هذا هو البيان الذي يحدد سعر الدولار مقابل كل شيء آخر. خفض، أو إشارة إلى خفض قادم، ينزل بالعائد الحقيقي ويرفع الذهب، وتثبيت بلغة متشددة يفعل العكس. الفائدة في اليوم أهميتها أقل من المسار الذي يشير إليه البيان، ولهذا قد ينزل الذهب على خفض ويرتفع على تثبيت.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY",
+     "GBP/USD"
+    ],
+    "pairs_note": "كل شيء يعيد التسعير في اللحظة نفسها. USD/JPY والذهب أوضح من يُظهر حركة العائد الحقيقي.",
+    "ea": "هناك قفزتان، واحدة عند البيان وأخرى عند المؤتمر الصحفي بعد نصف ساعة، وغالبًا تشيران إلى اتجاهين مختلفين. مستشار الشبكة قد يفتح على الاثنتين. الفلتر الذي يغطي التسعين دقيقة كاملة هو الوحيد الذي ينفع."
+   }
+  },
+  {
+   "slug": "fomc-press-conference",
+   "id": "a:840050018",
+   "cur": "USD",
+   "dir": "neutral",
+   "en": {
+    "name": "FOMC Press Conference",
+    "measures": "The Fed chair takes questions for about an hour, half an hour after the rate decision. There is no number here. What the market prices is how the chair describes the balance of risks, and whether the answers leave the door to the next move open or shut.",
+    "why": "It regularly moves more than the statement that came before it, because a prepared statement is written by a committee and an answer to a question is not. A single sentence about the labour market can undo an entire set of projections. Gold and the dollar both reprice on tone rather than on data, which makes this the hardest release of the month to trade mechanically.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "The reaction is spread over an hour rather than a minute, so the pairs drift instead of jumping.",
+    "ea": "There is no forecast to compare against, so nothing on this page can colour it. For a grid EA it is an hour of headline risk with no schedule, which is the worst shape risk can take."
+   },
+   "ar": {
+    "name": "المؤتمر الصحفي للفيدرالي",
+    "measures": "يجيب رئيس الفيدرالي على الأسئلة نحو ساعة، بعد نصف ساعة من قرار الفائدة. لا يوجد رقم هنا. ما يسعّره السوق هو كيف يصف الرئيس توازن المخاطر، وهل تترك الإجابات باب الحركة القادمة مفتوحًا أم مغلقًا.",
+    "why": "كثيرًا ما يحرّك أكثر من البيان الذي سبقه، لأن البيان المكتوب تكتبه لجنة، والإجابة عن سؤال لا. جملة واحدة عن سوق العمل قد تلغي خريطة توقعات كاملة. الذهب والدولار يعيدان التسعير على النبرة لا على البيانات، وهذا ما يجعله أصعب بيان في الشهر للتداول الآلي.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "التفاعل موزع على ساعة لا على دقيقة، فالأزواج تنزلق بدل أن تقفز.",
+    "ea": "لا يوجد توقع للمقارنة، فلا شيء في هذه الصفحة يمكن تلوينه. وبالنسبة لمستشار الشبكة هي ساعة من مخاطر العناوين بلا موعد، وهي أسوأ شكل يمكن أن تأخذه المخاطر."
+   }
+  },
+  {
+   "slug": "gdp-qq",
+   "id": "a:840010007",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "GDP q/q",
+    "measures": "The quarterly change in the value of everything the American economy produces, from the Bureau of Economic Analysis. The United States reports it as an annualised rate, so a quarterly rise of half a percent is published as two percent. Each quarter is published three times, as an advance, a second and a third estimate.",
+    "why": "Growth decides whether the Fed can afford to keep rates high. A strong quarter lifts the dollar and takes gold down through the same real yield channel as an inflation surprise, but it also raises demand for gold as a hedge against the inflation that comes with growth, so the reaction is less mechanical than a CPI print. The advance estimate moves the most, because the revisions that follow are already partly priced.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "The dollar pairs take the first move; gold often reverses within the hour if the detail behind the headline is weak.",
+    "ea": "Quarterly, so it is not in most backtest windows often enough to matter. If an EA is tuned on two years of data it has seen eight of these, which is not a sample. Treat it as a risk date, not as a signal."
+   },
+   "ar": {
+    "name": "الناتج المحلي الإجمالي، ربع سنوي",
+    "measures": "التغيّر الربعي في قيمة كل ما ينتجه الاقتصاد الأمريكي، من مكتب التحليل الاقتصادي. تنشره أمريكا بمعدل سنوي، فارتفاع ربعي بنصف بالمئة يُنشر اثنين بالمئة. وكل ربع يُنشر ثلاث مرات: تقدير أولي، ثم ثانٍ، ثم ثالث.",
+    "why": "النمو يحدد هل يستطيع الفيدرالي تحمّل بقاء الفائدة مرتفعة. ربع قوي يرفع الدولار ويأخذ الذهب إلى الأسفل عبر قناة العائد الحقيقي نفسها التي يعمل بها التضخم، لكنه يرفع أيضًا الطلب على الذهب كتحوّط ضد التضخم الذي يأتي مع النمو، فالتفاعل أقل آلية من تفاعل مؤشر أسعار المستهلك. التقدير الأولي هو الأكبر أثرًا، لأن التعديلات التي تليه مسعّرة جزئيًا سلفًا.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "أزواج الدولار تأخذ الحركة الأولى، والذهب غالبًا يعكس داخل الساعة إذا كانت تفاصيل الرقم أضعف من عنوانه.",
+    "ea": "ربعي، فلا يظهر في نوافذ الاختبار الخلفي بما يكفي ليُعتد به. المستشارة المضبوطة على سنتين من البيانات رأت ثمانية منه فقط، وهذه ليست عينة. تعامل معه كموعد مخاطر، لا كإشارة."
+   }
+  },
+  {
+   "slug": "retail-sales-mom",
+   "id": "a:840020010",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "Retail Sales m/m",
+    "measures": "The monthly change in the value of goods sold by American retailers, from the advance report of the Census Bureau, about two weeks after the month ends. It is measured in dollars, not in volume, so it rises with prices as well as with shopping.",
+    "why": "The American consumer is two thirds of the economy, so this is the fastest read on demand. A strong print lifts growth expectations and the dollar and usually takes gold down, but a print driven by higher prices rather than more buying is read the other way once the detail is out. That is why the first move sometimes reverses.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "The dollar pairs lead; gold follows the yield move with a delay of minutes rather than seconds.",
+    "ea": "It lands at 8:30 New York with the same spread problem as CPI, but with a smaller payload. A grid EA usually survives it; a scalper does not. The control group inside the report matters more to the bond market than the headline does, and the bond market is what moves the dollar."
+   },
+   "ar": {
+    "name": "مبيعات التجزئة، شهري",
+    "measures": "التغيّر الشهري في قيمة ما تبيعه متاجر التجزئة الأمريكية، من التقرير الأولي لمكتب الإحصاء، بعد نحو أسبوعين من نهاية الشهر. يُقاس بالدولار لا بالحجم، فيرتفع مع الأسعار كما يرتفع مع الشراء.",
+    "why": "المستهلك الأمريكي ثلثا الاقتصاد، فهذا أسرع قراءة للطلب. رقم قوي يرفع توقعات النمو والدولار ويأخذ الذهب عادةً إلى الأسفل، لكن رقمًا يقوده ارتفاع الأسعار لا زيادة الشراء يُقرأ بالعكس بعد ظهور التفاصيل. ولهذا تنعكس الحركة الأولى أحيانًا.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "أزواج الدولار تقود، والذهب يتبع حركة العائد بتأخر دقائق لا ثوانٍ.",
+    "ea": "يصدر الثامنة والنصف بتوقيت نيويورك بمشكلة السبريد نفسها التي في مؤشر أسعار المستهلك، لكن بحمولة أصغر. مستشار الشبكة ينجو منه عادةً، والسكالبنج لا. ومجموعة الضبط داخل التقرير تهم سوق السندات أكثر من العنوان، وسوق السندات هي التي تحرّك الدولار."
+   }
+  },
+  {
+   "slug": "core-retail-sales-mom",
+   "id": "a:840020011",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "Core Retail Sales m/m",
+    "measures": "The same retail sales report with motor vehicles taken out. Cars are bought on credit, on promotions and on model cycles, and one strong car month can hide a weak month for everything else.",
+    "why": "This is the version that feeds the consumption estimate inside GDP, so it moves growth expectations more than the headline does. A core print above forecast lifts the dollar and pressures gold through the growth channel rather than the inflation one, which means the move tends to be smaller and steadier than a CPI reaction.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD"
+    ],
+    "pairs_note": "The reaction is narrow. Gold and EUR/USD carry most of it.",
+    "ea": "Smaller and steadier is friendlier to a grid than to a scalper. It is also the figure that gets revised least, so a backtest built on it is less likely to be a backtest of noise."
+   },
+   "ar": {
+    "name": "مبيعات التجزئة الأساسية، شهري",
+    "measures": "تقرير مبيعات التجزئة نفسه بعد استبعاد السيارات. السيارات تُشترى بالتقسيط وبالعروض وبحسب دورة الطرازات، وشهر سيارات قوي قد يخفي شهرًا ضعيفًا في كل ما سواه.",
+    "why": "هذه هي النسخة التي تدخل في تقدير الاستهلاك داخل الناتج المحلي، فتحرّك توقعات النمو أكثر من العنوان. رقم أساسي فوق المتوقع يرفع الدولار ويضغط الذهب عبر قناة النمو لا قناة التضخم، أي أن الحركة أميل إلى أن تكون أصغر وأثبت من تفاعل مؤشر أسعار المستهلك.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD"
+    ],
+    "pairs_note": "التفاعل ضيق. الذهب وEUR/USD يحملان معظمه.",
+    "ea": "الأصغر والأثبت أرفق بالشبكة من السكالبنج. وهو أيضًا الرقم الأقل تعديلًا، فالاختبار الخلفي المبني عليه أقل عرضة لأن يكون اختبارًا للضجيج."
+   }
+  },
+  {
+   "slug": "ppi-mom",
+   "id": "a:840030001",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "PPI m/m",
+    "measures": "The monthly change in prices received by producers for their output, from the Bureau of Labor Statistics, a day or two after CPI. It measures inflation at the factory gate, before it reaches a shelf.",
+    "why": "Producer prices are the pipeline. When they rise faster than expected, the market starts pricing higher consumer prices two or three months out, and that expectation alone lifts the dollar and pressures gold. The pass-through is weak in services and strong in goods, so the goods component tells you more than the headline.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "The move is usually a fraction of the CPI move in the same direction, on the same pairs.",
+    "ea": "It arrives a day or two after CPI, often in the same week, so a filter written for CPI week covers it. On its own it rarely justifies a stop, which is why it is a good test of whether an EA is over-tuned to news."
+   },
+   "ar": {
+    "name": "أسعار المنتجين، شهري",
+    "measures": "التغيّر الشهري في الأسعار التي يحصل عليها المنتجون مقابل إنتاجهم، من مكتب إحصاءات العمل، بعد يوم أو يومين من مؤشر أسعار المستهلك. يقيس التضخم عند باب المصنع، قبل أن يصل إلى الرف.",
+    "why": "أسعار المنتجين هي الأنبوب. عندما ترتفع أسرع من المتوقع، يبدأ السوق بتسعير أسعار مستهلك أعلى بعد شهرين أو ثلاثة، وهذا التوقع وحده يرفع الدولار ويضغط الذهب. والانتقال ضعيف في الخدمات وقوي في السلع، فمكوّن السلع يقول لك أكثر من العنوان.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "الحركة عادةً جزء صغير من حركة مؤشر أسعار المستهلك في الاتجاه نفسه، وعلى الأزواج نفسها.",
+    "ea": "يصدر بعد يوم أو يومين من مؤشر أسعار المستهلك، وغالبًا في الأسبوع نفسه، فالفلتر المكتوب لأسبوع المؤشر يغطيه. وحده نادرًا ما يبرر وقفًا، ولهذا هو اختبار جيد لمعرفة هل المستشارة مفرطة في الضبط على الأخبار."
+   }
+  },
+  {
+   "slug": "ism-manufacturing-pmi",
+   "id": "a:840040001",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "ISM Manufacturing PMI",
+    "measures": "A survey of purchasing managers in American manufacturing, published by the Institute for Supply Management on the first business day of the month. Above fifty means more firms report improvement than deterioration. It is a diffusion index, not a quantity, so it measures direction and breadth rather than size.",
+    "why": "It is the first hard look at the month that has just started, and it arrives before almost every other number. A print above fifty lifts the dollar and pressures gold through growth expectations; a print below fifty does the reverse and brings recession talk with it. Because it is a survey, the market treats the direction of travel across three months as more informative than one print.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "It is the first release of the month, so it sets the tone for the dollar pairs more than it moves them on the day.",
+    "ea": "Ten in the morning New York, mid-session, decent liquidity. The spread is not the problem here; the problem is that a survey miss can reverse in an hour once the detail is read, which is what breaks EAs that take the first move."
+   },
+   "ar": {
+    "name": "مؤشر ISM الصناعي",
+    "measures": "مسح لمدراء المشتريات في الصناعة الأمريكية، ينشره معهد إدارة التوريد في أول يوم عمل من الشهر. فوق الخمسين يعني أن عدد الشركات التي تعلن تحسنًا أكبر من عدد التي تعلن تدهورًا. هو مؤشر انتشار لا كمية، فيقيس الاتجاه والانتشار لا الحجم.",
+    "why": "هو أول نظرة جدية على الشهر الذي بدأ للتو، ويصدر قبل كل رقم آخر تقريبًا. رقم فوق الخمسين يرفع الدولار ويضغط الذهب عبر توقعات النمو، ورقم تحت الخمسين يفعل العكس ويجلب معه حديث الركود. ولأنه مسح، فالسوق يعتبر اتجاهه على ثلاثة أشهر أهم من رقم واحد.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "هو أول بيان في الشهر، فيضع نبرة أزواج الدولار أكثر مما يحرّكها في اليوم نفسه.",
+    "ea": "العاشرة صباحًا بتوقيت نيويورك، وسط الجلسة، وسيولة معقولة. السبريد ليس المشكلة هنا، المشكلة أن مسحًا مخالفًا قد ينعكس داخل ساعة بعد قراءة التفاصيل، وهذا ما يكسر المستشارات التي تأخذ الحركة الأولى."
+   }
+  },
+  {
+   "slug": "ism-services-pmi",
+   "id": "a:840040003",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "ISM Non-Manufacturing PMI",
+    "measures": "The same survey of purchasing managers, for services instead of factories, published on the third business day of the month. Services are roughly two thirds of the American economy, so this covers far more of it than the manufacturing index does.",
+    "why": "It carries more weight than its manufacturing twin for exactly that reason, and it usually moves the dollar further. A services print that holds above fifty while manufacturing is below it is the soft landing trade, which is dollar positive and gold negative. Both below fifty is the recession trade, and that is where gold gets its strongest bid.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "Wider reaction than the manufacturing index, on the same pairs.",
+    "ea": "Ten in the morning, same session as the manufacturing one. If an EA is filtered for one ISM it should be filtered for both, because the second one is the bigger of the two."
+   },
+   "ar": {
+    "name": "مؤشر ISM للخدمات",
+    "measures": "المسح نفسه لمدراء المشتريات، لكن للخدمات بدل المصانع، وينشر في ثالث يوم عمل من الشهر. الخدمات نحو ثلثي الاقتصاد الأمريكي، فهذا المؤشر يغطي منه أكثر بكثير مما يغطيه المؤشر الصناعي.",
+    "why": "وزنه أكبر من وزن شقيقه الصناعي للسبب نفسه، وهو عادةً يحرّك الدولار أكثر. مؤشر خدمات يبقى فوق الخمسين بينما الصناعة تحته هو تداول الهبوط الناعم، وهو إيجابي للدولار وسلبي للذهب. وكلاهما تحت الخمسين هو تداول الركود، وهناك يأخذ الذهب أقوى طلب.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "تفاعل أوسع من المؤشر الصناعي، على الأزواج نفسها.",
+    "ea": "العاشرة صباحًا، الجلسة نفسها التي يصدر فيها الصناعي. إن كانت المستشارة مفلترة لأحد المؤشرين فيجب أن تُفلتر للثاني، لأن الثاني هو الأكبر."
+   }
+  },
+  {
+   "slug": "adp-employment",
+   "id": "a:840190001",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "ADP Nonfarm Employment Change",
+    "measures": "An estimate of the monthly change in private employment, built from the payroll data ADP processes for its clients, published two days before the official payrolls report. It is not an official statistic and it has never reliably predicted the official one.",
+    "why": "The market trades it as a preview, and a preview that disagrees with the official number two days later is usually the one that was wrong. That is why the move it causes is often half undone by Friday. Still, a very large surprise shifts positioning before payrolls, and that positioning is what gold and the dollar feel.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "Smaller than a payrolls move, and often reversed within two days.",
+    "ea": "This is the release most likely to produce a false signal: it moves, the move fades, and an EA that took it is now holding a position with no reason behind it. A time filter here is worth more than a better entry."
+   },
+   "ar": {
+    "name": "تقرير ADP للتوظيف",
+    "measures": "تقدير للتغيّر الشهري في التوظيف الخاص، مبني على بيانات الرواتب التي تعالجها ADP لعملائها، وينشر قبل تقرير التوظيف الرسمي بيومين. ليس إحصاءً رسميًا، ولم يتنبأ بالرسمي تنبؤًا يُعتمد عليه.",
+    "why": "السوق يتداوله كمعاينة، والمعاينة التي تخالف الرقم الرسمي بعد يومين هي عادةً المخطئة. ولهذا تُلغى حركته غالبًا قبل الجمعة. ومع ذلك، مفاجأة كبيرة جدًا تغيّر تمركز السوق قبل التوظيف، وهذا التمركز هو ما يشعر به الذهب والدولار.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "أصغر من حركة التوظيف، وكثيرًا ما تنعكس داخل يومين.",
+    "ea": "هذا هو البيان الأكثر إنتاجًا للإشارات الكاذبة: يتحرك، تخف الحركة، فتبقى المستشارة في صفقة بلا سبب. الفلتر الزمني هنا أثمن من دخول أفضل."
+   }
+  },
+  {
+   "slug": "jobless-claims",
+   "id": "a:840140001",
+   "cur": "USD",
+   "dir": "up-bad",
+   "en": {
+    "name": "Initial Jobless Claims",
+    "measures": "The number of people who filed for unemployment benefits for the first time in the past week, published every Thursday by the Department of Labor. It is weekly, it is the timeliest labour market number there is, and it is noisy: holidays and weather move it by tens of thousands.",
+    "why": "Because it is weekly, it catches a turn in the labour market weeks before the monthly report does. A run of rising claims is what makes the Fed talk about downside risk, and that is dollar negative and gold positive. One week on its own rarely changes anything, which is why the four week average is quoted alongside it.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "Modest on its own, larger when it breaks a trend the market had been ignoring.",
+    "ea": "Every Thursday at 8:30 New York, so an EA without a filter meets it four or five times a month. That frequency is why a claims filter is worth adding even though the release is small: the cost is not one bad trade, it is one bad trade a week."
+   },
+   "ar": {
+    "name": "طلبات إعانة البطالة",
+    "measures": "عدد من تقدموا بطلب إعانة بطالة لأول مرة خلال الأسبوع الماضي، ينشره Department of Labor كل خميس. أسبوعي، وهو أسرع رقم لسوق العمل، وفيه ضجيج: الأعياد والطقس يحركانه بعشرات الآلاف.",
+    "why": "لأنه أسبوعي، يلتقط انعطاف سوق العمل قبل التقرير الشهري بأسابيع. سلسلة طلبات صاعدة هي ما يجعل الفيدرالي يتحدث عن مخاطر الهبوط، وهذا سلبي للدولار وإيجابي للذهب. أسبوع واحد وحده نادرًا ما يغيّر شيئًا، ولهذا يُذكر متوسط أربعة أسابيع إلى جانبه.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "متواضع وحده، وأكبر عندما يكسر اتجاهًا كان السوق يتجاهله.",
+    "ea": "كل خميس الثامنة والنصف بتوقيت نيويورك، فالمستشارة بلا فلتر تقابله أربع أو خمس مرات في الشهر. هذا التكرار هو سبب استحقاق فلتر للطلبات رغم صغر البيان: الكلفة ليست صفقة سيئة واحدة، بل صفقة سيئة كل أسبوع."
+   }
+  },
+  {
+   "slug": "jolts-openings",
+   "id": "a:840030021",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "JOLTS Job Openings",
+    "measures": "The number of unfilled jobs at the end of the month, from the Job Openings and Labor Turnover Survey of the Bureau of Labor Statistics. It is published with a lag of about a month, and it also carries the quits rate, which is the share of workers who left a job voluntarily.",
+    "why": "Openings per unemployed person was the tightness measure the Fed quoted through the whole hiking cycle, so the market still reads it that way. Fewer openings means a looser labour market, which pulls cuts forward, weakens the dollar and helps gold. The quits rate matters as much: people quit when they expect a better job, so quitting is confidence.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "Small on the day. Its weight is in what it says about the next payrolls report.",
+    "ea": "A lagged number about a month that is already over, published at ten in the morning. It is the least dangerous labour release for a grid and the least useful for a scalper."
+   },
+   "ar": {
+    "name": "فرص العمل المتاحة JOLTS",
+    "measures": "عدد الوظائف الشاغرة في نهاية الشهر، من مسح فرص العمل ودوران العمل في مكتب إحصاءات العمل. يُنشر بتأخر نحو شهر، ويحمل أيضًا معدل الاستقالات، أي نسبة العاملين الذين تركوا عملهم طوعًا.",
+    "why": "عدد الفرص لكل عاطل كان مقياس ضيق سوق العمل الذي استشهد به الفيدرالي طوال دورة الرفع، فالسوق ما زال يقرأه كذلك. فرص أقل تعني سوق عمل أرخى، وهو ما يقدّم الخفض ويضعف الدولار ويساعد الذهب. ومعدل الاستقالات لا يقل أهمية: الناس يستقيلون حين يتوقعون عملًا أفضل، فالاستقالة ثقة.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD",
+     "USD/JPY"
+    ],
+    "pairs_note": "صغير في اليوم. وزنه في ما يقوله عن تقرير التوظيف القادم.",
+    "ea": "رقم متأخر عن شهر انتهى بالفعل، وينشر العاشرة صباحًا. هو أقل بيانات العمل خطرًا على الشبكة وأقلها نفعًا للسكالبنج."
+   }
+  },
+  {
+   "slug": "cb-consumer-confidence",
+   "id": "a:840180002",
+   "cur": "USD",
+   "dir": "up-good",
+   "en": {
+    "name": "CB Consumer Confidence Index",
+    "measures": "A monthly survey of American households by the Conference Board, published on the last Tuesday of the month, asking how they see current conditions and the next six months. It is about how people feel, not about what they spend, and the two have diverged for long stretches.",
+    "why": "Confidence is a leading indicator of spending, and spending is two thirds of the economy, so the market reads it as a preview of the next retail sales report. A strong print lifts the dollar and pressures gold. Because it is a survey of feelings, it is also the release most likely to be ignored when it disagrees with hard data.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD"
+    ],
+    "pairs_note": "Narrow. Gold and EUR/USD take most of it, and often only briefly.",
+    "ea": "Ten in the morning, decent liquidity, small payload. For a grid EA it is background noise; for a swing EA it is worth knowing about only when it breaks a three month trend."
+   },
+   "ar": {
+    "name": "ثقة المستهلك CB",
+    "measures": "مسح شهري للأسر الأمريكية يجريه Conference Board، وينشر في آخر ثلاثاء من الشهر، يسأل عن نظرتهم إلى الظروف الحالية وإلى الأشهر الستة القادمة. هو عن شعور الناس لا عن إنفاقهم، والاثنان افترقا لفترات طويلة.",
+    "why": "الثقة مؤشر سابق للإنفاق، والإنفاق ثلثا الاقتصاد، فالسوق يقرأها كمعاينة لتقرير مبيعات التجزئة القادم. رقم قوي يرفع الدولار ويضغط الذهب. ولأنه مسح لمشاعر، فهو أيضًا البيان الأكثر عرضة للتجاهل عندما يخالف البيانات الصلبة.",
+    "pairs": [
+     "XAU/USD",
+     "EUR/USD"
+    ],
+    "pairs_note": "ضيق. الذهب وEUR/USD يحملان معظمه، وغالبًا لفترة قصيرة.",
+    "ea": "العاشرة صباحًا، سيولة معقولة، حمولة صغيرة. لمستشار الشبكة هو ضجيج خلفي، ولمستشار السوينغ لا يهم إلا حين يكسر اتجاه ثلاثة أشهر."
+   }
+  }
+ ]
+}

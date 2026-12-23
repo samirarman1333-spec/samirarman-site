@@ -15,6 +15,16 @@ reader's own zone, in the browser, so a reader in New York and a reader in
 Cairo each see their own Wednesday.
 
     python tools/fetch_calendar.py --out data/calendar.json
+
+With --events data/calendar_events.json it also refreshes the past prints of
+the series that have a detail page, from
+
+    https://biquote.io/api/calendar/{eventId}/history
+
+into data/calendar_history.json. That file is refreshed at most every
+--history-max-age-hours hours, so twenty series cost twenty requests a few
+times a day, not twenty every half hour. A series that fails to fetch keeps
+the prints already stored; the job does not fail over it.
 """
 import argparse
 import datetime as dt
@@ -113,8 +123,10 @@ def build(rows, now):
             'forecast': fmt(e.get('forecast'), e),
             'previous': fmt(e.get('previous'), e),
             'revised': fmt(e.get('revisedPrevious'), e),
+            'a': e.get('actual'), 'f': e.get('forecast'), 'p': e.get('previous'),
             'released': e.get('actual') is not None,
             'source': e.get('sourceUrl') or '',
+            'id': e.get('eventId') or '',
         })
     if not kept:
         raise RuntimeError('no events in the window — refusing to overwrite the snapshot')
@@ -135,10 +147,98 @@ def build(rows, now):
     }
 
 
+def row(e):
+    """One feed record, reduced to the shape both files share."""
+    t = dt.datetime.fromisoformat(e['time'].replace('Z', '+00:00'))
+    return {
+        'utc': t.astimezone(dt.timezone.utc).isoformat().replace('+00:00', 'Z'),
+        'id': e.get('eventId') or '',
+        'actual': fmt(e.get('actual'), e),
+        'forecast': fmt(e.get('forecast'), e),
+        'previous': fmt(e.get('previous'), e),
+        'revised': fmt(e.get('revisedPrevious'), e),
+        'a': e.get('actual'), 'f': e.get('forecast'), 'p': e.get('previous'),
+        'released': e.get('actual') is not None,
+        'source': e.get('sourceUrl') or '',
+    }
+
+
+def load_json(path):
+    try:
+        with open(path, encoding='utf-8') as fh:
+            return json.load(fh)
+    except (FileNotFoundError, ValueError):
+        return None
+
+
+def series_url(base, event_id):
+    from urllib.parse import quote
+    root = base.rsplit('/calendar', 1)[0] + '/calendar'
+    return f'{root}/{quote(event_id, safe="")}/history'
+
+
+def refresh_history(events_path, out_path, base, now, max_age_hours, per_series=12):
+    """Past prints for the series that have a detail page. Old file wins on error."""
+    curated = load_json(events_path)
+    if not curated or not curated.get('events'):
+        print('no curated events; history left alone', file=sys.stderr)
+        return None
+    ids = [e['id'] for e in curated['events'] if e.get('id')]
+    old = load_json(out_path) or {}
+    stamp = old.get('fetched_at')
+    if stamp:
+        age = now - dt.datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+        have = set((old.get('series') or {}).keys())
+        if age < dt.timedelta(hours=max_age_hours) and set(ids) <= have:
+            print(f'history is {age} old, keeping it')
+            return None
+
+    series = dict(old.get('series') or {})
+    nxt = dict(old.get('next') or {})
+    got, failed = 0, []
+    for eid in ids:
+        try:
+            rows = get(series_url(base, eid))
+            if not isinstance(rows, list):
+                raise RuntimeError('not a list')
+            rows = [row(e) for e in rows if isinstance(e, dict) and e.get('time')]
+            # The first scheduled print ahead is worth keeping: for a monthly
+            # series it is the only place the next date exists outside the
+            # seven day window of the snapshot.
+            ahead = sorted((r for r in rows if not r['released']), key=lambda r: r['utc'])
+            if ahead:
+                nxt[eid] = {'utc': ahead[0]['utc'], 'forecast': ahead[0]['forecast']}
+            rows = [r for r in rows if r['released']]
+            # The endpoint returns three released prints per series, so a print
+            # that falls out of its window would be lost. Keep what we already
+            # hold and add what is new: the table fills to six and then twelve.
+            seen = {r['utc'] for r in rows}
+            rows += [r for r in (series.get(eid) or []) if r['utc'] not in seen]
+            rows.sort(key=lambda r: r['utc'], reverse=True)
+            series[eid] = rows[:per_series]
+            got += 1
+        except Exception as exc:                    # keep what we already have
+            failed.append(f'{eid}: {exc}')
+    if failed:
+        print('history: %d ok, %d kept from the old file (%s)'
+              % (got, len(failed), '; '.join(failed[:3])), file=sys.stderr)
+    if not got and not old.get('series'):
+        return None
+    return {
+        'fetched_at': now.isoformat().replace('+00:00', 'Z'),
+        'source': series_url(base, '{eventId}'),
+        'series': series,
+        'next': nxt,
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='data/calendar.json')
     ap.add_argument('--url', default=URL)
+    ap.add_argument('--events', default='data/calendar_events.json')
+    ap.add_argument('--history-out', default='data/calendar_history.json')
+    ap.add_argument('--history-max-age-hours', type=int, default=6)
     args = ap.parse_args()
 
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
@@ -156,6 +256,18 @@ def main():
         f.write('\n')
     os.replace(tmp, args.out)
     print(f'wrote {args.out}: {model["shown"]} shown, {model["counts"]["high"]} high impact')
+
+    if os.path.exists(args.events):
+        hist = refresh_history(args.events, args.history_out, args.url, now,
+                               args.history_max_age_hours)
+        if hist:
+            d = os.path.dirname(os.path.abspath(args.history_out))
+            fd, tmp = tempfile.mkstemp(dir=d, suffix='.tmp')
+            with os.fdopen(fd, 'w', encoding='utf-8') as f:
+                json.dump(hist, f, ensure_ascii=False, indent=1)
+                f.write('\n')
+            os.replace(tmp, args.history_out)
+            print('wrote %s: %d series' % (args.history_out, len(hist['series'])))
     return 0
 
 
