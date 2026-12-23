@@ -2758,20 +2758,27 @@ NEAR_TWINS = {
 
 
 def ea_facts_html(lang, depth, ea):
+    """A fact row holds a value, never a sentence, and it is written in the
+    page's language. The short forms live in data/ea-facts.json under "display",
+    one per language; a fact with no short form gets no row at all."""
     f = EA_FACTS.get(ea['slug']) or {}
-    rows = [(('Platform', 'المنصة')[0 if lang == 'en' else 1], f.get('platform') or ea['platform'], False)]
-    if f.get('symbols'):
-        rows.append((('Symbols', 'الرموز')[0 if lang == 'en' else 1], f['symbols'], True))
-    if f.get('timeframe'):
-        rows.append((('Timeframe', 'الإطار الزمني')[0 if lang == 'en' else 1], f['timeframe'], True))
-    if f.get('deposit'):
+    disp = f.get('display') or {}
+    rows = [(('Platform', 'المنصة')[0 if lang == 'en' else 1],
+             f.get('platform') or ea['platform'])]
+    if disp.get('symbols'):
+        rows.append((('Symbols', 'الرموز')[0 if lang == 'en' else 1], disp['symbols'][lang]))
+    if disp.get('timeframe'):
+        rows.append((('Timeframe', 'الإطار الزمني')[0 if lang == 'en' else 1], disp['timeframe'][lang]))
+    if disp.get('deposit'):
         pair = DEPOSIT_LABEL.get(f.get('deposit_label') or 'Minimum deposit',
                                  ('Minimum deposit', 'أدنى إيداع'))
-        rows.append((pair[0 if lang == 'en' else 1], f['deposit'], True))
+        rows.append((pair[0 if lang == 'en' else 1], disp['deposit'][lang]))
     cells = []
-    for label, value, latin in rows:
+    for label, value in rows:
         v = esc(value)
-        if latin and lang == 'ar':
+        # a value that is all Latin is isolated so it cannot drag the line
+        # around; a value with Arabic in it is left to the page's own direction
+        if lang == 'ar' and not re.search(r'[\u0600-\u06FF]', value):
             v = '<bdi dir="ltr">%s</bdi>' % v
         cells.append((label, v))
     out = '<dl class="ea-spec">' + ''.join(
@@ -2784,7 +2791,6 @@ def ea_facts_html(lang, depth, ea):
                 esc({'en': 'Close to another product here:', 'ar': 'قريب من منتج آخر هنا:'}[lang]),
                 href(lang, 'ea/%s/' % twin, depth), esc(other['name'])))
     return out
-
 
 def build_ea_v4(lang, depth, ea):
     """Four things and nothing else: cover, short description, the MQL5 link, the video."""
