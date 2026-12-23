@@ -496,3 +496,11 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
 }
 [dir="rtl"] .ea-settings-t td { line-height: 1.75; }
 [dir="rtl"] .ea-settings-t td.k { direction: ltr; text-align: start; }
+
+/* Air between the Arabic explanation and the Latin input name, so the first
+   letter of the sentence never sits flush against the identifier. Phone layout
+   stacks the two, so this applies to the two-column table only. */
+@media (min-width: 641px) {
+  [dir="rtl"] .ea-settings-t th:not(:first-child),
+  [dir="rtl"] .ea-settings-t td:not(.k) { padding-right: 28px; }
+}
