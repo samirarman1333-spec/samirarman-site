@@ -27,6 +27,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'docs')
 SITE = json.load(open(os.path.join(ROOT, 'data/site.json'), encoding='utf-8'))
 EAS = json.load(open(os.path.join(ROOT, 'data/eas.json'), encoding='utf-8'))
+# The old site's own tags per product ("mt4 gold hedging trend"): the filter
+# chips match any tag, so a product can sit in Gold and Hedging at once.
+EA_TAGS = json.load(open(os.path.join(ROOT, 'data/ea-tags.json'), encoding='utf-8'))
+# Read from each product page on the MQL5 Market, anonymous, on the date inside.
+EA_PRICES = json.load(open(os.path.join(ROOT, 'data/ea-prices.json'), encoding='utf-8'))
 
 LANGS = ('en', 'ar')
 DIR = {'en': 'ltr', 'ar': 'rtl'}
@@ -365,8 +370,10 @@ def card(lang, depth, ea, pick=False):
                     'loading="lazy" decoding="async"></div>' % (flag, art))
     tag_html = ('<span class="%s">%s</span>' % (tag_cls, plat)
                 if (not cover or ea['slug'] not in TAGLESS) else '')
+    price_html = (EA_PRICES.get('items', {}).get(ea['slug']) or {}).get('price') or ''
     return f'''<a class="{cls}" href="{esc(url)}"{ext}
    data-platform="{plat}" data-family="{ea['family']}" data-markets="{' '.join(ea['markets'])}"
+   data-tags="{' '.join(EA_TAGS.get(ea['slug'], [plat.lower()]))}"
    data-name="{esc(name.lower())}">
   {art_html}
   <div class="card-body">
@@ -375,6 +382,7 @@ def card(lang, depth, ea, pick=False):
   </div>
   <div class="card-foot">
     {tag_html}
+    <span class="card-price">{esc(price_html)}</span>
     <span class="card-market">{esc(MARKET_LABEL[ea['markets'][0]][lang])}</span>
     {go}
   </div>
@@ -390,15 +398,18 @@ def build_catalogue(lang, depth):
     picks = [_by[x] for x in FEATURED_ORDER if x in _by]
     by_family = {f: [e for e in EAS if e['family'] == f] for f in FAMILY_ORDER}
 
+    # The five filters the old site has, matched against the tags each product
+    # already carries there. Nothing is dropped: every product keeps its
+    # platform tag, so every product stays reachable.
+    TAG_CHIPS = [('mt4', 'MT4'), ('mt5', 'MT5'), ('gold', t({'en': 'Gold', 'ar': 'الذهب'}, lang)),
+                 ('hedging', t({'en': 'Hedging & Grid', 'ar': 'الهيدج والشبكة'}, lang)),
+                 ('trend', t({'en': 'Trend & Breakout', 'ar': 'الترند والاختراق'}, lang))]
     chips = [f'<button type="button" class="chip" data-kind="all" data-value="all" aria-pressed="true">'
              f'{esc(t(c["all"], lang))}<span class="n">{len(EAS)}</span></button>']
-    for plat in ('MT4', 'MT5'):
-        n = sum(1 for e in EAS if e['platform'] == plat)
-        chips.append(f'<button type="button" class="chip" data-kind="platform" data-value="{plat}" aria-pressed="false">{plat}<span class="n">{n}</span></button>')
-    for f in FAMILY_ORDER:
-        n = sum(1 for e in EAS if e['family'] == f)
-        chips.append(f'<button type="button" class="chip" data-kind="family" data-value="{f}" aria-pressed="false">'
-                     f'{esc(t(SITE["families"][f]["short"], lang))}<span class="n">{n}</span></button>')
+    for tag, label in TAG_CHIPS:
+        n = sum(1 for e in EAS if tag in EA_TAGS.get(e['slug'], []))
+        chips.append(f'<button type="button" class="chip" data-kind="tag" data-value="{tag}" aria-pressed="false">'
+                     f'{esc(label)}<span class="n">{n}</span></button>')
 
     pick_cards = ''.join(card(lang, depth, e, pick=True) for e in picks)
     fam_blocks = []
@@ -443,6 +454,7 @@ def build_catalogue(lang, depth):
       <input type="search" id="ea-search" placeholder="{esc(t(c['search_placeholder'], lang))}" aria-label="{esc(t(c['search_placeholder'], lang))}">
     </label>
   </div>
+  <div class="wrap"><p class="price-note">{esc(t({'en': 'Prices are as published on the MQL5 Market and can change; the product page is the one that counts.', 'ar': 'الأسعار كما هي منشورة على سوق MQL5 وقد تتغير؛ صفحة المنتج هي المرجع.'}, lang))}</p></div>
 </div>
 <div class="wrap">
   <section class="section" id="picks" data-group="picks">

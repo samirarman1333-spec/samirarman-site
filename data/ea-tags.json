@@ -1,0 +1,147 @@
+{
+ "hedging-forex-ea1": [
+  "mt4",
+  "hedging"
+ ],
+ "hedging-forex-ea4": [
+  "mt4",
+  "hedging"
+ ],
+ "the-king-hedging-forex": [
+  "mt4",
+  "hedging"
+ ],
+ "ninja-forex-ea": [
+  "mt4"
+ ],
+ "forex-safety": [
+  "mt4"
+ ],
+ "golden-gap-zone-recovery": [
+  "mt5",
+  "gold",
+  "hedging",
+  "trend"
+ ],
+ "smart-hedging-armor-mt5": [
+  "mt5",
+  "hedging"
+ ],
+ "hedging-forex-ea1-mt5-ar": [
+  "mt5",
+  "hedging"
+ ],
+ "arman-flying-ea-x3": [
+  "mt4",
+  "trend"
+ ],
+ "gold-gap-trading-ea": [
+  "mt5",
+  "gold",
+  "trend"
+ ],
+ "mosalah-ea": [
+  "mt4"
+ ],
+ "forex-safety-ea2": [
+  "mt4"
+ ],
+ "the-king-hedging-forex-2r-mt5": [
+  "mt5",
+  "hedging"
+ ],
+ "golden-gap-hunter": [
+  "mt5",
+  "gold",
+  "trend"
+ ],
+ "recovery-zone-ea5": [
+  "mt4",
+  "hedging"
+ ],
+ "arman-gold-sniper-mt5": [
+  "mt5",
+  "gold",
+  "trend"
+ ],
+ "the-top-king-hedging-forex": [
+  "mt4",
+  "hedging"
+ ],
+ "the-king-hedging-forex-2r": [
+  "mt4",
+  "hedging"
+ ],
+ "arman-flying-different": [
+  "mt4",
+  "trend"
+ ],
+ "gold-hedging-ea": [
+  "mt4",
+  "gold",
+  "hedging"
+ ],
+ "forex-dream-x": [
+  "mt4"
+ ],
+ "smart-pending-breakout-ea": [
+  "mt4",
+  "trend"
+ ],
+ "gold-smart-ea-x2": [
+  "mt4",
+  "gold"
+ ],
+ "currency-strength-master-ea": [
+  "mt4"
+ ],
+ "arman-flying-martingale": [
+  "mt4",
+  "hedging",
+  "trend"
+ ],
+ "xau-smart-grid-pro": [
+  "mt4",
+  "gold",
+  "hedging"
+ ],
+ "smart-hedging-armor": [
+  "mt4",
+  "hedging"
+ ],
+ "gold-synergy-pro": [
+  "mt4",
+  "gold"
+ ],
+ "smart-counter-grid-pro": [
+  "mt4",
+  "hedging"
+ ],
+ "hedge-gold-smart-arman": [
+  "mt4",
+  "gold",
+  "hedging"
+ ],
+ "market-pressure-sensor-pro": [
+  "mt4",
+  "trend"
+ ],
+ "arman-gold-sniper": [
+  "mt4",
+  "gold",
+  "trend"
+ ],
+ "gold-martingale-smart-ea": [
+  "mt4",
+  "gold",
+  "hedging"
+ ],
+ "xau-smart-trend-ea-x1": [
+  "mt4",
+  "gold",
+  "trend"
+ ],
+ "btc-usd-smart-ea-x1": [
+  "mt4"
+ ]
+}

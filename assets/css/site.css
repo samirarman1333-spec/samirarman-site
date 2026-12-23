@@ -960,3 +960,10 @@ table.wk td.s { text-align: end; }
   .n-meta time { margin-inline-start: 0; }
   .news-num-value { font-size: 30px; }
 }
+
+/* The price on a catalogue card, and the one line that says where it comes from. */
+.card-price {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em;
+  color: var(--ink-soft); white-space: nowrap;
+}
+.price-note { font-size: 12.5px; color: var(--ink-faint); margin: 10px 0 0; }

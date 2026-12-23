@@ -13,6 +13,7 @@
   function matches(card) {
     if (state.kind === 'platform' && card.dataset.platform !== state.value) return false;
     if (state.kind === 'family' && card.dataset.family !== state.value) return false;
+    if (state.kind === 'tag' && (card.dataset.tags || '').split(' ').indexOf(state.value) === -1) return false;
     if (state.kind === 'market' && (card.dataset.markets || '').split(' ').indexOf(state.value) === -1) return false;
     if (state.q && card.dataset.name.indexOf(state.q) === -1) return false;
     return true;

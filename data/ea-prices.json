@@ -1,0 +1,182 @@
+{
+ "verified_at": "2026-12-23T19:04:09Z",
+ "note": "Read from each product page on the MQL5 Market, anonymous, not signed in. The Buy button carries the price.",
+ "currency": "USD",
+ "items": {
+  "hedging-forex-ea1": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/37433"
+  },
+  "smart-hedging-armor": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/186397"
+  },
+  "golden-gap-zone-recovery": {
+   "platform": "MT5",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/160963"
+  },
+  "forex-safety": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/77914"
+  },
+  "gold-hedging-ea": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/174088"
+  },
+  "hedge-gold-smart-arman": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/201949"
+  },
+  "hedging-forex-ea1-mt5-ar": {
+   "platform": "MT5",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/169576"
+  },
+  "hedging-forex-ea4": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/38336"
+  },
+  "ninja-forex-ea": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/92363"
+  },
+  "smart-hedging-armor-mt5": {
+   "platform": "MT5",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/186707"
+  },
+  "the-king-hedging-forex": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/58170"
+  },
+  "the-king-hedging-forex-2r": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/139034"
+  },
+  "the-king-hedging-forex-2r-mt5": {
+   "platform": "MT5",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/175501"
+  },
+  "the-top-king-hedging-forex": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/139972"
+  },
+  "arman-gold-sniper": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/202416"
+  },
+  "arman-gold-sniper-mt5": {
+   "platform": "MT5",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/203003"
+  },
+  "gold-gap-trading-ea": {
+   "platform": "MT5",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/160392"
+  },
+  "gold-martingale-smart-ea": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/191070"
+  },
+  "gold-smart-ea-x2": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/168758"
+  },
+  "gold-synergy-pro": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/174309"
+  },
+  "golden-gap-hunter": {
+   "platform": "MT5",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/160732"
+  },
+  "xau-smart-grid-pro": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/194659"
+  },
+  "xau-smart-trend-ea-x1": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/186046"
+  },
+  "arman-flying-martingale": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/164736"
+  },
+  "mosalah-ea": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/73528"
+  },
+  "recovery-zone-ea5": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/138526"
+  },
+  "smart-counter-grid-pro": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/143392"
+  },
+  "arman-flying-different": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/115993"
+  },
+  "arman-flying-ea-x3": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/92625"
+  },
+  "btc-usd-smart-ea-x1": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/215405"
+  },
+  "smart-pending-breakout-ea": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/147896"
+  },
+  "currency-strength-master-ea": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/152409"
+  },
+  "forex-dream-x": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/164397"
+  },
+  "market-pressure-sensor-pro": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/163936"
+  },
+  "forex-safety-ea2": {
+   "platform": "MT4",
+   "price": "99 USD",
+   "url": "https://www.mql5.com/en/market/product/78655"
+  }
+ }
+}
