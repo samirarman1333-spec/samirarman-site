@@ -437,3 +437,49 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
   font-family: var(--arabic, "Noto Naskh Arabic", "Geeza Pro", serif);
   letter-spacing: 0; text-transform: none; font-size: 12px;
 }
+
+/* The settings table: Samir's own explanation of each input, taken from the
+   MQL5 description and left exactly as he wrote it. Two columns, a group row
+   where he grouped them, and a stack on a phone so nothing is squeezed. */
+.ea-settings { margin: 30px 0 0; }
+.ea-settings-h {
+  margin: 0 0 4px; font-family: var(--sans, inherit); font-size: 13px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint);
+}
+.ea-settings-note { margin: 0 0 10px; font-size: 13px; color: var(--ink-soft); }
+.ea-settings-scroll { overflow-x: auto; }
+.ea-settings-t {
+  width: 100%; border-collapse: collapse; table-layout: fixed;
+  border-top: 1px solid var(--line);
+}
+.ea-settings-t th, .ea-settings-t td {
+  text-align: start; vertical-align: top; padding: 11px 14px 11px 0;
+  border-bottom: 1px solid var(--line-soft); font-weight: 400;
+}
+.ea-settings-t thead th {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink-faint); padding-top: 12px;
+}
+.ea-settings-t thead th:first-child { width: 34%; }
+.ea-settings-t td.k {
+  font-family: var(--mono); font-size: 12.5px; color: var(--ink); word-break: break-word;
+}
+.ea-settings-t td { font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+.ea-settings-t tr.grp th {
+  padding-top: 20px; font-family: var(--sans, inherit); font-size: 11.5px;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ink);
+  border-bottom: 0;
+}
+[dir="rtl"] .ea-settings-h { font-family: var(--arabic, "Noto Naskh Arabic", serif); letter-spacing: 0; text-transform: none; font-size: 15px; }
+[dir="rtl"] .ea-settings-note { font-family: var(--arabic, "Noto Naskh Arabic", serif); }
+@media (max-width: 640px) {
+  .ea-settings-t { table-layout: auto; }
+  .ea-settings-t thead { display: none; }
+  .ea-settings-t tbody, .ea-settings-t tr, .ea-settings-t td { display: block; width: auto; }
+  .ea-settings-t tr { padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
+  .ea-settings-t td { padding: 0; border: 0; }
+  .ea-settings-t td.k { margin-bottom: 3px; font-size: 12.5px; color: var(--ink); }
+  .ea-settings-t td { font-size: 14px; }
+  .ea-settings-t tr.grp { padding: 18px 0 2px; border-bottom: 0; }
+  .ea-settings-t tr.grp th { display: block; padding: 0; }
+}

@@ -2281,6 +2281,16 @@ def main():
 
 # ---------------------------------------------------------------- EA pages
 VIDEOS = json.load(open(os.path.join(ROOT, 'data/eas-video.json'), encoding='utf-8'))
+# His own explanation of every input, read out of each product's MQL5
+# description by tools/extract_settings.py. Unchanged, and only for the
+# products whose description has such a section.
+SETTINGS = json.load(open(os.path.join(ROOT, 'data/ea-settings.json'), encoding='utf-8'))
+# The pages Samir has finished: his rule is that a page is complete when its
+# cover is made, and a complete page carries the short description, the
+# settings, the MQL5 link and the video, and nothing else. One entry per page
+# here turns the settings table and the video on for that product; a product
+# that is not listed keeps the simpler page it has today.
+FINISHED = json.load(open(os.path.join(ROOT, 'data/ea-finished.json'), encoding='utf-8'))
 try:
     EAS_AR = json.load(open(os.path.join(ROOT, 'data/eas-ar.json'), encoding='utf-8'))
 except FileNotFoundError:
@@ -2792,6 +2802,44 @@ def ea_facts_html(lang, depth, ea):
                 href(lang, 'ea/%s/' % twin, depth), esc(other['name'])))
     return out
 
+def ea_settings_html(lang, ea):
+    """The settings table: his own words from the MQL5 description, one row per
+    input, grouped where he grouped them. No row is added, reworded or invented;
+    a product without that section gets no table. The copy is English, so on the
+    Arabic page the table is set left-to-right and says so."""
+    if ea['slug'] not in FINISHED:
+        return ''
+    got = SETTINGS.get(ea['slug'])
+    if not got:
+        return ''
+    head = {'en': 'Settings', 'ar': 'الإعدادات'}[lang]
+    # the copy in the table is his English text, so its column heads are
+    # English on both pages; the Arabic page says so above the table
+    col_k, col_v = 'Input', 'What it does'
+    rows = []
+    last_group = None
+    for r in got['rows']:
+        g = (r.get('group') or '').strip()
+        if g and g != last_group:
+            rows.append('<tr class="grp"><th colspan="2">%s</th></tr>' % esc(g))
+            last_group = g
+        elif not g:
+            last_group = None
+        rows.append('<tr><td class="k">%s</td><td>%s</td></tr>'
+                    % (esc(r['name']), esc(r['desc'])))
+    note = ''
+    if lang == 'ar':
+        note = ('<p class="ea-settings-note">%s</p>'
+                % esc('الشرح كما هو مكتوب على MQL5، بالإنجليزية.'))
+    return ('<section class="ea-settings">'
+            '<h2 class="ea-settings-h">%s</h2>%s'
+            '<div class="ea-settings-scroll"><table class="ea-settings-t"%s>'
+            '<thead><tr><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody>'
+            '</table></div></section>'
+            % (esc(head), note, ' dir="ltr"' if lang == 'ar' else '', esc(col_k), esc(col_v),
+               ''.join(rows)))
+
+
 def build_ea_v4(lang, depth, ea):
     """Four things and nothing else: cover, short description, the MQL5 link, the video."""
     _wire_tpl()
@@ -2819,24 +2867,36 @@ def build_ea_v4(lang, depth, ea):
         tag_html = ('<div class="ea-plat"><span class="tag%s">%s</span></div>'
                     % (' tag-mt5' if plat == 'MT5' else '', esc(plat)))
 
-    vid = VIDEOS.get(slug)
+    vid = VIDEOS.get(slug) or FINISHED.get(slug, {}).get('video')
     video_html = ''
     if vid:
         play = {'en': 'Play the video', 'ar': 'شغّل الفيديو'}[lang]
         watch = {'en': 'Watch it on YouTube', 'ar': 'شاهده على يوتيوب'}[lang]
-        poster = 'https://i.ytimg.com/vi/%s/maxresdefault.jpg' % vid
-        poster_fallback = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % vid
+        local = FINISHED.get(slug, {}).get('poster')
+        if local:
+            # his videos are shot upright, so the poster is the thumbnail on a
+            # black field at 16:9, served from here: the page then asks no
+            # third party for it and the frame cannot come back grey
+            poster = asset(local, depth)
+            img_html = ('    <img src="%s" alt="" width="1280" height="720" loading="lazy" '
+                        'decoding="async">\n' % poster)
+            poster_fallback = ''
+        else:
+            poster = 'https://i.ytimg.com/vi/%s/maxresdefault.jpg' % vid
+            poster_fallback = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % vid
+            img_html = ('    <img src="%s" alt="" width="1280" height="720" loading="lazy" '
+                        'decoding="async" onerror="this.onerror=null;this.src=\'%s\'">\n'
+                        % (poster, poster_fallback))
         video_html = ('<div class="ea-video">\n  <button class="video-facade" type="button" '
                       'data-video="%s" aria-label="%s: %s">\n'
-                      '    <img src="%s" alt="" width="1280" height="720" loading="lazy" decoding="async" '
-                      'onerror="this.onerror=null;this.src=\'%s\'">\n'
+                      '%s'
                       '    <span class="video-shade" aria-hidden="true"></span>\n'
                       '    <span class="video-title">%s</span>\n'
                       '    <span class="video-play" aria-hidden="true"></span>\n'
                       '    <span class="video-label">%s</span>\n  </button>\n'
                       '  <p class="ea-video-alt"><a href="https://www.youtube.com/watch?v=%s" '
                       'target="_blank" rel="noopener noreferrer">%s →</a></p>\n</div>'
-                      % (vid, esc(play), esc(name), poster, poster_fallback, esc(name), esc(play), vid, esc(watch)))
+                      % (vid, esc(play), esc(name), img_html, esc(name), esc(play), vid, esc(watch)))
 
     return (head(lang, depth, page_title, text, 'page-ea-one',
                  path=prefix(lang) + 'ea/%s/index.html' % slug,
@@ -2850,6 +2910,7 @@ def build_ea_v4(lang, depth, ea):
             + '<h1 class="ea-h1">' + esc(name) + '</h1>'
             + '<p class="ea-lede">' + esc(text) + '</p>'
             + ea_facts_html(lang, depth, ea)
+            + ea_settings_html(lang, ea)
             + '<p class="ea-mql5"><a href="' + url + '" target="_blank" rel="noopener noreferrer">'
             + {'en': 'See it on MQL5', 'ar': 'شاهده على MQL5'}[lang] + ' →</a></p>'
             + review_proof(lang, slug)

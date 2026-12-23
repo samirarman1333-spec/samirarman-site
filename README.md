@@ -19,6 +19,25 @@ all follow from that one file.
 Add one entry to data/eas.json and a 200x200 image at assets/img/<slug>-logo.webp,
 run python3 tools/plates.py then python3 build.py.
 
+## Finishing an EA page
+
+Samir's rule: a page is finished when its cover is made, and a finished page is
+the short description, the settings explanation, the MQL5 link and the video,
+and nothing else. The page reads two data files, so finishing the next one is a
+data entry, not new markup:
+
+    data/ea-settings.json   his own settings text, pulled from the MQL5
+                            description by python3 tools/extract_settings.py
+                            (all 33 products that have such a section)
+    data/ea-finished.json   the pages that are finished, with the video id and
+                            the local poster for each
+
+To finish a page: add its slug to data/ea-finished.json with its video id and a
+1280x720 poster at assets/img/ea-video/<slug>.webp, then run python3 build.py.
+The settings table and the video appear on that page in both languages and
+nowhere else. data/ea-videos-all.json records the video id of every product, as
+scraped from its MQL5 page.
+
 ## The economic calendar
 
     data/calendar.json               the snapshot the page renders, in UTC

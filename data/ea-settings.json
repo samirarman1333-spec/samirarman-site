@@ -1,0 +1,2017 @@
+{
+ "arman-flying-different": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "true: pending orders follow price movement. false: static pending orders.",
+    "group": "",
+    "name": "Transaction_Movement"
+   },
+   {
+    "desc": "Manual lot size, used when Auto_Lot is false.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "true: the lot size is calculated from the risk settings. false: Lot1 is used.",
+    "group": "",
+    "name": "Auto_Lot"
+   },
+   {
+    "desc": "Maximum risk as a percentage of equity. A higher value produces a larger lot when Auto_Lot is enabled.",
+    "group": "",
+    "name": "Max_Risk"
+   },
+   {
+    "desc": "Take profit in pips. Optional when the trailing stop is used.",
+    "group": "",
+    "name": "TakeProfit"
+   },
+   {
+    "desc": "Stop loss in pips.",
+    "group": "",
+    "name": "StopLoss"
+   },
+   {
+    "desc": "Trailing stop distance, and the step used to move the stop.",
+    "group": "",
+    "name": "TrailingStop and TrailingStep"
+   },
+   {
+    "desc": "The window in which the EA operates.",
+    "group": "",
+    "name": "Time_Start and Time_End"
+   },
+   {
+    "desc": "The EA does not place trades when the spread is above this value.",
+    "group": "",
+    "name": "Max_SPREAD"
+   },
+   {
+    "desc": "Distance between consecutive pending orders.",
+    "group": "",
+    "name": "Step"
+   },
+   {
+    "desc": "Identifies this EA's trades on the account.",
+    "group": "",
+    "name": "Magic_Number"
+   }
+  ]
+ },
+ "arman-flying-ea-x3": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "true: pending orders follow price movement. false: static pending orders.",
+    "group": "",
+    "name": "Transaction_Movement"
+   },
+   {
+    "desc": "Manual lot size, used when Auto_Lot is false.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "true: the lot size is calculated from the risk settings. false: Lot1 is used.",
+    "group": "",
+    "name": "Auto_Lot"
+   },
+   {
+    "desc": "Maximum risk as a percentage of equity. A higher value produces a larger lot when Auto_Lot is enabled.",
+    "group": "",
+    "name": "Max_Risk"
+   },
+   {
+    "desc": "Take profit in pips. It does not have to be set when the trailing stop is used.",
+    "group": "",
+    "name": "TakeProfit"
+   },
+   {
+    "desc": "Stop loss in pips.",
+    "group": "",
+    "name": "StopLoss"
+   },
+   {
+    "desc": "Trailing stop distance, and the step used to move the stop behind the price.",
+    "group": "",
+    "name": "TrailingStop and TrailingStep"
+   },
+   {
+    "desc": "The window in which the EA operates.",
+    "group": "",
+    "name": "Time_Start and Time_End"
+   },
+   {
+    "desc": "The EA does not open positions when the spread is above this value.",
+    "group": "",
+    "name": "Max_SPREAD"
+   },
+   {
+    "desc": "Distance between consecutive pending orders.",
+    "group": "",
+    "name": "Step"
+   },
+   {
+    "desc": "Identifies this EA's trades on the account.",
+    "group": "",
+    "name": "Magic_Number"
+   }
+  ]
+ },
+ "arman-flying-martingale": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "Fixed lot size, or automatic calculation from the account balance.",
+    "group": "",
+    "name": "Lot mode"
+   },
+   {
+    "desc": "The risk percentage used when automatic sizing is enabled.",
+    "group": "",
+    "name": "Risk-based sizing"
+   },
+   {
+    "desc": "The distance between recovery orders. 200 is the moderate setting for gold, 300 the safer one.",
+    "group": "",
+    "name": "Step"
+   },
+   {
+    "desc": "The distance at which trailing starts, and the step used to move the stop.",
+    "group": "",
+    "name": "Trailing stop and trailing step"
+   },
+   {
+    "desc": "The maximum spread allowed for entries.",
+    "group": "",
+    "name": "Spread filter"
+   },
+   {
+    "desc": "The hours in which the EA may trade.",
+    "group": "",
+    "name": "Trading time filter"
+   },
+   {
+    "desc": "Identifies the EA's orders on the account.",
+    "group": "",
+    "name": "Magic Number"
+   }
+  ]
+ },
+ "arman-gold-sniper": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "fixed lot size when automatic lot sizing is disabled.",
+    "group": "Risk management",
+    "name": "Lot1 = 0.01"
+   },
+   {
+    "desc": "enables automatic lot calculation.",
+    "group": "Risk management",
+    "name": "Auto_Lots = true"
+   },
+   {
+    "desc": "input used by the lot-size formula.",
+    "group": "Risk management",
+    "name": "MaxRisk = 0.01"
+   },
+   {
+    "desc": "maximum spread in broker points for new entries.",
+    "group": "Risk management",
+    "name": "Max_SPREAD = 10"
+   },
+   {
+    "desc": "ATR calculation period.",
+    "group": "Strategy",
+    "name": "ATR_Period = 14"
+   },
+   {
+    "desc": "multiplier used in the SuperTrend calculation.",
+    "group": "Strategy",
+    "name": "SuperTrend_Multiplier = 2.0"
+   },
+   {
+    "desc": "ADX calculation period.",
+    "group": "Strategy",
+    "name": "ADX_Period = 14"
+   },
+   {
+    "desc": "minimum ADX for an entry.",
+    "group": "Strategy",
+    "name": "ADX_Min_Level = 20"
+   },
+   {
+    "desc": "ATR-based stop loss and take profit.",
+    "group": "Stop loss and take profit",
+    "name": "Open_ATR_TP_SL = true"
+   },
+   {
+    "desc": "fixed take profit when the ATR mode is disabled.",
+    "group": "Stop loss and take profit",
+    "name": "TakeProfit = 0"
+   },
+   {
+    "desc": "fixed stop loss when the ATR mode is disabled.",
+    "group": "Stop loss and take profit",
+    "name": "StopLoss = 0"
+   },
+   {
+    "desc": "trailing activation distance.",
+    "group": "Trailing and break-even",
+    "name": "TrailingStop = 100"
+   },
+   {
+    "desc": "trailing adjustment distance.",
+    "group": "Trailing and break-even",
+    "name": "TrailingStep = 70"
+   },
+   {
+    "desc": "break-even activation distance.",
+    "group": "Trailing and break-even",
+    "name": "BreakEven = 100"
+   },
+   {
+    "desc": "stop loss offset relative to the entry price.",
+    "group": "Trailing and break-even",
+    "name": "MoveStopTo = 20"
+   },
+   {
+    "desc": "close a position on an opposite signal.",
+    "group": "Time",
+    "name": "Close_At_Next = false"
+   },
+   {
+    "desc": "identifies the EA's positions.",
+    "group": "System",
+    "name": "MagicNumber = 2027"
+   },
+   {
+    "desc": "order comment.",
+    "group": "System",
+    "name": "comment = Arman Gold Sniper"
+   }
+  ]
+ },
+ "arman-gold-sniper-mt5": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "fixed lot size when automatic lot sizing is disabled.",
+    "group": "Risk management",
+    "name": "Lot1 = 0.01"
+   },
+   {
+    "desc": "enables automatic lot calculation.",
+    "group": "Risk management",
+    "name": "Auto_Lots = true"
+   },
+   {
+    "desc": "input used by the lot-size formula.",
+    "group": "Risk management",
+    "name": "MaxRisk = 0.01"
+   },
+   {
+    "desc": "maximum spread in broker points for new entries.",
+    "group": "Risk management",
+    "name": "Max_SPREAD = 10"
+   },
+   {
+    "desc": "ATR calculation period.",
+    "group": "Strategy",
+    "name": "ATR_Period = 14"
+   },
+   {
+    "desc": "multiplier used in the SuperTrend calculation.",
+    "group": "Strategy",
+    "name": "SuperTrend_Multiplier = 2.0"
+   },
+   {
+    "desc": "ADX calculation period.",
+    "group": "Strategy",
+    "name": "ADX_Period = 14"
+   },
+   {
+    "desc": "minimum ADX for an entry.",
+    "group": "Strategy",
+    "name": "ADX_Min_Level = 20"
+   },
+   {
+    "desc": "ATR-based stop loss and take profit.",
+    "group": "Stop loss and take profit",
+    "name": "Open_ATR_TP_SL = true"
+   },
+   {
+    "desc": "fixed take profit when the ATR mode is disabled.",
+    "group": "Stop loss and take profit",
+    "name": "TakeProfit = 0"
+   },
+   {
+    "desc": "fixed stop loss when the ATR mode is disabled.",
+    "group": "Stop loss and take profit",
+    "name": "StopLoss = 0"
+   },
+   {
+    "desc": "trailing activation distance.",
+    "group": "Trailing and break-even",
+    "name": "TrailingStop = 100"
+   },
+   {
+    "desc": "trailing adjustment distance.",
+    "group": "Trailing and break-even",
+    "name": "TrailingStep = 70"
+   },
+   {
+    "desc": "break-even activation distance.",
+    "group": "Trailing and break-even",
+    "name": "BreakEven = 100"
+   },
+   {
+    "desc": "stop loss offset relative to the entry price.",
+    "group": "Trailing and break-even",
+    "name": "MoveStopTo = 20"
+   },
+   {
+    "desc": "close a position on an opposite signal.",
+    "group": "Time",
+    "name": "Close_At_Next = false"
+   },
+   {
+    "desc": "identifies the EA's positions.",
+    "group": "System",
+    "name": "MagicNumber = 2027"
+   },
+   {
+    "desc": "order comment.",
+    "group": "System",
+    "name": "comment = Arman Gold Sniper"
+   }
+  ]
+ },
+ "currency-strength-master-ea": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "The trading volume, fixed at 0.01 in the recommended setup.",
+    "group": "",
+    "name": "Lot size"
+   },
+   {
+    "desc": "7 points per position, the value the strategy is built around.",
+    "group": "",
+    "name": "Take profit"
+   },
+   {
+    "desc": "The period used to confirm the direction of the selected pair.",
+    "group": "",
+    "name": "Moving average settings"
+   },
+   {
+    "desc": "Identifies the EA's trades when other systems run on the same account.",
+    "group": "",
+    "name": "Magic Number"
+   }
+  ]
+ },
+ "forex-dream-x": {
+  "heading": "8. Input Parameters Explained",
+  "rows": [
+   {
+    "desc": "Defines the price value of one EA point.",
+    "group": "Points Settings",
+    "name": "PointUnit"
+   },
+   {
+    "desc": "Distance used to position pending entry orders.",
+    "group": "Points Settings",
+    "name": "EntryPoints"
+   },
+   {
+    "desc": "Initial Stop Loss distance.",
+    "group": "Points Settings",
+    "name": "StopPoints"
+   },
+   {
+    "desc": "Trailing Stop activation and trailing distance.",
+    "group": "Points Settings",
+    "name": "TrailPoints"
+   },
+   {
+    "desc": "Maximum permitted spread for new entries.",
+    "group": "Points Settings",
+    "name": "MaxSpreadPts"
+   },
+   {
+    "desc": "Maximum permitted execution slippage.",
+    "group": "Points Settings",
+    "name": "MaxSlipPts"
+   },
+   {
+    "desc": "Pending-order modification interval parameter.",
+    "group": "Points Settings",
+    "name": "ModifyGapMs"
+   },
+   {
+    "desc": "Moving Average period (default 50).",
+    "group": "Trend Settings",
+    "name": "EmaPeriod"
+   },
+   {
+    "desc": "Number of previous candles used to evaluate EMA direction.",
+    "group": "Trend Settings",
+    "name": "SlopeBars"
+   },
+   {
+    "desc": "Number of candles to wait after a losing trade.",
+    "group": "Trend Settings",
+    "name": "CooldownBars"
+   },
+   {
+    "desc": "Enables automatic risk-based lot calculation.",
+    "group": "Risk Management",
+    "name": "AutoLots"
+   },
+   {
+    "desc": "Fixed trading volume when AutoLots is disabled.",
+    "group": "Risk Management",
+    "name": "FixedLot"
+   },
+   {
+    "desc": "Account balance risk percentage used for automatic lot sizing.",
+    "group": "Risk Management",
+    "name": "RiskPercent"
+   },
+   {
+    "desc": "Maximum daily equity loss percentage. Set to 0 to disable.",
+    "group": "Risk Management",
+    "name": "MaxDailyLoss"
+   },
+   {
+    "desc": "Maximum equity drawdown percentage. Set to 0 to disable.",
+    "group": "Risk Management",
+    "name": "MaxDrawdown"
+   },
+   {
+    "desc": "Beginning of the trading session.",
+    "group": "Trading Session",
+    "name": "StartHour"
+   },
+   {
+    "desc": "End of the trading session.",
+    "group": "Trading Session",
+    "name": "EndHour"
+   },
+   {
+    "desc": "Unique identifier for the EA's trades.",
+    "group": "General Settings",
+    "name": "MagicNumber"
+   },
+   {
+    "desc": "Custom comment attached to orders.",
+    "group": "General Settings",
+    "name": "TradeComment"
+   },
+   {
+    "desc": "Enables or disables the dashboard.",
+    "group": "General Settings",
+    "name": "ShowPanel"
+   }
+  ]
+ },
+ "forex-safety": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "Manual base lot size, used when Auto_Lots is false.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "true: the lot size is calculated from the account balance and MaxRisk. false: Lot1 is used.",
+    "group": "",
+    "name": "Auto_Lots"
+   },
+   {
+    "desc": "Risk percentage applied when Auto_Lots is true.",
+    "group": "",
+    "name": "MaxRisk"
+   },
+   {
+    "desc": "Take profit per order, in points. The recommended value is 0, which disables it.",
+    "group": "",
+    "name": "TakeProfit"
+   },
+   {
+    "desc": "Stop loss per order, in points. The recommended value is 0, which disables it.",
+    "group": "",
+    "name": "StopLoss"
+   },
+   {
+    "desc": "Dollar loss limit that closes all trades. 0 disables it.",
+    "group": "",
+    "name": "Loss_USD"
+   },
+   {
+    "desc": "Maximum spread allowed for new entries. Default 0.3.",
+    "group": "",
+    "name": "Max_SPREAD"
+   },
+   {
+    "desc": "Distance in points between consecutive grid orders, adjusted automatically for gold or forex.",
+    "group": "",
+    "name": "Step"
+   },
+   {
+    "desc": "Maximum number of trades before the lock and pause mechanism starts. Default 10.",
+    "group": "",
+    "name": "Stop_Lock"
+   },
+   {
+    "desc": "The daily trading window. Default 01:00 to 20:00.",
+    "group": "",
+    "name": "Time_Start and Time_End"
+   },
+   {
+    "desc": "Identifies this EA's trades. Default 1.",
+    "group": "",
+    "name": "MagicNumber"
+   }
+  ]
+ },
+ "forex-safety-ea2": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "Manual base lot size, used when automatic lot sizing is disabled.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "true: automatic lot calculation from the account balance. false: Lot1 is used.",
+    "group": "",
+    "name": "Auto_Lots"
+   },
+   {
+    "desc": "Risk percentage applied when Auto_Lots is true.",
+    "group": "",
+    "name": "MaxRisk"
+   },
+   {
+    "desc": "Take profit per order, in points. The recommended value is 0, which disables it.",
+    "group": "",
+    "name": "TakeProfit"
+   },
+   {
+    "desc": "Stop loss per order, in points. The recommended value is 0, which disables it.",
+    "group": "",
+    "name": "StopLoss"
+   },
+   {
+    "desc": "Profit target in account currency that closes the basket. Default 2.",
+    "group": "",
+    "name": "win_USD"
+   },
+   {
+    "desc": "Dollar loss limit that closes all trades. 0 disables it.",
+    "group": "",
+    "name": "Loss_USD"
+   },
+   {
+    "desc": "Trailing distance in points. Default 7.",
+    "group": "",
+    "name": "TrailingStop"
+   },
+   {
+    "desc": "Step used to move the trailing stop. Default 3.",
+    "group": "",
+    "name": "TrailingStep"
+   },
+   {
+    "desc": "Maximum spread allowed for new entries. Default 0.3.",
+    "group": "",
+    "name": "Max_SPREAD"
+   },
+   {
+    "desc": "Distance in points from the current price for the pending bracket orders. Default 10.",
+    "group": "",
+    "name": "Step"
+   },
+   {
+    "desc": "The daily trading window. Default 01:00 to 20:00.",
+    "group": "",
+    "name": "Time_Start and Time_End"
+   },
+   {
+    "desc": "Identifies this EA's trades. Default 66.",
+    "group": "",
+    "name": "MagicNumber"
+   }
+  ]
+ },
+ "gold-gap-trading-ea": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "Fixed lot size, used when Auto_Lots is false.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "Enables automatic lot calculation from the risk percentage.",
+    "group": "",
+    "name": "Auto_Lots"
+   },
+   {
+    "desc": "Risk percentage per trade. For example 0.05 is conservative; a higher value is more aggressive.",
+    "group": "",
+    "name": "MaxRisk"
+   },
+   {
+    "desc": "Stop loss in points.",
+    "group": "",
+    "name": "InpStopLoss"
+   },
+   {
+    "desc": "Take profit in points.",
+    "group": "",
+    "name": "InpTakeProfit"
+   },
+   {
+    "desc": "Distance in points at which the trailing stop starts.",
+    "group": "",
+    "name": "TrailingStop"
+   },
+   {
+    "desc": "Step in points used to move the stop loss.",
+    "group": "",
+    "name": "TrailingStep"
+   },
+   {
+    "desc": "Maximum spread allowed to open a trade, which keeps the EA out of news spikes.",
+    "group": "",
+    "name": "Max_SPREAD"
+   },
+   {
+    "desc": "The server-time window in which the EA looks for trades, for example 01:00 to 20:00.",
+    "group": "",
+    "name": "Time_Start and Time_End"
+   },
+   {
+    "desc": "Minimum gap size, in points, for a valid signal.",
+    "group": "",
+    "name": "MinGapSize"
+   },
+   {
+    "desc": "Shows or hides the arrows on the chart, which is useful when reviewing a backtest.",
+    "group": "",
+    "name": "ShowTestArrows"
+   },
+   {
+    "desc": "Identifies this EA's trades. Change it when you run several charts.",
+    "group": "",
+    "name": "MagicNumber"
+   }
+  ]
+ },
+ "gold-hedging-ea": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "The starting lot size. Use 0.01 for a 3,000 USD account.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "Fixed profit target in points. The default is 350 points, chosen for M5 gold.",
+    "group": "",
+    "name": "TakeProfit"
+   },
+   {
+    "desc": "The window in which new cycles may open, in broker server time.",
+    "group": "",
+    "name": "Time_Start / Time_End"
+   },
+   {
+    "desc": "When true, the EA looks for a new cycle after the previous basket is closed.",
+    "group": "",
+    "name": "Continuous_trading"
+   }
+  ]
+ },
+ "gold-martingale-smart-ea": {
+  "heading": "Parameters and Settings Explanation",
+  "rows": [
+   {
+    "desc": "true or false. Enables automatic compounding of the lot size based on the account equity.",
+    "group": "",
+    "name": "Auto_Lots"
+   },
+   {
+    "desc": "the starting lot size, used when Auto_Lots is false.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "the percentage of risk used to calculate the starting lot size.",
+    "group": "",
+    "name": "MaxRisk"
+   },
+   {
+    "desc": "fixed take profit and stop loss, optional.",
+    "group": "",
+    "name": "TakeProfit and StopLoss"
+   },
+   {
+    "desc": "trailing values in points, used to secure profit.",
+    "group": "",
+    "name": "TrailingStop and TrailingStep"
+   },
+   {
+    "desc": "distance in points between the recovery grid orders.",
+    "group": "",
+    "name": "Step"
+   },
+   {
+    "desc": "the trading hours, used to avoid quiet market periods.",
+    "group": "",
+    "name": "Time_Start and Time_End"
+   },
+   {
+    "desc": "unique identifier so the EA manages only its own trades.",
+    "group": "",
+    "name": "MagicNumber"
+   }
+  ]
+ },
+ "gold-smart-ea-x2": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "The fixed lot size, used when Auto_Lots is disabled.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "true: the lot size is calculated from the account balance and MaxRisk. false: Lot1 is used.",
+    "group": "",
+    "name": "Auto_Lots"
+   },
+   {
+    "desc": "The risk percentage used by the automatic lot sizing. For example 1 means 1 percent, 2 means 2 percent, 5 means 5 percent.",
+    "group": "",
+    "name": "MaxRisk"
+   },
+   {
+    "desc": "The profit target in points. At 0 the EA manages the exit itself.",
+    "group": "",
+    "name": "TakeProfit"
+   },
+   {
+    "desc": "The fixed stop loss in points. At 0 the EA uses its internal management.",
+    "group": "",
+    "name": "StopLoss"
+   },
+   {
+    "desc": "The distance in points before the trailing stop becomes active, and the distance the market must move before the trailing stop is updated.",
+    "group": "",
+    "name": "TrailingStop and TrailingStep"
+   },
+   {
+    "desc": "The window in which the EA may open new positions. It does not close positions outside it.",
+    "group": "",
+    "name": "Time_Start and Time_End"
+   },
+   {
+    "desc": "Identifies the EA's positions, so they stay separate from manual trades and from other EAs on the account.",
+    "group": "",
+    "name": "MagicNumber"
+   }
+  ]
+ },
+ "gold-synergy-pro": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "the initial lot size for fixed lot trading.",
+    "group": "Trade settings",
+    "name": "Lot1"
+   },
+   {
+    "desc": "enables or disables automatic lot sizing from the account balance.",
+    "group": "Trade settings",
+    "name": "Auto_Lots"
+   },
+   {
+    "desc": "the percentage of the account risked per trade.",
+    "group": "Trade settings",
+    "name": "MaxRisk"
+   },
+   {
+    "desc": "targets in points. 0 means a dynamic, indicator-based value.",
+    "group": "Trade settings",
+    "name": "TakeProfit and StopLoss"
+   },
+   {
+    "desc": "move the stop loss to lock in profit as price advances.",
+    "group": "Trade settings",
+    "name": "TrailingStop and TrailingStep"
+   },
+   {
+    "desc": "move the stop to the entry price once a set profit level is reached.",
+    "group": "Trade settings",
+    "name": "BreakEven and MoveStopTo"
+   },
+   {
+    "desc": "the active trading window, in GMT.",
+    "group": "Time settings",
+    "name": "Time_Start and Time_End"
+   },
+   {
+    "desc": "identifies the EA's orders.",
+    "group": "Symbol settings",
+    "name": "MagicNumber"
+   },
+   {
+    "desc": "your broker's symbol suffix, for example .m, + or .pro, when it is not detected automatically.",
+    "group": "Symbol settings",
+    "name": "SymbolSuffix"
+   }
+  ]
+ },
+ "golden-gap-hunter": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "Automatic lot sizing from a risk percentage, or fixed lots.",
+    "group": "",
+    "name": "Money management"
+   },
+   {
+    "desc": "The step distance between orders, and the maximum spread allowed for new entries.",
+    "group": "",
+    "name": "Grid settings"
+   },
+   {
+    "desc": "How long before and after a high-impact event the EA stops trading.",
+    "group": "",
+    "name": "News filter"
+   },
+   {
+    "desc": "The minimum gap size that counts as a signal, and the Magic Number used for the EA's orders.",
+    "group": "",
+    "name": "Strategy settings"
+   }
+  ]
+ },
+ "golden-gap-zone-recovery": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "The initial lot size. The recommended starting value is 0.01.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "Optional automatic lot sizing based on the account balance. Fixed lot trading is also supported, and the author recommends it for stable risk control.",
+    "group": "",
+    "name": "Auto lot"
+   },
+   {
+    "desc": "Distance between recovery orders. Default 300 points, adjustable.",
+    "group": "",
+    "name": "Step"
+   },
+   {
+    "desc": "The lot multiplier applied to each recovery order.",
+    "group": "",
+    "name": "Multiplier"
+   },
+   {
+    "desc": "The window in which the EA may trade.",
+    "group": "",
+    "name": "Trading hours"
+   },
+   {
+    "desc": "Maximum spread allowed for new entries.",
+    "group": "",
+    "name": "Max spread"
+   },
+   {
+    "desc": "Blocks trading around high-impact events from the MQL5 Economic Calendar, with optional medium-impact filtering.",
+    "group": "",
+    "name": "News filter"
+   },
+   {
+    "desc": "Isolates this EA's trades from other systems on the account.",
+    "group": "",
+    "name": "Magic Number"
+   }
+  ]
+ },
+ "hedging-forex-ea1": {
+  "heading": "Parameters and Settings Explanation",
+  "rows": [
+   {
+    "desc": "Enables or disables ATR-based dynamic Take Profit management.",
+    "group": "",
+    "name": "Open_ATR (true/false)"
+   },
+   {
+    "desc": "Defines the ATR indicator period and timeframe, according to the available input parameters.",
+    "group": "",
+    "name": "period / timeframe"
+   },
+   {
+    "desc": "When enabled, the EA calculates the lot size automatically using its programmed balance and risk calculation. When disabled, it uses the fixed Lot1 setting.",
+    "group": "",
+    "name": "Auto_Lots (true/false)"
+   },
+   {
+    "desc": "The starting fixed lot size when automatic lot calculation is disabled. A suggested testing value is 0.02.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "The risk parameter used by the EA when Auto_Lots is enabled. The actual lot calculation depends on the program's implementation. This parameter should not be interpreted as a guaranteed maximum account loss.",
+    "group": "",
+    "name": "MaxRisk"
+   },
+   {
+    "desc": "The daily profit target in the account's deposit currency. When the configured target is reached, the EA is designed to close its trades and stop trading for the remainder of the day. Set to 0 to disable this feature.",
+    "group": "",
+    "name": "win_USD"
+   },
+   {
+    "desc": "The fixed Take Profit setting in points, used when Open_ATR is disabled.",
+    "group": "",
+    "name": "TakeProfit"
+   },
+   {
+    "desc": "The fixed Stop Loss setting in points. The default value is 0, meaning that a fixed Stop Loss may not be applied to individual positions. Hedging and basket management do not eliminate the possibility of substantial losses.",
+    "group": "",
+    "name": "StopLoss"
+   },
+   {
+    "desc": "Defines the maximum spread allowed for opening new trades. This filter can help avoid entries when the spread exceeds the selected threshold. It does not guarantee protection from news-related volatility or slippage.",
+    "group": "",
+    "name": "Max_SPREAD"
+   },
+   {
+    "desc": "Defines the trading hours during which new initial trading cycles may be opened.",
+    "group": "",
+    "name": "Time_Start / Time_End"
+   },
+   {
+    "desc": "Sets the maximum number of trades permitted in a grid basket.",
+    "group": "",
+    "name": "Max_Open"
+   },
+   {
+    "desc": "Sets the maximum lot size allowed for an individual recovery trade, according to the EA's programmed rules. It does not necessarily limit the total exposure of all open positions.",
+    "group": "",
+    "name": "Max_Lots"
+   },
+   {
+    "desc": "Defines the floating-loss threshold used by the EA's equity-protection logic. When the configured threshold is reached, the EA is designed to close its trades. Set to 0 to disable this feature.",
+    "group": "",
+    "name": "Loss_USD"
+   },
+   {
+    "desc": "Selects the recovery lot-sizing method, such as adding lots or multiplying the lot size, according to the available options.",
+    "group": "",
+    "name": "Multiplication_Mode"
+   },
+   {
+    "desc": "When enabled, the EA can search for new trading opportunities after a basket has been closed.",
+    "group": "",
+    "name": "Continuous_trading (true/false)"
+   },
+   {
+    "desc": "A unique identifier used to distinguish the EA's trades from other trades. Use an appropriate value when operating multiple trading systems.",
+    "group": "",
+    "name": "MagicNumber"
+   }
+  ]
+ },
+ "hedging-forex-ea1-mt5-ar": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "Enables or disables the ATR-based dynamic take profit.",
+    "group": "",
+    "name": "Open_ATR"
+   },
+   {
+    "desc": "The ATR period and the timeframe the indicator reads.",
+    "group": "",
+    "name": "period and timeframe"
+   },
+   {
+    "desc": "true: the lot size is calculated from balance and risk. false: Lot1 is used.",
+    "group": "",
+    "name": "Auto_Lots"
+   },
+   {
+    "desc": "The fixed starting lot size. A suggested testing value is 0.02.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "The risk parameter used when Auto_Lots is enabled. It is not a guaranteed maximum account loss.",
+    "group": "",
+    "name": "MaxRisk"
+   },
+   {
+    "desc": "Daily profit target in account currency. When it is reached, the EA closes its trades and stops for the rest of the day. 0 disables it.",
+    "group": "",
+    "name": "win_USD"
+   },
+   {
+    "desc": "The fixed take profit in points, used when Open_ATR is disabled.",
+    "group": "",
+    "name": "TakeProfit"
+   },
+   {
+    "desc": "The fixed stop loss in points. The default is 0, which means individual positions may run without a stop loss; hedging and basket management do not remove that risk.",
+    "group": "",
+    "name": "StopLoss"
+   },
+   {
+    "desc": "The maximum spread allowed for new entries. It does not protect against news gaps or slippage.",
+    "group": "",
+    "name": "Max_SPREAD"
+   },
+   {
+    "desc": "The hours in which new cycles may open.",
+    "group": "",
+    "name": "Time_Start and Time_End"
+   },
+   {
+    "desc": "The maximum number of positions in a basket.",
+    "group": "",
+    "name": "Max_Open"
+   },
+   {
+    "desc": "The maximum lot size for an individual recovery position. It does not necessarily cap the total exposure.",
+    "group": "",
+    "name": "Max_Lots"
+   },
+   {
+    "desc": "The floating loss at which the equity protection closes the trades. 0 disables it.",
+    "group": "",
+    "name": "Loss_USD"
+   },
+   {
+    "desc": "The recovery lot-sizing method: adding lots, or multiplying them.",
+    "group": "",
+    "name": "Multiplication_Mode"
+   },
+   {
+    "desc": "When enabled, the EA looks for a new cycle after a basket is closed.",
+    "group": "",
+    "name": "Continuous_trading"
+   },
+   {
+    "desc": "Identifies this EA's positions. Use a different value for each system on the account.",
+    "group": "",
+    "name": "MagicNumber"
+   }
+  ]
+ },
+ "hedging-forex-ea4": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "Manual lot size, used when Auto_Lot is false.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "true: the lot size is calculated from the risk settings. false: Lot1 is used.",
+    "group": "",
+    "name": "Auto_Lot"
+   },
+   {
+    "desc": "Maximum risk as a percentage of equity. A higher value produces a larger lot when Auto_Lot is enabled.",
+    "group": "",
+    "name": "Max_Risk"
+   },
+   {
+    "desc": "true: the take profit comes from the ATR indicator. false: the manual Take_Profit value is used.",
+    "group": "",
+    "name": "Open_ATR"
+   },
+   {
+    "desc": "Take profit in points, adjusted for the broker's digit format. It applies when Open_ATR is false.",
+    "group": "",
+    "name": "Take_Profit"
+   },
+   {
+    "desc": "Stop loss in points, adjusted for the broker's digit format. The default configuration does not use a fixed stop loss.",
+    "group": "",
+    "name": "Stop_Loss"
+   },
+   {
+    "desc": "The trading window, in GMT.",
+    "group": "",
+    "name": "Start_Time and End_Time"
+   },
+   {
+    "desc": "Maximum number of open deals.",
+    "group": "",
+    "name": "Max_Open"
+   },
+   {
+    "desc": "true: the EA keeps working after the total profit of the positions is reached. false: the EA stops and removes itself from the chart.",
+    "group": "",
+    "name": "Continuous_trading"
+   },
+   {
+    "desc": "Identifies this EA's trades on the account.",
+    "group": "",
+    "name": "Magic_Number"
+   }
+  ]
+ },
+ "market-pressure-sensor-pro": {
+  "heading": "Parameters and Settings Explanation",
+  "rows": [
+   {
+    "desc": "fixed stop loss in points. A value above zero activates stop loss and trailing mode, and a suggested setting is 30. Set to 0 with Recovery_Zone enabled to use recovery zone mode.",
+    "group": "",
+    "name": "StopLoss"
+   },
+   {
+    "desc": "true enables the recovery zone mode. False enables the fixed-lot martingale mode.",
+    "group": "",
+    "name": "Recovery_Zone"
+   },
+   {
+    "desc": "distance in points for the pending orders used in recovery zone mode.",
+    "group": "",
+    "name": "Step_R"
+   },
+   {
+    "desc": "controls how the lot size is multiplied in recovery zone mode.",
+    "group": "",
+    "name": "Multiplication_Mode"
+   },
+   {
+    "desc": "distance in points between the trades of the fixed-lot martingale mode.",
+    "group": "",
+    "name": "Step_M"
+   }
+  ]
+ },
+ "mosalah-ea": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "Fixed base lot size, used when Auto_Lots is false.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "true: automatic lot calculation. false: Lot1 is used.",
+    "group": "",
+    "name": "Auto_Lots"
+   },
+   {
+    "desc": "Risk percentage used when automatic lot sizing is enabled.",
+    "group": "",
+    "name": "MaxRisk"
+   },
+   {
+    "desc": "Take profit distance in points. Default 0, disabled.",
+    "group": "",
+    "name": "TakeProfit"
+   },
+   {
+    "desc": "Stop loss distance in points. Default 0, disabled.",
+    "group": "",
+    "name": "StopLoss"
+   },
+   {
+    "desc": "Maximum floating loss in deposit currency before the whole basket closes. Default 0, disabled.",
+    "group": "",
+    "name": "Loss_USD"
+   },
+   {
+    "desc": "Maximum spread allowed for new orders. Default 5.",
+    "group": "",
+    "name": "Max_SPREAD"
+   },
+   {
+    "desc": "Distance in points between grid orders. Default 25.",
+    "group": "",
+    "name": "Step"
+   },
+   {
+    "desc": "The daily trading window. Default 01:00 to 20:00.",
+    "group": "",
+    "name": "Time_Start and Time_End"
+   },
+   {
+    "desc": "true: the EA continues with the next cycle. false: it removes itself from the chart after a basket is closed.",
+    "group": "",
+    "name": "Continuous_trading"
+   },
+   {
+    "desc": "Identifies this EA's trades. Default 2025.",
+    "group": "",
+    "name": "MagicNumber"
+   }
+  ]
+ },
+ "ninja-forex-ea": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "Initial manual lot size.",
+    "group": "",
+    "name": "Lot1 (default 0.01)"
+   },
+   {
+    "desc": "Enables automatic lot sizing from the account balance and the risk factor.",
+    "group": "",
+    "name": "Auto_Lots (default false)"
+   },
+   {
+    "desc": "Calculation factor used when automatic lot sizing is active.",
+    "group": "",
+    "name": "MaxRisk (default 0.01)"
+   },
+   {
+    "desc": "Take profit distance per trade, in points. Set to 0 to disable.",
+    "group": "",
+    "name": "TakeProfit (default 0)"
+   },
+   {
+    "desc": "Stop loss distance per trade, in points. Set to 0 to disable.",
+    "group": "",
+    "name": "StopLoss (default 0)"
+   },
+   {
+    "desc": "Trailing stop distance in points.",
+    "group": "",
+    "name": "TrailingStop (default 10)"
+   },
+   {
+    "desc": "Minimum step used to move the trailing stop.",
+    "group": "",
+    "name": "TrailingStep (default 5)"
+   },
+   {
+    "desc": "Start and end of the trading window, in GMT.",
+    "group": "",
+    "name": "Time_Start (default 01:00) and Time_End (default 20:00)"
+   },
+   {
+    "desc": "Maximum number of simultaneous orders.",
+    "group": "",
+    "name": "Max_Open (default 100)"
+   },
+   {
+    "desc": "Maximum spread, in points, for opening new orders.",
+    "group": "",
+    "name": "Max_SPREAD (default 4)"
+   },
+   {
+    "desc": "Distance between consecutive pending orders.",
+    "group": "",
+    "name": "Step (default 20)"
+   },
+   {
+    "desc": "true: Reverse mode. false: Trend-following mode.",
+    "group": "",
+    "name": "Reverse_Direction (default true)"
+   },
+   {
+    "desc": "Identifies this EA's trades on the account.",
+    "group": "",
+    "name": "MagicNumber (default 2023)"
+   }
+  ]
+ },
+ "recovery-zone-ea5": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "The lot size of the first trade.",
+    "group": "",
+    "name": "Lot1 (default 0.01)"
+   },
+   {
+    "desc": "Enables or disables automatic lot calculation.",
+    "group": "",
+    "name": "Auto_Lots (default false)"
+   },
+   {
+    "desc": "The risk parameter used when automatic lot sizing is enabled.",
+    "group": "",
+    "name": "MaxRisk (default 0.01)"
+   },
+   {
+    "desc": "Trailing stop distance, and the minimum step used to move it, in points.",
+    "group": "",
+    "name": "TrailingStop (default 15) and TrailingStep (default 7)"
+   },
+   {
+    "desc": "Profit and loss thresholds in account currency that close the managed trades.",
+    "group": "",
+    "name": "win_USD and Loss_USD"
+   },
+   {
+    "desc": "Maximum spread allowed for new trades.",
+    "group": "",
+    "name": "Max_SPREAD (default 10)"
+   },
+   {
+    "desc": "The trading session.",
+    "group": "",
+    "name": "Time_Start (default 07:00) and Time_End (default 18:00)"
+   },
+   {
+    "desc": "Distance in points between recovery orders.",
+    "group": "",
+    "name": "Step (default 35)"
+   },
+   {
+    "desc": "The lot progression multiplier used for recovery orders.",
+    "group": "",
+    "name": "Multiplication_Mode (default 1.8)"
+   },
+   {
+    "desc": "Identifies this EA's orders.",
+    "group": "",
+    "name": "MagicNumber (default 2027)"
+   }
+  ]
+ },
+ "smart-counter-grid-pro": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "Enables the EA's trading. With it set to true, the EA manages positions; with it false, it stays idle.",
+    "group": "",
+    "name": "Open_expert_work"
+   },
+   {
+    "desc": "The trading volume, used for the initial order and for every grid order.",
+    "group": "",
+    "name": "Lot size"
+   },
+   {
+    "desc": "The distance at which the next grid order opens.",
+    "group": "",
+    "name": "Grid distance"
+   },
+   {
+    "desc": "The combined profit in points at which all trades close, 100 points in the standard configuration.",
+    "group": "",
+    "name": "Profit target"
+   },
+   {
+    "desc": "Identifies the EA's trades when several charts run at the same time.",
+    "group": "",
+    "name": "Magic Number"
+   }
+  ]
+ },
+ "smart-hedging-armor": {
+  "heading": "Inputs and Settings",
+  "rows": [
+   {
+    "desc": "Fixed starting lot for a new cycle when Auto_Lots is disabled.",
+    "group": "Money Management",
+    "name": "Lot1 = 0.01"
+   },
+   {
+    "desc": "Enables or disables automatic initial lot calculation.",
+    "group": "Money Management",
+    "name": "Auto_Lots = false"
+   },
+   {
+    "desc": "Sizing factor used when Auto_Lots is enabled. The calculation is based on account balance, not a guaranteed percentage of maximum trade loss.",
+    "group": "Money Management",
+    "name": "MaxRisk = 0.01"
+   },
+   {
+    "desc": "Additive recovery increment and scale factor used by some internal basket targets.",
+    "group": "Money Management",
+    "name": "Lots = 0.01"
+   },
+   {
+    "desc": "Recovery lot-growth threshold. This setting influences when the recovery lot increment stops being applied. It should not be interpreted as an absolute hard cap on every calculated recovery order.",
+    "group": "Money Management",
+    "name": "Max_Lots = 0.1"
+   },
+   {
+    "desc": "Maximum number of positions permitted on each side, subject also to broker and account order limits.",
+    "group": "Money Management",
+    "name": "Max_Open = 100"
+   },
+   {
+    "desc": "Controls the recovery-stage transition.",
+    "group": "Money Management",
+    "name": "Multiple_Total = 3"
+   },
+   {
+    "desc": "true: The EA can continue starting new cycles when the required conditions are met. false: The EA removes itself after the current cycle has been closed.",
+    "group": "Money Management",
+    "name": "Continuous_trading = true"
+   },
+   {
+    "desc": "Closes the basket when its net floating profit reaches the specified amount in the account currency.",
+    "group": "Basket Exits",
+    "name": "win_USD = 0.5"
+   },
+   {
+    "desc": "Optional basket loss threshold.",
+    "group": "Basket Exits",
+    "name": "Loss_USD = 0"
+   },
+   {
+    "desc": "Distance in points used by the recovery-entry logic and the break-even-based exit calculation.",
+    "group": "Basket Exits",
+    "name": "TakeProfit = 25"
+   },
+   {
+    "desc": "Individual position stop-loss distance in points.",
+    "group": "Basket Exits",
+    "name": "StopLoss = 0"
+   },
+   {
+    "desc": "Session_1_Start = \"01:30\"\n Session_1_End = \"06:30\"",
+    "group": "GMT Trading Sessions",
+    "name": "Enable_Session_1 = true"
+   },
+   {
+    "desc": "Session_2_Start = \"08:00\"\n Session_2_End = \"11:30\"",
+    "group": "GMT Trading Sessions",
+    "name": "Enable_Session_2 = true"
+   },
+   {
+    "desc": "Session_3_Start = \"17:00\"\n Session_3_End = \"20:00\"",
+    "group": "GMT Trading Sessions",
+    "name": "Enable_Session_3 = true"
+   },
+   {
+    "desc": "Enables or disables range authorization for new cycles.",
+    "group": "Range Detector Settings",
+    "name": "Use_Range_Filter = true"
+   },
+   {
+    "desc": "Timeframe used for range calculations.",
+    "group": "Range Detector Settings",
+    "name": "Range_TF = PERIOD_CURRENT"
+   },
+   {
+    "desc": "Lookback period for range measurements and moving-average crossings.",
+    "group": "Range Detector Settings",
+    "name": "Range_Bars = 30"
+   },
+   {
+    "desc": "ADX calculation period.",
+    "group": "Range Detector Settings",
+    "name": "ADX_Period = 14"
+   },
+   {
+    "desc": "Maximum ADX level for the low-trend-strength condition.",
+    "group": "Range Detector Settings",
+    "name": "ADX_Max = 22.0"
+   },
+   {
+    "desc": "Hard trend veto. A new cycle is not authorized when ADX reaches or exceeds this level.",
+    "group": "Range Detector Settings",
+    "name": "ADX_Veto = 30.0"
+   },
+   {
+    "desc": "Efficiency Ratio lookback period.",
+    "group": "Range Detector Settings",
+    "name": "ER_Bars = 20"
+   },
+   {
+    "desc": "Maximum Efficiency Ratio threshold. Lower values impose a stricter condition.",
+    "group": "Range Detector Settings",
+    "name": "ER_Max = 0.30"
+   },
+   {
+    "desc": "Maximum permitted range-box height relative to ATR.",
+    "group": "Range Detector Settings",
+    "name": "Box_ATR_Max = 8.0"
+   },
+   {
+    "desc": "Moving Average period.",
+    "group": "Range Detector Settings",
+    "name": "MA_Period = 20"
+   },
+   {
+    "desc": "Minimum number of price crossings around the Moving Average.",
+    "group": "Range Detector Settings",
+    "name": "Min_Crosses = 4"
+   },
+   {
+    "desc": "Lookback period for measuring Moving Average slope.",
+    "group": "Range Detector Settings",
+    "name": "Slope_Bars = 10"
+   },
+   {
+    "desc": "Maximum permitted Moving Average slope relative to ATR.",
+    "group": "Range Detector Settings",
+    "name": "Slope_ATR_Max = 1.5"
+   },
+   {
+    "desc": "Maximum ratio of current Bollinger Band width to its sampled recent average.",
+    "group": "Range Detector Settings",
+    "name": "BBW_Ratio_Max = 1.15"
+   },
+   {
+    "desc": "Enables higher-timeframe ADX confirmation.",
+    "group": "Range Detector Settings",
+    "name": "Use_HTF_Filter = true"
+   },
+   {
+    "desc": "Higher timeframe used for confirmation.",
+    "group": "Range Detector Settings",
+    "name": "HTF = PERIOD_H1"
+   },
+   {
+    "desc": "Maximum higher-timeframe ADX threshold.",
+    "group": "Range Detector Settings",
+    "name": "HTF_ADX_Max = 25.0"
+   },
+   {
+    "desc": "Minimum required range score. The detector uses six conditions without the higher-timeframe filter and seven when it is enabled.",
+    "group": "Range Detector Settings",
+    "name": "Min_Score = 5"
+   },
+   {
+    "desc": "Number of consecutive completed bars required to confirm the range conditions.",
+    "group": "Range Detector Settings",
+    "name": "Confirm_Bars = 3"
+   },
+   {
+    "desc": "Lower boundary of the permitted entry zone within the detected range.",
+    "group": "Range Detector Settings",
+    "name": "Zone_Low_Pct = 0.25"
+   },
+   {
+    "desc": "Upper boundary of the permitted entry zone within the detected range.",
+    "group": "Range Detector Settings",
+    "name": "Zone_High_Pct = 0.75"
+   },
+   {
+    "desc": "Number of range-timeframe bars to wait after a cycle closes before authorizing another cycle.",
+    "group": "Range Detector Settings",
+    "name": "Cooldown_Bars = 3"
+   },
+   {
+    "desc": "Displays the detected range box on the chart.",
+    "group": "Range Detector Settings",
+    "name": "Show_Range_Box = true"
+   },
+   {
+    "desc": "Unique identifier for the EA's orders. Use a different number for each chart instance trading the same symbol.",
+    "group": "Identification and Display",
+    "name": "MagicNumber = 2027"
+   },
+   {
+    "desc": "Order comment.",
+    "group": "Identification and Display",
+    "name": "TradeComment = \"Smart Hedging Armor\""
+   },
+   {
+    "desc": "Applies the optional dark chart theme.",
+    "group": "Identification and Display",
+    "name": "ChartStyle = true"
+   },
+   {
+    "desc": "Displays the information panel.",
+    "group": "Identification and Display",
+    "name": "ShowPanel = true"
+   }
+  ]
+ },
+ "smart-hedging-armor-mt5": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "Choose automatic lot sizing from the account equity, or a fixed lot size.",
+    "group": "",
+    "name": "Auto Lots and Fixed Lot"
+   },
+   {
+    "desc": "The risk level used when automatic lot sizing is enabled.",
+    "group": "",
+    "name": "Risk Percentage"
+   },
+   {
+    "desc": "The combined floating profit at which the basket is closed.",
+    "group": "",
+    "name": "Basket Profit Target"
+   },
+   {
+    "desc": "The floating loss at which the basket is closed.",
+    "group": "",
+    "name": "Basket Loss Protection"
+   },
+   {
+    "desc": "Stop trading for the day or the week once the target is reached.",
+    "group": "",
+    "name": "Daily Profit Target and Weekly Profit Target"
+   },
+   {
+    "desc": "The window in which new cycles may start.",
+    "group": "",
+    "name": "Trading Start Time and Trading End Time"
+   },
+   {
+    "desc": "The lot progression used when the EA adds positions against the basket.",
+    "group": "",
+    "name": "Recovery Multiplier"
+   },
+   {
+    "desc": "Blocks new entries when the spread is above the set value.",
+    "group": "",
+    "name": "Spread Filter"
+   }
+  ]
+ },
+ "smart-pending-breakout-ea": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "Fixed lot, or dynamic lot management.",
+    "group": "",
+    "name": "Lot size"
+   },
+   {
+    "desc": "The trailing distance used to lock in profit.",
+    "group": "",
+    "name": "Trailing stop"
+   },
+   {
+    "desc": "The periods used for signal generation.",
+    "group": "",
+    "name": "Moving average settings"
+   },
+   {
+    "desc": "Identifies the EA's orders when several systems run on one account.",
+    "group": "",
+    "name": "Magic Number"
+   }
+  ]
+ },
+ "the-king-hedging-forex": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "Manual base lot size.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "true: automatic lot calculation from the risk settings. false: manual lot size.",
+    "group": "",
+    "name": "Auto_Lots"
+   },
+   {
+    "desc": "Risk percentage factor used when automatic lot sizing is active.",
+    "group": "",
+    "name": "MaxRisk"
+   },
+   {
+    "desc": "Default base lot size variable.",
+    "group": "",
+    "name": "Lots"
+   },
+   {
+    "desc": "Take profit target in points. Default 20.",
+    "group": "",
+    "name": "TakeProfit"
+   },
+   {
+    "desc": "Equity protection threshold, as a percentage, for an emergency basket close.",
+    "group": "",
+    "name": "Loss_USD"
+   },
+   {
+    "desc": "Controls whether the EA resumes trading after a basket is closed.",
+    "group": "",
+    "name": "Continuous_trading_After_Closing"
+   },
+   {
+    "desc": "Maximum permitted spread for new entries. Default 5.",
+    "group": "",
+    "name": "Max_SPREAD"
+   },
+   {
+    "desc": "Distance in points between grid orders. Default 20.",
+    "group": "",
+    "name": "Step"
+   },
+   {
+    "desc": "Maximum number of sequential orders per cycle layer. Default 4.",
+    "group": "",
+    "name": "Multiple_Total"
+   },
+   {
+    "desc": "Lot progression method: 0 fixed, 1 additive, above 1 multiplicative.",
+    "group": "",
+    "name": "Multiplication_Mode"
+   },
+   {
+    "desc": "The daily trading window.",
+    "group": "",
+    "name": "Time_Start and Time_End"
+   },
+   {
+    "desc": "Identifies this EA's trades. Default 555.",
+    "group": "",
+    "name": "MagicNumber"
+   }
+  ]
+ },
+ "the-king-hedging-forex-2r": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "The manual lot size.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "true: the lot size is calculated from the risk settings. false: Lot1 is used.",
+    "group": "",
+    "name": "Auto_Lot"
+   },
+   {
+    "desc": "Maximum risk as a percentage of equity. A higher value produces a larger lot when Auto_Lot is enabled.",
+    "group": "",
+    "name": "Max_Risk"
+   },
+   {
+    "desc": "The EA does not open positions when the spread is above this value.",
+    "group": "",
+    "name": "Max_SPREAD"
+   },
+   {
+    "desc": "Take profit in points, adjusted for the broker's digit format.",
+    "group": "",
+    "name": "Take_Profit"
+   },
+   {
+    "desc": "The trading window, in GMT.",
+    "group": "",
+    "name": "Start_Time and End_Time"
+   },
+   {
+    "desc": "Identifies this EA's trades on the account.",
+    "group": "",
+    "name": "Magic_Number"
+   }
+  ]
+ },
+ "the-king-hedging-forex-2r-mt5": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "The manual lot size.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "true: the lot size is calculated from the risk settings. false: Lot1 is used.",
+    "group": "",
+    "name": "Auto_Lot"
+   },
+   {
+    "desc": "Maximum risk as a percentage of equity. A higher value produces a larger lot when Auto_Lot is enabled.",
+    "group": "",
+    "name": "Max_Risk"
+   },
+   {
+    "desc": "The EA does not open positions when the spread is above this value.",
+    "group": "",
+    "name": "Max_SPREAD"
+   },
+   {
+    "desc": "Take profit in points. The value is adjusted for the broker's digit format.",
+    "group": "",
+    "name": "Take_Profit"
+   },
+   {
+    "desc": "The trading window, in GMT.",
+    "group": "",
+    "name": "Start_Time and End_Time"
+   },
+   {
+    "desc": "Identifies this EA's positions on the account.",
+    "group": "",
+    "name": "Magic_Number"
+   }
+  ]
+ },
+ "the-top-king-hedging-forex": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "The manual lot size, used when automatic lot calculation is disabled.",
+    "group": "",
+    "name": "Lot1 (default 0.01)"
+   },
+   {
+    "desc": "true: the lot size is calculated from the risk percentage. false: Lot1 is used.",
+    "group": "",
+    "name": "Auto_Lots (default false)"
+   },
+   {
+    "desc": "Maximum risk as a percentage of equity. A higher value produces a larger lot when Auto_Lots is enabled.",
+    "group": "",
+    "name": "MaxRisk"
+   },
+   {
+    "desc": "Holds the last used lot size.",
+    "group": "",
+    "name": "Lots"
+   },
+   {
+    "desc": "Take profit in points. For gold, 200 to 300 points is the recommended range.",
+    "group": "",
+    "name": "TakeProfit"
+   },
+   {
+    "desc": "Closes all trades together once the total profit in account currency reaches this value. At 0, the EA closes the basket programmatically when it is in profit.",
+    "group": "",
+    "name": "win_USD"
+   },
+   {
+    "desc": "Closes all trades together once the total loss reaches this value. At 0, the function is disabled.",
+    "group": "",
+    "name": "Loss_USD"
+   },
+   {
+    "desc": "true: the EA keeps running. false: it stops and removes itself from the chart once the total profit target is reached.",
+    "group": "",
+    "name": "Continuous_trading"
+   },
+   {
+    "desc": "Spread filter: the EA does not open trades above this value.",
+    "group": "",
+    "name": "Max_SPREAD"
+   },
+   {
+    "desc": "The operating hours, in the platform's server time.",
+    "group": "",
+    "name": "Start_Time and End_Time"
+   },
+   {
+    "desc": "The maximum lot size allowed, to cap exposure.",
+    "group": "",
+    "name": "Max_Lots"
+   },
+   {
+    "desc": "Identifies the EA's trades among manual trades and other systems.",
+    "group": "",
+    "name": "MagicNumber"
+   }
+  ]
+ },
+ "xau-smart-grid-pro": {
+  "heading": "Settings",
+  "rows": [
+   {
+    "desc": "The manual starting lot size, used when Auto_Lots is false.",
+    "group": "",
+    "name": "Lot1"
+   },
+   {
+    "desc": "true: the lot size is calculated from the account balance. false: Lot1 is used.",
+    "group": "",
+    "name": "Auto_Lots"
+   },
+   {
+    "desc": "The risk percentage used for the automatic lot size. As the balance grows, the lot size grows with it.",
+    "group": "",
+    "name": "MaxRisk"
+   },
+   {
+    "desc": "Take profit per order in points. It is optional, since the basket closure usually manages the exit.",
+    "group": "",
+    "name": "TakeProfit"
+   },
+   {
+    "desc": "Stop loss per order in points. Optional.",
+    "group": "",
+    "name": "StopLoss"
+   },
+   {
+    "desc": "Trailing stop distance and the step used to move it during a strong trend.",
+    "group": "",
+    "name": "TrailingStop and TrailingStep"
+   },
+   {
+    "desc": "The daily trading window, used to avoid the most unpredictable openings and rollovers.",
+    "group": "",
+    "name": "Time_Start and Time_End"
+   },
+   {
+    "desc": "The distance in points between recovery orders when the market moves against the first position.",
+    "group": "",
+    "name": "Step"
+   },
+   {
+    "desc": "Identifies the EA's trades. Change it only when several EAs run on the same account.",
+    "group": "",
+    "name": "MagicNumber"
+   }
+  ]
+ },
+ "xau-smart-trend-ea-x1": {
+  "heading": "Parameters and Settings Explanation",
+  "rows": [
+   {
+    "desc": "the ZigZag depth used to detect swings.",
+    "group": "ZigZag settings",
+    "name": "Depth"
+   },
+   {
+    "desc": "the ZigZag deviation setting.",
+    "group": "ZigZag settings",
+    "name": "Deviation"
+   },
+   {
+    "desc": "the ZigZag backstep setting.",
+    "group": "ZigZag settings",
+    "name": "Backstep"
+   },
+   {
+    "desc": "enables automatic lot calculation from the account balance.",
+    "group": "Risk management",
+    "name": "Auto Lots"
+   },
+   {
+    "desc": "the lot size used when automatic calculation is off.",
+    "group": "Risk management",
+    "name": "Fixed Lot Size"
+   },
+   {
+    "desc": "the risk percentage used for the lot calculation.",
+    "group": "Risk management",
+    "name": "Maximum Risk %"
+   },
+   {
+    "desc": "the basket profit target.",
+    "group": "Trade management",
+    "name": "Take Profit"
+   },
+   {
+    "desc": "the stop loss setting.",
+    "group": "Trade management",
+    "name": "Stop Loss"
+   },
+   {
+    "desc": "the distance between recovery positions.",
+    "group": "Trade management",
+    "name": "Grid Step Distance"
+   },
+   {
+    "desc": "the trailing distance and the step of the trailing.",
+    "group": "Profit protection",
+    "name": "Trailing Stop and Trailing Step"
+   },
+   {
+    "desc": "enables moving the stop to the entry price.",
+    "group": "Profit protection",
+    "name": "Break Even"
+   },
+   {
+    "desc": "the level the stop is moved to when break-even triggers.",
+    "group": "Profit protection",
+    "name": "Move Stop To"
+   },
+   {
+    "desc": "the trading session.",
+    "group": "Trading time",
+    "name": "Start Hour and End Hour"
+   },
+   {
+    "desc": "separate handling of Friday trading.",
+    "group": "Trading time",
+    "name": "Friday Session Filter"
+   },
+   {
+    "desc": "identifies the EA's own trades.",
+    "group": "Other settings",
+    "name": "Magic Number"
+   },
+   {
+    "desc": "the allowed slippage for order execution.",
+    "group": "Other settings",
+    "name": "Slippage"
+   }
+  ]
+ }
+}
