@@ -13,7 +13,7 @@
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/design/pages/page.css">
+<link rel="stylesheet" href="../../assets/design/pages/index.css">
 </head>
 <body class="page-strategy">
 <header class="site-head"><div class="wrap">
@@ -39,42 +39,17 @@
     <h1 class="h1">Two directions, one basket.</h1>
     <p class="standfirst">Open both sides of the same symbol, then close the pair as one position when the market gives back what it took. Twelve of my expert advisors are built on this idea, and it is the one I am asked about most.</p>
     <div class="meta-row">
-      <span><b>7</b> min read</span><span class="dot">|</span>
-      <span class="play"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg> video</span><span class="dot">|</span>
-      <span><b>12</b> products</span>
+      <span><b>6</b> min read</span><span class="dot">|</span><span class="play"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg> video</span><span class="dot">|</span><span><b>4</b> products</span>
     </div>
     <dl class="specimen"><div><dt>Method</dt><dd>Hedging, grid, basket</dd></div><div><dt>Runs on</dt><dd>MT4 and MT5</dd></div><div><dt>Market</dt><dd>Any symbol with a hedge account</dd></div><div><dt>Products</dt><dd>12 expert advisors</dd></div></dl>
   </div>
-
-  <section class="section">
-    <div class="section-head"><span class="section-no">Section one</span><h2 class="h2">The idea</h2></div>
-    <div class="prose"><p class="lede-p">A hedge does not predict anything. It buys time. Instead of being wrong and stopped out, the EA opens the opposite side, so the account stops losing while the market decides where it wants to go.</p><p>That is the whole trick, and it is also the whole danger. A hedge turns a losing trade into a position you are still holding, and the strategy is only as good as the rule that closes it.</p></div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><span class="section-no">Section two</span><h2 class="h2">How it works</h2></div>
-    <ol class="steps"><li class="step"><div class="step-no">01</div><div><p>The first entry. The EA takes a direction from its filter: a trend reading, a level, a gap, or simply a price move. One position opens, with a stop.</p></div></li><li class="step"><div class="step-no">02</div><div><p>The hedge. When price moves against that position by the hedge distance, the EA opens the opposite side at a size you set, usually the same size or a multiple.</p></div></li><li class="step"><div class="step-no">03</div><div><p>The step. If price keeps going, it adds at fixed steps. The grid is not there to rescue the trade, it is there to move the average.</p></div></li><li class="step"><div class="step-no">04</div><div><p>The basket close. Every position is measured together, not one by one. When the basket&#x27;s floating profit reaches your target in account currency, everything closes at once.</p></div></li><li class="step"><div class="step-no">05</div><div><p>The protections. A spread filter, a session window, a maximum number of steps, an equity stop, and in some of my EAs a hard loss in dollars.</p></div></li></ol>
-  </section>
-
-  <section class="section">
-    <figure class="figs figs--wide"><div class="fig">
+  <section class="section"><div class="section-head"><span class="section-no">Section 1</span><h2 class="h2">The idea</h2></div><div class="prose"><p class="lede-p">A hedge does not predict anything. It buys time. Instead of being wrong and stopped out, the EA opens the opposite side, so the account stops losing while the market decides where it wants to go.</p><p>That is the whole trick, and it is also the whole danger. A hedge turns a losing trade into a position you are still holding, and the strategy is only as good as the rule that closes it.</p></div></section><section class="section"><div class="section-head"><span class="section-no">Section 2</span><h2 class="h2">How it works</h2></div><div class="prose"><ol class="steps"><li class="step"><div class="step-no">01</div><div><p>The first entry. The EA takes a direction from its filter: a trend reading, a level, a gap, or simply a price move. One position opens, with a stop.</p></div></li><li class="step"><div class="step-no">02</div><div><p>The hedge. When price moves against that position by the hedge distance, the EA opens the opposite side at a size you set, usually the same size or a multiple.</p></div></li><li class="step"><div class="step-no">03</div><div><p>The step. If price keeps going, it adds at fixed steps. The grid is not there to rescue the trade, it is there to move the average.</p></div></li><li class="step"><div class="step-no">04</div><div><p>The basket close. Every position is measured together, not one by one. When the basket&#x27;s floating profit reaches your target in account currency, everything closes at once.</p></div></li><li class="step"><div class="step-no">05</div><div><p>The protections. A spread filter, a session window, a maximum number of steps, an equity stop, and in some of my EAs a hard loss in dollars.</p></div></li></ol></div><div class="prose"><p>The numbers below are the ones my hedge EAs share. Each of them ships with its own settings file, so the values on a listing&#x27;s own page are the ones that apply to that EA.</p></div><div class="table-wrap"><table class="spec"><caption>The defaults as shipped</caption><thead><tr><th>Setting</th><th>Value</th><th>Where</th></tr></thead><tbody><tr><td>Distance between levels</td><td>20 pips</td><td><code class="code">GridDistance</code></td></tr><tr><td>Lot at each level</td><td>0.01, flat</td><td><code class="code">Initial_Lot</code>, multiplier 1.0</td></tr><tr><td>Hedge opens after</td><td>5 levels</td><td><code class="code">HedgeTriggerLevel</code></td></tr><tr><td>Basket target</td><td>0.50 USD / 1.00 USD</td><td><code class="code">win_USD</code>, <code class="code">Basket_Min_Profit_USD</code></td></tr><tr><td>Break-even</td><td>3 pips past the first entry</td><td><code class="code">BreakEven_Pips</code></td></tr><tr><td>Basket trailing</td><td>10 pips</td><td><code class="code">Basket_Trailing_Pips</code></td></tr><tr><td>Ceiling</td><td>10 levels, 30 orders</td><td><code class="code">MaxGridLevels</code>, <code class="code">MaxTotalOrders</code></td></tr><tr><td>Equity stop</td><td>20% below balance</td><td><code class="code">AccountEquityStopOut</code></td></tr></tbody></table></div></section><section class="section"><div class="section-head"><span class="section-no">Section 3</span><h2 class="h2">Where it breaks</h2></div><div class="wb"><div class="wb-block wb-works"><p class="wb-tag">It works when</p><p>A market that ranges and comes back: the basket closes on the target and the whole exchange is forgotten.</p><p>A sudden spike that reverses: the hedge side is already open when the market turns, so the reversal pays for the loss.</p><p>A trader who knows the maximum loss and set the equity stop to match it, before the first trade.</p></div><div class="wb-block wb-breaks"><p class="wb-tag">It breaks when</p><p>In a trend that never comes back. A hedge looks calm in a range and turns expensive in a one-way market, because the losing side keeps growing while the winning side pays less than the swap and the spread cost.</p><p>So the settings that matter are not the entry. They are the maximum steps, the lot progression and the equity stop. My EAs ship with those limits on, and the first thing I check on a support call is whether someone turned them off.</p><ul><li>Floating drawdown, not closed drawdown, is the number that decides whether the account survives.</li><li>Margin level at the worst point, not at the start.</li><li>Swap on the side you are holding, especially over the weekend.</li><li>How many steps the balance can actually carry before the equity stop.</li></ul></div></div></section>
+  <section class="section"><figure class="figs figs--wide"><div class="fig">
   <div class="fig-frame">
     <picture><source media="(max-width:760px)" srcset="../../assets/img/diagrams/hedge-grid-basket-portrait.webp" type="image/webp"><img src="../../assets/img/diagrams/hedge-grid-basket.svg" width="1152" height="648" loading="lazy" decoding="async" alt="Schematic in two panels: the ladder with the hedge leg and the basket target, and the one-way market where no target is reached."></picture>
   </div>
   <figcaption class="fig-cap"><span class="fig-no">FIG. 01</span><span>The method drawn twice. Left: one position, the adds at a fixed distance, the hedge leg, the basket target band. Right: the market that does not come back.<span class="prov">Schematic · drawn for explanation, not market data</span></span></figcaption>
-</div></figure>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><span class="section-no">Section three</span><h2 class="h2">Where it breaks</h2></div>
-    <div class="wb">
-      <div class="wb-block wb-works"><p class="wb-tag">It works when</p><p>A market that ranges and comes back: the basket closes on the target and the whole exchange is forgotten.</p><p>A sudden spike that reverses: the hedge side is already open when the market turns, so the reversal pays for the loss.</p><p>A trader who knows the maximum loss and set the equity stop to match it, before the first trade.</p></div>
-      <div class="wb-block wb-breaks"><p class="wb-tag">It breaks when</p><p>In a trend that never comes back. A hedge looks calm in a range and turns expensive in a one-way market, because the losing side keeps growing while the winning side pays less than the swap and the spread cost.</p><p>So the settings that matter are not the entry. They are the maximum steps, the lot progression and the equity stop. My EAs ship with those limits on, and the first thing I check on a support call is whether someone turned them off.</p><ul><li>Floating drawdown, not closed drawdown, is the number that decides whether the account survives.</li><li>Margin level at the worst point, not at the start.</li><li>Swap on the side you are holding, especially over the weekend.</li><li>How many steps the balance can actually carry before the equity stop.</li></ul></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <figure class="figs figs--wide"><div class="fig">
+</div></figure></section><section class="section"><figure class="figs figs--wide"><div class="fig">
   <div class="fig-frame">
     <picture><img src="../../assets/img/strategy/hedging-chart-1.webp" width="1152" height="648" loading="lazy" decoding="async" alt="Hedging Forex EA1 running on a live chart with both sides open"></picture>
   </div>
@@ -84,19 +59,13 @@
     <picture><img src="../../assets/img/strategy/hedging-chart-2.webp" width="1152" height="648" loading="lazy" decoding="async" alt="The King Hedging Forex 2R closing each side at twenty points"></picture>
   </div>
   <figcaption class="fig-cap"><span class="fig-no">FIG. 03</span><span>The King Hedging Forex 2R: the same idea, but each side closes at twenty points instead of waiting for a basket target.<span class="prov">Terminal capture · Samir Arman</span></span></figcaption>
-</div></figure>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><span class="section-no">Watch</span><h2 class="h2">The video</h2></div>
-    <a class="video-plate" href="https://www.youtube-nocookie.com/embed/6jAqWpBQaFA?autoplay=1&rel=0&modestbranding=1" data-video="6jAqWpBQaFA" aria-label="Powerful Hedging EA Strategy: turn losing trades into profit automatically">
+</div></figure></section>
+  <section class="section"><div class="section-head"><span class="section-no">Watch</span><h2 class="h2">The video</h2></div><a class="video-plate" href="https://www.youtube-nocookie.com/embed/6jAqWpBQaFA?autoplay=1&rel=0&modestbranding=1" data-video="6jAqWpBQaFA" aria-label="Powerful Hedging EA Strategy: turn losing trades into profit automatically">
   <div class="vp-top"><span class="vp-play"><svg width="18" height="18" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vp-kicker">Video</span></div>
   <h3 class="vp-title">Powerful Hedging EA Strategy: turn losing trades into profit automatically</h3>
   <p class="vp-sub">His own walkthrough of the method, in English. YouTube is not contacted until you press play.</p>
   <div class="vp-foot"><span>Samir Arman</span><span>YouTube · loads on press</span></div>
-</a>
-  </section>
-
+</a></section>
   <section class="section">
     <div class="cta">
       <p class="cta-kicker">Have it built</p>
@@ -105,6 +74,9 @@
       <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20read%20your%20strategy%20page%20on%20hedging%20with%20basket%20recovery%20and%20I%20want%20an%20EA%20built%20on%20it.%20Symbol%3A%20...%20Hedge%20distance%3A%20...%20Target%3A%20..." rel="noopener" target="_blank">Ask for the EA on Telegram <span class="ar" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow-up-right"/></svg></span></a>
       <p class="btn-note">Opens Telegram with the message written. Nothing is sent until you send it.</p>
     </div>
+  </section>
+  <section class="section"><div class="section-head"><span class="section-no">Products</span><h2 class="h2">The expert advisors on this page</h2></div><div class="index"><a class="row row-wide" href="../../ea/hedging-forex-ea1/"><span class="row-plate"><img src="../../assets/img/plates/hedging-forex-ea1.webp" width="120" height="120" alt="" loading="lazy" decoding="async"></span><span class="row-body"><span class="row-top"><span class="row-name">Hedging Forex EA1</span><span class="row-meta">MT4 · Hedging and basket</span></span></span></a><a class="row row-wide" href="../../ea/smart-hedging-armor/"><span class="row-plate"><img src="../../assets/img/plates/smart-hedging-armor.webp" width="120" height="120" alt="" loading="lazy" decoding="async"></span><span class="row-body"><span class="row-top"><span class="row-name">Smart Hedging Armor</span><span class="row-meta">MT4 · Hedging and basket</span></span></span></a><a class="row row-wide" href="../../ea/hedging-forex-ea4/"><span class="row-plate"><img src="../../assets/img/plates/hedging-forex-ea4.webp" width="120" height="120" alt="" loading="lazy" decoding="async"></span><span class="row-body"><span class="row-top"><span class="row-name">Hedging Forex EA4</span><span class="row-meta">MT4 · Hedging and basket</span></span></span></a><a class="row row-wide" href="../../ea/the-king-hedging-forex-2r/"><span class="row-plate"><img src="../../assets/img/plates/the-king-hedging-forex-2r.webp" width="120" height="120" alt="" loading="lazy" decoding="async"></span><span class="row-body"><span class="row-top"><span class="row-name">The King Hedging Forex 2R</span><span class="row-meta">MT4 · Hedging and basket</span></span></span></a></div><div class="prose"><p><a href="../../ea/">The full catalogue →</a></p></div></section>
+  <section class="section">
     <nav class="next-nav">
       <div><p class="lbl">The products</p><a href="../../ea/">Expert advisors →</a></div>
       <div class="to"><p class="lbl">All strategies</p><a href="../../strategies/">Strategies →</a></div>

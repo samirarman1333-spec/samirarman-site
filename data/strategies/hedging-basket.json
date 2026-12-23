@@ -19,7 +19,10 @@
   "en": "Open both sides of the same symbol, then close the pair as one position.",
   "ar": "افتح الجهتين على الرمز نفسه، ثم أغلق المجموع كمركز واحد."
  },
- "read_minutes": 7,
+ "read_minutes": {
+  "en": 6,
+  "ar": 5
+ },
  "updated": "2026-12-23",
  "video": {
   "id": "6jAqWpBQaFA",
@@ -86,6 +89,141 @@
        "ar": "الحمايات. فلتر سبريد، ونافذة جلسة، وحد أقصى للخطوات، ووقف على حقوق الملكية، وفي بعض مستشاراتي حد خسارة صارم بالدولار."
       }
      ]
+    },
+    {
+     "type": "table",
+     "caption": {
+      "en": "The defaults as shipped",
+      "ar": "الافتراضيات كما تُشحن"
+     },
+     "head": [
+      {
+       "en": "Setting",
+       "ar": "الإعداد"
+      },
+      {
+       "en": "Value",
+       "ar": "القيمة"
+      },
+      {
+       "en": "Where",
+       "ar": "المدخل"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "en": "Distance between levels",
+        "ar": "المسافة بين المستويات"
+       },
+       {
+        "en": "20 pips",
+        "ar": "20 نقطة"
+       },
+       {
+        "en": "`GridDistance`",
+        "ar": "`GridDistance`"
+       }
+      ],
+      [
+       {
+        "en": "Lot at each level",
+        "ar": "حجم العقد في كل مستوى"
+       },
+       {
+        "en": "0.01, flat",
+        "ar": "0.01 ثابت"
+       },
+       {
+        "en": "`Initial_Lot`, multiplier 1.0",
+        "ar": "`Initial_Lot` والمضاعف 1.0"
+       }
+      ],
+      [
+       {
+        "en": "Hedge opens after",
+        "ar": "يفتح الهيدج بعد"
+       },
+       {
+        "en": "5 levels",
+        "ar": "5 مستويات"
+       },
+       {
+        "en": "`HedgeTriggerLevel`",
+        "ar": "`HedgeTriggerLevel`"
+       }
+      ],
+      [
+       {
+        "en": "Basket target",
+        "ar": "هدف السلة"
+       },
+       {
+        "en": "0.50 USD / 1.00 USD",
+        "ar": "0.50 دولار / 1.00 دولار"
+       },
+       {
+        "en": "`win_USD`, `Basket_Min_Profit_USD`",
+        "ar": "`win_USD`, `Basket_Min_Profit_USD`"
+       }
+      ],
+      [
+       {
+        "en": "Break-even",
+        "ar": "التعادل"
+       },
+       {
+        "en": "3 pips past the first entry",
+        "ar": "3 نقاط بعد الدخول الأول"
+       },
+       {
+        "en": "`BreakEven_Pips`",
+        "ar": "`BreakEven_Pips`"
+       }
+      ],
+      [
+       {
+        "en": "Basket trailing",
+        "ar": "ستوب السلة المتحرك"
+       },
+       {
+        "en": "10 pips",
+        "ar": "10 نقاط"
+       },
+       {
+        "en": "`Basket_Trailing_Pips`",
+        "ar": "`Basket_Trailing_Pips`"
+       }
+      ],
+      [
+       {
+        "en": "Ceiling",
+        "ar": "السقف"
+       },
+       {
+        "en": "10 levels, 30 orders",
+        "ar": "10 مستويات، 30 أمرًا"
+       },
+       {
+        "en": "`MaxGridLevels`, `MaxTotalOrders`",
+        "ar": "`MaxGridLevels`, `MaxTotalOrders`"
+       }
+      ],
+      [
+       {
+        "en": "Equity stop",
+        "ar": "وقف حقوق الملكية"
+       },
+       {
+        "en": "20% below balance",
+        "ar": "20% تحت الرصيد"
+       },
+       {
+        "en": "`AccountEquityStopOut`",
+        "ar": "`AccountEquityStopOut`"
+       }
+      ]
+     ]
     }
    ]
   },
@@ -135,6 +273,24 @@
  ],
  "figures": [
   {
+   "kind": "diagram",
+   "src": "assets/img/diagrams/hedge-grid-basket.svg",
+   "portrait": "assets/img/diagrams/hedge-grid-basket-portrait.webp",
+   "alt": {
+    "en": "Schematic in two panels: the ladder with the hedge leg and the basket target, and the one-way market where no target is reached.",
+    "ar": "رسم من لوحتين: السلم مع جهة الهيدج وهدف السلة، والسوق أحادي الاتجاه الذي لا يبلغ فيه الهدف."
+   },
+   "caption": {
+    "en": "The method drawn twice. Left: one position, the adds at a fixed distance, the hedge leg, the basket target band. Right: the market that does not come back.",
+    "ar": "الطريقة مرسومة مرتين. يسارًا: مركز واحد، والإضافات على مسافة ثابتة، وجهة الهيدج، ونطاق هدف السلة. ويمينًا: السوق الذي لا يعود."
+   },
+   "tag": {
+    "en": "Schematic · drawn for explanation, not market data",
+    "ar": "رسم توضيحي · للشرح لا لبيانات السوق"
+   }
+  },
+  {
+   "kind": "chart",
    "src": "assets/img/strategy/hedging-chart-1.webp",
    "alt": {
     "en": "Hedging Forex EA1 running on a live chart with both sides open",
@@ -143,9 +299,14 @@
    "caption": {
     "en": "Hedging Forex EA1 on a live chart: both sides open, and the basket managed from the panel.",
     "ar": "Hedging Forex EA1 على رسم مباشر: الجهتان مفتوحتان، والسلة تُدار من اللوحة."
+   },
+   "tag": {
+    "en": "Terminal capture · Samir Arman",
+    "ar": "لقطة من المنصة · سمير أرمان"
    }
   },
   {
+   "kind": "chart",
    "src": "assets/img/strategy/hedging-chart-2.webp",
    "alt": {
     "en": "The King Hedging Forex 2R closing each side at twenty points",
@@ -154,6 +315,10 @@
    "caption": {
     "en": "The King Hedging Forex 2R: the same idea, but each side closes at twenty points instead of waiting for a basket target.",
     "ar": "The King Hedging Forex 2R: الفكرة نفسها، لكن كل جهة تُغلق عند عشرين نقطة بدل انتظار هدف للسلة."
+   },
+   "tag": {
+    "en": "Terminal capture · Samir Arman",
+    "ar": "لقطة من المنصة · سمير أرمان"
    }
   }
  ],
@@ -165,10 +330,14 @@
  ],
  "eas_all": {
   "label": {
-   "en": "All twelve hedging EAs",
-   "ar": "كل مستشارات الهيدج الاثني عشر"
+   "en": "The full catalogue",
+   "ar": "الكتالوج الكامل"
   },
-  "href": "ea/#family:hedging"
+  "href": "ea/"
+ },
+ "note": {
+  "en": "The numbers below are the ones my hedge EAs share. Each of them ships with its own settings file, so the values on a listing's own page are the ones that apply to that EA.",
+  "ar": "الأرقام أدناه هي القيم المشتركة بين إكسبيرتات الهيدج. كل إكسبيرت يأتي بإعداداته الخاصة، والقيم المكتوبة على صفحة كل واحد منها هي التي تنطبق عليه."
  },
  "cta": {
   "title": {

@@ -38,3 +38,19 @@
   background: var(--sand); border: var(--b-hair); border-radius: 2px;
   padding: 14px 16px; margin: 0 0 16px; margin-inline-start: 24px;
   white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* --- strategy pages: the defaults table needs air between its columns ---- */
+.page-strategy .table-wrap th + th,
+.page-strategy .table-wrap td + td { padding-inline-start: 18px; }
+.page-strategy .table-wrap td:nth-child(3) { white-space: nowrap; }
+
+/* --- strategy pages: the portrait re-cut fits the phone, it does not pan --
+   the designer's phone rule keeps plates at native size and pans them, which
+   is right for a terminal capture and wrong for a portrait redraw: at 390 the
+   780px portrait was cut in half. The portrait exists to be read at this
+   width, so here it fits. */
+@media (max-width: 760px) {
+  .page-strategy .fig-frame { overflow-x: hidden; }
+  .page-strategy .fig-frame img,
+  .page-strategy .figs--wide .fig-frame img { width: 100%; max-width: 100%; height: auto; }
+}

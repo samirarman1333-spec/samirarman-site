@@ -1,0 +1,444 @@
+{
+ "slug": "gold-supertrend-flip",
+ "order": 3,
+ "family": "gold",
+ "status": "published",
+ "kicker": {
+  "en": "Strategy 03 · Gold",
+  "ar": "الاستراتيجية 03 · الذهب"
+ },
+ "title": {
+  "en": "One line, one stop, one target.",
+  "ar": "خط واحد، وستوب واحد، وهدف واحد."
+ },
+ "summary": {
+  "en": "This is the opposite habit to the first two strategies. No grid, no averaging, no second chance at the same idea. One position at a time, one stop, one target, and the trade lives or dies on whether the trend keeps going.",
+  "ar": "هذه عادة معاكسة للاستراتيجيتين السابقتين. لا شبكة، ولا تعديل لمتوسط الدخول، ولا فرصة ثانية لنفس الفكرة. صفقة واحدة، وستوب واحد، وهدف واحد، والصفقة تعيش أو تموت على استمرار الاتجاه."
+ },
+ "line": {
+  "en": "One position at a time, one stop, one target, and the trade lives or dies on whether the trend keeps going.",
+  "ar": "صفقة واحدة، وستوب واحد، وهدف واحد، والصفقة تعيش أو تموت على استمرار الاتجاه."
+ },
+ "read_minutes": {
+  "en": 6,
+  "ar": 5
+ },
+ "updated": "2026-12-23",
+ "video": null,
+ "figures": [
+  {
+   "kind": "diagram",
+   "src": "assets/img/diagrams/supertrend-flip.svg",
+   "portrait": "assets/img/diagrams/supertrend-flip-portrait.webp",
+   "alt": {
+    "en": "Schematic in two panels: one entry drawn to scale in ATR with the stop at two ATR and the target at three, beside a flat market with five flips, five entries and five stops.",
+    "ar": "رسم من لوحتين: دخول واحد مرسوم بمقياس ATR مع ستوب عند ضعف المتوسط وهدف عند ثلاثة أمثاله، وبجانبه سوق عرضي فيه خمسة انقلابات وخمسة دخول وخمسة ستوبات."
+   },
+   "caption": {
+    "en": "The method drawn twice. Left: one entry to scale, the stop at two ATR, the target at three, and the 1 to 1.5 between them. Right: a flat market with five flips, five entries and five stops.",
+    "ar": "الطريقة مرسومة مرتين. يسارًا: دخول واحد بمقياسه، والستوب عند ضعف المتوسط، والهدف عند ثلاثة أمثاله، والنسبة 1 إلى 1.5 بينهما. ويمينًا: سوق عرضي فيه خمسة انقلابات وخمسة دخول وخمسة ستوبات."
+   },
+   "tag": {
+    "en": "Schematic · drawn for explanation, not market data",
+    "ar": "رسم توضيحي · للشرح لا لبيانات السوق"
+   }
+  }
+ ],
+ "eas": [
+  "arman-gold-sniper",
+  "arman-gold-sniper-mt5"
+ ],
+ "eas_all": {
+  "label": {
+   "en": "The full catalogue",
+   "ar": "الكتالوج الكامل"
+  },
+  "href": "ea/"
+ },
+ "note": null,
+ "specimen": {
+  "method": {
+   "en": "SuperTrend flip, ATR stop",
+   "ar": "انقلاب السوبر ترند، ستوب ATR"
+  },
+  "runs": {
+   "en": "MT4 and MT5",
+   "ar": "MT4 و MT5"
+  },
+  "market": {
+   "en": "Gold, XAUUSD M5",
+   "ar": "الذهب، XAUUSD فريم 5 دقائق"
+  },
+  "products": {
+   "en": "2 expert advisors",
+   "ar": "مستشاران"
+  }
+ },
+ "cta": {
+  "title": {
+   "en": "Want this built for you?",
+   "ar": "تريد أن أبنيها لك؟"
+  },
+  "body": {
+   "en": "If you want this built for your account, on your symbol and your timeframe, I write it in MQL4 or MQL5 and I quote it before I start.",
+   "ar": "لو عايزها على حسابك، برمزك وفريمك، أنا بكتبها بـ MQL4 أو MQL5 وأقولك السعر قبل ما أبدأ."
+  },
+  "message": {
+   "en": "Hello Samir, I read your strategy page on the gold SuperTrend flip and I want an EA built on it. Symbol: ... Timeframe: ...",
+   "ar": "مرحبًا سمير، قرأت صفحة الاستراتيجية عن انقلاب السوبر ترند على الذهب وأريد بناء مستشار عليها. الرمز: ... الفريم: ..."
+  },
+  "button": {
+   "en": "Ask for the EA on Telegram",
+   "ar": "اطلب المستشار على تليجرام"
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "en": "The method",
+    "ar": "الطريقة"
+   },
+   "no": {
+    "en": "Section one",
+    "ar": "القسم الأول"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "lead": {
+      "en": "What it looks for.",
+      "ar": "ماذا يبحث عنه."
+     },
+     "text": {
+      "en": "A change of direction in the SuperTrend. The indicator is built from the middle of each candle, (High + Low) / 2, moved up and down by 2.0 times ATR(14). The EA reads the direction on closed candles only, so a flip that appears and disappears inside an open candle is not a signal.",
+      "ar": "تغيّراً في اتجاه مؤشر السوبر ترند. المؤشر مبني على منتصف الشمعة، أي (أعلى + أدنى) ÷ 2، يتحرك أعلى وأسفل بمقدار 2.0 مضروباً في متوسط المدى الحقيقي لـ 14 فترة. يقرأ الإكسبيرت الاتجاه على الأعمدة المغلقة فقط، فالانقلاب الذي يظهر ويختفي داخل عمود مفتوح ليس إشارة."
+     }
+    },
+    {
+     "type": "p",
+     "lead": {
+      "en": "When it enters.",
+      "ar": "متى يدخل."
+     },
+     "text": {
+      "en": "When the last closed candle shows the opposite direction from the one before it, the EA has a flip. Two filters then decide whether the flip becomes a trade:",
+      "ar": "عندما يُظهر آخر عمود مغلق اتجاهاً معاكساً للذي قبله، يكون لدى الإكسبيرت انقلاب. بعدها يقرر فلتران إن كان الانقلاب صفقة:"
+     }
+    },
+    {
+     "type": "ol",
+     "items": [
+      {
+       "en": "**Trend strength.** ADX(14) has to be above 20 (`ADX_Min_Level`). Below that, the flip is ignored.",
+       "ar": "**قوة الاتجاه.** يجب أن يكون مؤشر ADX لـ 14 فترة أعلى من 20. تحت ذلك يُهمَل الانقلاب."
+      },
+      {
+       "en": "**Not already stretched.** For a buy, the last close has to be below the upper Bollinger band (20 periods, 2 deviations). If the candle that flipped is already outside the band, there is no trade. Sell is the mirror.",
+       "ar": "**ألا يكون السعر ممدوداً بالفعل.** في الشراء يجب أن يكون آخر إغلاق تحت الحد العلوي لبولينجر (20 فترة، انحرافان). إذا كانت الشمعة التي انقلبت خارج النطاق أصلاً فلا صفقة. والبيع هو المرآة."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": {
+      "en": "It holds one position per direction, so a flip cannot add to an existing trade.",
+      "ar": "ويحتفظ الإكسبيرت بصفقة واحدة لكل اتجاه، فلا يضيف انقلاب جديد إلى صفقة قائمة."
+     }
+    },
+    {
+     "type": "p",
+     "lead": {
+      "en": "The stop and the target.",
+      "ar": "الستوب والهدف."
+     },
+     "text": {
+      "en": "Both come from ATR(14), not from points: the stop is 2 times ATR and the target is 3 times ATR (`Open_ATR_TP_SL`). A quiet market gets a tight stop and a tight target, a violent one gets both further away. If that switch is turned off, the fixed `StopLoss` and `TakeProfit` in points are used instead, and both ship at zero.",
+      "ar": "كلاهما من متوسط المدى الحقيقي لا من نقاط ثابتة: الستوب ضعف المتوسط، والهدف ثلاثة أمثاله. السوق الهادئ يأخذ ستوباً ضيقاً وهدفاً ضيقاً، والسوق العنيف يأخذ الاثنين أبعد. وإذا أُوقف هذا الخيار استُخدم الستوب والهدف الثابتان بالنقاط، وكلاهما يبدأ عند صفر."
+     }
+    },
+    {
+     "type": "p",
+     "lead": {
+      "en": "When the trade goes its way.",
+      "ar": "عندما تمشي الصفقة في اتجاهها."
+     },
+     "text": {
+      "en": "The stop moves to break-even when the trade is 100 points in profit, and it moves to 20 points beyond the entry (`BreakEven`, `MoveStopTo`). Above that, a trailing stop follows price 100 points behind, stepping every 70 points (`TrailingStop`, `TrailingStep`).",
+      "ar": "ينتقل الستوب إلى نقطة التعادل عندما يبلغ الربح 100 نقطة، ويقف على 20 نقطة بعد الدخول. وفوق ذلك يتبع ستوب متحرك السعر على مسافة 100 نقطة، بخطوة 70 نقطة."
+     }
+    },
+    {
+     "type": "p",
+     "lead": {
+      "en": "When the trade goes against it.",
+      "ar": "عندما تعكس الصفقة."
+     },
+     "text": {
+      "en": "The 2×ATR stop is the answer. There is no recovery, no second position, no hedge. If the opposite signal arrives while a trade is open, the trade is only closed if `Close_At_Next` is switched on; by default it is off, so the stop or the target decides.",
+      "ar": "الجواب هو ستوب ضعف المتوسط. لا تعزيز، ولا صفقة ثانية، ولا هيدج. وإذا وصلت الإشارة المعاكسة وصفقة مفتوحة، لا تُغلق الصفقة إلا إذا كان خيار الإغلاق عند الإشارة المعاكسة مفعّلاً، وهو متوقف افتراضياً، فيحسم الستوب أو الهدف الأمر."
+     }
+    },
+    {
+     "type": "p",
+     "lead": {
+      "en": "What keeps it out of the market.",
+      "ar": "وما يبعده عن السوق."
+     },
+     "text": {
+      "en": "A spread ceiling of 10 points, a trading window from 00:30 to 20:00, and one position per direction. Lot size is calculated from account risk (`MaxRisk`, 1 per cent by default) or fixed with `Lot1`.",
+      "ar": "سقف للسبريد عند 10 نقاط، ونافذة تداول من 00:30 إلى 20:00، وصفقة واحدة لكل اتجاه. وحجم العقد يُحسب من مخاطرة الحساب (1% افتراضياً) أو يُثبَّت يدوياً."
+     }
+    },
+    {
+     "type": "p",
+     "lead": {
+      "en": "One detail only the code shows.",
+      "ar": "تفصيلة لا تظهر إلا في الكود."
+     },
+     "text": {
+      "en": "The EA computes the SuperTrend twice, over two different lookback lengths, and takes a flip from either calculation. That is why an entry can look earlier on this EA than the SuperTrend line drawn by an indicator on the same chart. It is not a different signal; it is two readings of the same one.",
+      "ar": "يحسب الإكسبيرت السوبر ترند مرتين، على طولين مختلفين للنظر إلى الخلف، ويأخذ الانقلاب من أي الحسابين. لهذا قد يبدو الدخول على هذا الإكسبيرت أبكر من خط السوبر ترند المرسوم بمؤشر على نفس الشارت. ليست إشارة مختلفة، بل قراءتان للإشارة نفسها."
+     }
+    },
+    {
+     "type": "table",
+     "caption": {
+      "en": "The defaults as shipped",
+      "ar": "الافتراضيات كما تُشحن"
+     },
+     "head": [
+      {
+       "en": "Setting",
+       "ar": "الإعداد"
+      },
+      {
+       "en": "Value",
+       "ar": "القيمة"
+      },
+      {
+       "en": "Where",
+       "ar": "المدخل"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "en": "ATR period / multiplier",
+        "ar": "فترة ومضاعف ATR"
+       },
+       {
+        "en": "14 / 2.0",
+        "ar": "14 / 2.0"
+       },
+       {
+        "en": "`ATR_Period`, `SuperTrend_Multiplier`",
+        "ar": "`ATR_Period`, `SuperTrend_Multiplier`"
+       }
+      ],
+      [
+       {
+        "en": "ADX filter",
+        "ar": "فلتر ADX"
+       },
+       {
+        "en": "period 14, minimum 20",
+        "ar": "14 فترة، 20 كحد أدنى"
+       },
+       {
+        "en": "`ADX_Period`, `ADX_Min_Level`",
+        "ar": "`ADX_Period`, `ADX_Min_Level`"
+       }
+      ],
+      [
+       {
+        "en": "Bands",
+        "ar": "بولينجر"
+       },
+       {
+        "en": "20 periods, 2 deviations",
+        "ar": "20 فترة، انحرافان"
+       },
+       {
+        "en": "fixed in the entry test",
+        "ar": "ثابت في اختبار الدخول"
+       }
+      ],
+      [
+       {
+        "en": "Stop / target",
+        "ar": "الستوب والهدف"
+       },
+       {
+        "en": "2 × ATR / 3 × ATR",
+        "ar": "2 × ATR / 3 × ATR"
+       },
+       {
+        "en": "`Open_ATR_TP_SL`",
+        "ar": "`Open_ATR_TP_SL`"
+       }
+      ],
+      [
+       {
+        "en": "Break-even",
+        "ar": "التعادل"
+       },
+       {
+        "en": "at 100 points, to 20 points",
+        "ar": "عند 100 نقطة، إلى 20 نقطة"
+       },
+       {
+        "en": "`BreakEven`, `MoveStopTo`",
+        "ar": "`BreakEven`, `MoveStopTo`"
+       }
+      ],
+      [
+       {
+        "en": "Trailing",
+        "ar": "الستوب المتحرك"
+       },
+       {
+        "en": "100 points, 70-point step",
+        "ar": "100 نقطة، بخطوة 70"
+       },
+       {
+        "en": "`TrailingStop`, `TrailingStep`",
+        "ar": "`TrailingStop`, `TrailingStep`"
+       }
+      ],
+      [
+       {
+        "en": "Risk per trade",
+        "ar": "المخاطرة لكل صفقة"
+       },
+       {
+        "en": "1%",
+        "ar": "1%"
+       },
+       {
+        "en": "`MaxRisk`",
+        "ar": "`MaxRisk`"
+       }
+      ],
+      [
+       {
+        "en": "Maximum spread",
+        "ar": "أقصى سبريد"
+       },
+       {
+        "en": "10 points",
+        "ar": "10 نقاط"
+       },
+       {
+        "en": "`Max_SPREAD`",
+        "ar": "`Max_SPREAD`"
+       }
+      ],
+      [
+       {
+        "en": "Trading window",
+        "ar": "نافذة التداول"
+       },
+       {
+        "en": "00:30 to 20:00",
+        "ar": "00:30 إلى 20:00"
+       },
+       {
+        "en": "`Time_Start`, `Time_End`",
+        "ar": "`Time_Start`, `Time_End`"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "When it works, and when it breaks",
+    "ar": "متى تنجح ومتى تنكسر"
+   },
+   "no": {
+    "en": "Section two",
+    "ar": "القسم الثاني"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "lead": {
+      "en": "It works when gold picks a direction and keeps it.",
+      "ar": "تنجح عندما يختار الذهب اتجاهاً ويحافظ عليه."
+     },
+     "text": {
+      "en": "A trend day, a London open that runs, a session after a data release where the market moves one way for hours. The SuperTrend holds its direction, ADX stays above 20, and a target three ATR away is a target the market can reach. Because the stop and the target are measured in ATR, the trade is sized to the market it is trading in rather than to a fixed number of points.",
+      "ar": "يوم اتجاه، أو افتتاح لندن الذي يكمل في اتجاه واحد، أو جلسة بعد خبر يتحرك فيها السوق ساعات في طريق واحد. يحافظ السوبر ترند على اتجاهه، ويبقى ADX فوق 20، وهدف على بعد ثلاثة أمثال المتوسط هدف يمكن الوصول إليه. ولأن الستوب والهدف محسوبان بالمتوسط، تكون الصفقة بمقاس السوق الذي تتداول فيه لا بمقاس نقاط ثابتة."
+     }
+    },
+    {
+     "type": "p",
+     "lead": {
+      "en": "It breaks in a range, and gold ranges a lot.",
+      "ar": "تنكسر في السوق العرضي، والذهب عرضي كثيراً."
+     },
+     "text": {
+      "en": "SuperTrend flips at every swing. Five flips in an afternoon means five entries, five 2×ATR stops, and five spreads paid. ADX above 20 does not prevent this: it says the last bars moved, not that the next ones will keep moving. The default trading window covers almost the whole day, including the quiet Asian hours where the flips come in runs.",
+      "ar": "السوبر ترند ينقلب عند كل تأرجح. خمسة انقلابات في عصر واحد تعني خمس صفقات، وخمسة ستوبات بضعف المتوسط، وخمس سبريدات مدفوعة. وADX فوق 20 لا يمنع ذلك: هو يقول إن الأعمدة الأخيرة تحركت، لا إن الأعمدة القادمة ستكمل. والنافذة الافتراضية تغطي معظم اليوم، بما فيه ساعات آسيا الهادئة التي تأتي فيها الانقلابات متتابعة."
+     }
+    },
+    {
+     "type": "p",
+     "lead": {
+      "en": "The entry is late by design.",
+      "ar": "والدخول متأخر بطبيعته."
+     },
+     "text": {
+      "en": "The flip is only known once the candle has closed, so the move has already started before the trade opens. On M5 gold, the first pullback after a flip often reaches 2×ATR before the price gets 3×ATR away in the trade's favour. That is the shape of the method, not a fault in it, but a reader should expect to be stopped on trades that later turn out to have been right.",
+      "ar": "الانقلاب لا يُعرف إلا بعد إغلاق الشمعة، أي بعد أن تكون الحركة قد بدأت. وعلى فريم الخمس دقائق في الذهب، التراجع الأول بعد الانقلاب يصل غالباً إلى ضعف المتوسط قبل أن يبتعد السعر ثلاثة أمثاله في اتجاه الصفقة. هذا شكل الطريقة وليس عيباً فيها، لكن على القارئ أن يتوقع ستوبات في صفقات تبيّن لاحقاً أنها كانت صحيحة."
+     }
+    },
+    {
+     "type": "p",
+     "lead": {
+      "en": "The ratio is 1 to 1.5, and that has to be paid for.",
+      "ar": "والنسبة 1 إلى 1.5، ولها ثمن."
+     },
+     "text": {
+      "en": "With a target of 3 ATR against a stop of 2 ATR, roughly two winners in five cover the losses before costs. That is arithmetic, not a forecast, and it is the reason the costs matter: a spread of 10 points is a bigger share of a 2×ATR stop when ATR is small, and gold's ATR is small in the quiet hours. Commission and swap are on top.",
+      "ar": "بهدف ثلاثة أمثال الستوب، فإن رابحين من كل خمسة يغطون الخسائر قبل التكاليف تقريباً. هذه حساب، لا توقع، وهي السبب في أن التكاليف تهم: سبريد 10 نقاط يكون نسبة أكبر من ستوب ضعف المتوسط عندما يكون المتوسط صغيراً، ومتوسط الذهب صغير في الساعات الهادئة. والعمولة والسواب فوق ذلك."
+     }
+    },
+    {
+     "type": "p",
+     "lead": {
+      "en": "The defaults are tight for M5 gold.",
+      "ar": "والإعدادات الافتراضية ضيقة على فريم الخمس دقائق في الذهب."
+     },
+     "text": {
+      "en": "A break-even trigger at 100 points and a trailing stop at 100 points are small movements on gold. On a broker quoting gold to two decimals, 100 points is one dollar. A trade can be moved to break-even and then trailed out by ordinary noise before a 3×ATR target has a chance. Anyone running these defaults should know that is what they are choosing.",
+      "ar": "انتقال الستوب إلى التعادل عند 100 نقطة، والستوب المتحرك عند 100 نقطة، حركتان صغيرتان في الذهب. على بروكر يعرض الذهب بخانتين عشريتين، 100 نقطة تعني دولاراً واحداً. قد تُنقل الصفقة إلى التعادل ثم يخرجها ستوبها بصخب عادي قبل أن تأخذ هدف ثلاثة أمثال المتوسط فرصته. ومن يشغّل هذه الإعدادات عليه أن يعرف أنه اختار ذلك."
+     }
+    },
+    {
+     "type": "p",
+     "lead": {
+      "en": "It holds a trade through the opposite signal.",
+      "ar": "ويحتفظ بالصفقة رغم الإشارة المعاكسة."
+     },
+     "text": {
+      "en": "By default `Close_At_Next` is off, so a long stays open when the SuperTrend flips down; only the stop or the target closes it. That is a decision the user makes, and the page should say which way the default points.",
+      "ar": "خيار الإغلاق عند الإشارة المعاكسة متوقف افتراضياً، فالشراء يبقى مفتوحاً عندما ينقلب السوبر ترند للأسفل؛ ولا يغلقه إلا الستوب أو الهدف. هذا قرار يتخذه المستخدم، والصفحة يجب أن تقول في أي اتجاه يشير الافتراضي."
+     }
+    },
+    {
+     "type": "p",
+     "lead": {
+      "en": "News.",
+      "ar": "والأخبار."
+     },
+     "text": {
+      "en": "Around a release, ATR expands after the spike, so the next trade gets a wider stop, and the spike itself can fill through a stop at a price worse than the level. No ATR-based stop is a guaranteed exit price.",
+      "ar": "حول أي خبر يتسع متوسط المدى بعد القفزة، فتأخذ الصفقة التالية ستوباً أوسع، والقفزة نفسها قد تُنفّذ الستوب على سعر أسوأ من المستوى. لا يوجد ستوب مبني على المتوسط يضمن سعر خروج."
+     }
+    }
+   ]
+  }
+ ]
+}

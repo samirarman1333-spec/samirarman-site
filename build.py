@@ -1084,15 +1084,65 @@ def section_head(no, heading, note=''):
     return f'''<div class="section-head"><span class="section-no">{esc(no)}</span><h2 class="h2">{esc(heading)}</h2>{note_html}</div>'''
 
 
+def _rm(st, lang):
+    rm = st['read_minutes']
+    return rm[lang] if isinstance(rm, dict) else rm
+
+
+def _rich(s):
+    """Escape, then turn `backticked` runs into the designer's inline code span."""
+    return re.sub(r'`([^`]+)`', r'<code class="code">\1</code>', esc(s))
+
+
+def _lead_split(s):
+    m = re.match(r'^\*\*(.+?)\*\*\s*(.*)$', s, re.S)
+    if m:
+        return m.group(1), m.group(2)
+    return None, s
+
+
+def _strategy_blocks(blocks, lang, first_lede=False):
+    """One section's blocks: prose on the reading column, tables at wrap width."""
+    prose, tables, n_p = '', '', 0
+    for b in blocks:
+        if b['type'] == 'table':
+            head = ''.join('<th>%s</th>' % _rich(t(h, lang)) for h in b['head'])
+            rows = ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % _rich(t(c, lang)) for c in r)
+                           for r in b['rows'])
+            tables += ('<div class="table-wrap"><table class="spec"><caption>%s</caption>'
+                       '<thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
+                       % (esc(t(b['caption'], lang)), head, rows))
+        elif b['type'] == 'ol':
+            items = ''
+            for i, it in enumerate(b['items']):
+                lead, rest = _lead_split(t(it, lang))
+                items += ('<li class="step"><div class="step-no">%02d</div><div><p>%s%s</p></div></li>'
+                          % (i + 1, ('<strong>%s</strong> ' % _rich(lead)) if lead else '', _rich(rest)))
+            prose += '<ol class="steps">' + items + '</ol>'
+        elif b['type'] == 'ul':
+            prose += '<ul>' + ''.join('<li>%s%s</li>' % (('<strong>%s</strong> ' % _rich(_lead_split(t(i, lang))[0])) if _lead_split(t(i, lang))[0] else '', _rich(_lead_split(t(i, lang))[1])) for i in b['items']) + '</ul>'
+        else:
+            lead = b.get('lead')
+            lead_txt = t(lead, lang) if lead else None
+            body = t(b.get('text', {'en': '', 'ar': ''}), lang)
+            cls = ' class="lede-p"' if (first_lede and n_p == 0) else ''
+            prose += '<p%s>%s%s</p>' % (cls, ('<strong>%s</strong> ' % _rich(lead_txt)) if lead_txt else '', _rich(body))
+            n_p += 1
+    return prose, tables
+
+
 def build_strategy_v2(lang, depth, st):
     _wire_tpl()
     title = t(st['title'], lang)
     summary = t(st['summary'], lang)
     lab = nav_labels(lang)
     S = st['sections']
-    idea, how, breaks = S[0], S[1], S[2]
-    n_ea = len([e for e in EAS if e['family'] == st['family']])
+    rm = st['read_minutes']
+    rm = rm[lang] if isinstance(rm, dict) else rm
+    eas = [e for e in EAS if e['slug'] in (st.get('eas') or [])]
+    n_ea = len(eas) or len([e for e in EAS if e['family'] == st['family']])
     spec = st.get('specimen', {})
+    video = st.get('video') or None
 
     def specimen_cell(label, value):
         return f'<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>'
@@ -1101,48 +1151,87 @@ def build_strategy_v2(lang, depth, st):
         specimen_cell({'en': 'Method', 'ar': 'الطريقة'}[lang], t(spec['method'], lang)),
         specimen_cell({'en': 'Runs on', 'ar': 'يعمل على'}[lang], t(spec['runs'], lang)),
         specimen_cell({'en': 'Market', 'ar': 'السوق'}[lang], t(spec['market'], lang)),
-        specimen_cell({'en': 'Products', 'ar': 'المنتجات'}[lang], f'{n_ea} ' + {'en': 'expert advisors', 'ar': 'مستشارًا'}[lang]),
+        specimen_cell({'en': 'Products', 'ar': 'المنتجات'}[lang],
+                      t(spec['products'], lang) if spec.get('products') else f'{n_ea} ' + {'en': 'expert advisors', 'ar': 'مستشارًا'}[lang]),
     ]) + '</dl>'
 
-    idea_ps = ''
-    for i, blk in enumerate(idea['blocks']):
-        if blk['type'] != 'p':
-            continue
-        cls = ' class="lede-p"' if i == 0 else ''
-        idea_ps += '<p%s>%s</p>' % (cls, esc(t(blk['text'], lang)))
-    steps = ''
-    for b in how['blocks']:
-        if b['type'] == 'ol':
-            items = []
-            for i, it in enumerate(b['items']):
-                items.append(f'''<li class="step"><div class="step-no">{i+1:02d}</div><div><p>{esc(t(it, lang))}</p></div></li>''')
-            steps = '<ol class="steps">' + ''.join(items) + '</ol>'
+    sections_html = ''
+    for i, sec in enumerate(S):
+        label = t(sec['no'], lang) if sec.get('no') else {'en': 'Section', 'ar': 'قسم'}[lang] + ' %d' % (i + 1)
+        head_html = section_head(label, t(sec['heading'], lang))
+        if st.get('works') and i == 2 and any(b['type'] == 'p' for b in sec['blocks']):
+            breaks_ps = ''.join('<p>%s%s</p>' % (('<strong>%s</strong> ' % _rich(_lead_split(t(b['text'], lang))[0])) if _lead_split(t(b['text'], lang))[0] else '', _rich(_lead_split(t(b['text'], lang))[1])) for b in sec['blocks'] if b['type'] == 'p')
+            breaks_ul = ''
+            for b in sec['blocks']:
+                if b['type'] == 'ul':
+                    breaks_ul = '<ul>' + ''.join('<li>%s</li>' % _rich(t(it, lang)) for it in b['items']) + '</ul>'
+            works_items = ''.join('<p>%s</p>' % _rich(t(w, lang)) for w in st.get('works', []))
+            body_html = ('<div class="wb"><div class="wb-block wb-works"><p class="wb-tag">%s</p>%s</div>'
+                         '<div class="wb-block wb-breaks"><p class="wb-tag">%s</p>%s%s</div></div>'
+                         % ({'en': 'It works when', 'ar': 'تنجح حين'}[lang], works_items,
+                            {'en': 'It breaks when', 'ar': 'تنكسر حين'}[lang], breaks_ps, breaks_ul))
+        else:
+            prose, tables = _strategy_blocks(sec['blocks'], lang, first_lede=(i == 0))
+            body_html = ('<div class="prose">%s</div>' % prose if prose else '')
+            if tables:
+                if st.get('note'):
+                    body_html += '<div class="prose"><p>%s</p></div>' % _rich(t(st['note'], lang))
+                body_html += tables
+        sections_html += '<section class="section">%s%s</section>' % (head_html, body_html)
 
-    breaks_ps = ''.join(f'<p>{esc(t(b["text"], lang))}</p>' for b in breaks['blocks'] if b['type'] == 'p')
-    breaks_ul = ''
-    for b in breaks['blocks']:
-        if b['type'] == 'ul':
-            breaks_ul = '<ul>' + ''.join(f'<li>{esc(t(i, lang))}</li>' for i in b['items']) + '</ul>'
-    works_items = ''.join(f'<p>{esc(t(w, lang))}</p>' for w in st.get('works', []))
+    figs = st.get('figures') or []
+    diagrams = [f for f in figs if f.get('kind') == 'diagram']
+    charts = [f for f in figs if f.get('kind') != 'diagram']
 
-    fig1 = tpl.figure('01',
-                      asset('assets/img/diagrams/hedge-grid-basket.svg', depth),
-                      asset('assets/img/diagrams/hedge-grid-basket-portrait.webp', depth),
-                      {'en': 'Schematic in two panels: the ladder with the hedge leg and the basket target, and the one-way market where no target is reached.',
-                       'ar': 'رسم من لوحتين: السلم مع جهة الهيدج وهدف السلة، والسوق أحادي الاتجاه الذي لا يبلغ فيه الهدف.'}[lang],
-                      {'en': 'The method drawn twice. Left: one position, the adds at a fixed distance, the hedge leg, the basket target band. Right: the market that does not come back.',
-                       'ar': 'الطريقة مرسومة مرتين. يسارًا: مركز واحد، والإضافات على مسافة ثابتة، وجهة الهيدج، ونطاق هدف السلة. ويمينًا: السوق الذي لا يعود.'}[lang],
-                      {'en': 'Schematic · drawn for explanation, not market data', 'ar': 'رسم توضيحي · للشرح لا لبيانات السوق'}[lang])
-    charts = ''
-    for i, f in enumerate(st.get('figures', [])[:2]):
-        charts += tpl.figure('0%d' % (i + 2), asset(f['src'], depth), '',
-                             t(f['alt'], lang), t(f['caption'], lang),
-                             {'en': 'Terminal capture · Samir Arman', 'ar': 'لقطة من المنصة · سمير أرمان'}[lang])
+    def fig_html(items, offset):
+        return ''.join(tpl.figure('%02d' % (offset + i), asset(f['src'], depth),
+                                  asset(f['portrait'], depth) if f.get('portrait') else '',
+                                  t(f['alt'], lang), t(f['caption'], lang), t(f['tag'], lang))
+                       for i, f in enumerate(items))
+
+    figures_html = ''
+    if diagrams:
+        figures_html += '<section class="section"><figure class="figs figs--wide">%s</figure></section>' % fig_html(diagrams, 1)
+    if charts:
+        figures_html += '<section class="section"><figure class="figs figs--wide">%s</figure></section>' % fig_html(charts, len(diagrams) + 1)
+
+    video_html = ''
+    if video:
+        video_html = ('<section class="section"><div class="section-head"><span class="section-no">%s</span>'
+                      '<h2 class="h2">%s</h2></div>%s</section>'
+                      % ({'en': 'Watch', 'ar': 'شاهد'}[lang], {'en': 'The video', 'ar': 'الفيديو'}[lang],
+                         tpl.video_plate(lang, depth, st)))
+
+    ea_rows = ''
+    for e in eas:
+        ea_rows += ('<a class="row row-wide" href="%s"><span class="row-plate"><img src="%s" width="120" height="120" alt="" loading="lazy" decoding="async"></span>'
+                    '<span class="row-body"><span class="row-top"><span class="row-name">%s</span>'
+                    '<span class="row-meta">%s</span></span></span></a>'
+                    % (href(lang, 'ea/' + e['slug'] + '/', depth),
+                       asset('assets/img/plates/%s.webp' % e['slug'], depth),
+                       esc(e['name']),
+                       esc('%s · %s' % (e['platform'], t(SITE['families'][e['family']]['name'], lang)))))
+    ea_all = st.get('eas_all') or {}
+    ea_list_html = ''
+    if ea_rows:
+        ea_list_html = ('<section class="section"><div class="section-head"><span class="section-no">%s</span>'
+                        '<h2 class="h2">%s</h2></div><div class="index">%s</div>%s</section>'
+                        % ({'en': 'Products', 'ar': 'المنتجات'}[lang],
+                           {'en': 'The expert advisors on this page', 'ar': 'المستشارات على هذه الصفحة'}[lang],
+                           ea_rows,
+                           ('<div class="prose"><p><a href="%s">%s →</a></p></div>'
+                            % (href(lang, ea_all['href'], depth), esc(t(ea_all['label'], lang)))) if ea_all else ''))
 
     cta = st['cta']
     msg = t(cta['message'], lang)
     page = 'strategies/%s/index.html' % st['slug']
-    body = (head(lang, depth, title + ' — ' + SITE['brand']['name'], summary, 'page-strategy')
+    meta_bits = '<span><b>%d</b> %s</span>' % (rm, {'en': 'min read', 'ar': 'دقائق قراءة'}[lang])
+    if video:
+        meta_bits += ('<span class="dot">|</span><span class="play"><svg width="14" height="14" aria-hidden="true">'
+                      '<use href="#i-play"/></svg> %s</span>' % {'en': 'video', 'ar': 'فيديو'}[lang])
+    meta_bits += ('<span class="dot">|</span><span><b>%d</b> %s</span>'
+                  % (n_ea, {'en': 'products', 'ar': 'منتجًا'}[lang]))
+    body = (head(lang, depth, title + ' — ' + SITE['brand']['name'], summary, 'page-strategy', 'index')
             + tpl.header(lang, depth, 'strategies', page, lab)
             + '<main>' + SPRITE + f'''
 <div class="wrap">
@@ -1151,44 +1240,13 @@ def build_strategy_v2(lang, depth, st):
     <h1 class="h1">{esc(title)}</h1>
     <p class="standfirst">{esc(summary)}</p>
     <div class="meta-row">
-      <span><b>{st['read_minutes']}</b> {'min read' if lang == 'en' else 'دقائق قراءة'}</span><span class="dot">|</span>
-      <span class="play"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg> {'video' if lang == 'en' else 'فيديو'}</span><span class="dot">|</span>
-      <span><b>{n_ea}</b> {'products' if lang == 'en' else 'منتجًا'}</span>
+      {meta_bits}
     </div>
     {specimen}
   </div>
-
-  <section class="section">
-    {section_head({'en': 'Section one', 'ar': 'القسم الأول'}[lang], t(idea['heading'], lang))}
-    <div class="prose">{idea_ps}</div>
-  </section>
-
-  <section class="section">
-    {section_head({'en': 'Section two', 'ar': 'القسم الثاني'}[lang], t(how['heading'], lang))}
-    {steps}
-  </section>
-
-  <section class="section">
-    <figure class="figs figs--wide">{fig1}</figure>
-  </section>
-
-  <section class="section">
-    {section_head({'en': 'Section three', 'ar': 'القسم الثالث'}[lang], t(breaks['heading'], lang), '')}
-    <div class="wb">
-      <div class="wb-block wb-works"><p class="wb-tag">{'It works when' if lang == 'en' else 'تنجح حين'}</p>{works_items}</div>
-      <div class="wb-block wb-breaks"><p class="wb-tag">{'It breaks when' if lang == 'en' else 'تنكسر حين'}</p>{breaks_ps}{breaks_ul}</div>
-    </div>
-  </section>
-
-  <section class="section">
-    <figure class="figs figs--wide">{charts}</figure>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><span class="section-no">{'Watch' if lang == 'en' else 'شاهد'}</span><h2 class="h2">{'The video' if lang == 'en' else 'الفيديو'}</h2></div>
-    {tpl.video_plate(lang, depth, st)}
-  </section>
-
+  {sections_html}
+  {figures_html}
+  {video_html}
   <section class="section">
     <div class="cta">
       <p class="cta-kicker">{'Have it built' if lang == 'en' else 'اطلب بناؤها'}</p>
@@ -1197,6 +1255,9 @@ def build_strategy_v2(lang, depth, st):
       <a class="btn" href="{esc(tg_link(msg))}" rel="noopener" target="_blank">{esc(t(cta['button'], lang))} <span class="ar" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow-up-right"/></svg></span></a>
       <p class="btn-note">{'Opens Telegram with the message written. Nothing is sent until you send it.' if lang == 'en' else 'يفتح تيليجرام والرسالة مكتوبة. ولا يُرسل شيء حتى ترسله أنت.'}</p>
     </div>
+  </section>
+  {ea_list_html}
+  <section class="section">
     <nav class="next-nav">
       <div><p class="lbl">{'The products' if lang == 'en' else 'المنتجات'}</p><a href="{href(lang, 'ea/', depth)}">{esc(lab['eas'])} →</a></div>
       <div class="to"><p class="lbl">{'All strategies' if lang == 'en' else 'كل الاستراتيجيات'}</p><a href="{href(lang, 'strategies/', depth)}">{esc(lab['strategies'])} →</a></div>
@@ -1274,13 +1335,14 @@ def build_strategies_v2(lang, depth):
             'ar': 'كل استراتيجية صفحة مستقلة: كيف تعمل، وأين تنكسر، والرسوم، واللقطات، والفيديو، والمستشارات التي تتداولها. وكل صفحة تنتهي بضغطة واحدة إلى تيليجرام.'}[lang]
     rows = ''
     for st in STRATS:
-        poster = st['video']['poster'] if lang == 'en' else st['video']['poster'].replace('hedging-video', 'hedging-video-ar')
+        # every row shows the same kind of thing: the plate of the first EA on the page
+        poster = 'assets/img/plates/%s.webp' % (st.get('eas') or [''])[0]
         rows += ('<a class="row row-wide" href="%s"><span class="row-plate"><img src="%s" width="120" height="120" alt="" loading="lazy"></span>'
                  '<span class="row-body"><span class="row-top"><span class="row-name">%s</span>'
                  '<span class="row-meta">%s</span></span><span class="row-line">%s</span></span></a>'
                  % (href(lang, 'strategies/' + st['slug'] + '/', depth), asset(poster, depth),
                     esc(t(st['title'], lang)),
-                    ('%d min' % st['read_minutes']) if lang == 'en' else ('%d دقائق' % st['read_minutes']),
+                    ('%d min' % _rm(st, lang)) if lang == 'en' else ('%d دقائق' % _rm(st, lang)),
                     esc(t(st.get('line') or st['summary'], lang))))
     meta = (tpl.meta_item(str(len(STRATS)), {'en': 'strategies', 'ar': 'استراتيجية'}[lang])
             + tpl.meta_item(str(len(EAS)), {'en': 'products', 'ar': 'منتجًا'}[lang], last=True))
