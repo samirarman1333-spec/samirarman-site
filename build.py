@@ -13,6 +13,7 @@ can be copied to another address (or another repository) without a rewrite.
 
 Run:  python3 build.py
 """
+import collections
 import html
 import json
 import re
@@ -94,13 +95,80 @@ def sprite():
     return SPRITE
 
 
-def head(lang, depth, title, description, page_class='', sheet='design'):
+def page_url(path):
+    """The absolute URL of a page, from its path inside the site root."""
+    if path.endswith('index.html'):
+        path = path[:-len('index.html')]
+    return SITE_URL + '/' + path
+
+
+def ld_script(obj):
+    s = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
+    s = s.replace('</', '<\\/')
+    return '<script type="application/ld+json">%s</script>' % s
+
+
+def ld_home(lang):
+    """Person, the four kinds of work with their service prices, and the six
+    questions exactly as they are on the page. No EA price appears anywhere."""
+    brand = SITE['brand']['name']
+    person = collections.OrderedDict([
+        ('@type', 'Person'),
+        ('name', brand),
+        ('jobTitle', 'MetaTrader developer'),
+        ('url', SITE_URL + '/'),
+        ('sameAs', [SITE['links']['mql5'], SITE['links']['youtube'], SITE['links']['telegram_personal']]),
+    ])
+    services = []
+    for r in SITE['prices']['rows']:
+        price = t(r['price'], lang)
+        nums = [int(x) for x in re.findall(r'\d+', price)]
+        if not nums:
+            continue
+        offer = collections.OrderedDict([('@type', 'AggregateOffer' if len(nums) > 1 else 'Offer'),
+                                         ('priceCurrency', 'USD'), ('lowPrice' if len(nums) > 1 else 'price', min(nums))])
+        if len(nums) > 1:
+            offer['highPrice'] = max(nums)
+            offer['offerCount'] = len(nums)
+        services.append(collections.OrderedDict([
+            ('@type', 'Service'),
+            ('name', t(r['work'], lang)),
+            ('description', t(r['covers'], lang)),
+            ('provider', collections.OrderedDict([('@type', 'Person'), ('name', brand)])),
+            ('areaServed', collections.OrderedDict([('@type', 'Place'), ('name', 'Worldwide')])),
+            ('offers', offer),
+        ]))
+    faq = collections.OrderedDict([
+        ('@type', 'FAQPage'),
+        ('mainEntity', [collections.OrderedDict([
+            ('@type', 'Question'), ('name', t(q['q'], lang)),
+            ('acceptedAnswer', collections.OrderedDict([('@type', 'Answer'), ('text', t(q['a'], lang))]))])
+            for q in SITE['questions']['items']]),
+    ])
+    return ld_script(collections.OrderedDict([('@context', 'https://schema.org'), ('@graph', [person] + services + [faq])]))
+
+
+def ld_crumb(items):
+    """items: [(name, absolute url or None for the current page)]"""
+    out = []
+    for i, (name, url) in enumerate(items):
+        e = collections.OrderedDict([('@type', 'ListItem'), ('position', i + 1), ('name', name)])
+        if url:
+            e['item'] = url
+        out.append(e)
+    return ld_script(collections.OrderedDict([('@context', 'https://schema.org'),
+                                              ('@type', 'BreadcrumbList'), ('itemListElement', out)]))
+
+
+def head(lang, depth, title, description, page_class='', sheet='design', path='index.html', ld=''):
     sheet_file = {'design': 'assets/design/pages/page.css',
                   'index': 'assets/design/pages/index.css',
                   'catalogue': 'assets/css/site.css'}[sheet]
     css = asset(sheet_file, depth)
     fav = asset('assets/img/favicon.svg', depth)
     apple = asset('assets/img/apple-touch-icon.png', depth)
+    canon = page_url(path)
+    og_img = SITE_URL + '/assets/img/og.jpg'
     return f'''<!doctype html>
 <html lang="{HTML_LANG[lang]}" dir="{DIR[lang]}">
 <head>
@@ -109,14 +177,25 @@ def head(lang, depth, title, description, page_class='', sheet='design'):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="theme-color" content="#14161a">
+<link rel="canonical" href="{canon}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
-<meta property="og:image" content="{asset('assets/img/og.jpg', depth)}">
+<meta property="og:image" content="{og_img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{canon}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="{esc(SITE['brand']['name'])}">
+<meta property="og:locale" content="{'en_GB' if lang == 'en' else 'ar_AR'}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="{og_img}">
 <link rel="icon" href="{fav}" type="image/svg+xml">
 <link rel="icon" href="{asset('assets/img/favicon-32.png', depth)}" sizes="32x32">
 <link rel="apple-touch-icon" href="{apple}">
 <link rel="stylesheet" href="{css}">
+{ld}
 </head>
 <body class="{page_class}">
 '''
@@ -311,7 +390,10 @@ def build_catalogue(lang, depth):
     stats = [t(x, lang) for x in c['stats']]
     stats_html = ''.join(f'<li>{esc(s)}</li>' for s in stats)
 
-    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], t(c['lede'], lang), 'page-catalogue', 'catalogue')
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], t(c['lede'], lang), 'page-catalogue', 'catalogue',
+                 path=prefix(lang) + 'ea/index.html',
+                 ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))),
+                              (nav_labels(lang)['eas'], None)]))
             + header(lang, depth, 'eas', 'ea/index.html')
             + f'''<section class="page-head">
   <div class="wrap">
@@ -1231,7 +1313,10 @@ def build_strategy_v2(lang, depth, st):
                       '<use href="#i-play"/></svg> %s</span>' % {'en': 'video', 'ar': 'فيديو'}[lang])
     meta_bits += ('<span class="dot">|</span><span><b>%d</b> %s</span>'
                   % (n_ea, {'en': 'products', 'ar': 'منتجًا'}[lang]))
-    body = (head(lang, depth, title + ' — ' + SITE['brand']['name'], summary, 'page-strategy', 'index')
+    body = (head(lang, depth, title + ' — ' + SITE['brand']['name'], summary, 'page-strategy', 'index',
+                 path=prefix(lang) + page,
+                 ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))),
+                              (lab['strategies'], page_url(prefix(lang) + 'strategies/')), (title, None)]))
             + tpl.header(lang, depth, 'strategies', page, lab)
             + '<main>' + SPRITE + f'''
 <div class="wrap">
@@ -1316,7 +1401,10 @@ def build_ea_v2(lang, depth, ea):
     if strat:
         nav_items.append(({'en': 'The strategy behind it', 'ar': 'الاستراتيجية التي تقف خلفه'}[lang],
                           href(lang, 'strategies/' + strat['slug'] + '/', depth), t(strat['title'], lang)))
-    return (head(lang, depth, name + ' — ' + SITE['brand']['name'], blurb, 'page-ea')
+    return (head(lang, depth, name + ' — ' + SITE['brand']['name'], blurb, 'page-ea',
+                 path=prefix(lang) + 'ea/%s/index.html' % ea['slug'],
+                 ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))),
+                              (lab['eas'], page_url(prefix(lang) + 'ea/')), (name, None)]))
             + tpl.header(lang, depth, 'eas', 'ea/%s/index.html' % ea['slug'], lab)
             + '<main>' + SPRITE + '<div class="wrap">'
             + tpl.article_head(lang, depth, [(lab['eas'], href(lang, 'ea/', depth)), (name, None)],
@@ -1348,7 +1436,9 @@ def build_strategies_v2(lang, depth):
             + tpl.meta_item(str(len(EAS)), {'en': 'products', 'ar': 'منتجًا'}[lang], last=True))
     nav = tpl.next_nav([(lab['eas'], href(lang, 'ea/', depth), lab['eas']),
                         (lab['request'], href(lang, 'request/', depth), lab['request'])])
-    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-strategies', 'index')
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-strategies', 'index',
+                 path=prefix(lang) + 'strategies/index.html',
+                 ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))), (lab['strategies'], None)]))
             + tpl.header(lang, depth, 'strategies', 'strategies/index.html', lab)
             + '<main>' + SPRITE + '<div class="wrap">'
             + tpl.article_head(lang, depth, [(lab['strategies'], None)], title, lede, meta)
@@ -1376,7 +1466,9 @@ def build_request_v2(lang, depth):
     tg = ''.join('<p><a href="%s" rel="noopener" target="_blank">%s</a> — %s</p>'
                  % (esc(i['url']), esc(t(i['label'], lang)), esc(t(i['note'], lang))) for i in c['tg'])
     pay = ' · '.join(c['pay_methods'])
-    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-request', 'index')
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-request', 'index',
+                 path=prefix(lang) + 'request/index.html',
+                 ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))), (lab['request'], None)]))
             + tpl.header(lang, depth, 'request', 'request/index.html', lab)
             + '<main>' + SPRITE + '<div class="wrap">'
             + tpl.article_head(lang, depth, [(lab['request'], None)], title, lede,
@@ -1421,7 +1513,8 @@ def build_home_v2(lang, depth):
                         t(SITE['cta'], lang), href(lang, 'request/', depth),
                         {'en': 'No form, no upload, and nothing is sent until you send it.',
                          'ar': 'لا نموذج ولا رفع ملفات، ولا يُرسل شيء حتى ترسله أنت.'}[lang])
-    return (head(lang, depth, SITE['brand']['name'] + ' — ' + t(h['title'], lang), t(h['lede'], lang), 'page-home')
+    return (head(lang, depth, SITE['brand']['name'] + ' — ' + t(h['title'], lang), t(h['lede'], lang), 'page-home', 'index',
+                 path=prefix(lang) + 'index.html', ld=ld_home(lang))
             + tpl.header(lang, depth, 'home', 'index.html', lab)
             + '<main>' + SPRITE + '<div class="wrap">'
             + tpl.article_head(lang, depth, [(SITE['brand']['name'], None)], t(h['title'], lang), t(h['lede'], lang), facts)

@@ -54,3 +54,21 @@
   .page-strategy .fig-frame img,
   .page-strategy .figs--wide .fig-frame img { width: 100%; max-width: 100%; height: auto; }
 }
+
+/* --- phone: the prices table folds into stacked rows --------------------
+   The coverage line was the designer's inline code style, which does not wrap,
+   so the table laid out ~850px wide inside a 390px viewport and the price
+   column sat off the screen. Below the phone breakpoint each row is its own
+   block: the work, its coverage under it, the price on its own line. */
+@media (max-width: 760px) {
+  .page-home .table-wrap { max-width: none; }
+  .page-home table.spec { display: block; }
+  .page-home table.spec thead { display: none; }
+  .page-home table.spec tbody { display: block; }
+  .page-home table.spec tbody tr { display: block; padding: 16px 0; border-bottom: var(--b-hair); }
+  .page-home table.spec tbody tr:last-child { border-bottom: 0; }
+  .page-home table.spec td { display: block; width: auto; padding: 0; border: 0; }
+  .page-home table.spec td .code { white-space: normal; }
+  .page-home table.spec td.val { margin-top: 10px; font-family: var(--serif); font-size: var(--t-24);
+    line-height: 1.2; letter-spacing: -.014em; color: var(--ink); white-space: normal; text-align: start; }
+}
