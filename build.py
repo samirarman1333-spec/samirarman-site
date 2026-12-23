@@ -308,7 +308,7 @@ def build_catalogue(lang, depth):
     stats = [t(x, lang) for x in c['stats']]
     stats_html = ''.join(f'<li>{esc(s)}</li>' for s in stats)
 
-    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], t(c['lede'], lang), 'page-catalogue')
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], t(c['lede'], lang), 'page-catalogue', 'catalogue')
             + header(lang, depth, 'eas', 'ea/index.html')
             + f'''<section class="page-head">
   <div class="wrap">
@@ -910,10 +910,10 @@ def main():
     written = []
     for lang in LANGS:
         pages = [
-            ('index.html', build_home),
+            ('index.html', build_home_v2),
             ('ea/index.html', build_catalogue),
-            ('strategies/index.html', build_strategies),
-            ('request/index.html', build_request),
+            ('strategies/index.html', build_strategies_v2),
+            ('request/index.html', build_request_v2),
         ]
         for path, fn in pages:
             full = prefix(lang) + path
@@ -924,7 +924,7 @@ def main():
                 continue
             full = prefix(lang) + 'ea/%s/index.html' % ea['slug']
             globals()['_PAGE'] = 'ea/%s/index.html' % ea['slug']
-            written.append(write(full, build_ea(lang, full.count('/'), ea)))
+            written.append(write(full, build_ea_v2(lang, full.count('/'), ea)))
         for st in STRATS:
             full = prefix(lang) + 'strategies/%s/index.html' % st['slug']
             globals()['_PAGE'] = 'strategies/%s/index.html' % st['slug']
@@ -1204,6 +1204,171 @@ def build_strategy_v2(lang, depth, st):
             + '</main>' + tpl.footer(lang, depth, lab))
     return body
 
+
+
+def build_ea_v2(lang, depth, ea):
+    _wire_tpl()
+    content = ea_content(lang, ea)
+    if not content:
+        return None
+    name = ea['name']
+    lab = nav_labels(lang)
+    fam = t(SITE['families'][ea['family']]['name'], lang)
+    market = MARKET_LABEL[ea['markets'][0]][lang]
+    blurb = t({'en': ea['blurb_en'], 'ar': ea['blurb_ar']}, lang)
+    body = content.get('html') or ''
+    if lang == 'ar' and content.get('sections'):
+        body = ''.join('<h3>%s</h3>' % esc(sec['h']) + ''.join('<p>%s</p>' % esc(p) for p in sec['paras'])
+                       for sec in content['sections'])
+    vid = VIDEOS.get(ea['slug'])
+    video = ''
+    if vid:
+        vst = {'video': {'id': vid, 'poster': 'assets/img/ea-video/%s.webp' % ea['slug'],
+                         'title': {'en': name, 'ar': name},
+                         'caption': {'en': 'His own walkthrough of this expert advisor.',
+                                     'ar': 'شرحه هو لهذا المستشار.'}}}
+        video = ('<section class="section"><div class="section-head"><span class="section-no">%s</span>'
+                 '<h2 class="h2">%s</h2></div>%s</section>'
+                 % ({'en': 'Watch', 'ar': 'شاهد'}[lang], {'en': 'The video', 'ar': 'الفيديو'}[lang],
+                    tpl.video_plate(lang, depth, vst)))
+    meta = (tpl.meta_item(ea['platform'], {'en': 'platform', 'ar': 'المنصة'}[lang])
+            + tpl.meta_item(market, {'en': 'market', 'ar': 'السوق'}[lang])
+            + tpl.meta_item(fam, {'en': 'family', 'ar': 'العائلة'}[lang], last=True))
+    spec = tpl.specimen([
+        ({'en': 'Platform', 'ar': 'المنصة'}[lang], ea['platform']),
+        ({'en': 'Market', 'ar': 'السوق'}[lang], market),
+        ({'en': 'Family', 'ar': 'العائلة'}[lang], fam),
+        ({'en': 'Video', 'ar': 'فيديو'}[lang], ('yes' if vid else 'no') if lang == 'en' else ('نعم' if vid else 'لا')),
+    ])
+    cta = tpl.cta_block(
+        {'en': 'Where to get it', 'ar': 'من أين تحصل عليه'}[lang],
+        {'en': 'It is sold on the MQL5 Market.', 'ar': 'يُباع على سوق MQL5.'}[lang],
+        {'en': 'The price, the rental and the trial are on the product page, and the licence is handled by MQL5.',
+         'ar': 'السعر والإيجار والتجربة على صفحة المنتج، والرخصة تُدار من MQL5.'}[lang],
+        {'en': 'Ask me about this one', 'ar': 'اسألني عن هذا المستشار'}[lang],
+        tg_link({'en': 'Hello Samir, I am looking at %s on your site. I would like: ...' % name,
+                 'ar': 'مرحبًا سمير، أطّلع على %s في موقعك. وأريد: ...' % name}[lang]),
+        {'en': 'Opens Telegram with the message written. Nothing is sent until you send it.',
+         'ar': 'يفتح تيليجرام والرسالة مكتوبة. ولا يُرسل شيء حتى ترسله أنت.'}[lang])
+    nav_items = [({'en': 'The product page', 'ar': 'صفحة المنتج'}[lang], ea['url'], 'MQL5')]
+    strat = next((s for s in STRATS if s.get('family') == ea['family']), None)
+    if strat:
+        nav_items.append(({'en': 'The strategy behind it', 'ar': 'الاستراتيجية التي تقف خلفه'}[lang],
+                          href(lang, 'strategies/' + strat['slug'] + '/', depth), t(strat['title'], lang)))
+    return (head(lang, depth, name + ' — ' + SITE['brand']['name'], blurb, 'page-ea')
+            + tpl.header(lang, depth, 'eas', 'ea/%s/index.html' % ea['slug'], lab)
+            + '<main>' + SPRITE + '<div class="wrap">'
+            + tpl.article_head(lang, depth, [(lab['eas'], href(lang, 'ea/', depth)), (name, None)],
+                               name, blurb, meta, spec)
+            + '<section class="section"><div class="prose">' + body + '</div></section>'
+            + video
+            + '<section class="section">' + cta + tpl.next_nav(nav_items) + '</section>'
+            + '</div></main>' + tpl.footer(lang, depth, lab))
+
+
+def build_strategies_v2(lang, depth):
+    _wire_tpl()
+    lab = nav_labels(lang)
+    title = {'en': 'Strategies, explained one by one.', 'ar': 'الاستراتيجيات، واحدة واحدة.'}[lang]
+    lede = {'en': 'Each strategy is a page of its own: how it works, where it breaks, the drawings, the captures, the video, and the expert advisors that trade it. Every page ends with one tap to Telegram.',
+            'ar': 'كل استراتيجية صفحة مستقلة: كيف تعمل، وأين تنكسر، والرسوم، واللقطات، والفيديو، والمستشارات التي تتداولها. وكل صفحة تنتهي بضغطة واحدة إلى تيليجرام.'}[lang]
+    rows = ''
+    for st in STRATS:
+        poster = st['video']['poster'] if lang == 'en' else st['video']['poster'].replace('hedging-video', 'hedging-video-ar')
+        rows += ('<a class="row" href="%s"><span class="row-plate"><img src="%s" width="120" height="120" alt="" loading="lazy"></span>'
+                 '<span class="row-body"><span class="row-top"><span class="row-name">%s</span>'
+                 '<span class="row-meta">%s</span></span><span class="row-line">%s</span></span></a>'
+                 % (href(lang, 'strategies/' + st['slug'] + '/', depth), asset(poster, depth),
+                    esc(t(st['title'], lang)),
+                    ('%d min' % st['read_minutes']) if lang == 'en' else ('%d دقائق' % st['read_minutes']),
+                    esc(t(st['summary'], lang))))
+    meta = (tpl.meta_item(str(len(STRATS)), {'en': 'strategies', 'ar': 'استراتيجية'}[lang])
+            + tpl.meta_item(str(len(EAS)), {'en': 'products', 'ar': 'منتجًا'}[lang], last=True))
+    nav = tpl.next_nav([(lab['eas'], href(lang, 'ea/', depth), lab['eas']),
+                        (lab['request'], href(lang, 'request/', depth), lab['request'])])
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-strategies')
+            + tpl.header(lang, depth, 'strategies', 'strategies/index.html', lab)
+            + '<main>' + SPRITE + '<div class="wrap">'
+            + tpl.article_head(lang, depth, [(lab['strategies'], None)], title, lede, meta)
+            + '<div class="index">' + rows + '</div>'
+            + '<section class="section">' + nav + '</section>'
+            + '</div></main>' + tpl.footer(lang, depth, lab))
+
+
+def build_request_v2(lang, depth):
+    _wire_tpl()
+    lab = nav_labels(lang)
+    c = SITE['contact']
+    title = {'en': 'Send me the EA.', 'ar': 'أرسل لي المستشار.'}[lang]
+    lede = {'en': 'Pick the kind of work. Telegram opens with the message already written and you can edit it before you send. There is no form here and nothing is stored: what you see in the box is exactly what arrives to me.',
+            'ar': 'اختر نوع العمل. يفتح تيليجرام والرسالة مكتوبة، ويمكنك تعديلها قبل أن ترسل. لا يوجد نموذج هنا ولا يُخزَّن شيء: ما تراه في الصندوق هو بالضبط ما يصلني.'}[lang]
+    rows = ''
+    for o in REQUEST_OPTIONS:
+        msg = t(o['msg'], lang)
+        rows += ('<a class="row" href="%s" rel="noopener" target="_blank"><span class="row-body">'
+                 '<span class="row-top"><span class="row-name">%s</span><span class="row-meta">Telegram</span></span>'
+                 '<span class="row-line">%s</span><span class="row-line"><span class="code">%s</span></span></span></a>'
+                 % (esc(tg_link(msg)), esc(t(o['title'], lang)), esc(t(o['body'], lang)), esc(msg)))
+    tg = ''.join('<p><a href="%s" rel="noopener" target="_blank">%s</a> — %s</p>'
+                 % (esc(i['url']), esc(t(i['label'], lang)), esc(t(i['note'], lang))) for i in c['tg'])
+    pay = ' · '.join(c['pay_methods'])
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-request')
+            + tpl.header(lang, depth, 'request', 'request/index.html', lab)
+            + '<main>' + SPRITE + '<div class="wrap">'
+            + tpl.article_head(lang, depth, [(lab['request'], None)], title, lede,
+                               tpl.meta_item(str(len(REQUEST_OPTIONS)), {'en': 'ways in', 'ar': 'طرق للإرسال'}[lang], last=True))
+            + '<section class="section"><div class="index">' + rows + '</div></section>'
+            + '<section class="section">' + tpl.head_block(t(c['tg_title'], lang), t(c['tg_title'], lang), t(c['tg_lede'], lang))
+            + '<div class="prose">' + tg + '</div></section>'
+            + '<section class="section">' + tpl.head_block(t(c['pay_title'], lang), t(c['pay_title'], lang), t(c['pay_lede'], lang))
+            + '<div class="prose"><p>' + esc(pay) + '</p></div></section>'
+            + '</div></main>' + tpl.footer(lang, depth, lab))
+
+
+def build_home_v2(lang, depth):
+    _wire_tpl()
+    lab = nav_labels(lang)
+    h = SITE['hero']
+    facts = ''.join('<span>%s</span>%s' % (esc(t(f, lang)), '' if i == len(h['facts']) - 1 else '<span class="dot">|</span>')
+                    for i, f in enumerate(h['facts']))
+    work = [(t(w['title'], lang), t(w['body'], lang)) for w in SITE['work']['items']]
+    how = [(t(s['title'], lang), t(s['body'], lang)) for s in SITE['how']['steps']]
+    prows = []
+    for r in SITE['prices']['rows']:
+        price = t(r['price'], lang) + ((' · ' + t(r['note'], lang)) if r.get('note') else '')
+        prows.append([('work', t(r['work'], lang)), ('covers', t(r['covers'], lang)), ('val', price)])
+    table = tpl.spec_table(t(SITE['prices']['title'], lang),
+                           [t(SITE['prices']['head'][k], lang) for k in ('work', 'covers', 'price')], prows)
+    faq = ''.join('<h3>%s</h3><p>%s</p>' % (esc(t(q['q'], lang)), esc(t(q['a'], lang))) for q in SITE['questions']['items'])
+    c = SITE['contact']
+    tg = ''.join('<p><a href="%s" rel="noopener" target="_blank">%s</a> — %s</p>'
+                 % (esc(i['url']), esc(t(i['label'], lang)), esc(t(i['note'], lang))) for i in c['tg'])
+    br = SITE['broker']
+    cta = tpl.cta_block({'en': 'The request', 'ar': 'الطلب'}[lang], t(SITE['cta'], lang),
+                        {'en': 'Tell me what you need and I answer within one working day with a price and a date.',
+                         'ar': 'أخبرني بما تحتاجه وأجيب خلال يوم عمل واحد بالسعر والموعد.'}[lang],
+                        t(SITE['cta'], lang), href(lang, 'request/', depth),
+                        {'en': 'No form, no upload, and nothing is sent until you send it.',
+                         'ar': 'لا نموذج ولا رفع ملفات، ولا يُرسل شيء حتى ترسله أنت.'}[lang])
+    return (head(lang, depth, SITE['brand']['name'] + ' — ' + t(h['title'], lang), t(h['lede'], lang), 'page-home')
+            + tpl.header(lang, depth, 'home', 'index.html', lab)
+            + '<main>' + SPRITE + '<div class="wrap">'
+            + tpl.article_head(lang, depth, [(SITE['brand']['name'], None)], t(h['title'], lang), t(h['lede'], lang), facts)
+            + '<section class="section">' + tpl.head_block(t(SITE['work']['eyebrow'], lang), t(SITE['work']['title'], lang), t(SITE['work']['lede'], lang)) + tpl.steps_list(work) + '</section>'
+            + '<section class="section">' + tpl.head_block(t(SITE['prices']['title'], lang), t(SITE['prices']['title'], lang), t(SITE['prices']['lede'], lang)) + table
+            + '<div class="prose"><p>' + esc(t(SITE['prices']['tiers'], lang)) + '</p><p>' + esc(t(SITE['prices']['terms'], lang)) + '</p></div></section>'
+            + '<section class="section">' + tpl.head_block(t(SITE['how']['title'], lang), t(SITE['how']['title'], lang), t(SITE['how']['lede'], lang)) + tpl.steps_list(how) + '</section>'
+            + '<section class="section">' + tpl.head_block(t(SITE['questions']['title'], lang), t(SITE['questions']['title'], lang)) + '<div class="prose">' + faq + '</div></section>'
+            + '<section class="section">' + tpl.head_block(t(c['title'], lang), t(c['title'], lang), t(c['lede'], lang))
+            + '<div class="prose"><h3>' + esc(t(c['tg_title'], lang)) + '</h3>' + tg
+            + '<h3>' + esc(t(c['pay_title'], lang)) + '</h3><p>' + esc(t(c['pay_lede'], lang)) + '</p><p>' + esc(' · '.join(c['pay_methods'])) + '</p>'
+            + '<h3>' + esc(t(br['title'], lang)) + '</h3><p>' + esc(t(br['body'], lang)) + '</p>'
+            + '<p><a href="' + esc(SITE['links']['broker_affiliate']) + '" rel="noopener sponsored" target="_blank">' + esc(t(br['cta'], lang)) + ' · Exness ↗</a></p>'
+            + '<p><small>' + esc(t(br['disclosure'], lang)) + '</small></p>'
+            + '<h3>' + esc(t(SITE['about']['title'], lang)) + '</h3><p>' + esc(t(SITE['about']['body'], lang)) + '</p></div></section>'
+            + '<section class="section">' + cta + tpl.next_nav([(lab['strategies'], href(lang, 'strategies/', depth), lab['strategies']),
+                                                                 (lab['eas'], href(lang, 'ea/', depth), lab['eas'])]) + '</section>'
+            + '</div></main>' + tpl.footer(lang, depth, lab))
 
 if __name__ == '__main__':
     main()

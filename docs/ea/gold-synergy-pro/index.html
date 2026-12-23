@@ -16,76 +16,28 @@
 <link rel="stylesheet" href="../../assets/design/pages/page.css">
 </head>
 <body class="page-ea">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
-  <div class="wrap head-in">
-    <a class="brand" href="../../">
-      <span class="brand-name">Samir Arman</span>
-      <span class="brand-role">MQL4 / MQL5 developer</span>
-    </a>
-    <nav class="nav" aria-label="Main"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
-    <div class="head-tools">
-      <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="../../ar/ea/gold-synergy-pro/index.html" hreflang="ar" lang="ar">AR</a></div>
-      <a class="btn btn-sm" href="../../request/">Send me the EA</a>
-    </div>
-  </div>
-  <nav class="nav-mobile" aria-label="Sections"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
-</header>
-<main id="main">
-<article>
-  <div class="wrap">
-    <div class="article-head">
-      <p class="crumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../ea/">Expert advisors</a><span aria-hidden="true">/</span><span>Gold Synergy Pro</span></p>
-      <h1>Gold Synergy Pro</h1>
-      <p class="summary">Trades XAUUSD from its correlation with the dollar index.</p>
-      <div class="article-meta"><span>MT4</span><span>Gold and XAU</span><span>Gold</span></div>
-    </div>
-  </div>
-  <div class="wrap ea-layout">
-    <div>
-      <figure class="video-block">
-  <button class="video-facade" type="button" data-video="ondatOqn_e0" aria-label="Play the video: Gold Synergy Pro">
-    <img src="../../assets/img/ea-video/gold-synergy-pro.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-    <span class="video-play" aria-hidden="true"></span>
-    <span class="video-label">Play the video</span>
-  </button>
-</figure>
-      <div class="prose"><h2>Overview</h2><p>Gold Synergy Pro is an Expert Advisor for MetaTrader 4 that trades XAUUSD. Instead of reading gold alone, it builds a picture of US Dollar strength from seven major pairs and opens a trade only when the Dollar trend and gold's own price action agree.</p><p>The EA runs a USD Index analyzer over EURUSD, USDJPY, GBPUSD, AUDUSD, USDCHF, USDCAD and NZDUSD. Entries are confirmed with correlation across AUDUSD, USDCHF and USDCAD, then filtered with RSI, adaptive moving averages and price breakouts. Every trade carries a stop loss, and profit is protected with a trailing stop and a break-even function.</p><p><strong>Test the EA on a demo account with your own broker before using real money.</strong></p><h2>How the strategy works</h2><p><strong>1. Dollar strength</strong></p><p>The EA calculates a USD index from the seven major pairs and tracks its direction.</p><p><strong>2. Correlation confirmation</strong></p><p>Trends in AUDUSD, USDCHF and USDCAD are cross-referenced to confirm the Dollar reading.</p><p><strong>3. Gold entry</strong></p><p>A trade opens only when the Dollar trend and gold's technical condition agree: RSI, the adaptive moving averages and a price breakout have to line up. The filter is designed to keep the EA out of ranging markets and false breakouts.</p><p><strong>4. Trade management</strong></p><p>Every position carries a stop loss. A trailing stop follows price as the trade advances, and the break-even function moves the stop to the entry price once a set profit level is reached.</p><h2>Main features</h2><ul><li>XAUUSD only, built for gold's intraday behaviour.</li><li>USD Index analyzer across seven major pairs.</li><li>Correlation filter on AUDUSD, USDCHF and USDCAD.</li><li>RSI and adaptive moving average filters against false breakouts.</li><li>Stop loss on every trade.</li><li>Trailing stop and break-even.</li><li>Fixed lot, or automatic lot sizing from the account balance.</li><li>Configurable trading hours in GMT.</li><li>Symbol suffix handling for brokers that add one.</li><li>Magic Number separation for several instances on one account.</li></ul><h2>Recommended trading setup</h2><ul><li>Platform: MetaTrader 4</li><li>Symbol: XAUUSD only</li><li>Timeframe: M5</li><li>Minimum balance: 100 USD</li><li>Leverage: 1:400 or higher recommended</li><li>Account: ECN, raw or another low-spread account</li></ul><p>All seven major pairs must be visible in Market Watch. Without them the EA cannot calculate the USD Index and will not trade correctly.</p><h2>Settings</h2><p><strong>Trade settings</strong></p><ul><li>Lot1: the initial lot size for fixed lot trading.</li><li>Auto_Lots: enables or disables automatic lot sizing from the account balance.</li><li>MaxRisk: the percentage of the account risked per trade.</li><li>TakeProfit and StopLoss: targets in points. 0 means a dynamic, indicator-based value.</li><li>TrailingStop and TrailingStep: move the stop loss to lock in profit as price advances.</li><li>BreakEven and MoveStopTo: move the stop to the entry price once a set profit level is reached.</li></ul><p><strong>Time settings</strong></p><ul><li>Time_Start and Time_End: the active trading window, in GMT.</li></ul><p><strong>Symbol settings</strong></p><ul><li>MagicNumber: identifies the EA's orders.</li><li>SymbolSuffix: your broker's symbol suffix, for example .m, + or .pro, when it is not detected automatically.</li></ul><h2>Installation and setup</h2><ol><li>Buy or rent Gold Synergy Pro in the MQL5 Market and install it in MetaTrader 4.</li><li>Add the seven major pairs to Market Watch and let their history download.</li><li>Open an XAUUSD M5 chart and attach the EA.</li><li>Set the symbol suffix if your broker uses one.</li><li>Check the trading window and the risk settings.</li><li>Run it on a demo account with your broker's spread before using real money.</li></ol><h2>Account and broker conditions</h2><p>Gold spreads and contract sizes differ between brokers, and the seven pairs must be available on the same account with the same naming. Compare results only against the same broker conditions.</p><h2>VPS and continuous operation</h2><p>A VPS keeps MetaTrader 4 running while your computer is off. The EA reads seven pairs continuously and needs the terminal online. Choose a host with a stable connection to your broker's server. A VPS improves continuity; it does not improve results or remove execution risk.</p><h2>Risk warning</h2><p>Gold is volatile and moves quickly, and the correlation between gold and the Dollar does not hold in every market condition. A stop loss limits the loss on a single position; it does not remove the risk of a gap or of slippage.</p><p>Test the EA on a demo account with your broker's spread and symbol settings before using real money. Past performance does not guarantee future results, and no trading system can guarantee profit.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div>
-    </div>
-    <aside class="ea-aside">
-      <div class="aside-box">
-        <p class="aside-k">Where to get it</p>
-        <a class="btn" href="https://www.mql5.com/en/market/product/174309" rel="noopener" target="_blank">See it on the MQL5 Market</a>
-        <p class="aside-note">The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p>
-        
-      </div>
-    </aside>
-  </div>
-  <div class="wrap">
-    <aside class="cta-band">
-      <h2>Want it changed, or built for your own account?</h2>
-      <p>Send me a message with what you want different, and I will answer within one working day with a price and a date.</p>
-      <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Gold%20Synergy%20Pro%20on%20your%20site.%20I%20would%20like%3A%20..." rel="noopener" target="_blank">Message me on Telegram</a>
-    </aside>
-  </div>
-</article>
-</main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-in">
-      <div>
-        <p class="brand-name" style="margin:0 0 6px">Samir Arman</p>
-        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">MetaTrader expert advisors, built and fixed.</p>
-      </div>
-      <div><h4>The site</h4><ul class="foot-links"><li><a href="../../strategies/">Strategies</a></li><li><a href="../../ea/">Expert advisors</a></li><li><a href="../../#prices">Prices</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../#contact">Contact and payment</a></li></ul></div>
-      <div><h4>Elsewhere</h4><ul class="foot-links"><li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li><li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li><li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li><li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li></ul></div>
-    </div>
-    <div class="foot-base">
-      <span>© 2026 Samir Arman</span>
-      <span>Expert advisors are sold on the MQL5 Market only.</span>
-    </div>
-  </div>
-</footer>
-<script src="../../assets/js/video.js" defer></script>
-</body>
-</html>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../"><span class="brand-name">Samir Arman</span><span class="brand-mark">MQL4 · MQL5</span></a>
+  <nav class="nav"><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../strategies/">Strategies</a><a href="../../request/">Request</a><a href="../../ar/ea/gold-synergy-pro/index.html" lang="ar" dir="rtl" hreflang="ar">العربية</a></nav>
+  <details class="menu"><summary>Menu</summary><div class="menu-panel"><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../strategies/">Strategies</a><a href="../../request/">Request</a><a href="../../ar/ea/gold-synergy-pro/index.html" lang="ar" dir="rtl">العربية</a></div></details>
+</div></header><main><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10 6.5-10 6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13.5 6.5L19.5 12l-6 5.5"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+</svg>
+<div class="wrap"><div class="article-head"><p class="crumb"><a href="../../ea/">Expert advisors</a><span class="sep">/</span><span class="here">Gold Synergy Pro</span></p><h1 class="h1">Gold Synergy Pro</h1><p class="standfirst">Trades XAUUSD from its correlation with the dollar index.</p><div class="meta-row"><span><b>MT4</b> platform</span><span class="dot">|</span><span><b>Gold</b> market</span><span class="dot">|</span><span><b>Gold and XAU</b> family</span></div><dl class="specimen"><div><dt>Platform</dt><dd>MT4</dd></div><div><dt>Market</dt><dd>Gold</dd></div><div><dt>Family</dt><dd>Gold and XAU</dd></div><div><dt>Video</dt><dd>yes</dd></div></dl></div><section class="section"><div class="prose"><h2>Overview</h2><p>Gold Synergy Pro is an Expert Advisor for MetaTrader 4 that trades XAUUSD. Instead of reading gold alone, it builds a picture of US Dollar strength from seven major pairs and opens a trade only when the Dollar trend and gold's own price action agree.</p><p>The EA runs a USD Index analyzer over EURUSD, USDJPY, GBPUSD, AUDUSD, USDCHF, USDCAD and NZDUSD. Entries are confirmed with correlation across AUDUSD, USDCHF and USDCAD, then filtered with RSI, adaptive moving averages and price breakouts. Every trade carries a stop loss, and profit is protected with a trailing stop and a break-even function.</p><p><strong>Test the EA on a demo account with your own broker before using real money.</strong></p><h2>How the strategy works</h2><p><strong>1. Dollar strength</strong></p><p>The EA calculates a USD index from the seven major pairs and tracks its direction.</p><p><strong>2. Correlation confirmation</strong></p><p>Trends in AUDUSD, USDCHF and USDCAD are cross-referenced to confirm the Dollar reading.</p><p><strong>3. Gold entry</strong></p><p>A trade opens only when the Dollar trend and gold's technical condition agree: RSI, the adaptive moving averages and a price breakout have to line up. The filter is designed to keep the EA out of ranging markets and false breakouts.</p><p><strong>4. Trade management</strong></p><p>Every position carries a stop loss. A trailing stop follows price as the trade advances, and the break-even function moves the stop to the entry price once a set profit level is reached.</p><h2>Main features</h2><ul><li>XAUUSD only, built for gold's intraday behaviour.</li><li>USD Index analyzer across seven major pairs.</li><li>Correlation filter on AUDUSD, USDCHF and USDCAD.</li><li>RSI and adaptive moving average filters against false breakouts.</li><li>Stop loss on every trade.</li><li>Trailing stop and break-even.</li><li>Fixed lot, or automatic lot sizing from the account balance.</li><li>Configurable trading hours in GMT.</li><li>Symbol suffix handling for brokers that add one.</li><li>Magic Number separation for several instances on one account.</li></ul><h2>Recommended trading setup</h2><ul><li>Platform: MetaTrader 4</li><li>Symbol: XAUUSD only</li><li>Timeframe: M5</li><li>Minimum balance: 100 USD</li><li>Leverage: 1:400 or higher recommended</li><li>Account: ECN, raw or another low-spread account</li></ul><p>All seven major pairs must be visible in Market Watch. Without them the EA cannot calculate the USD Index and will not trade correctly.</p><h2>Settings</h2><p><strong>Trade settings</strong></p><ul><li>Lot1: the initial lot size for fixed lot trading.</li><li>Auto_Lots: enables or disables automatic lot sizing from the account balance.</li><li>MaxRisk: the percentage of the account risked per trade.</li><li>TakeProfit and StopLoss: targets in points. 0 means a dynamic, indicator-based value.</li><li>TrailingStop and TrailingStep: move the stop loss to lock in profit as price advances.</li><li>BreakEven and MoveStopTo: move the stop to the entry price once a set profit level is reached.</li></ul><p><strong>Time settings</strong></p><ul><li>Time_Start and Time_End: the active trading window, in GMT.</li></ul><p><strong>Symbol settings</strong></p><ul><li>MagicNumber: identifies the EA's orders.</li><li>SymbolSuffix: your broker's symbol suffix, for example .m, + or .pro, when it is not detected automatically.</li></ul><h2>Installation and setup</h2><ol><li>Buy or rent Gold Synergy Pro in the MQL5 Market and install it in MetaTrader 4.</li><li>Add the seven major pairs to Market Watch and let their history download.</li><li>Open an XAUUSD M5 chart and attach the EA.</li><li>Set the symbol suffix if your broker uses one.</li><li>Check the trading window and the risk settings.</li><li>Run it on a demo account with your broker's spread before using real money.</li></ol><h2>Account and broker conditions</h2><p>Gold spreads and contract sizes differ between brokers, and the seven pairs must be available on the same account with the same naming. Compare results only against the same broker conditions.</p><h2>VPS and continuous operation</h2><p>A VPS keeps MetaTrader 4 running while your computer is off. The EA reads seven pairs continuously and needs the terminal online. Choose a host with a stable connection to your broker's server. A VPS improves continuity; it does not improve results or remove execution risk.</p><h2>Risk warning</h2><p>Gold is volatile and moves quickly, and the correlation between gold and the Dollar does not hold in every market condition. A stop loss limits the loss on a single position; it does not remove the risk of a gap or of slippage.</p><p>Test the EA on a demo account with your broker's spread and symbol settings before using real money. Past performance does not guarantee future results, and no trading system can guarantee profit.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div></section><section class="section"><div class="section-head"><span class="section-no">Watch</span><h2 class="h2">The video</h2></div><a class="video-plate" href="https://www.youtube-nocookie.com/embed/ondatOqn_e0?autoplay=1&rel=0&modestbranding=1" data-video="ondatOqn_e0" aria-label="Gold Synergy Pro">
+  <div class="vp-top"><span class="vp-play"><svg width="18" height="18" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vp-kicker">Video</span></div>
+  <h3 class="vp-title">Gold Synergy Pro</h3>
+  <p class="vp-sub">His own walkthrough of this expert advisor.</p>
+  <div class="vp-foot"><span>Samir Arman</span><span>YouTube · loads on press</span></div>
+</a></section><section class="section"><div class="cta"><p class="cta-kicker">Where to get it</p><h2>It is sold on the MQL5 Market.</h2><p>The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p><a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Gold%20Synergy%20Pro%20on%20your%20site.%20I%20would%20like%3A%20...">Ask me about this one <span class="ar" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></span></a><p class="btn-note">Opens Telegram with the message written. Nothing is sent until you send it.</p></div><nav class="next-nav"><div><p class="lbl">The product page</p><a href="https://www.mql5.com/en/market/product/174309">MQL5 →</a></div></nav></section></div></main><footer class="site-foot"><div class="wrap">
+  <span>© 2026 Samir Arman</span>
+  <span>Expert advisors are sold on the MQL5 Market only.</span>
+</div></footer>

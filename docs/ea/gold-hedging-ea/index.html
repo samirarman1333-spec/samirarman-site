@@ -16,76 +16,28 @@
 <link rel="stylesheet" href="../../assets/design/pages/page.css">
 </head>
 <body class="page-ea">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
-  <div class="wrap head-in">
-    <a class="brand" href="../../">
-      <span class="brand-name">Samir Arman</span>
-      <span class="brand-role">MQL4 / MQL5 developer</span>
-    </a>
-    <nav class="nav" aria-label="Main"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
-    <div class="head-tools">
-      <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="../../ar/ea/gold-hedging-ea/index.html" hreflang="ar" lang="ar">AR</a></div>
-      <a class="btn btn-sm" href="../../request/">Send me the EA</a>
-    </div>
-  </div>
-  <nav class="nav-mobile" aria-label="Sections"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
-</header>
-<main id="main">
-<article>
-  <div class="wrap">
-    <div class="article-head">
-      <p class="crumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../ea/">Expert advisors</a><span aria-hidden="true">/</span><span>Gold Hedging EA</span></p>
-      <h1>Gold Hedging EA</h1>
-      <p class="summary">Two-sided gold hedge with multi-level recovery.</p>
-      <div class="article-meta"><span>MT4</span><span>Hedging and basket</span><span>Gold</span></div>
-    </div>
-  </div>
-  <div class="wrap ea-layout">
-    <div>
-      <figure class="video-block">
-  <button class="video-facade" type="button" data-video="eDQ7c76oIFc" aria-label="Play the video: Gold Hedging EA">
-    <img src="../../assets/img/ea-video/gold-hedging-ea.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-    <span class="video-play" aria-hidden="true"></span>
-    <span class="video-label">Play the video</span>
-  </button>
-</figure>
-      <div class="prose"><h2>Overview</h2><p>Gold Hedging EA is an automated trading system for MetaTrader 4 built for XAUUSD. It combines a trend-direction entry with a hedging and grid recovery layer, and it manages the resulting group of positions as one basket.</p><p>The EA can hold positions in both directions at the same time. When the market moves against an open position, a multi-level recovery sequence starts, and the EA closes parts of the basket at defined stages to reduce exposure and release margin. The system is meant for traders who understand hedging, grid trading and variable position sizing, and who are prepared for the margin those methods require.</p><p><strong>Test the EA on a demo account with your own broker and account type before any live use.</strong></p><h2>How the strategy works</h2><p><strong>1. Initial entries</strong></p><p>The EA reads market direction from its trend logic and opens a Buy or a Sell position accordingly. It can also keep positions open in both directions.</p><p><strong>2. Multi-level recovery</strong></p><p>When price moves against the open position, the EA adds positions at configured intervals. The recovery runs in stages. At five defined levels of open orders, the EA performs partial closes: the profit of the winning side is used to reduce the losing side, so the basket is worked down step by step instead of being held at full exposure.</p><p><strong>3. Partial closing instead of one large exit</strong></p><p>The EA does not wait for a single target. It closes portions of the basket as the stages are reached. This lowers floating drawdown and frees margin while the cycle continues.</p><p><strong>4. Trading hours and entry filters</strong></p><p>New cycles open only inside the configured trading window. A spread limit and slippage protection filter the entries. The default window is aimed at the London and New York overlap, when gold liquidity is at its highest.</p><p><strong>5. Continuous operation</strong></p><p>After a cycle is closed, the EA can look for the next setup, or wait for the next session, depending on the Continuous_trading setting.</p><h2>Main features</h2><ul><li>Automated Buy and Sell entries on XAUUSD.</li><li>Hedging and grid recovery with staged partial closing at five order levels.</li><li>Basket-level management of all open positions.</li><li>Configurable trading hours, defaulting to the London and New York overlap.</li><li>Spread limit and slippage protection built into the entries.</li><li>Fixed lot size, or a lot size you set for your account.</li><li>Fixed Take Profit in points.</li><li>Optional continuous trading after a cycle closes.</li><li>Magic Number separation, so several copies can run on one account.</li></ul><h2>Recommended trading setup</h2><ul><li>Symbol: XAUUSD (Gold)</li><li>Platform: MetaTrader 4</li><li>Timeframe: M5</li><li>Minimum balance: 3,000 USD on a standard account</li><li>Leverage: 1:400 or higher</li><li>Initial lot: 0.01</li></ul><p>These are starting values, not a safety guarantee. Gold moves fast and a hedging basket can hold several positions at once. Before raising the lot size, check that the account has enough free margin for the number of recovery levels the EA may open.</p><h2>Settings</h2><p><strong>Lot1</strong></p><p>The starting lot size. Use 0.01 for a 3,000 USD account.</p><p><strong>TakeProfit</strong></p><p>Fixed profit target in points. The default is 350 points, chosen for M5 gold.</p><p><strong>Time_Start / Time_End</strong></p><p>The window in which new cycles may open, in broker server time.</p><p><strong>Continuous_trading</strong></p><p>When true, the EA looks for a new cycle after the previous basket is closed.</p><h2>Installation and setup</h2><ol><li>Buy or rent Gold Hedging EA in the MQL5 Market and install it in MetaTrader 4.</li><li>Open an XAUUSD chart on M5.</li><li>Allow automated trading in the terminal and in the EA settings.</li><li>Check the spread limit and the trading window against your broker's server time.</li><li>Run it on a demo account for a few weeks before using real money.</li></ol><h2>VPS and continuous operation</h2><p>A VPS keeps MetaTrader 4 running while your computer is off. Choose a host with a stable connection to your broker's server. A VPS improves continuity; it does not improve results or remove execution risk.</p><h2>Risk warning</h2><p>Trading gold carries substantial risk. This EA uses hedging and grid elements, so it can hold several positions at the same time, and its margin use grows during a strong one-directional move.</p><p>Partial closing reduces exposure; it does not guarantee that the basket ends in profit. A spread limit does not protect against news gaps or slippage.</p><p>Test on a demo account, review every setting, and watch free margin while the EA runs. Past performance does not guarantee future results, and no trading system can guarantee profit.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div>
-    </div>
-    <aside class="ea-aside">
-      <div class="aside-box">
-        <p class="aside-k">Where to get it</p>
-        <a class="btn" href="https://www.mql5.com/en/market/product/174088" rel="noopener" target="_blank">See it on the MQL5 Market</a>
-        <p class="aside-note">The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p>
-        <p class="aside-link"><a href="../../strategies/hedging-basket/">Two directions, one basket. →</a><span>The strategy behind it</span></p>
-      </div>
-    </aside>
-  </div>
-  <div class="wrap">
-    <aside class="cta-band">
-      <h2>Want it changed, or built for your own account?</h2>
-      <p>Send me a message with what you want different, and I will answer within one working day with a price and a date.</p>
-      <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Gold%20Hedging%20EA%20on%20your%20site.%20I%20would%20like%3A%20..." rel="noopener" target="_blank">Message me on Telegram</a>
-    </aside>
-  </div>
-</article>
-</main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-in">
-      <div>
-        <p class="brand-name" style="margin:0 0 6px">Samir Arman</p>
-        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">MetaTrader expert advisors, built and fixed.</p>
-      </div>
-      <div><h4>The site</h4><ul class="foot-links"><li><a href="../../strategies/">Strategies</a></li><li><a href="../../ea/">Expert advisors</a></li><li><a href="../../#prices">Prices</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../#contact">Contact and payment</a></li></ul></div>
-      <div><h4>Elsewhere</h4><ul class="foot-links"><li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li><li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li><li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li><li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li></ul></div>
-    </div>
-    <div class="foot-base">
-      <span>© 2026 Samir Arman</span>
-      <span>Expert advisors are sold on the MQL5 Market only.</span>
-    </div>
-  </div>
-</footer>
-<script src="../../assets/js/video.js" defer></script>
-</body>
-</html>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../"><span class="brand-name">Samir Arman</span><span class="brand-mark">MQL4 · MQL5</span></a>
+  <nav class="nav"><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../strategies/">Strategies</a><a href="../../request/">Request</a><a href="../../ar/ea/gold-hedging-ea/index.html" lang="ar" dir="rtl" hreflang="ar">العربية</a></nav>
+  <details class="menu"><summary>Menu</summary><div class="menu-panel"><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../strategies/">Strategies</a><a href="../../request/">Request</a><a href="../../ar/ea/gold-hedging-ea/index.html" lang="ar" dir="rtl">العربية</a></div></details>
+</div></header><main><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10 6.5-10 6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13.5 6.5L19.5 12l-6 5.5"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+</svg>
+<div class="wrap"><div class="article-head"><p class="crumb"><a href="../../ea/">Expert advisors</a><span class="sep">/</span><span class="here">Gold Hedging EA</span></p><h1 class="h1">Gold Hedging EA</h1><p class="standfirst">Two-sided gold hedge with multi-level recovery.</p><div class="meta-row"><span><b>MT4</b> platform</span><span class="dot">|</span><span><b>Gold</b> market</span><span class="dot">|</span><span><b>Hedging and basket</b> family</span></div><dl class="specimen"><div><dt>Platform</dt><dd>MT4</dd></div><div><dt>Market</dt><dd>Gold</dd></div><div><dt>Family</dt><dd>Hedging and basket</dd></div><div><dt>Video</dt><dd>yes</dd></div></dl></div><section class="section"><div class="prose"><h2>Overview</h2><p>Gold Hedging EA is an automated trading system for MetaTrader 4 built for XAUUSD. It combines a trend-direction entry with a hedging and grid recovery layer, and it manages the resulting group of positions as one basket.</p><p>The EA can hold positions in both directions at the same time. When the market moves against an open position, a multi-level recovery sequence starts, and the EA closes parts of the basket at defined stages to reduce exposure and release margin. The system is meant for traders who understand hedging, grid trading and variable position sizing, and who are prepared for the margin those methods require.</p><p><strong>Test the EA on a demo account with your own broker and account type before any live use.</strong></p><h2>How the strategy works</h2><p><strong>1. Initial entries</strong></p><p>The EA reads market direction from its trend logic and opens a Buy or a Sell position accordingly. It can also keep positions open in both directions.</p><p><strong>2. Multi-level recovery</strong></p><p>When price moves against the open position, the EA adds positions at configured intervals. The recovery runs in stages. At five defined levels of open orders, the EA performs partial closes: the profit of the winning side is used to reduce the losing side, so the basket is worked down step by step instead of being held at full exposure.</p><p><strong>3. Partial closing instead of one large exit</strong></p><p>The EA does not wait for a single target. It closes portions of the basket as the stages are reached. This lowers floating drawdown and frees margin while the cycle continues.</p><p><strong>4. Trading hours and entry filters</strong></p><p>New cycles open only inside the configured trading window. A spread limit and slippage protection filter the entries. The default window is aimed at the London and New York overlap, when gold liquidity is at its highest.</p><p><strong>5. Continuous operation</strong></p><p>After a cycle is closed, the EA can look for the next setup, or wait for the next session, depending on the Continuous_trading setting.</p><h2>Main features</h2><ul><li>Automated Buy and Sell entries on XAUUSD.</li><li>Hedging and grid recovery with staged partial closing at five order levels.</li><li>Basket-level management of all open positions.</li><li>Configurable trading hours, defaulting to the London and New York overlap.</li><li>Spread limit and slippage protection built into the entries.</li><li>Fixed lot size, or a lot size you set for your account.</li><li>Fixed Take Profit in points.</li><li>Optional continuous trading after a cycle closes.</li><li>Magic Number separation, so several copies can run on one account.</li></ul><h2>Recommended trading setup</h2><ul><li>Symbol: XAUUSD (Gold)</li><li>Platform: MetaTrader 4</li><li>Timeframe: M5</li><li>Minimum balance: 3,000 USD on a standard account</li><li>Leverage: 1:400 or higher</li><li>Initial lot: 0.01</li></ul><p>These are starting values, not a safety guarantee. Gold moves fast and a hedging basket can hold several positions at once. Before raising the lot size, check that the account has enough free margin for the number of recovery levels the EA may open.</p><h2>Settings</h2><p><strong>Lot1</strong></p><p>The starting lot size. Use 0.01 for a 3,000 USD account.</p><p><strong>TakeProfit</strong></p><p>Fixed profit target in points. The default is 350 points, chosen for M5 gold.</p><p><strong>Time_Start / Time_End</strong></p><p>The window in which new cycles may open, in broker server time.</p><p><strong>Continuous_trading</strong></p><p>When true, the EA looks for a new cycle after the previous basket is closed.</p><h2>Installation and setup</h2><ol><li>Buy or rent Gold Hedging EA in the MQL5 Market and install it in MetaTrader 4.</li><li>Open an XAUUSD chart on M5.</li><li>Allow automated trading in the terminal and in the EA settings.</li><li>Check the spread limit and the trading window against your broker's server time.</li><li>Run it on a demo account for a few weeks before using real money.</li></ol><h2>VPS and continuous operation</h2><p>A VPS keeps MetaTrader 4 running while your computer is off. Choose a host with a stable connection to your broker's server. A VPS improves continuity; it does not improve results or remove execution risk.</p><h2>Risk warning</h2><p>Trading gold carries substantial risk. This EA uses hedging and grid elements, so it can hold several positions at the same time, and its margin use grows during a strong one-directional move.</p><p>Partial closing reduces exposure; it does not guarantee that the basket ends in profit. A spread limit does not protect against news gaps or slippage.</p><p>Test on a demo account, review every setting, and watch free margin while the EA runs. Past performance does not guarantee future results, and no trading system can guarantee profit.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div></section><section class="section"><div class="section-head"><span class="section-no">Watch</span><h2 class="h2">The video</h2></div><a class="video-plate" href="https://www.youtube-nocookie.com/embed/eDQ7c76oIFc?autoplay=1&rel=0&modestbranding=1" data-video="eDQ7c76oIFc" aria-label="Gold Hedging EA">
+  <div class="vp-top"><span class="vp-play"><svg width="18" height="18" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vp-kicker">Video</span></div>
+  <h3 class="vp-title">Gold Hedging EA</h3>
+  <p class="vp-sub">His own walkthrough of this expert advisor.</p>
+  <div class="vp-foot"><span>Samir Arman</span><span>YouTube · loads on press</span></div>
+</a></section><section class="section"><div class="cta"><p class="cta-kicker">Where to get it</p><h2>It is sold on the MQL5 Market.</h2><p>The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p><a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Gold%20Hedging%20EA%20on%20your%20site.%20I%20would%20like%3A%20...">Ask me about this one <span class="ar" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></span></a><p class="btn-note">Opens Telegram with the message written. Nothing is sent until you send it.</p></div><nav class="next-nav"><div><p class="lbl">The product page</p><a href="https://www.mql5.com/en/market/product/174088">MQL5 →</a></div><div class="to"><p class="lbl">The strategy behind it</p><a href="../../strategies/hedging-basket/">Two directions, one basket. →</a></div></nav></section></div></main><footer class="site-foot"><div class="wrap">
+  <span>© 2026 Samir Arman</span>
+  <span>Expert advisors are sold on the MQL5 Market only.</span>
+</div></footer>

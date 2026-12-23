@@ -16,76 +16,28 @@
 <link rel="stylesheet" href="../../assets/design/pages/page.css">
 </head>
 <body class="page-ea">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
-  <div class="wrap head-in">
-    <a class="brand" href="../../">
-      <span class="brand-name">Samir Arman</span>
-      <span class="brand-role">MQL4 / MQL5 developer</span>
-    </a>
-    <nav class="nav" aria-label="Main"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
-    <div class="head-tools">
-      <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="../../ar/ea/gold-smart-ea-x2/index.html" hreflang="ar" lang="ar">AR</a></div>
-      <a class="btn btn-sm" href="../../request/">Send me the EA</a>
-    </div>
-  </div>
-  <nav class="nav-mobile" aria-label="Sections"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
-</header>
-<main id="main">
-<article>
-  <div class="wrap">
-    <div class="article-head">
-      <p class="crumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../ea/">Expert advisors</a><span aria-hidden="true">/</span><span>Gold Smart EA X2</span></p>
-      <h1>Gold Smart EA X2</h1>
-      <p class="summary">Gold direction taken from the dollar correlation.</p>
-      <div class="article-meta"><span>MT4</span><span>Gold and XAU</span><span>Gold</span></div>
-    </div>
-  </div>
-  <div class="wrap ea-layout">
-    <div>
-      <figure class="video-block">
-  <button class="video-facade" type="button" data-video="8OZ6naP65oA" aria-label="Play the video: Gold Smart EA X2">
-    <img src="../../assets/img/ea-video/gold-smart-ea-x2.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-    <span class="video-play" aria-hidden="true"></span>
-    <span class="video-label">Play the video</span>
-  </button>
-</figure>
-      <div class="prose"><h2>Overview</h2><p>Gold Smart EA X2 is an Expert Advisor for MetaTrader 4 that trades XAUUSD only. It reads the relationship between gold and three major pairs, AUDUSD, USDCAD and USDCHF, to judge which way gold is likely to move, and then applies its own confirmation filters on the gold chart before it opens a position.</p><p>The EA is built for the M5 timeframe and does not trade any other symbol.</p><p><strong>Test the EA on a demo account with your own broker before using real money.</strong></p><h2>How the strategy works</h2><p><strong>1. Correlation reading</strong></p><p>The EA analyses AUDUSD, USDCAD and USDCHF in real time. Gold is priced in dollars, so the direction of the dollar against those currencies carries information about the pressure on gold.</p><p><strong>2. Direction estimate</strong></p><p>The three readings are combined to estimate the likely direction of gold.</p><p><strong>3. Confirmation on the gold chart</strong></p><p>Before any position opens, additional confirmation logic is applied directly on the XAUUSD chart, which is intended to filter out low-quality entries and false signals.</p><p><strong>4. Trade management</strong></p><p>Positions are opened and managed automatically, with a stop loss, a trailing stop and the lot-sizing method you select.</p><h2>Main features</h2><ul><li>XAUUSD only, built for gold.</li><li>M5 timeframe.</li><li>Correlation filter on AUDUSD, USDCAD and USDCHF.</li><li>Multi-layer confirmation on the gold chart.</li><li>Fully automated execution and position management.</li><li>Fixed lot, or automatic lot sizing from a risk percentage.</li><li>Fixed stop loss and take profit, or the EA's internal management when they are set to 0.</li><li>Trailing stop with a configurable step.</li><li>Trading hours filter.</li><li>Magic Number separation for several instances on one account.</li></ul><h2>Recommended trading setup</h2><ul><li>Platform: MetaTrader 4</li><li>Symbol: XAUUSD</li><li>Timeframe: M5</li><li>Minimum deposit: 1,000 USD or more</li><li>Account type: zero-spread or low-spread ECN</li><li>VPS: recommended for continuous operation</li></ul><p>This EA is built for MetaTrader 4 and does not run on MetaTrader 5.</p><h2>Settings</h2><p><strong>Lot1</strong></p><p>The fixed lot size, used when Auto_Lots is disabled.</p><p><strong>Auto_Lots</strong></p><p>true: the lot size is calculated from the account balance and MaxRisk. false: Lot1 is used.</p><p><strong>MaxRisk</strong></p><p>The risk percentage used by the automatic lot sizing. For example 1 means 1 percent, 2 means 2 percent, 5 means 5 percent.</p><p><strong>TakeProfit</strong></p><p>The profit target in points. At 0 the EA manages the exit itself.</p><p><strong>StopLoss</strong></p><p>The fixed stop loss in points. At 0 the EA uses its internal management.</p><p><strong>TrailingStop and TrailingStep</strong></p><p>The distance in points before the trailing stop becomes active, and the distance the market must move before the trailing stop is updated.</p><p><strong>Time_Start and Time_End</strong></p><p>The window in which the EA may open new positions. It does not close positions outside it.</p><p><strong>MagicNumber</strong></p><p>Identifies the EA's positions, so they stay separate from manual trades and from other EAs on the account.</p><h2>Installation and setup</h2><ol><li>Buy or rent Gold Smart EA X2 in the MQL5 Market and install it in MetaTrader 4.</li><li>Open an XAUUSD M5 chart and attach the EA.</li><li>Add AUDUSD, USDCAD and USDCHF to Market Watch and let their history download, because the correlation reading needs them.</li><li>Set the lot mode, the stop loss and take profit, the trailing settings and the trading hours.</li><li>Run it on a demo account with your broker's gold spread before using real money.</li></ol><h2>Account and broker conditions</h2><p>Gold spreads and contract sizes differ between brokers. A zero-spread or low-spread ECN account gives the closest match to the intended entries, and the three correlation pairs must be available on the same account with the same symbol names.</p><h2>VPS and continuous operation</h2><p>A VPS keeps MetaTrader 4 running while your computer is off. The EA reads three pairs continuously and needs the terminal online. Choose a host with a stable connection to your broker's server. A VPS improves continuity; it does not improve results or remove execution risk.</p><h2>Risk warning</h2><p>Gold can move fast, and the correlation between gold and the dollar does not hold in every market condition. A stop loss limits the loss on one position; it does not remove the risk of a gap or of slippage.</p><p>Test on a demo account with your broker's spread and symbol settings, and trade only with capital you can afford to lose. Past performance does not guarantee future results, and no trading system can guarantee profit.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div>
-    </div>
-    <aside class="ea-aside">
-      <div class="aside-box">
-        <p class="aside-k">Where to get it</p>
-        <a class="btn" href="https://www.mql5.com/en/market/product/168758" rel="noopener" target="_blank">See it on the MQL5 Market</a>
-        <p class="aside-note">The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p>
-        
-      </div>
-    </aside>
-  </div>
-  <div class="wrap">
-    <aside class="cta-band">
-      <h2>Want it changed, or built for your own account?</h2>
-      <p>Send me a message with what you want different, and I will answer within one working day with a price and a date.</p>
-      <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Gold%20Smart%20EA%20X2%20on%20your%20site.%20I%20would%20like%3A%20..." rel="noopener" target="_blank">Message me on Telegram</a>
-    </aside>
-  </div>
-</article>
-</main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-in">
-      <div>
-        <p class="brand-name" style="margin:0 0 6px">Samir Arman</p>
-        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">MetaTrader expert advisors, built and fixed.</p>
-      </div>
-      <div><h4>The site</h4><ul class="foot-links"><li><a href="../../strategies/">Strategies</a></li><li><a href="../../ea/">Expert advisors</a></li><li><a href="../../#prices">Prices</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../#contact">Contact and payment</a></li></ul></div>
-      <div><h4>Elsewhere</h4><ul class="foot-links"><li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li><li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li><li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li><li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li></ul></div>
-    </div>
-    <div class="foot-base">
-      <span>© 2026 Samir Arman</span>
-      <span>Expert advisors are sold on the MQL5 Market only.</span>
-    </div>
-  </div>
-</footer>
-<script src="../../assets/js/video.js" defer></script>
-</body>
-</html>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../"><span class="brand-name">Samir Arman</span><span class="brand-mark">MQL4 · MQL5</span></a>
+  <nav class="nav"><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../strategies/">Strategies</a><a href="../../request/">Request</a><a href="../../ar/ea/gold-smart-ea-x2/index.html" lang="ar" dir="rtl" hreflang="ar">العربية</a></nav>
+  <details class="menu"><summary>Menu</summary><div class="menu-panel"><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../strategies/">Strategies</a><a href="../../request/">Request</a><a href="../../ar/ea/gold-smart-ea-x2/index.html" lang="ar" dir="rtl">العربية</a></div></details>
+</div></header><main><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10 6.5-10 6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13.5 6.5L19.5 12l-6 5.5"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+</svg>
+<div class="wrap"><div class="article-head"><p class="crumb"><a href="../../ea/">Expert advisors</a><span class="sep">/</span><span class="here">Gold Smart EA X2</span></p><h1 class="h1">Gold Smart EA X2</h1><p class="standfirst">Gold direction taken from the dollar correlation.</p><div class="meta-row"><span><b>MT4</b> platform</span><span class="dot">|</span><span><b>Gold</b> market</span><span class="dot">|</span><span><b>Gold and XAU</b> family</span></div><dl class="specimen"><div><dt>Platform</dt><dd>MT4</dd></div><div><dt>Market</dt><dd>Gold</dd></div><div><dt>Family</dt><dd>Gold and XAU</dd></div><div><dt>Video</dt><dd>yes</dd></div></dl></div><section class="section"><div class="prose"><h2>Overview</h2><p>Gold Smart EA X2 is an Expert Advisor for MetaTrader 4 that trades XAUUSD only. It reads the relationship between gold and three major pairs, AUDUSD, USDCAD and USDCHF, to judge which way gold is likely to move, and then applies its own confirmation filters on the gold chart before it opens a position.</p><p>The EA is built for the M5 timeframe and does not trade any other symbol.</p><p><strong>Test the EA on a demo account with your own broker before using real money.</strong></p><h2>How the strategy works</h2><p><strong>1. Correlation reading</strong></p><p>The EA analyses AUDUSD, USDCAD and USDCHF in real time. Gold is priced in dollars, so the direction of the dollar against those currencies carries information about the pressure on gold.</p><p><strong>2. Direction estimate</strong></p><p>The three readings are combined to estimate the likely direction of gold.</p><p><strong>3. Confirmation on the gold chart</strong></p><p>Before any position opens, additional confirmation logic is applied directly on the XAUUSD chart, which is intended to filter out low-quality entries and false signals.</p><p><strong>4. Trade management</strong></p><p>Positions are opened and managed automatically, with a stop loss, a trailing stop and the lot-sizing method you select.</p><h2>Main features</h2><ul><li>XAUUSD only, built for gold.</li><li>M5 timeframe.</li><li>Correlation filter on AUDUSD, USDCAD and USDCHF.</li><li>Multi-layer confirmation on the gold chart.</li><li>Fully automated execution and position management.</li><li>Fixed lot, or automatic lot sizing from a risk percentage.</li><li>Fixed stop loss and take profit, or the EA's internal management when they are set to 0.</li><li>Trailing stop with a configurable step.</li><li>Trading hours filter.</li><li>Magic Number separation for several instances on one account.</li></ul><h2>Recommended trading setup</h2><ul><li>Platform: MetaTrader 4</li><li>Symbol: XAUUSD</li><li>Timeframe: M5</li><li>Minimum deposit: 1,000 USD or more</li><li>Account type: zero-spread or low-spread ECN</li><li>VPS: recommended for continuous operation</li></ul><p>This EA is built for MetaTrader 4 and does not run on MetaTrader 5.</p><h2>Settings</h2><p><strong>Lot1</strong></p><p>The fixed lot size, used when Auto_Lots is disabled.</p><p><strong>Auto_Lots</strong></p><p>true: the lot size is calculated from the account balance and MaxRisk. false: Lot1 is used.</p><p><strong>MaxRisk</strong></p><p>The risk percentage used by the automatic lot sizing. For example 1 means 1 percent, 2 means 2 percent, 5 means 5 percent.</p><p><strong>TakeProfit</strong></p><p>The profit target in points. At 0 the EA manages the exit itself.</p><p><strong>StopLoss</strong></p><p>The fixed stop loss in points. At 0 the EA uses its internal management.</p><p><strong>TrailingStop and TrailingStep</strong></p><p>The distance in points before the trailing stop becomes active, and the distance the market must move before the trailing stop is updated.</p><p><strong>Time_Start and Time_End</strong></p><p>The window in which the EA may open new positions. It does not close positions outside it.</p><p><strong>MagicNumber</strong></p><p>Identifies the EA's positions, so they stay separate from manual trades and from other EAs on the account.</p><h2>Installation and setup</h2><ol><li>Buy or rent Gold Smart EA X2 in the MQL5 Market and install it in MetaTrader 4.</li><li>Open an XAUUSD M5 chart and attach the EA.</li><li>Add AUDUSD, USDCAD and USDCHF to Market Watch and let their history download, because the correlation reading needs them.</li><li>Set the lot mode, the stop loss and take profit, the trailing settings and the trading hours.</li><li>Run it on a demo account with your broker's gold spread before using real money.</li></ol><h2>Account and broker conditions</h2><p>Gold spreads and contract sizes differ between brokers. A zero-spread or low-spread ECN account gives the closest match to the intended entries, and the three correlation pairs must be available on the same account with the same symbol names.</p><h2>VPS and continuous operation</h2><p>A VPS keeps MetaTrader 4 running while your computer is off. The EA reads three pairs continuously and needs the terminal online. Choose a host with a stable connection to your broker's server. A VPS improves continuity; it does not improve results or remove execution risk.</p><h2>Risk warning</h2><p>Gold can move fast, and the correlation between gold and the dollar does not hold in every market condition. A stop loss limits the loss on one position; it does not remove the risk of a gap or of slippage.</p><p>Test on a demo account with your broker's spread and symbol settings, and trade only with capital you can afford to lose. Past performance does not guarantee future results, and no trading system can guarantee profit.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div></section><section class="section"><div class="section-head"><span class="section-no">Watch</span><h2 class="h2">The video</h2></div><a class="video-plate" href="https://www.youtube-nocookie.com/embed/8OZ6naP65oA?autoplay=1&rel=0&modestbranding=1" data-video="8OZ6naP65oA" aria-label="Gold Smart EA X2">
+  <div class="vp-top"><span class="vp-play"><svg width="18" height="18" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vp-kicker">Video</span></div>
+  <h3 class="vp-title">Gold Smart EA X2</h3>
+  <p class="vp-sub">His own walkthrough of this expert advisor.</p>
+  <div class="vp-foot"><span>Samir Arman</span><span>YouTube · loads on press</span></div>
+</a></section><section class="section"><div class="cta"><p class="cta-kicker">Where to get it</p><h2>It is sold on the MQL5 Market.</h2><p>The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p><a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Gold%20Smart%20EA%20X2%20on%20your%20site.%20I%20would%20like%3A%20...">Ask me about this one <span class="ar" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></span></a><p class="btn-note">Opens Telegram with the message written. Nothing is sent until you send it.</p></div><nav class="next-nav"><div><p class="lbl">The product page</p><a href="https://www.mql5.com/en/market/product/168758">MQL5 →</a></div></nav></section></div></main><footer class="site-foot"><div class="wrap">
+  <span>© 2026 Samir Arman</span>
+  <span>Expert advisors are sold on the MQL5 Market only.</span>
+</div></footer>

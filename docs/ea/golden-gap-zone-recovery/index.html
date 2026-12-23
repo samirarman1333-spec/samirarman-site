@@ -16,76 +16,28 @@
 <link rel="stylesheet" href="../../assets/design/pages/page.css">
 </head>
 <body class="page-ea">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
-  <div class="wrap head-in">
-    <a class="brand" href="../../">
-      <span class="brand-name">Samir Arman</span>
-      <span class="brand-role">MQL4 / MQL5 developer</span>
-    </a>
-    <nav class="nav" aria-label="Main"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
-    <div class="head-tools">
-      <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="../../ar/ea/golden-gap-zone-recovery/index.html" hreflang="ar" lang="ar">AR</a></div>
-      <a class="btn btn-sm" href="../../request/">Send me the EA</a>
-    </div>
-  </div>
-  <nav class="nav-mobile" aria-label="Sections"><a href="../../strategies/">Strategies</a><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../#work">Work and prices</a><a href="../../#how">How it works</a><a href="../../#questions">Questions</a></nav>
-</header>
-<main id="main">
-<article>
-  <div class="wrap">
-    <div class="article-head">
-      <p class="crumbs"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../ea/">Expert advisors</a><span aria-hidden="true">/</span><span>Golden Gap Zone Recovery</span></p>
-      <h1>Golden Gap Zone Recovery</h1>
-      <p class="summary">Gap retest confirmed on three timeframes, then managed in zones.</p>
-      <div class="article-meta"><span>MT5</span><span>Gold and XAU</span><span>Gold</span></div>
-    </div>
-  </div>
-  <div class="wrap ea-layout">
-    <div>
-      <figure class="video-block">
-  <button class="video-facade" type="button" data-video="XlJAKDF3vEc" aria-label="Play the video: Golden Gap Zone Recovery">
-    <img src="../../assets/img/ea-video/golden-gap-zone-recovery.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-    <span class="video-play" aria-hidden="true"></span>
-    <span class="video-label">Play the video</span>
-  </button>
-</figure>
-      <div class="prose"><h2>Overview</h2><p>Golden Gap Zone Recovery EA is an Expert Advisor for MetaTrader 5 that trades Gold against the US Dollar (XAUUSD) on the M5 timeframe. It looks for price gaps, waits for price to retest the gap, and confirms the direction with a moving average on three higher timeframes before it opens the first trade.</p><p>If the market moves against that first trade, the EA starts a step-based recovery grid with lot multiplication and manages the group until the profit conditions are met.</p><p><strong>Test the EA on a demo account with your own broker before using real money.</strong></p><h2>How the strategy works</h2><p><strong>1. Gap detection</strong></p><p>The EA finds bullish and bearish price gaps on the chart and marks them with arrows.</p><p><strong>2. Retest</strong></p><p>It waits for price to return to the gap area instead of entering on the gap itself.</p><p><strong>3. Direction confirmation</strong></p><p>The trade direction is confirmed with SMA(100) on M30, M15 and M1.</p><p><strong>4. First trade and recovery</strong></p><p>The initial trade opens with a fixed lot. If price moves against it, the EA activates a recovery grid with pending stop orders and lot multiplication, and manages all trades automatically until the profit conditions are met.</p><h2>Main features</h2><ul><li>Gap detection with automatic arrows on the chart.</li><li>Retest entry instead of a gap entry.</li><li>SMA(100) confirmation on M30, M15 and M1.</li><li>Recovery grid with pending stop orders and a configurable lot multiplier.</li><li>Fixed lot, or optional automatic lot sizing from the account balance.</li><li>Trading hours filter and a maximum spread filter.</li><li>News filter using the MQL5 Economic Calendar, which blocks trading before and after high-impact news, with optional filtering of medium-impact news.</li><li>On-chart panel showing balance, equity, open profit, daily, weekly and monthly results, spread and maximum drawdown.</li><li>Magic Number protection to isolate the EA's trades.</li></ul><h2>Recommended trading setup</h2><ul><li>Platform: MetaTrader 5</li><li>Symbol: XAUUSD only</li><li>Timeframe: M5 only</li><li>Minimum balance: 1,000 USD</li><li>Starting lot: 0.01</li><li>Leverage: 1:100 or higher</li><li>Account: ECN or demo for testing</li></ul><p>The EA must be attached to XAUUSD on M5. Running it on another symbol or timeframe can produce incorrect results.</p><h2>Settings</h2><p><strong>Lot1</strong></p><p>The initial lot size. The recommended starting value is 0.01.</p><p><strong>Auto lot</strong></p><p>Optional automatic lot sizing based on the account balance. Fixed lot trading is also supported, and the author recommends it for stable risk control.</p><p><strong>Step</strong></p><p>Distance between recovery orders. Default 300 points, adjustable.</p><p><strong>Multiplier</strong></p><p>The lot multiplier applied to each recovery order.</p><p><strong>Trading hours</strong></p><p>The window in which the EA may trade.</p><p><strong>Max spread</strong></p><p>Maximum spread allowed for new entries.</p><p><strong>News filter</strong></p><p>Blocks trading around high-impact events from the MQL5 Economic Calendar, with optional medium-impact filtering.</p><p><strong>Magic Number</strong></p><p>Isolates this EA's trades from other systems on the account.</p><h2>Installation and setup</h2><ol><li>Buy or rent Golden Gap Zone Recovery EA in the MQL5 Market and install it in MetaTrader 5.</li><li>Open an XAUUSD M5 chart and attach the EA.</li><li>Set the initial lot, the Step and the multiplier, and check the maximum spread against your broker.</li><li>Allow the terminal to load the M1, M15 and M30 history, because the direction filter reads SMA(100) on all three.</li><li>Run the EA on a demo account before using real money.</li></ol><h2>VPS and continuous operation</h2><p>A VPS keeps MetaTrader 5 running while your computer is off. The news filter also depends on the terminal staying connected to the MQL5 Economic Calendar, so continuous operation matters more here than on a simple entry system. A VPS improves continuity; it does not improve results or remove execution risk.</p><h2>Risk warning</h2><p>This EA uses a recovery and multiplier system that increases the lot size when the market moves against the open positions. That can speed up a recovery, and it also increases the risk substantially. It is not suitable for small accounts.</p><p>Use the recommended balance and lot size, test on a demo account, and monitor the account while the EA runs. Past performance does not guarantee future results, and no trading system can guarantee profit.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div>
-    </div>
-    <aside class="ea-aside">
-      <div class="aside-box">
-        <p class="aside-k">Where to get it</p>
-        <a class="btn" href="https://www.mql5.com/en/market/product/160963" rel="noopener" target="_blank">See it on the MQL5 Market</a>
-        <p class="aside-note">The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p>
-        
-      </div>
-    </aside>
-  </div>
-  <div class="wrap">
-    <aside class="cta-band">
-      <h2>Want it changed, or built for your own account?</h2>
-      <p>Send me a message with what you want different, and I will answer within one working day with a price and a date.</p>
-      <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Golden%20Gap%20Zone%20Recovery%20on%20your%20site.%20I%20would%20like%3A%20..." rel="noopener" target="_blank">Message me on Telegram</a>
-    </aside>
-  </div>
-</article>
-</main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-in">
-      <div>
-        <p class="brand-name" style="margin:0 0 6px">Samir Arman</p>
-        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">MetaTrader expert advisors, built and fixed.</p>
-      </div>
-      <div><h4>The site</h4><ul class="foot-links"><li><a href="../../strategies/">Strategies</a></li><li><a href="../../ea/">Expert advisors</a></li><li><a href="../../#prices">Prices</a></li><li><a href="../../#how">How it works</a></li><li><a href="../../#contact">Contact and payment</a></li></ul></div>
-      <div><h4>Elsewhere</h4><ul class="foot-links"><li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li><li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li><li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li><li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li></ul></div>
-    </div>
-    <div class="foot-base">
-      <span>© 2026 Samir Arman</span>
-      <span>Expert advisors are sold on the MQL5 Market only.</span>
-    </div>
-  </div>
-</footer>
-<script src="../../assets/js/video.js" defer></script>
-</body>
-</html>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../"><span class="brand-name">Samir Arman</span><span class="brand-mark">MQL4 · MQL5</span></a>
+  <nav class="nav"><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../strategies/">Strategies</a><a href="../../request/">Request</a><a href="../../ar/ea/golden-gap-zone-recovery/index.html" lang="ar" dir="rtl" hreflang="ar">العربية</a></nav>
+  <details class="menu"><summary>Menu</summary><div class="menu-panel"><a href="../../ea/" aria-current="page">Expert advisors</a><a href="../../strategies/">Strategies</a><a href="../../request/">Request</a><a href="../../ar/ea/golden-gap-zone-recovery/index.html" lang="ar" dir="rtl">العربية</a></div></details>
+</div></header><main><svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10 6.5-10 6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13.5 6.5L19.5 12l-6 5.5"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+</svg>
+<div class="wrap"><div class="article-head"><p class="crumb"><a href="../../ea/">Expert advisors</a><span class="sep">/</span><span class="here">Golden Gap Zone Recovery</span></p><h1 class="h1">Golden Gap Zone Recovery</h1><p class="standfirst">Gap retest confirmed on three timeframes, then managed in zones.</p><div class="meta-row"><span><b>MT5</b> platform</span><span class="dot">|</span><span><b>Gold</b> market</span><span class="dot">|</span><span><b>Gold and XAU</b> family</span></div><dl class="specimen"><div><dt>Platform</dt><dd>MT5</dd></div><div><dt>Market</dt><dd>Gold</dd></div><div><dt>Family</dt><dd>Gold and XAU</dd></div><div><dt>Video</dt><dd>yes</dd></div></dl></div><section class="section"><div class="prose"><h2>Overview</h2><p>Golden Gap Zone Recovery EA is an Expert Advisor for MetaTrader 5 that trades Gold against the US Dollar (XAUUSD) on the M5 timeframe. It looks for price gaps, waits for price to retest the gap, and confirms the direction with a moving average on three higher timeframes before it opens the first trade.</p><p>If the market moves against that first trade, the EA starts a step-based recovery grid with lot multiplication and manages the group until the profit conditions are met.</p><p><strong>Test the EA on a demo account with your own broker before using real money.</strong></p><h2>How the strategy works</h2><p><strong>1. Gap detection</strong></p><p>The EA finds bullish and bearish price gaps on the chart and marks them with arrows.</p><p><strong>2. Retest</strong></p><p>It waits for price to return to the gap area instead of entering on the gap itself.</p><p><strong>3. Direction confirmation</strong></p><p>The trade direction is confirmed with SMA(100) on M30, M15 and M1.</p><p><strong>4. First trade and recovery</strong></p><p>The initial trade opens with a fixed lot. If price moves against it, the EA activates a recovery grid with pending stop orders and lot multiplication, and manages all trades automatically until the profit conditions are met.</p><h2>Main features</h2><ul><li>Gap detection with automatic arrows on the chart.</li><li>Retest entry instead of a gap entry.</li><li>SMA(100) confirmation on M30, M15 and M1.</li><li>Recovery grid with pending stop orders and a configurable lot multiplier.</li><li>Fixed lot, or optional automatic lot sizing from the account balance.</li><li>Trading hours filter and a maximum spread filter.</li><li>News filter using the MQL5 Economic Calendar, which blocks trading before and after high-impact news, with optional filtering of medium-impact news.</li><li>On-chart panel showing balance, equity, open profit, daily, weekly and monthly results, spread and maximum drawdown.</li><li>Magic Number protection to isolate the EA's trades.</li></ul><h2>Recommended trading setup</h2><ul><li>Platform: MetaTrader 5</li><li>Symbol: XAUUSD only</li><li>Timeframe: M5 only</li><li>Minimum balance: 1,000 USD</li><li>Starting lot: 0.01</li><li>Leverage: 1:100 or higher</li><li>Account: ECN or demo for testing</li></ul><p>The EA must be attached to XAUUSD on M5. Running it on another symbol or timeframe can produce incorrect results.</p><h2>Settings</h2><p><strong>Lot1</strong></p><p>The initial lot size. The recommended starting value is 0.01.</p><p><strong>Auto lot</strong></p><p>Optional automatic lot sizing based on the account balance. Fixed lot trading is also supported, and the author recommends it for stable risk control.</p><p><strong>Step</strong></p><p>Distance between recovery orders. Default 300 points, adjustable.</p><p><strong>Multiplier</strong></p><p>The lot multiplier applied to each recovery order.</p><p><strong>Trading hours</strong></p><p>The window in which the EA may trade.</p><p><strong>Max spread</strong></p><p>Maximum spread allowed for new entries.</p><p><strong>News filter</strong></p><p>Blocks trading around high-impact events from the MQL5 Economic Calendar, with optional medium-impact filtering.</p><p><strong>Magic Number</strong></p><p>Isolates this EA's trades from other systems on the account.</p><h2>Installation and setup</h2><ol><li>Buy or rent Golden Gap Zone Recovery EA in the MQL5 Market and install it in MetaTrader 5.</li><li>Open an XAUUSD M5 chart and attach the EA.</li><li>Set the initial lot, the Step and the multiplier, and check the maximum spread against your broker.</li><li>Allow the terminal to load the M1, M15 and M30 history, because the direction filter reads SMA(100) on all three.</li><li>Run the EA on a demo account before using real money.</li></ol><h2>VPS and continuous operation</h2><p>A VPS keeps MetaTrader 5 running while your computer is off. The news filter also depends on the terminal staying connected to the MQL5 Economic Calendar, so continuous operation matters more here than on a simple entry system. A VPS improves continuity; it does not improve results or remove execution risk.</p><h2>Risk warning</h2><p>This EA uses a recovery and multiplier system that increases the lot size when the market moves against the open positions. That can speed up a recovery, and it also increases the risk substantially. It is not suitable for small accounts.</p><p>Use the recommended balance and lot size, test on a demo account, and monitor the account while the EA runs. Past performance does not guarantee future results, and no trading system can guarantee profit.</p><h2>Support</h2><p>For installation, settings or technical questions, use the product comments section or the MQL5 messaging system. Please include your broker, account type, symbol suffix and the EA version in your message.</p></div></section><section class="section"><div class="section-head"><span class="section-no">Watch</span><h2 class="h2">The video</h2></div><a class="video-plate" href="https://www.youtube-nocookie.com/embed/XlJAKDF3vEc?autoplay=1&rel=0&modestbranding=1" data-video="XlJAKDF3vEc" aria-label="Golden Gap Zone Recovery">
+  <div class="vp-top"><span class="vp-play"><svg width="18" height="18" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vp-kicker">Video</span></div>
+  <h3 class="vp-title">Golden Gap Zone Recovery</h3>
+  <p class="vp-sub">His own walkthrough of this expert advisor.</p>
+  <div class="vp-foot"><span>Samir Arman</span><span>YouTube · loads on press</span></div>
+</a></section><section class="section"><div class="cta"><p class="cta-kicker">Where to get it</p><h2>It is sold on the MQL5 Market.</h2><p>The price, the rental and the trial are on the product page, and the licence is handled by MQL5.</p><a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20am%20looking%20at%20Golden%20Gap%20Zone%20Recovery%20on%20your%20site.%20I%20would%20like%3A%20...">Ask me about this one <span class="ar" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></span></a><p class="btn-note">Opens Telegram with the message written. Nothing is sent until you send it.</p></div><nav class="next-nav"><div><p class="lbl">The product page</p><a href="https://www.mql5.com/en/market/product/160963">MQL5 →</a></div></nav></section></div></main><footer class="site-foot"><div class="wrap">
+  <span>© 2026 Samir Arman</span>
+  <span>Expert advisors are sold on the MQL5 Market only.</span>
+</div></footer>

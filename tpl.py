@@ -91,3 +91,57 @@ def figure(no, src, portrait, alt, caption, prov, wide=True, pan=False):
   </div>
   <figcaption class="fig-cap"><span class="fig-no">FIG. {no}</span><span>{esc(caption)}<span class="prov">{esc(prov)}</span></span></figcaption>
 </div>'''
+
+
+def head_block(eyebrow, title, note=''):
+    return f'<div class="head"><p class="eyebrow">{esc(eyebrow)}</p><h2 class="h2">{esc(title)}</h2>' + (f'<div class="head-row"><p class="lede">{esc(note)}</p></div>' if note else '') + '</div>'
+
+
+def article_head(lang, depth, trail, h1, standfirst, meta, specimen_html=''):
+    return (f'<div class="article-head">{crumb(lang, depth, trail)}'
+            f'<h1 class="h1">{esc(h1)}</h1><p class="standfirst">{esc(standfirst)}</p>'
+            f'<div class="meta-row">{meta}</div>{specimen_html}</div>')
+
+
+def meta_item(value, label, last=False):
+    body = f'<b>{esc(value)}</b> {esc(label)}' if label else esc(value)
+    return f'<span>{body}</span>' + ('' if last else '<span class="dot">|</span>')
+
+
+def specimen(cells):
+    return '<dl class="specimen">' + ''.join(
+        f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in cells) + '</dl>'
+
+
+def steps_list(items):
+    out = []
+    for i, it in enumerate(items):
+        out.append('<li class="step"><div class="step-no">%02d</div><div><h3 class="step-h">%s</h3><p>%s</p></div></li>'
+                   % (i + 1, esc(it[0]), esc(it[1])))
+    return '<ol class="steps">' + ''.join(out) + '</ol>'
+
+
+def spec_table(caption, head, rows):
+    th = ''.join('<th>%s</th>' % esc(h) for h in head)
+    tr = ''.join('<tr>' + ''.join('<td class="%s">%s</td>' % (c, esc(v)) for c, v in r) + '</tr>' for r in rows)
+    return ('<div class="table-wrap"><table class="spec"><caption>%s</caption>'
+            '<thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (esc(caption), th, tr))
+
+
+def cta_block(kicker, title, body, button_label, url, note, external=False):
+    icon = 'i-arrow-up-right' if external else 'i-arrow-right'
+    rel_attr = ' rel="noopener" target="_blank"' if external else ''
+    return (f'<div class="cta"><p class="cta-kicker">{esc(kicker)}</p><h2>{esc(title)}</h2><p>{esc(body)}</p>'
+            f'<a class="btn" href="{esc(url)}"{rel_attr}>{esc(button_label)} '
+            f'<span class="ar" aria-hidden="true"><svg width="16" height="16"><use href="#{icon}"/></svg></span></a>'
+            f'<p class="btn-note">{esc(note)}</p></div>')
+
+
+def next_nav(items):
+    left = items[0]
+    right = ''
+    if len(items) > 1:
+        r = items[1]
+        right = '<div class="to"><p class="lbl">%s</p><a href="%s">%s →</a></div>' % (esc(r[0]), r[1], esc(r[2]))
+    return ('<nav class="next-nav"><div><p class="lbl">%s</p><a href="%s">%s →</a></div>%s</nav>'
+            % (esc(left[0]), left[1], esc(left[2]), right))
