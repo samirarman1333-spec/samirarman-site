@@ -2291,6 +2291,13 @@ SETTINGS = json.load(open(os.path.join(ROOT, 'data/ea-settings.json'), encoding=
 # here turns the settings table and the video on for that product; a product
 # that is not listed keeps the simpler page it has today.
 FINISHED = json.load(open(os.path.join(ROOT, 'data/ea-finished.json'), encoding='utf-8'))
+# The same explanations in Arabic, one entry per product keyed by the input name
+# exactly as MQL5 spells it. A row with no entry here stays in English rather
+# than being guessed at.
+try:
+    SETTINGS_AR = json.load(open(os.path.join(ROOT, 'data/ea-settings-ar.json'), encoding='utf-8'))
+except FileNotFoundError:
+    SETTINGS_AR = {}
 try:
     EAS_AR = json.load(open(os.path.join(ROOT, 'data/eas-ar.json'), encoding='utf-8'))
 except FileNotFoundError:
@@ -2813,9 +2820,9 @@ def ea_settings_html(lang, ea):
     if not got:
         return ''
     head = {'en': 'Settings', 'ar': 'الإعدادات'}[lang]
-    # the copy in the table is his English text, so its column heads are
-    # English on both pages; the Arabic page says so above the table
-    col_k, col_v = 'Input', 'What it does'
+    col_k = {'en': 'Input', 'ar': 'الإعداد'}[lang]
+    col_v = {'en': 'What it does', 'ar': 'ما يفعله'}[lang]
+    ar_rows = SETTINGS_AR.get(ea['slug'], {}) if lang == 'ar' else {}
     rows = []
     last_group = None
     for r in got['rows']:
@@ -2825,18 +2832,23 @@ def ea_settings_html(lang, ea):
             last_group = g
         elif not g:
             last_group = None
+        # the input name is never touched: same spelling, case and brackets as
+        # MQL5, isolated left-to-right inside an Arabic page
+        name = esc(r['name'])
+        if lang == 'ar':
+            name = '<bdi dir="ltr">%s</bdi>' % name
         rows.append('<tr><td class="k">%s</td><td>%s</td></tr>'
-                    % (esc(r['name']), esc(r['desc'])))
+                    % (name, esc(ar_rows.get(r['name']) or r['desc'])))
     note = ''
     if lang == 'ar':
         note = ('<p class="ea-settings-note">%s</p>'
-                % esc('الشرح كما هو مكتوب على MQL5، بالإنجليزية.'))
+                % esc('الشرح مترجم من وصفه على MQL5، والنسخة الأصلية على MQL5 هي المرجع.'))
     return ('<section class="ea-settings">'
             '<h2 class="ea-settings-h">%s</h2>%s'
             '<div class="ea-settings-scroll"><table class="ea-settings-t"%s>'
             '<thead><tr><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody>'
             '</table></div></section>'
-            % (esc(head), note, ' dir="ltr"' if lang == 'ar' else '', esc(col_k), esc(col_v),
+            % (esc(head), note, '', esc(col_k), esc(col_v),
                ''.join(rows)))
 
 

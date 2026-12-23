@@ -483,3 +483,16 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
   .ea-settings-t tr.grp { padding: 18px 0 2px; border-bottom: 0; }
   .ea-settings-t tr.grp th { display: block; padding: 0; }
 }
+
+/* The Arabic settings table: Arabic heads and explanation, input names left in
+   the mono face and isolated so the Latin identifier cannot drag the line. */
+[dir="rtl"] .ea-settings-t thead th {
+  font-family: var(--arabic, "Noto Naskh Arabic", "Geeza Pro", serif);
+  letter-spacing: 0; text-transform: none; font-size: 12px;
+}
+[dir="rtl"] .ea-settings-t tr.grp th {
+  font-family: var(--arabic, "Noto Naskh Arabic", "Geeza Pro", serif);
+  letter-spacing: 0; text-transform: none; font-size: 13px;
+}
+[dir="rtl"] .ea-settings-t td { line-height: 1.75; }
+[dir="rtl"] .ea-settings-t td.k { direction: ltr; text-align: start; }
