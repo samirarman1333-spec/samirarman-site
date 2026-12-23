@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two directions, one basket. — Samir Arman</title>
+<meta name="description" content="Open both sides of the same symbol, then close the pair as one position when the market gives back what it took. Twelve of my expert advisors are built on this idea, and it is the one I am asked about most.">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="../assets/img/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="page-strategy">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../">
+      <span class="brand-name">Samir Arman</span>
+      <span class="brand-role">MQL4 / MQL5 developer</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../strategies/" aria-current="page">Strategies</a><a href="../ea/">Expert advisors</a><a href="../#work">Work and prices</a><a href="../#how">How it works</a><a href="../#questions">Questions</a></nav>
+    <div class="head-tools">
+      <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="../ar/strategies/hedging-basket/index.html" hreflang="ar" lang="ar">AR</a></div>
+      <a class="btn btn-sm" href="../request/">Send me the EA</a>
+    </div>
+  </div>
+  <nav class="nav-mobile" aria-label="Sections"><a href="../strategies/" aria-current="page">Strategies</a><a href="../ea/">Expert advisors</a><a href="../#work">Work and prices</a><a href="../#how">How it works</a><a href="../#questions">Questions</a></nav>
+</header>
+<main id="main">
+<article>
+  <div class="wrap">
+    <div class="article-head">
+      <p class="crumbs"><a href="../">Home</a><span aria-hidden="true">/</span><a href="../strategies/">Strategies</a><span aria-hidden="true">/</span><span>Strategy 01 · Hedging</span></p>
+      <p class="eyebrow">Strategy 01 · Hedging</p>
+      <h1>Two directions, one basket.</h1>
+      <p class="summary">Open both sides of the same symbol, then close the pair as one position when the market gives back what it took. Twelve of my expert advisors are built on this idea, and it is the one I am asked about most.</p>
+      <div class="article-meta"><span>7 min read · video · updated 2026-12-23</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure class="video-block">
+  <button class="video-facade" type="button" data-video="6jAqWpBQaFA" aria-label="Play the video: Powerful Hedging EA Strategy: turn losing trades into profit automatically">
+    <img src="../assets/img/strategy/hedging-video.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="video-play" aria-hidden="true"></span>
+    <span class="video-label">Play the video</span>
+  </button>
+  <figcaption>His own walkthrough of the method, in English. YouTube is not contacted until you press play.</figcaption>
+</figure>
+    <div class="prose">
+      <h2>The idea</h2><p>A hedge does not predict anything. It buys time. Instead of being wrong and stopped out, the EA opens the opposite side, so the account stops losing while the market decides where it wants to go.</p><p>That is the whole trick, and it is also the whole danger. A hedge turns a losing trade into a position you are still holding, and the strategy is only as good as the rule that closes it.</p><h2>How it works</h2><ol><li>The first entry. The EA takes a direction from its filter: a trend reading, a level, a gap, or simply a price move. One position opens, with a stop.</li><li>The hedge. When price moves against that position by the hedge distance, the EA opens the opposite side at a size you set, usually the same size or a multiple.</li><li>The step. If price keeps going, it adds at fixed steps. The grid is not there to rescue the trade, it is there to move the average.</li><li>The basket close. Every position is measured together, not one by one. When the basket&#x27;s floating profit reaches your target in account currency, everything closes at once.</li><li>The protections. A spread filter, a session window, a maximum number of steps, an equity stop, and in some of my EAs a hard loss in dollars.</li></ol><figure class="figure">
+  <img src="../assets/img/strategy/hedging-chart-1.webp" alt="Hedging Forex EA1 running on a live chart with both sides open" loading="lazy" decoding="async">
+  <figcaption>Hedging Forex EA1 on a live chart: both sides open, and the basket managed from the panel.</figcaption>
+</figure><h2>Where it breaks</h2><p>In a trend that never comes back. A hedge looks calm in a range and turns expensive in a one-way market, because the losing side keeps growing while the winning side pays less than the swap and the spread cost.</p><p>So the settings that matter are not the entry. They are the maximum steps, the lot progression and the equity stop. My EAs ship with those limits on, and the first thing I check on a support call is whether someone turned them off.</p><ul><li>Floating drawdown, not closed drawdown, is the number that decides whether the account survives.</li><li>Margin level at the worst point, not at the start.</li><li>Swap on the side you are holding, especially over the weekend.</li><li>How many steps the balance can actually carry before the equity stop.</li></ul><figure class="figure">
+  <img src="../assets/img/strategy/hedging-chart-2.webp" alt="The King Hedging Forex 2R closing each side at twenty points" loading="lazy" decoding="async">
+  <figcaption>The King Hedging Forex 2R: the same idea, but each side closes at twenty points instead of waiting for a basket target.</figcaption>
+</figure>
+      <h2>In my expert advisors</h2>
+      <p>The same idea, with the settings already built and the protections on. Each one is sold on the MQL5 Market.</p>
+      <div class="eas-row"><a class="card" href="https://www.mql5.com/en/market/product/37433" rel="noopener" target="_blank"
+   data-platform="MT4" data-family="hedging" data-markets="forex"
+   data-name="hedging forex ea1">
+  <div class="plate"><img src="../assets/img/plate/hedging-forex-ea1.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-name">Hedging Forex EA1</h3>
+    <p class="card-line">Both directions on one symbol, with a basket that closes on profit.</p>
+  </div>
+  <div class="card-foot">
+    <span class="tag">MT4</span>
+    <span class="card-price">US$99</span>
+    <span class="card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>
+  </div>
+</a><a class="card" href="https://www.mql5.com/en/market/product/186397" rel="noopener" target="_blank"
+   data-platform="MT4" data-family="hedging" data-markets="forex"
+   data-name="smart hedging armor">
+  <div class="plate"><img src="../assets/img/plate/smart-hedging-armor.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-name">Smart Hedging Armor</h3>
+    <p class="card-line">Range detection first, then a two-sided hedge with basket recovery.</p>
+  </div>
+  <div class="card-foot">
+    <span class="tag">MT4</span>
+    <span class="card-price">US$99</span>
+    <span class="card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>
+  </div>
+</a><a class="card" href="https://www.mql5.com/en/market/product/38336" rel="noopener" target="_blank"
+   data-platform="MT4" data-family="hedging" data-markets="forex"
+   data-name="hedging forex ea4">
+  <div class="plate"><img src="../assets/img/plate/hedging-forex-ea4.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-name">Hedging Forex EA4</h3>
+    <p class="card-line">Two-sided hedge that takes its profit from ATR.</p>
+  </div>
+  <div class="card-foot">
+    <span class="tag">MT4</span>
+    <span class="card-price">US$99</span>
+    <span class="card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>
+  </div>
+</a><a class="card" href="https://www.mql5.com/en/market/product/139034" rel="noopener" target="_blank"
+   data-platform="MT4" data-family="hedging" data-markets="forex"
+   data-name="the king hedging forex 2r">
+  <div class="plate"><img src="../assets/img/plate/the-king-hedging-forex-2r.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-name">The King Hedging Forex 2R</h3>
+    <p class="card-line">Two-sided hedge that closes each side at twenty points.</p>
+  </div>
+  <div class="card-foot">
+    <span class="tag">MT4</span>
+    <span class="card-price">US$99</span>
+    <span class="card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>
+  </div>
+</a></div>
+      <a class="more-link" href="../ea/#family:hedging">All twelve hedging EAs →</a>
+    </div>
+    <aside class="cta-band">
+  <h2>Want this built for you?</h2>
+  <p>Tell me the symbol, the hedge distance and the target you want, and I will quote the EA before anything starts. One message on Telegram is enough, and the message is written for you.</p>
+  <a class="btn" href="https://t.me/SamirArman?text=Hello%20Samir%2C%20I%20read%20your%20strategy%20page%20on%20hedging%20with%20basket%20recovery%20and%20I%20want%20an%20EA%20built%20on%20it.%20Symbol%3A%20...%20Hedge%20distance%3A%20...%20Target%3A%20..." rel="noopener" target="_blank">Ask for the EA on Telegram</a>
+  <a class="secondary" href="../request/">Other ways to send it</a>
+</aside>
+  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="brand-name" style="margin:0 0 6px">Samir Arman</p>
+        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">MetaTrader expert advisors, built and fixed.</p>
+      </div>
+      <div><h4>The site</h4><ul class="foot-links"><li><a href="../strategies/">Strategies</a></li><li><a href="../ea/">Expert advisors</a></li><li><a href="../#prices">Prices</a></li><li><a href="../#how">How it works</a></li><li><a href="../#contact">Contact and payment</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul class="foot-links"><li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li><li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li><li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li><li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Samir Arman</span>
+      <span>Prices in US dollars. Expert advisors are sold on the MQL5 Market only.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/video.js" defer></script>
+</body>
+</html>

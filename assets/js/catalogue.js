@@ -1,0 +1,79 @@
+/* Catalogue filter and search. No dependencies, no framework.
+   One chip at a time, plus a name search. A card is shown when it matches
+   the chip AND the search, so every EA stays reachable by every tag it
+   carries (platform, family, market). */
+(function () {
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var search = document.getElementById('ea-search');
+  var empty = document.getElementById('ea-empty');
+  var picks = document.getElementById('picks');
+  var families = Array.prototype.slice.call(document.querySelectorAll('.family'));
+  var state = { kind: 'all', value: 'all', q: '' };
+
+  function matches(card) {
+    if (state.kind === 'platform' && card.dataset.platform !== state.value) return false;
+    if (state.kind === 'family' && card.dataset.family !== state.value) return false;
+    if (state.kind === 'market' && (card.dataset.markets || '').split(' ').indexOf(state.value) === -1) return false;
+    if (state.q && card.dataset.name.indexOf(state.q) === -1) return false;
+    return true;
+  }
+
+  function apply() {
+    var visible = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.card'), function (card) {
+      var on = matches(card);
+      card.style.display = on ? '' : 'none';
+      if (on) visible++;
+    });
+    families.forEach(function (group) {
+      var any = group.querySelectorAll('.card:not([style*="display: none"])').length > 0;
+      group.style.display = any ? '' : 'none';
+    });
+    if (picks) {
+      // the featured strip is an introduction, not a result: it steps aside
+      // the moment the visitor filters or searches, so results start at the top
+      var browsing = state.kind === 'all' && !state.q;
+      picks.style.display = browsing ? '' : 'none';
+    }
+    if (empty) empty.classList.toggle('is-on', visible === 0);
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      state.kind = chip.dataset.kind;
+      state.value = chip.dataset.value;
+      apply();
+    });
+  });
+
+  // deep link: ea/#family:gold, ea/#platform:MT5, ea/#market:gold
+  function fromHash() {
+    var h = (location.hash || '').replace('#', '');
+    if (!h) return null;
+    var parts = h.split(':');
+    if (parts.length !== 2) return null;
+    var chip = chips.filter(function (c) {
+      return c.dataset.kind === parts[0] && c.dataset.value.toLowerCase() === parts[1].toLowerCase();
+    })[0];
+    return chip || null;
+  }
+  var initial = fromHash();
+  if (initial) initial.click();
+  window.addEventListener('hashchange', function () {
+    var chip = fromHash();
+    if (chip) chip.click();
+  });
+
+  if (search) {
+    var timer;
+    search.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        state.q = search.value.trim().toLowerCase();
+        apply();
+      }, 90);
+    });
+  }
+})();

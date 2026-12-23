@@ -1,0 +1,187 @@
+{
+ "slug": "hedging-basket",
+ "order": 1,
+ "family": "hedging",
+ "status": "published",
+ "kicker": {
+  "en": "Strategy 01 · Hedging",
+  "ar": "الاستراتيجية 01 · الهيدج"
+ },
+ "title": {
+  "en": "Two directions, one basket.",
+  "ar": "اتجاهان، وسلة واحدة."
+ },
+ "summary": {
+  "en": "Open both sides of the same symbol, then close the pair as one position when the market gives back what it took. Twelve of my expert advisors are built on this idea, and it is the one I am asked about most.",
+  "ar": "افتح الجهتين على الرمز نفسه، ثم أغلق المجموع كمركز واحد حين يعيد السوق ما أخذه. اثنا عشر من مستشاراتي مبنية على هذه الفكرة، وهي أكثر ما يُسألني عنه."
+ },
+ "read_minutes": 7,
+ "updated": "2026-12-23",
+ "video": {
+  "id": "6jAqWpBQaFA",
+  "poster": "assets/img/strategy/hedging-video.webp",
+  "title": {
+   "en": "Powerful Hedging EA Strategy: turn losing trades into profit automatically",
+   "ar": "استراتيجية هيدج قوية: تحويل الصفقات الخاسرة إلى ربح تلقائيًا"
+  },
+  "caption": {
+   "en": "His own walkthrough of the method, in English. YouTube is not contacted until you press play.",
+   "ar": "شرحه هو لهذه الطريقة، بالإنجليزية. ولا يُتصل بيوتيوب قبل أن تضغط زر التشغيل."
+  }
+ },
+ "sections": [
+  {
+   "heading": {
+    "en": "The idea",
+    "ar": "الفكرة"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "en": "A hedge does not predict anything. It buys time. Instead of being wrong and stopped out, the EA opens the opposite side, so the account stops losing while the market decides where it wants to go.",
+      "ar": "الهيدج لا يتنبأ بشيء. إنه يشتري وقتًا. فبدلًا من أن يكون مخطئًا ويُوقف، يفتح المستشار الجهة المقابلة، فيتوقف الحساب عن الخسارة بينما يقرر السوق إلى أين يريد أن يذهب."
+     }
+    },
+    {
+     "type": "p",
+     "text": {
+      "en": "That is the whole trick, and it is also the whole danger. A hedge turns a losing trade into a position you are still holding, and the strategy is only as good as the rule that closes it.",
+      "ar": "هذه هي الحيلة كلها، وهي أيضًا الخطر كله. الهيدج يحوّل صفقة خاسرة إلى مركز ما زلت تحمله، والاستراتيجية لا تساوي أكثر من القاعدة التي تُغلقها."
+     }
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "How it works",
+    "ar": "كيف تعمل"
+   },
+   "blocks": [
+    {
+     "type": "ol",
+     "items": [
+      {
+       "en": "The first entry. The EA takes a direction from its filter: a trend reading, a level, a gap, or simply a price move. One position opens, with a stop.",
+       "ar": "الدخول الأول. يأخذ المستشار اتجاهه من فلتره: قراءة اتجاه، أو مستوى، أو غاب، أو مجرد حركة سعر. تُفتح صفقة واحدة بوقف."
+      },
+      {
+       "en": "The hedge. When price moves against that position by the hedge distance, the EA opens the opposite side at a size you set, usually the same size or a multiple.",
+       "ar": "الهيدج. حين يتحرك السعر ضد تلك الصفقة بمسافة الهيدج، يفتح المستشار الجهة المقابلة بحجم تحدده أنت، عادة بالحجم نفسه أو مضاعفًا."
+      },
+      {
+       "en": "The step. If price keeps going, it adds at fixed steps. The grid is not there to rescue the trade, it is there to move the average.",
+       "ar": "الخطوة. إن استمر السعر، يضيف على خطوات ثابتة. والشبكة ليست لإنقاذ الصفقة، بل لتحريك المتوسط."
+      },
+      {
+       "en": "The basket close. Every position is measured together, not one by one. When the basket's floating profit reaches your target in account currency, everything closes at once.",
+       "ar": "إغلاق السلة. تُقاس كل الصفقات معًا لا واحدة واحدة. وحين يبلغ ربح السلة العائم هدفك بعملة الحساب، يُغلق كل شيء دفعة واحدة."
+      },
+      {
+       "en": "The protections. A spread filter, a session window, a maximum number of steps, an equity stop, and in some of my EAs a hard loss in dollars.",
+       "ar": "الحمايات. فلتر سبريد، ونافذة جلسة، وحد أقصى للخطوات، ووقف على حقوق الملكية، وفي بعض مستشاراتي حد خسارة صارم بالدولار."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": {
+    "en": "Where it breaks",
+    "ar": "أين تنكسر"
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": {
+      "en": "In a trend that never comes back. A hedge looks calm in a range and turns expensive in a one-way market, because the losing side keeps growing while the winning side pays less than the swap and the spread cost.",
+      "ar": "في اتجاه لا يعود. الهيدج يبدو هادئًا داخل نطاق، ويصبح مكلفًا في سوق باتجاه واحد، لأن الجهة الخاسرة تكبر بينما تدفع الجهة الرابحة أقل من تكلفة السواب والسبريد."
+     }
+    },
+    {
+     "type": "p",
+     "text": {
+      "en": "So the settings that matter are not the entry. They are the maximum steps, the lot progression and the equity stop. My EAs ship with those limits on, and the first thing I check on a support call is whether someone turned them off.",
+      "ar": "لذلك الإعدادات المهمة ليست الدخول، بل الحد الأقصى للخطوات، وتدرّج اللوت، ووقف حقوق الملكية. مستشاراتي تأتي وهذه الحدود مفعّلة، وأول ما أتحقق منه في أي استفسار هو ما إذا كان أحدهم قد أوقفها."
+     }
+    },
+    {
+     "type": "ul",
+     "items": [
+      {
+       "en": "Floating drawdown, not closed drawdown, is the number that decides whether the account survives.",
+       "ar": "الخسارة العائمة، لا المغلقة، هي الرقم الذي يحدد هل ينجو الحساب."
+      },
+      {
+       "en": "Margin level at the worst point, not at the start.",
+       "ar": "مستوى الهامش عند أسوأ نقطة، لا عند البداية."
+      },
+      {
+       "en": "Swap on the side you are holding, especially over the weekend.",
+       "ar": "السواب على الجهة التي تحملها، خصوصًا في عطلة نهاية الأسبوع."
+      },
+      {
+       "en": "How many steps the balance can actually carry before the equity stop.",
+       "ar": "كم خطوة يستطيع الرصيد تحمّلها فعلًا قبل وقف حقوق الملكية."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "src": "assets/img/strategy/hedging-chart-1.webp",
+   "alt": {
+    "en": "Hedging Forex EA1 running on a live chart with both sides open",
+    "ar": "Hedging Forex EA1 يعمل على رسم مباشر والجهتان مفتوحتان"
+   },
+   "caption": {
+    "en": "Hedging Forex EA1 on a live chart: both sides open, and the basket managed from the panel.",
+    "ar": "Hedging Forex EA1 على رسم مباشر: الجهتان مفتوحتان، والسلة تُدار من اللوحة."
+   }
+  },
+  {
+   "src": "assets/img/strategy/hedging-chart-2.webp",
+   "alt": {
+    "en": "The King Hedging Forex 2R closing each side at twenty points",
+    "ar": "The King Hedging Forex 2R يُغلق كل جهة عند عشرين نقطة"
+   },
+   "caption": {
+    "en": "The King Hedging Forex 2R: the same idea, but each side closes at twenty points instead of waiting for a basket target.",
+    "ar": "The King Hedging Forex 2R: الفكرة نفسها، لكن كل جهة تُغلق عند عشرين نقطة بدل انتظار هدف للسلة."
+   }
+  }
+ ],
+ "eas": [
+  "hedging-forex-ea1",
+  "smart-hedging-armor",
+  "hedging-forex-ea4",
+  "the-king-hedging-forex-2r"
+ ],
+ "eas_all": {
+  "label": {
+   "en": "All twelve hedging EAs",
+   "ar": "كل مستشارات الهيدج الاثني عشر"
+  },
+  "href": "ea/#family:hedging"
+ },
+ "cta": {
+  "title": {
+   "en": "Want this built for you?",
+   "ar": "تريد أن أبنيها لك؟"
+  },
+  "body": {
+   "en": "Tell me the symbol, the hedge distance and the target you want, and I will quote the EA before anything starts. One message on Telegram is enough, and the message is written for you.",
+   "ar": "أخبرني بالرمز ومسافة الهيدج والهدف الذي تريده، وأسعّر لك المستشار قبل أن يبدأ أي شيء. رسالة واحدة على تيليجرام تكفي، والرسالة مكتوبة لك."
+  },
+  "message": {
+   "en": "Hello Samir, I read your strategy page on hedging with basket recovery and I want an EA built on it. Symbol: ... Hedge distance: ... Target: ...",
+   "ar": "مرحبًا سمير، قرأت صفحة الاستراتيجية عن الهيدج واسترداد السلة وأريد بناء مستشار عليها. الرمز: ... مسافة الهيدج: ... الهدف: ..."
+  },
+  "button": {
+   "en": "Ask for the EA on Telegram",
+   "ar": "اطلب المستشار على تيليجرام"
+  }
+ }
+}

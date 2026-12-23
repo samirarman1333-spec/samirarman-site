@@ -1,0 +1,99 @@
+
+/* ===== Refinement pass — preview only. Tokens and treatments, no new assets,
+   no new fonts, no extra requests. Appended after the base sheet so it wins. ===== */
+
+:root {
+  --ink: #14161a;
+  --ink-soft: #474b54;
+  --ink-faint: #71767f;
+  --paper: #fdfcfa;
+  --sand: #f5f1e9;
+  --line: #e5e0d5;
+  --teal: #0c5f4e;
+  --teal-dark: #08463a;
+  --teal-wash: #e8f1ee;
+  --gold: #a87d24;
+  --radius: 10px;
+  --shadow: 0 1px 1px rgba(18, 20, 24, .04), 0 10px 30px -14px rgba(18, 20, 24, .16);
+  --ease: cubic-bezier(.2, .7, .3, 1);
+}
+
+body { background: var(--paper); line-height: 1.65; }
+
+h1, h2, h3 { letter-spacing: -.022em; line-height: 1.1; }
+h1 { letter-spacing: -.035em; font-size: clamp(2rem, 5.2vw, 3.6rem); line-height: 1.04; }
+h2 { letter-spacing: -.028em; }
+h3 { letter-spacing: -.012em; }
+
+a { text-decoration-color: rgba(12, 95, 78, .35); text-underline-offset: 4px; }
+a:hover { text-decoration-color: currentColor; }
+
+/* Header: a hairline instead of a band, brand mark ringed like a seal. */
+.site-header { background: rgba(253, 252, 250, .86); border-bottom: 1px solid rgba(20, 22, 26, .08); }
+.brand-mark { box-shadow: 0 0 0 1px rgba(20, 22, 26, .1), 0 1px 2px rgba(20, 22, 26, .08); }
+.brand-text strong { letter-spacing: -.01em; }
+.site-nav a { border-bottom-width: 1px; }
+
+/* Buttons: keep the pill, add weight and a fine shadow. */
+.btn { transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease), transform .18s var(--ease); }
+.btn-primary { box-shadow: 0 1px 1px rgba(8, 70, 58, .2), 0 6px 16px -8px rgba(8, 70, 58, .5); }
+.btn-primary:hover { box-shadow: 0 1px 1px rgba(8, 70, 58, .24), 0 10px 22px -10px rgba(8, 70, 58, .55); }
+.btn-ghost { border-color: rgba(20, 22, 26, .16); }
+.btn-ghost:hover { border-color: rgba(20, 22, 26, .5); box-shadow: 0 1px 1px rgba(18, 20, 24, .04); }
+
+/* Hero: more air above, a finer eyebrow, a slightly more present mark. */
+.hero { padding: 92px 0 56px; background: linear-gradient(180deg, var(--sand), var(--paper) 92%); }
+.hero-mark { opacity: .05; }
+.eyebrow { letter-spacing: .16em; font-size: 11.5px; color: var(--gold); }
+.lede { color: var(--ink-soft); }
+.hero-note { letter-spacing: .01em; }
+
+/* Proof strip: a quiet rule, tighter label. */
+.proof { border-top: 1px solid rgba(20, 22, 26, .08); border-bottom: 1px solid rgba(20, 22, 26, .08); background: var(--paper); }
+.proof-facts { letter-spacing: .005em; }
+
+/* Section rhythm. */
+.section { padding: 84px 0; }
+.section-lede { margin-bottom: 36px; }
+
+/* Cards: shallower radius, two-layer shadow, an inner hairline of light on top. */
+.card, .ea-card, .price-table {
+  border-color: rgba(20, 22, 26, .09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), var(--shadow);
+}
+.card { padding: 26px; }
+.card h3 { letter-spacing: -.014em; }
+
+/* EA plate: a hairline of light along its edge so the dark plate sits in the card. */
+.ea-plate { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.ea-logo { box-shadow: 0 4px 16px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .06); }
+.ea-body h3 { letter-spacing: -.012em; }
+.ea-link { letter-spacing: .002em; }
+
+/* Prices sit on a fixed width so the column reads like a printed table. */
+.price-value, .price-tiers, .ea-price, .price { font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.price-head { letter-spacing: .13em; color: var(--ink-faint); }
+.price-row { border-top-color: rgba(20, 22, 26, .07); }
+
+.chip { letter-spacing: .09em; border-color: rgba(12, 95, 78, .22); }
+
+/* One restrained piece of motion: the card lifts a hair and its shadow deepens.
+   Never moves the layout, never runs on a touch screen, off for reduced motion. */
+@media (hover: hover) and (pointer: fine) {
+  .card, .ea-card {
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
+  }
+  .card:hover, .ea-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(20, 22, 26, .16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 2px 3px rgba(18, 20, 24, .05), 0 18px 40px -18px rgba(18, 20, 24, .28);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .ea-card, .btn { transition: none; }
+  .card:hover, .ea-card:hover { transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Focus ring that suits the palette. */
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 3px; }

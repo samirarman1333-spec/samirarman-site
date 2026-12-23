@@ -1,0 +1,717 @@
+#!/usr/bin/env python3
+"""Build the site into dist/.
+
+Everything on every page comes from data/:
+  data/site.json          the words, in English and Arabic
+  data/eas.json           the 35 expert advisors
+  data/strategies/*.json  one file per strategy; adding a strategy is adding a file
+
+Adding a strategy = drop a JSON file in data/strategies/ and run this.
+Adding an EA      = add one entry to data/eas.json.
+No page is edited by hand, and every link is relative, so the whole dist/
+can be copied to another address (or another repository) without a rewrite.
+
+Run:  python3 build.py
+"""
+import html
+import json
+import os
+import shutil
+import urllib.parse
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(ROOT, 'dist')
+SITE = json.load(open(os.path.join(ROOT, 'data/site.json'), encoding='utf-8'))
+EAS = json.load(open(os.path.join(ROOT, 'data/eas.json'), encoding='utf-8'))
+
+LANGS = ('en', 'ar')
+DIR = {'en': 'ltr', 'ar': 'rtl'}
+HTML_LANG = {'en': 'en', 'ar': 'ar'}
+FAMILY_ORDER = ['hedging', 'gold', 'grid', 'breakout', 'trend', 'protect']
+
+TELEGRAM = SITE['links']['telegram_personal']
+_PAGE = None
+
+
+# ---------------------------------------------------------------- helpers
+def t(node, lang):
+    """A bilingual node -> a string in that language."""
+    if isinstance(node, dict) and 'en' in node and 'ar' in node:
+        return node[lang]
+    return node
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def rel(depth):
+    return '../' * depth
+
+
+def prefix(lang):
+    """Where this language's pages live, relative to the site root."""
+    return '' if lang == 'en' else 'ar/'
+
+
+def asset(path, depth):
+    """A relative link to a file under assets/, which lives at the site root."""
+    return rel(depth) + path
+
+
+def href(lang, path, depth, target_lang=None):
+    """A relative link from a page of `lang` at `depth` to `path` in target_lang."""
+    tl = target_lang or lang
+    return rel(depth) + prefix(tl) + path
+
+
+def tg_link(text):
+    return TELEGRAM + '?text=' + urllib.parse.quote(text)
+
+
+def money(amount, lang):
+    return ('US$%d' % amount) if lang == 'en' else ('%d دولارًا أمريكيًا' % amount)
+
+
+# ---------------------------------------------------------------- shell
+def head(lang, depth, title, description, page_class=''):
+    css = asset('assets/css/site.css', depth)
+    fav = asset('assets/img/favicon.png', depth)
+    apple = asset('assets/img/apple-touch-icon.png', depth)
+    return f'''<!doctype html>
+<html lang="{HTML_LANG[lang]}" dir="{DIR[lang]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="{fav}" sizes="64x64">
+<link rel="apple-touch-icon" href="{apple}">
+<link rel="stylesheet" href="{css}">
+</head>
+<body class="{page_class}">
+'''
+
+
+def header(lang, depth, current='', page=None):
+    nav = []
+    nav_m = []
+    for item in SITE['nav']:
+        label = t(item['label'], lang)
+        url = item['href']
+        if url.startswith('#'):
+            link = href(lang, '', depth) + url
+        else:
+            link = href(lang, url, depth)
+        cur = ' aria-current="page"' if item['key'] == current else ''
+        nav.append(f'<a href="{link}"{cur}>{esc(label)}</a>')
+        nav_m.append(f'<a href="{link}"{cur}>{esc(label)}</a>')
+
+    other = 'ar' if lang == 'en' else 'en'
+    home_self = href(lang, '', depth)
+    page = page or 'index.html'
+    home_other = rel(depth) + prefix(other) + page
+    cta = href(lang, 'request/', depth)
+
+    lang_switch = (
+        f'<div class="lang" role="group" aria-label="Language">'
+        f'<span aria-current="true">{SITE["langs"][lang]["label"]}</span>'
+        f'<a href="{home_other}" hreflang="{other}" lang="{other}">{SITE["langs"][other]["label"]}</a>'
+        f'</div>'
+    )
+    return f'''<a class="skip" href="#main">{'Skip to content' if lang == 'en' else 'تخطَّ إلى المحتوى'}</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="{home_self}">
+      <span class="brand-name">{esc(SITE['brand']['name'])}</span>
+      <span class="brand-role">{esc(t(SITE['brand']['role'], lang))}</span>
+    </a>
+    <nav class="nav" aria-label="{'Main' if lang == 'en' else 'الرئيسية'}">{''.join(nav)}</nav>
+    <div class="head-tools">
+      {lang_switch}
+      <a class="btn btn-sm" href="{cta}">{esc(t(SITE['cta'], lang))}</a>
+    </div>
+  </div>
+  <nav class="nav-mobile" aria-label="{'Sections' if lang == 'en' else 'الأقسام'}">{''.join(nav_m)}</nav>
+</header>
+<main id="main">
+'''
+
+
+def footer(lang, depth):
+    f = SITE['footer']
+    cols = []
+    site_links = [
+        (t(SITE['nav'][0]['label'], lang), href(lang, 'strategies/', depth)),
+        (t(SITE['nav'][1]['label'], lang), href(lang, 'ea/', depth)),
+        (t(SITE['prices']['title'], lang), href(lang, '', depth) + '#prices'),
+        (t(SITE['how']['title'], lang), href(lang, '', depth) + '#how'),
+        (t(SITE['contact']['title'], lang), href(lang, '', depth) + '#contact'),
+    ]
+    elsewhere = [
+        ('MQL5', SITE['links']['mql5']),
+        ('YouTube', SITE['links']['youtube']),
+        ('Telegram', SITE['links']['telegram_personal']),
+        ('Forex Factory', SITE['links']['forexfactory']),
+    ]
+    def links(pairs):
+        out = []
+        for label, url in pairs:
+            ext = ' rel="noopener"' if url.startswith('http') else ''
+            out.append('<li><a href="%s"%s>%s</a></li>' % (url, ext, esc(label)))
+        return ''.join(out)
+    return f'''</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="brand-name" style="margin:0 0 6px">{esc(SITE['brand']['name'])}</p>
+        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">{esc(t(f['tagline'], lang))}</p>
+      </div>
+      <div><h4>{esc(t(f['col_site'], lang))}</h4><ul class="foot-links">{links(site_links)}</ul></div>
+      <div><h4>{esc(t(f['col_elsewhere'], lang))}</h4><ul class="foot-links">{links(elsewhere)}</ul></div>
+    </div>
+    <div class="foot-base">
+      <span>{esc(t(f['rights'], lang))}</span>
+      <span>{esc(t(f['note'], lang))}</span>
+    </div>
+  </div>
+</footer>
+'''
+
+
+def script(lang, depth, name):
+    return f'<script src="{asset("assets/js/" + name, depth)}" defer></script>\n</body>\n</html>\n'
+
+
+# ---------------------------------------------------------------- cards
+def card(lang, depth, ea, pick=False):
+    name = ea['name']
+    blurb = t({'en': ea['blurb_en'], 'ar': ea['blurb_ar']}, lang)
+    art = asset('assets/img/plate/%s.webp' % ea['slug'], depth)
+    url = ea['url']
+    plat = ea['platform']
+    tag_cls = 'tag' + (' tag-mt5' if plat == 'MT5' else '')
+    price = money(ea['price'], lang)
+    go = ('<span class="card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>')
+    cls = 'card pick' if pick else 'card'
+    flag = f'<span class="pick-flag">{"Pick" if lang == "en" else "اختيار"}</span>' if pick else ''
+    return f'''<a class="{cls}" href="{esc(url)}" rel="noopener" target="_blank"
+   data-platform="{plat}" data-family="{ea['family']}" data-markets="{' '.join(ea['markets'])}"
+   data-name="{esc(name.lower())}">
+  <div class="plate">{flag}<img src="{art}" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-name">{esc(name)}</h3>
+    <p class="card-line">{esc(blurb)}</p>
+  </div>
+  <div class="card-foot">
+    <span class="{tag_cls}">{plat}</span>
+    <span class="card-price">{esc(price)}</span>
+    {go}
+  </div>
+</a>'''
+
+
+# ---------------------------------------------------------------- catalogue
+def build_catalogue(lang, depth):
+    c = SITE['catalogue']
+    title = t(c['title'], lang)
+    picks = [e for e in EAS if e['featured']]
+    by_family = {f: [e for e in EAS if e['family'] == f] for f in FAMILY_ORDER}
+
+    chips = [f'<button type="button" class="chip" data-kind="all" data-value="all" aria-pressed="true">'
+             f'{esc(t(c["all"], lang))}<span class="n">{len(EAS)}</span></button>']
+    for plat in ('MT4', 'MT5'):
+        n = sum(1 for e in EAS if e['platform'] == plat)
+        chips.append(f'<button type="button" class="chip" data-kind="platform" data-value="{plat}" aria-pressed="false">{plat}<span class="n">{n}</span></button>')
+    for f in FAMILY_ORDER:
+        n = sum(1 for e in EAS if e['family'] == f)
+        chips.append(f'<button type="button" class="chip" data-kind="family" data-value="{f}" aria-pressed="false">'
+                     f'{esc(t(SITE["families"][f]["short"], lang))}<span class="n">{n}</span></button>')
+    n_gold = sum(1 for e in EAS if 'gold' in e['markets'])
+    chips.append(f'<button type="button" class="chip" data-kind="market" data-value="gold" aria-pressed="false">'
+                 f'{esc({"en": "Gold", "ar": "الذهب"}[lang])}<span class="n">{n_gold}</span></button>')
+
+    pick_cards = ''.join(card(lang, depth, e, pick=True) for e in picks)
+    fam_blocks = []
+    for f in FAMILY_ORDER:
+        items = by_family[f]
+        if not items:
+            continue
+        fam = SITE['families'][f]
+        fam_blocks.append(f'''<section class="family" data-family="{f}">
+  <div class="family-head">
+    <h3>{esc(t(fam['name'], lang))}</h3>
+    <span class="fam-count">{len(items)}</span>
+    <p class="fam-note">{esc(t(fam['note'], lang))}</p>
+  </div>
+  <div class="grid">{''.join(card(lang, depth, e) for e in items)}</div>
+</section>''')
+
+    n_mt4 = sum(1 for e in EAS if e['platform'] == 'MT4')
+    n_mt5 = sum(1 for e in EAS if e['platform'] == 'MT5')
+    stats = [
+        f'{n_mt4} MT4', f'{n_mt5} MT5',
+        ('every one US$99' if lang == 'en' else 'كل واحد 99 دولارًا أمريكيًا'),
+        ('rent US$30 a month' if lang == 'en' else 'إيجار 30 دولارًا أمريكيًا شهريًا'),
+    ]
+    stats_html = ''.join(f'<li>{esc(s)}</li>' for s in stats)
+
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], t(c['lede'], lang), 'page-catalogue')
+            + header(lang, depth, 'eas', 'ea/index.html')
+            + f'''<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="{href(lang, '', depth)}">{'Home' if lang == 'en' else 'الرئيسية'}</a><span aria-hidden="true">/</span><span>{esc(t(c['eyebrow'], lang))}</span></p>
+    <p class="eyebrow">{esc(t(c['eyebrow'], lang))}</p>
+    <h1>{esc(title)}</h1>
+    <p class="lede">{esc(t(c['lede'], lang))}</p>
+    <ul class="stats">{stats_html}</ul>
+  </div>
+</section>
+<div class="filters">
+  <div class="wrap filter-in">
+    <div class="chips" role="group" aria-label="{esc(t(c['filters_label'], lang))}">{''.join(chips)}</div>
+    <label class="search">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>
+      <input type="search" id="ea-search" placeholder="{esc(t(c['search_placeholder'], lang))}" aria-label="{esc(t(c['search_placeholder'], lang))}">
+    </label>
+  </div>
+</div>
+<div class="wrap">
+  <section class="section" id="picks" data-group="picks">
+    <div class="section-head">
+      <h2>{esc(t(c['picks_title'], lang))}</h2>
+    </div>
+    <p class="section-note">{esc(t(c['picks_note'], lang))}</p>
+    <div class="picks">{pick_cards}</div>
+  </section>
+
+  <section class="section" id="all-eas">
+    {''.join(fam_blocks)}
+  </section>
+
+  <div class="empty" id="ea-empty" role="status">
+    <h3>{esc(t(c['empty_title'], lang))}</h3>
+    <p>{esc(t(c['empty_body'], lang))}</p>
+  </div>
+</div>
+'''
+            + footer(lang, depth)
+            + script(lang, depth, 'catalogue.js'))
+
+
+# ---------------------------------------------------------------- write
+def write(path, content):
+    full = os.path.join(DIST, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, 'w', encoding='utf-8') as fh:
+        fh.write(content)
+    return full
+
+
+def copy_assets():
+    src = os.path.join(ROOT, 'assets')
+    dst = os.path.join(DIST, 'assets')
+    if os.path.isdir(dst):
+        shutil.rmtree(dst)
+    shutil.copytree(src, dst)
+
+
+# ---------------------------------------------------------------- strategies
+def load_strategies():
+    d = os.path.join(ROOT, 'data/strategies')
+    out = []
+    for fn in sorted(os.listdir(d)):
+        if fn.endswith('.json'):
+            out.append(json.load(open(os.path.join(d, fn), encoding='utf-8')))
+    return sorted(out, key=lambda s: s.get('order', 99))
+
+
+STRATS = load_strategies()
+
+
+def video_block(lang, depth, st):
+    v = st['video']
+    poster = asset(v['poster'], depth)
+    label = t({'en': 'Play the video', 'ar': 'شغّل الفيديو'}, lang)
+    return f'''<figure class="video-block">
+  <button class="video-facade" type="button" data-video="{v['id']}" aria-label="{esc(label)}: {esc(t(v['title'], lang))}">
+    <img src="{poster}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="video-play" aria-hidden="true"></span>
+    <span class="video-label">{esc(label)}</span>
+  </button>
+  <figcaption>{esc(t(v['caption'], lang))}</figcaption>
+</figure>'''
+
+
+def block_html(lang, b):
+    kind = b['type']
+    if kind == 'p':
+        return f'<p>{esc(t(b["text"], lang))}</p>'
+    if kind == 'h3':
+        return f'<h3>{esc(t(b["text"], lang))}</h3>'
+    if kind in ('ol', 'ul'):
+        items = ''.join(f'<li>{esc(t(i, lang))}</li>' for i in b['items'])
+        return f'<{kind}>{items}</{kind}>'
+    return ''
+
+
+def build_strategy(lang, depth, st):
+    title = t(st['title'], lang)
+    summary = t(st['summary'], lang)
+    sections = []
+    for i, sec in enumerate(st['sections']):
+        body = ''.join(block_html(lang, b) for b in sec['blocks'])
+        sections.append(f'<h2>{esc(t(sec["heading"], lang))}</h2>{body}')
+        if i == 1 and st.get('figures'):
+            fig = st['figures'][0]
+            sections.append(f'''<figure class="figure">
+  <img src="{asset(fig['src'], depth)}" alt="{esc(t(fig['alt'], lang))}" loading="lazy" decoding="async">
+  <figcaption>{esc(t(fig['caption'], lang))}</figcaption>
+</figure>''')
+    if len(st.get('figures', [])) > 1:
+        fig = st['figures'][1]
+        sections.append(f'''<figure class="figure">
+  <img src="{asset(fig['src'], depth)}" alt="{esc(t(fig['alt'], lang))}" loading="lazy" decoding="async">
+  <figcaption>{esc(t(fig['caption'], lang))}</figcaption>
+</figure>''')
+
+    by_slug = {e['slug']: e for e in EAS}
+    cards = ''.join(card(lang, depth, by_slug[s]) for s in st['eas'] if s in by_slug)
+    all_link = st.get('eas_all')
+    more = ''
+    if all_link:
+        more = f'<a class="more-link" href="{href(lang, all_link["href"], depth)}">{esc(t(all_link["label"], lang))} →</a>'
+
+    cta = st['cta']
+    msg = t(cta['message'], lang)
+    cta_html = f'''<aside class="cta-band">
+  <h2>{esc(t(cta['title'], lang))}</h2>
+  <p>{esc(t(cta['body'], lang))}</p>
+  <a class="btn" href="{esc(tg_link(msg))}" rel="noopener" target="_blank">{esc(t(cta['button'], lang))}</a>
+  <a class="secondary" href="{href(lang, 'request/', depth)}">{esc({'en':'Other ways to send it','ar':'طرق أخرى للإرسال'}[lang])}</a>
+</aside>'''
+
+    kicker = t(st['kicker'], lang)
+    meta = ' · '.join([
+        f'{st["read_minutes"]} ' + ('min read' if lang == 'en' else 'دقائق قراءة'),
+        ('video' if lang == 'en' else 'فيديو'),
+        ('updated ' if lang == 'en' else 'حُدّثت ') + st['updated'],
+    ])
+    body = (head(lang, depth, title + ' — ' + SITE['brand']['name'], summary, 'page-strategy')
+            + header(lang, depth, 'strategies', _PAGE or 'strategies/index.html')
+            + f'''<article>
+  <div class="wrap">
+    <div class="article-head">
+      <p class="crumbs"><a href="{href(lang, '', depth)}">{'Home' if lang == 'en' else 'الرئيسية'}</a><span aria-hidden="true">/</span><a href="{href(lang, 'strategies/', depth)}">{esc(t(SITE['nav'][0]['label'], lang))}</a><span aria-hidden="true">/</span><span>{esc(kicker)}</span></p>
+      <p class="eyebrow">{esc(kicker)}</p>
+      <h1>{esc(title)}</h1>
+      <p class="summary">{esc(summary)}</p>
+      <div class="article-meta"><span>{esc(meta)}</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    {video_block(lang, depth, st)}
+    <div class="prose">
+      {''.join(sections)}
+      <h2>{esc({'en':'In my expert advisors','ar':'في مستشاراتي'}[lang])}</h2>
+      <p>{esc({'en':'The same idea, with the settings already built and the protections on. Each one is sold on the MQL5 Market.','ar':'الفكرة نفسها، بالإعدادات جاهزة والحمايات مفعّلة. وكل واحد منها يُباع على سوق MQL5.'}[lang])}</p>
+      <div class="eas-row">{cards}</div>
+      {more}
+    </div>
+    {cta_html}
+  </div>
+</article>
+'''
+            + footer(lang, depth)
+            + script(lang, depth, 'video.js'))
+    return body
+
+
+def build_strategies(lang, depth):
+    cards = []
+    for st in STRATS:
+        poster = asset(st['video']['poster'].replace('hedging-video', 'hedging-video-ar') if lang == 'ar' else st['video']['poster'], depth)
+        cards.append(f'''<a class="strategy-card" href="{href(lang, 'strategies/' + st['slug'] + '/', depth)}">
+  <div class="sc-art"><img src="{poster}" alt="" loading="lazy" decoding="async"></div>
+  <div class="sc-body">
+    <span class="k">{esc(t(st['kicker'], lang))}</span>
+    <h3>{esc(t(st['title'], lang))}</h3>
+    <p>{esc(t(st['summary'], lang))}</p>
+    <span class="sc-meta">{st['read_minutes']} {'min read' if lang == 'en' else 'دقائق قراءة'} · {'video' if lang == 'en' else 'فيديو'}</span>
+  </div>
+</a>''')
+    title = {'en': 'Strategies, explained one by one.', 'ar': 'الاستراتيجيات، واحدة واحدة.'}[lang]
+    lede = {'en': 'Each strategy is a page of its own: how it works, where it breaks, the charts, a video, and the expert advisors that trade it. If you want one built for your own account, every page ends with one tap to Telegram.',
+            'ar': 'كل استراتيجية صفحة مستقلة: كيف تعمل، وأين تنكسر، والرسوم، والفيديو، والمستشارات التي تتداولها. وإن أردت واحدة مبنية لحسابك، فكل صفحة تنتهي بضغطة واحدة إلى تيليجرام.'}[lang]
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-strategies')
+            + header(lang, depth, 'strategies', _PAGE or 'strategies/index.html')
+            + f'''<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="{href(lang, '', depth)}">{'Home' if lang == 'en' else 'الرئيسية'}</a><span aria-hidden="true">/</span><span>{esc(t(SITE['nav'][0]['label'], lang))}</span></p>
+    <p class="eyebrow">{'The branch' if lang == 'en' else 'الفرع'}</p>
+    <h1>{esc(title)}</h1>
+    <p class="lede">{esc(lede)}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="strategy-list">{''.join(cards)}</div>
+  </div>
+</section>
+'''
+            + footer(lang, depth))
+
+
+# ---------------------------------------------------------------- home
+def build_home(lang, depth):
+    h = SITE['hero']
+    facts = ''.join(f'<li>{esc(t(f, lang))}</li>' for f in h['facts'])
+    picks = [e for e in EAS if e['featured']][:4]
+    pick_cards = ''.join(card(lang, depth, e) for e in picks)
+
+    branch_strat = {'en': 'Strategies', 'ar': 'الاستراتيجيات'}[lang]
+    branch_eas = {'en': 'Expert advisors', 'ar': 'المستشارات'}[lang]
+
+    work_items = ''.join(
+        f'''<div class="work-item"><span class="work-n">{w['n']}</span><div>
+      <h3>{esc(t(w['title'], lang))}</h3><p>{esc(t(w['body'], lang))}</p></div></div>'''
+        for w in SITE['work']['items'])
+
+    rows = ''.join(
+        f'''<tr><td class="work">{esc(t(r['work'], lang))}</td>
+      <td class="covers">{esc(t(r['covers'], lang))}</td>
+      <td class="price">{esc(t(r['price'], lang))}{f'<span class="note">{esc(t(r["note"], lang))}</span>' if r.get('note') else ''}</td></tr>'''
+        for r in SITE['prices']['rows'])
+
+    steps = ''.join(
+        f'''<div class="step"><span class="n">{s['n']}</span><h3>{esc(t(s['title'], lang))}</h3><p>{esc(t(s['body'], lang))}</p></div>'''
+        for s in SITE['how']['steps'])
+
+    faq = ''.join(
+        f'''<details><summary>{esc(t(q['q'], lang))}</summary><div class="a">{esc(t(q['a'], lang))}</div></details>'''
+        for q in SITE['questions']['items'])
+
+    c = SITE['contact']
+    tg = ''.join(f'''<li><a href="{esc(item['url'])}" rel="noopener" target="_blank"><span class="l">{esc(t(item['label'], lang))}</span><span class="n">{esc(t(item['note'], lang))}</span></a></li>''' for item in c['tg'])
+    pay = ''.join(f'<li>{esc(p)}</li>' for p in c['pay_methods'])
+    br = SITE['broker']
+
+    return (head(lang, depth, SITE['brand']['name'] + ' — ' + t(SITE['hero']['title'], lang), t(h['lede'], lang), 'page-home')
+            + header(lang, depth, 'home', 'index.html')
+            + f'''<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">{esc(t(h['eyebrow'], lang))}</p>
+    <h1>{esc(t(h['title'], lang))}</h1>
+    <p class="lede">{esc(t(h['lede'], lang))}</p>
+    <div class="hero-actions">
+      <a class="btn" href="{href(lang, 'request/', depth)}">{esc(t(SITE['cta'], lang))}</a>
+      <a class="btn btn-ghost" href="{href(lang, 'strategies/', depth)}">{esc(t(SITE['nav'][0]['label'], lang))}</a>
+    </div>
+    <ul class="facts">{facts}</ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>{'Two branches' if lang == 'en' else 'فرعان'}</h2></div>
+    <div class="branches">
+      <a class="branch" href="{href(lang, 'strategies/', depth)}">
+        <span class="k">{'Branch one' if lang == 'en' else 'الفرع الأول'}</span>
+        <h3>{esc(branch_strat)}</h3>
+        <p>{'The ideas behind the EAs, each on its own page: how it works, where it breaks, the charts and the video.' if lang == 'en' else 'الأفكار التي تقف خلف المستشارات، كل واحدة في صفحتها: كيف تعمل، وأين تنكسر، والرسوم، والفيديو.'}</p>
+        <span class="more">{'Read the strategies' if lang == 'en' else 'اقرأ الاستراتيجيات'} →</span>
+      </a>
+      <a class="branch" href="{href(lang, 'ea/', depth)}">
+        <span class="k">{'Branch two' if lang == 'en' else 'الفرع الثاني'}</span>
+        <h3>{esc(branch_eas)}</h3>
+        <p>{'Thirty-five published on the MQL5 Market, grouped by what they do, every one US$99 or US$30 a month.' if lang == 'en' else 'خمسة وثلاثون منشورًا على سوق MQL5، مجموعة حسب ما تفعله، كل واحد بـ99 دولارًا أمريكيًا أو 30 شهريًا.'}</p>
+        <span class="more">{'Open the catalogue' if lang == 'en' else 'افتح الكتالوج'} →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>{esc(t(SITE['catalogue']['picks_title'], lang))}</h2>
+      <a class="count" href="{href(lang, 'ea/', depth)}">{'All thirty-five' if lang == 'en' else 'الخمسة والثلاثون'} →</a></div>
+    <div class="picks">{pick_cards}</div>
+  </div>
+</section>
+
+<section class="section band" id="work">
+  <div class="wrap">
+    <p class="eyebrow">{esc(t(SITE['work']['eyebrow'], lang))}</p>
+    <h2>{esc(t(SITE['work']['title'], lang))}</h2>
+    <p class="lede">{esc(t(SITE['work']['lede'], lang))}</p>
+    <div class="work-grid" style="margin-top:34px">{work_items}</div>
+  </div>
+</section>
+
+<section class="section" id="prices">
+  <div class="wrap">
+    <h2>{esc(t(SITE['prices']['title'], lang))}</h2>
+    <p class="lede">{esc(t(SITE['prices']['lede'], lang))}</p>
+    <table class="price-table">
+      <thead><tr><th>{esc(t(SITE['prices']['head']['work'], lang))}</th><th>{esc(t(SITE['prices']['head']['covers'], lang))}</th><th>{esc(t(SITE['prices']['head']['price'], lang))}</th></tr></thead>
+      <tbody>{rows}</tbody>
+    </table>
+    <p class="fineprint">{esc(t(SITE['prices']['tiers'], lang))}</p>
+    <p class="fineprint">{esc(t(SITE['prices']['terms'], lang))}</p>
+  </div>
+</section>
+
+<section class="section band" id="how">
+  <div class="wrap">
+    <h2>{esc(t(SITE['how']['title'], lang))}</h2>
+    <p class="lede">{esc(t(SITE['how']['lede'], lang))}</p>
+    <div class="steps" style="margin-top:30px">{steps}</div>
+  </div>
+</section>
+
+<section class="section" id="questions">
+  <div class="wrap-narrow">
+    <h2>{esc(t(SITE['questions']['title'], lang))}</h2>
+    <div class="faq" style="margin-top:20px">{faq}</div>
+  </div>
+</section>
+
+<section class="section band" id="contact">
+  <div class="wrap">
+    <h2>{esc(t(c['title'], lang))}</h2>
+    <p class="lede">{esc(t(c['lede'], lang))}</p>
+    <div class="contact-grid" style="margin-top:28px">
+      <div>
+        <h3>{esc(t(c['tg_title'], lang))}</h3>
+        <p class="muted" style="font-size:14px">{esc(t(c['tg_lede'], lang))}</p>
+        <ul class="tg-list">{tg}</ul>
+      </div>
+      <div>
+        <h3>{esc(t(c['pay_title'], lang))}</h3>
+        <p class="muted" style="font-size:14px">{esc(t(c['pay_lede'], lang))}</p>
+        <ul class="pay-list">{pay}</ul>
+        <div style="margin-top:26px">
+          <h3>{esc(t(br['title'], lang))}</h3>
+          <p class="muted" style="font-size:14px">{esc(t(br['body'], lang))}</p>
+          <p style="margin-top:12px"><a class="btn btn-ghost btn-sm" href="{esc(SITE['links']['broker_affiliate'])}" rel="noopener sponsored" target="_blank">{esc(t(br['cta'], lang))} · Exness</a></p>
+          <p class="disclosure"><strong>{'Affiliate link.' if lang == 'en' else 'رابط بالعمولة.'}</strong> {esc(t(br['disclosure'], lang))}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap-narrow">
+    <h2>{esc(t(SITE['about']['title'], lang))}</h2>
+    <p class="lede">{esc(t(SITE['about']['body'], lang))}</p>
+  </div>
+</section>
+'''
+            + footer(lang, depth))
+
+
+# ---------------------------------------------------------------- request
+REQUEST_OPTIONS = [
+    {"key": "new",
+     "title": {"en": "A new EA, indicator or script", "ar": "مستشار أو مؤشر أو سكربت جديد"},
+     "body": {"en": "Written in MQL4 or MQL5 from your specification, delivered as open source.",
+              "ar": "مكتوب بـ MQL4 أو MQL5 من مواصفاتك، ويُسلّم مفتوح المصدر."},
+     "msg": {"en": "Hello Samir, I want a new EA built.\nPlatform: MT4 / MT5\nWhat it should do: ...\nSymbol and timeframe: ...\nWhen you would like it: ...",
+             "ar": "مرحبًا سمير، أريد بناء مستشار جديد.\nالمنصة: MT4 / MT5\nما يجب أن يفعله: ...\nالرمز والإطار الزمني: ...\nالموعد الذي تريده: ..."}},
+    {"key": "change",
+     "title": {"en": "A change, a fix or an addition", "ar": "تعديل أو إصلاح أو إضافة"},
+     "body": {"en": "On an open-source file you already own, with a price agreed before I start.",
+              "ar": "على ملف مفتوح المصدر تملكه، بسعر نتفق عليه قبل أن أبدأ."},
+     "msg": {"en": "Hello Samir, I want a change on an EA I own.\nPlatform: MT4 / MT5\nWhat it does now: ...\nWhat it should do instead: ...",
+             "ar": "مرحبًا سمير، أريد تعديلًا على مستشار أملكه.\nالمنصة: MT4 / MT5\nما يفعله الآن: ...\nوما يجب أن يفعله بدلًا من ذلك: ..."}},
+    {"key": "convert",
+     "title": {"en": "A conversion between MQL4 and MT5", "ar": "تحويل بين MQL4 و MT5"},
+     "body": {"en": "In either direction, open source in and open source out.",
+              "ar": "في أي اتجاه، مفتوح المصدر دخولًا وخروجًا."},
+     "msg": {"en": "Hello Samir, I want an EA converted.\nFrom: MQL4 / MQL5\nTo: MQL5 / MQL4\nWhat it does: ...",
+             "ar": "مرحبًا سمير، أريد تحويل مستشار.\nمن: MQL4 / MQL5\nإلى: MQL5 / MQL4\nما يفعله: ..."}},
+    {"key": "listing",
+     "title": {"en": "The listing for your product", "ar": "إدراج منتجك"},
+     "body": {"en": "A description in English and the five images the product page needs.",
+              "ar": "وصف بالإنجليزية وخمس صور تحتاجها صفحة المنتج."},
+     "msg": {"en": "Hello Samir, I want the listing for a product.\nProduct: ...\nPlatform: MT4 / MT5\nDescription, images, or both: ...",
+             "ar": "مرحبًا سمير، أريد إدراج منتج.\nالمنتج: ...\nالمنصة: MT4 / MT5\nالوصف أم الصور أم الاثنان: ..."}},
+]
+
+
+def build_request(lang, depth):
+    c = SITE['contact']
+    opts = []
+    for o in REQUEST_OPTIONS:
+        msg = t(o['msg'], lang)
+        opts.append(f'''<div class="req-option">
+  <div>
+    <h3>{esc(t(o['title'], lang))}</h3>
+    <p>{esc(t(o['body'], lang))}</p>
+    <pre class="msg">{esc(msg)}</pre>
+  </div>
+  <div><a class="btn" href="{esc(tg_link(msg))}" rel="noopener" target="_blank">{esc({'en': 'Open Telegram', 'ar': 'افتح تيليجرام'}[lang])}</a></div>
+</div>''')
+    pay = ''.join(f'<li>{esc(p)}</li>' for p in c['pay_methods'])
+    title = {'en': 'Send me the EA.', 'ar': 'أرسل لي المستشار.'}[lang]
+    lede = {'en': 'Pick the kind of work. Telegram opens with the message already written, and you can edit it before you send. There is no form on this site and nothing is stored here: what you see in the box is exactly what arrives to me.',
+            'ar': 'اختر نوع العمل. يفتح تيليجرام والرسالة مكتوبة، ويمكنك تعديلها قبل أن ترسل. لا يوجد نموذج على هذا الموقع ولا يُخزَّن فيه شيء: ما تراه في الصندوق هو بالضبط ما يصلني.'}[lang]
+    note = {'en': 'Nothing is sent until you press send inside Telegram. If you would rather write it yourself, the personal account is below.',
+            'ar': 'لا يُرسل شيء حتى تضغط إرسال داخل تيليجرام. وإن فضّلت أن تكتبها بنفسك، فالحساب الشخصي أدناه.'}[lang]
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-request')
+            + header(lang, depth, 'request', 'request/index.html')
+            + f'''<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="{href(lang, '', depth)}">{'Home' if lang == 'en' else 'الرئيسية'}</a><span aria-hidden="true">/</span><span>{'Request' if lang == 'en' else 'الطلب'}</span></p>
+    <p class="eyebrow">{'The request path' if lang == 'en' else 'مسار الطلب'}</p>
+    <h1>{esc(title)}</h1>
+    <p class="lede">{esc(lede)}</p>
+    <div class="req-grid">{''.join(opts)}</div>
+    <p class="req-note">{esc(note)}</p>
+  </div>
+</section>
+<section class="section band">
+  <div class="wrap">
+    <h2>{esc(t(c['tg_title'], lang))}</h2>
+    <div class="contact-grid" style="margin-top:20px">
+      <div><ul class="tg-list">{''.join(f'<li><a href="{esc(i["url"])}" rel="noopener" target="_blank"><span class="l">{esc(t(i["label"], lang))}</span><span class="n">{esc(t(i["note"], lang))}</span></a></li>' for i in c['tg'])}</ul></div>
+      <div><h3>{esc(t(c['pay_title'], lang))}</h3><p class="muted" style="font-size:14px">{esc(t(c['pay_lede'], lang))}</p><ul class="pay-list">{pay}</ul></div>
+    </div>
+  </div>
+</section>
+'''
+            + footer(lang, depth))
+
+
+# ---------------------------------------------------------------- main
+def main():
+    if os.path.isdir(DIST):
+        shutil.rmtree(DIST)
+    os.makedirs(DIST, exist_ok=True)
+    copy_assets()
+    written = []
+    for lang in LANGS:
+        pages = [
+            ('index.html', build_home),
+            ('ea/index.html', build_catalogue),
+            ('strategies/index.html', build_strategies),
+            ('request/index.html', build_request),
+        ]
+        for path, fn in pages:
+            full = prefix(lang) + path
+            depth = full.count('/') - 1
+            written.append(write(full, fn(lang, depth)))
+        for st in STRATS:
+            full = prefix(lang) + 'strategies/%s/index.html' % st['slug']
+            globals()['_PAGE'] = 'strategies/%s/index.html' % st['slug']
+            written.append(write(full, build_strategy(lang, full.count('/') - 1, st)))
+    open(os.path.join(DIST, '.nojekyll'), 'w').close()
+    for w in written:
+        print('wrote', os.path.relpath(w, DIST))
+
+
+if __name__ == '__main__':
+    main()
