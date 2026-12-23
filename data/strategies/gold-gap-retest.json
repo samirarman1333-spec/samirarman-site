@@ -31,12 +31,12 @@
    "src": "assets/img/diagrams/gap-retest-grid.svg",
    "portrait": "assets/img/diagrams/gap-retest-grid-portrait.webp",
    "alt": {
-    "en": "Schematic in two panels: the gap between one M5 close and the next open, the edge of the gap as a level, and the entry on the return to it, beside the two-sided ladder after the entry.",
-    "ar": "رسم من لوحتين: الفجوة بين إغلاق عمود خمس دقائق وافتتاح الذي بعده، وحافة الفجوة كمستوى، والدخول عند العودة إليها، وبجانبه السلم ذو الجهتين بعد الدخول."
+    "en": "Schematic in two panels: the gap between one M5 close and the next open, the edge of the gap as a level, and the entry on the return to it, and the two-sided ladder after the entry.",
+    "ar": "رسم من لوحتين: الفجوة بين إغلاق عمود خمس دقائق وافتتاح الذي بعده، وحافة الفجوة كمستوى، والدخول عند العودة إليها، والسلم ذو الجهتين بعد الدخول."
    },
    "caption": {
-    "en": "The method drawn twice. Left: the gap between one M5 close and the next open, the edge of the gap as a level, and the entry on the return to it. Right: the two-sided ladder after the entry, with the markers growing as the lot grows.",
-    "ar": "الطريقة مرسومة مرتين. يسارًا: الفجوة بين إغلاق عمود خمس دقائق وافتتاح الذي بعده، وحافة الفجوة كمستوى، والدخول عند العودة إليها. ويمينًا: السلم ذو الجهتين بعد الدخول، والعلامات تكبر مع كبر العقد."
+    "en": "The method drawn twice. Panel A: the gap between one M5 close and the next open, the edge of the gap as a level, and the entry on the return to it. Panel B: the two-sided ladder after the entry, with the markers growing as the lot grows.",
+    "ar": "الطريقة مرسومة مرتين. اللوحة أ: الفجوة بين إغلاق عمود خمس دقائق وافتتاح الذي بعده، وحافة الفجوة كمستوى، والدخول عند العودة إليها. واللوحة ب: السلم ذو الجهتين بعد الدخول، والعلامات تكبر مع كبر العقد."
    },
    "tag": {
     "en": "Schematic · drawn for explanation, not market data",

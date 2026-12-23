@@ -31,12 +31,12 @@
    "src": "assets/img/diagrams/supertrend-flip.svg",
    "portrait": "assets/img/diagrams/supertrend-flip-portrait.webp",
    "alt": {
-    "en": "Schematic in two panels: one entry drawn to scale in ATR with the stop at two ATR and the target at three, beside a flat market with five flips, five entries and five stops.",
-    "ar": "رسم من لوحتين: دخول واحد مرسوم بمقياس ATR مع ستوب عند ضعف المتوسط وهدف عند ثلاثة أمثاله، وبجانبه سوق عرضي فيه خمسة انقلابات وخمسة دخول وخمسة ستوبات."
+    "en": "Schematic in two panels: one entry drawn to scale in ATR with the stop at two ATR and the target at three, and a flat market with five flips, five entries and five stops.",
+    "ar": "رسم من لوحتين: دخول واحد مرسوم بمقياس ATR مع ستوب عند ضعف المتوسط وهدف عند ثلاثة أمثاله، وسوق عرضي فيه خمسة انقلابات وخمسة دخول وخمسة ستوبات."
    },
    "caption": {
-    "en": "The method drawn twice. Left: one entry to scale, the stop at two ATR, the target at three, and the 1 to 1.5 between them. Right: a flat market with five flips, five entries and five stops.",
-    "ar": "الطريقة مرسومة مرتين. يسارًا: دخول واحد بمقياسه، والستوب عند ضعف المتوسط، والهدف عند ثلاثة أمثاله، والنسبة 1 إلى 1.5 بينهما. ويمينًا: سوق عرضي فيه خمسة انقلابات وخمسة دخول وخمسة ستوبات."
+    "en": "The method drawn twice. Panel A: one entry to scale, the stop at two ATR, the target at three, and the 1 to 1.5 between them. Panel B: a flat market with five flips, five entries and five stops.",
+    "ar": "الطريقة مرسومة مرتين. اللوحة أ: دخول واحد بمقياسه، والستوب عند ضعف المتوسط، والهدف عند ثلاثة أمثاله، والنسبة 1 إلى 1.5 بينهما. واللوحة ب: سوق عرضي فيه خمسة انقلابات وخمسة دخول وخمسة ستوبات."
    },
    "tag": {
     "en": "Schematic · drawn for explanation, not market data",
