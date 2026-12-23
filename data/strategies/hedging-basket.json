@@ -183,5 +183,37 @@
    "en": "Ask for the EA on Telegram",
    "ar": "اطلب المستشار على تيليجرام"
   }
+ },
+ "works": [
+  {
+   "en": "A market that ranges and comes back: the basket closes on the target and the whole exchange is forgotten.",
+   "ar": "سوق يتحرك في نطاق ويعود: تُغلق السلة على الهدف ويُنسى الأمر كله."
+  },
+  {
+   "en": "A sudden spike that reverses: the hedge side is already open when the market turns, so the reversal pays for the loss.",
+   "ar": "اندفاع مفاجئ يعود: الجهة المقابلة مفتوحة بالفعل حين يستدير السوق، فيدفع الانعكاس ثمن الخسارة."
+  },
+  {
+   "en": "A trader who knows the maximum loss and set the equity stop to match it, before the first trade.",
+   "ar": "متداول يعرف أقصى خسارة ممكنة وضبط وقف حقوق الملكية عليها قبل أول صفقة."
+  }
+ ],
+ "specimen": {
+  "method": {
+   "en": "Hedging, grid, basket",
+   "ar": "هيدج، شبكة، سلة"
+  },
+  "runs": {
+   "en": "MT4 and MT5",
+   "ar": "MT4 و MT5"
+  },
+  "market": {
+   "en": "Any symbol with a hedge account",
+   "ar": "أي رمز على حساب يسمح بالهيدج"
+  },
+  "products": {
+   "en": "12 expert advisors",
+   "ar": "12 مستشارًا خبيرًا"
+  }
  }
 }

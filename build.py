@@ -30,6 +30,8 @@ DIR = {'en': 'ltr', 'ar': 'rtl'}
 HTML_LANG = {'en': 'en', 'ar': 'ar'}
 FAMILY_ORDER = ['hedging', 'gold', 'grid', 'breakout', 'trend', 'protect']
 
+SPRITE = '<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10 6.5-10 6.5z" fill="currentColor"/></symbol>\n  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13.5 6.5L19.5 12l-6 5.5"/></symbol>\n  <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M8.5 7H17v8.5"/></symbol>\n  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9.5l6 6 6-6"/></symbol>\n  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></symbol>\n  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></symbol>\n  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 12.5l5 5 10-11"/></symbol>\n  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5"/></symbol>\n  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>\n  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>\n</svg>\n'
+
 TELEGRAM = SITE['links']['telegram_personal']
 # One constant to change when the site moves to the old address.
 SITE_URL = 'https://samirarman1333-spec.github.io/samirarman-site-2'
@@ -86,9 +88,15 @@ def money(amount, lang):
 
 
 # ---------------------------------------------------------------- shell
-def head(lang, depth, title, description, page_class=''):
-    css = asset('assets/css/site.css', depth)
-    fav = asset('assets/img/favicon.png', depth)
+def sprite():
+    """The designer's ten symbols, inlined once per page at the top of body.
+    One source file, no request, and <use href="#i-..."> works from file://."""
+    return SPRITE
+
+
+def head(lang, depth, title, description, page_class='', sheet='design'):
+    css = asset('assets/design/pages/page.css' if sheet == 'design' else 'assets/css/site.css', depth)
+    fav = asset('assets/img/favicon.svg', depth)
     apple = asset('assets/img/apple-touch-icon.png', depth)
     return f'''<!doctype html>
 <html lang="{HTML_LANG[lang]}" dir="{DIR[lang]}">
@@ -98,7 +106,12 @@ def head(lang, depth, title, description, page_class=''):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="theme-color" content="#14161a">
-<link rel="icon" href="{fav}" sizes="64x64">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:image" content="{asset('assets/img/og.jpg', depth)}">
+<meta property="og:type" content="website">
+<link rel="icon" href="{fav}" type="image/svg+xml">
+<link rel="icon" href="{asset('assets/img/favicon-32.png', depth)}" sizes="32x32">
 <link rel="apple-touch-icon" href="{apple}">
 <link rel="stylesheet" href="{css}">
 </head>
@@ -915,7 +928,7 @@ def main():
         for st in STRATS:
             full = prefix(lang) + 'strategies/%s/index.html' % st['slug']
             globals()['_PAGE'] = 'strategies/%s/index.html' % st['slug']
-            written.append(write(full, build_strategy(lang, full.count('/'), st)))
+            written.append(write(full, build_strategy_v2(lang, full.count('/'), st)))
     write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE_URL)
     write('sitemap.xml', build_sitemap())
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
@@ -1043,6 +1056,153 @@ def build_ea(lang, depth, ea):
 '''
             + footer(lang, depth)
             + script(lang, depth, 'video.js'))
+
+
+
+# ---------------------------------------------------------------- v2 renderers
+import tpl
+
+
+def _wire_tpl():
+    tpl.SITE, tpl.EAS, tpl.STRATS = SITE, EAS, STRATS
+    tpl.SPRITE = SPRITE
+    tpl.tg_link, tpl.href, tpl.asset = tg_link, href, asset
+    tpl.rel, tpl.esc, tpl.t, tpl.prefix = rel, esc, t, prefix
+
+
+def nav_labels(lang):
+    return {'eas': t(SITE['nav'][1]['label'], lang),
+            'strategies': t(SITE['nav'][0]['label'], lang),
+            'request': {'en': 'Request', 'ar': 'اطلب'}[lang]}
+
+
+def section_head(no, heading, note=''):
+    note_html = f'<p class="section-note">{esc(note)}</p>' if note else ''
+    return f'''<div class="section-head"><span class="section-no">{esc(no)}</span><h2 class="h2">{esc(heading)}</h2>{note_html}</div>'''
+
+
+def build_strategy_v2(lang, depth, st):
+    _wire_tpl()
+    title = t(st['title'], lang)
+    summary = t(st['summary'], lang)
+    lab = nav_labels(lang)
+    S = st['sections']
+    idea, how, breaks = S[0], S[1], S[2]
+    n_ea = len([e for e in EAS if e['family'] == st['family']])
+    spec = st.get('specimen', {})
+
+    def specimen_cell(label, value):
+        return f'<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>'
+
+    specimen = '<dl class="specimen">' + ''.join([
+        specimen_cell({'en': 'Method', 'ar': 'الطريقة'}[lang], t(spec['method'], lang)),
+        specimen_cell({'en': 'Runs on', 'ar': 'يعمل على'}[lang], t(spec['runs'], lang)),
+        specimen_cell({'en': 'Market', 'ar': 'السوق'}[lang], t(spec['market'], lang)),
+        specimen_cell({'en': 'Products', 'ar': 'المنتجات'}[lang], f'{n_ea} ' + {'en': 'expert advisors', 'ar': 'مستشارًا'}[lang]),
+    ]) + '</dl>'
+
+    idea_ps = ''
+    for i, blk in enumerate(idea['blocks']):
+        if blk['type'] != 'p':
+            continue
+        cls = ' class="lede-p"' if i == 0 else ''
+        idea_ps += '<p%s>%s</p>' % (cls, esc(t(blk['text'], lang)))
+    steps = ''
+    for b in how['blocks']:
+        if b['type'] == 'ol':
+            items = []
+            for i, it in enumerate(b['items']):
+                items.append(f'''<li class="step"><div class="step-no">{i+1:02d}</div><div><p>{esc(t(it, lang))}</p></div></li>''')
+            steps = '<ol class="steps">' + ''.join(items) + '</ol>'
+
+    breaks_ps = ''.join(f'<p>{esc(t(b["text"], lang))}</p>' for b in breaks['blocks'] if b['type'] == 'p')
+    breaks_ul = ''
+    for b in breaks['blocks']:
+        if b['type'] == 'ul':
+            breaks_ul = '<ul>' + ''.join(f'<li>{esc(t(i, lang))}</li>' for i in b['items']) + '</ul>'
+    works_items = ''.join(f'<p>{esc(t(w, lang))}</p>' for w in st.get('works', []))
+
+    fig1 = tpl.figure('01',
+                      asset('assets/img/diagrams/hedge-grid-basket.svg', depth),
+                      asset('assets/img/diagrams/hedge-grid-basket-portrait.webp', depth),
+                      {'en': 'Schematic in two panels: the ladder with the hedge leg and the basket target, and the one-way market where no target is reached.',
+                       'ar': 'رسم من لوحتين: السلم مع جهة الهيدج وهدف السلة، والسوق أحادي الاتجاه الذي لا يبلغ فيه الهدف.'}[lang],
+                      {'en': 'The method drawn twice. Left: one position, the adds at a fixed distance, the hedge leg, the basket target band. Right: the market that does not come back.',
+                       'ar': 'الطريقة مرسومة مرتين. يسارًا: مركز واحد، والإضافات على مسافة ثابتة، وجهة الهيدج، ونطاق هدف السلة. ويمينًا: السوق الذي لا يعود.'}[lang],
+                      {'en': 'Schematic · drawn for explanation, not market data', 'ar': 'رسم توضيحي · للشرح لا لبيانات السوق'}[lang])
+    charts = ''
+    for i, f in enumerate(st.get('figures', [])[:2]):
+        charts += tpl.figure('0%d' % (i + 2), asset(f['src'], depth), '',
+                             t(f['alt'], lang), t(f['caption'], lang),
+                             {'en': 'Terminal capture · Samir Arman', 'ar': 'لقطة من المنصة · سمير أرمان'}[lang])
+
+    cta = st['cta']
+    msg = t(cta['message'], lang)
+    page = 'strategies/%s/index.html' % st['slug']
+    body = (head(lang, depth, title + ' — ' + SITE['brand']['name'], summary, 'page-strategy')
+            + tpl.header(lang, depth, 'strategies', page, lab)
+            + '<main>' + SPRITE + f'''
+<div class="wrap">
+  <div class="article-head">
+    {tpl.crumb(lang, depth, [(lab['strategies'], href(lang, 'strategies/', depth)), (t(st['kicker'], lang), None)])}
+    <h1 class="h1">{esc(title)}</h1>
+    <p class="standfirst">{esc(summary)}</p>
+    <div class="meta-row">
+      <span><b>{st['read_minutes']}</b> {'min read' if lang == 'en' else 'دقائق قراءة'}</span><span class="dot">|</span>
+      <span class="play"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg> {'video' if lang == 'en' else 'فيديو'}</span><span class="dot">|</span>
+      <span><b>{n_ea}</b> {'products' if lang == 'en' else 'منتجًا'}</span>
+    </div>
+    {specimen}
+  </div>
+
+  <section class="section">
+    {section_head({'en': 'Section one', 'ar': 'القسم الأول'}[lang], t(idea['heading'], lang))}
+    <div class="prose">{idea_ps}</div>
+  </section>
+
+  <section class="section">
+    {section_head({'en': 'Section two', 'ar': 'القسم الثاني'}[lang], t(how['heading'], lang))}
+    {steps}
+  </section>
+
+  <section class="section">
+    <figure class="figs figs--wide">{fig1}</figure>
+  </section>
+
+  <section class="section">
+    {section_head({'en': 'Section three', 'ar': 'القسم الثالث'}[lang], t(breaks['heading'], lang), '')}
+    <div class="wb">
+      <div class="wb-block wb-works"><p class="wb-tag">{'It works when' if lang == 'en' else 'تنجح حين'}</p>{works_items}</div>
+      <div class="wb-block wb-breaks"><p class="wb-tag">{'It breaks when' if lang == 'en' else 'تنكسر حين'}</p>{breaks_ps}{breaks_ul}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <figure class="figs figs--wide">{charts}</figure>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-no">{'Watch' if lang == 'en' else 'شاهد'}</span><h2 class="h2">{'The video' if lang == 'en' else 'الفيديو'}</h2></div>
+    {tpl.video_plate(lang, depth, st)}
+  </section>
+
+  <section class="section">
+    <div class="cta">
+      <p class="cta-kicker">{'Have it built' if lang == 'en' else 'اطلب بناؤها'}</p>
+      <h2>{esc(t(cta['title'], lang))}</h2>
+      <p>{esc(t(cta['body'], lang))}</p>
+      <a class="btn" href="{esc(tg_link(msg))}" rel="noopener" target="_blank">{esc(t(cta['button'], lang))} <span class="ar" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow-up-right"/></svg></span></a>
+      <p class="btn-note">{'Opens Telegram with the message written. Nothing is sent until you send it.' if lang == 'en' else 'يفتح تيليجرام والرسالة مكتوبة. ولا يُرسل شيء حتى ترسله أنت.'}</p>
+    </div>
+    <nav class="next-nav">
+      <div><p class="lbl">{'The products' if lang == 'en' else 'المنتجات'}</p><a href="{href(lang, 'ea/', depth)}">{esc(lab['eas'])} →</a></div>
+      <div class="to"><p class="lbl">{'All strategies' if lang == 'en' else 'كل الاستراتيجيات'}</p><a href="{href(lang, 'strategies/', depth)}">{esc(lab['strategies'])} →</a></div>
+    </nav>
+  </section>
+</div>
+'''
+            + '</main>' + tpl.footer(lang, depth, lab))
+    return body
 
 
 if __name__ == '__main__':
