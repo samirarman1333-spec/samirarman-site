@@ -13,6 +13,9 @@ body { font-size: var(--t-17); }
 }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between;
   height: 64px; gap: 24px; }
+/* an anchor jump lands clear of the sticky header instead of behind it */
+[id] { scroll-margin-top: 88px; }
+@media (max-width: 760px) { [id] { scroll-margin-top: 78px; } }
 .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
 .brand-name { font-family: var(--serif); font-size: 19px; letter-spacing: -.02em; }
 .brand-mark { font-family: var(--mono); font-size: var(--t-11); letter-spacing: .18em;
