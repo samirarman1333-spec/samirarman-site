@@ -1,657 +1,657 @@
 {
- "brand": {
-  "name": "Samir Arman",
-  "role": {
-   "en": "MQL4 / MQL5 developer",
-   "ar": "مطوّر MQL4 / MQL5"
-  }
- },
- "url_base": "",
- "contact": {
-  "title": {
-   "en": "Contact and payment",
-   "ar": "التواصل والدفع"
+  "brand": {
+    "name": "Samir Arman",
+    "role": {
+      "en": "MQL4 / MQL5 developer",
+      "ar": "مطوّر MQL4 / MQL5"
+    }
   },
-  "lede": {
-   "en": "For work on your own file, and for anything about an EA you bought. My published EAs are bought on the MQL5 Market only.",
-   "ar": "للعمل على ملفك، ولأي شيء يخص مستشارًا اشتريته. أما مستشاراتي المنشورة فتُشترى من سوق MQL5 فقط."
+  "url_base": "",
+  "contact": {
+    "title": {
+      "en": "Contact and payment",
+      "ar": "التواصل والدفع"
+    },
+    "lede": {
+      "en": "For work on your own file, and for anything about an EA you bought. My published EAs are bought on the MQL5 Market only.",
+      "ar": "للعمل على ملفك، ولأي شيء يخص مستشارًا اشتريته. أما مستشاراتي المنشورة فتُشترى من سوق MQL5 فقط."
+    },
+    "tg_title": {
+      "en": "Telegram",
+      "ar": "تيليجرام"
+    },
+    "tg_lede": {
+      "en": "Three places. Pick the one that matches what you need.",
+      "ar": "ثلاثة أماكن. اختر ما يناسب حاجتك."
+    },
+    "tg": [
+      {
+        "label": {
+          "en": "Channel",
+          "ar": "القناة"
+        },
+        "note": {
+          "en": "Offers, updates and new EAs.",
+          "ar": "العروض والتحديثات والمستشارات الجديدة."
+        },
+        "url": "https://t.me/Arman_MT4"
+      },
+      {
+        "label": {
+          "en": "Public chat",
+          "ar": "المجموعة العامة"
+        },
+        "note": {
+          "en": "Questions, feedback and what others say.",
+          "ar": "أسئلة وملاحظات وما يقوله الآخرون."
+        },
+        "url": "https://t.me/Samir_Forex_Arman"
+      },
+      {
+        "label": {
+          "en": "Personal account",
+          "ar": "الحساب الشخصي"
+        },
+        "note": {
+          "en": "Work on your own EA, and where payment details are arranged privately.",
+          "ar": "العمل على مستشارك، وحيث تُرتّب تفاصيل الدفع بخصوصية."
+        },
+        "url": "https://t.me/SamirArman"
+      }
+    ],
+    "pay_title": {
+      "en": "Payment",
+      "ar": "الدفع"
+    },
+    "pay_lede": {
+      "en": "I accept these methods. The transfer details are sent privately, after we agree the work.",
+      "ar": "أقبل هذه الطرق. وتُرسل تفاصيل التحويل بخصوصية بعد أن نتفق على العمل."
+    },
+    "pay_methods": [
+      "Skrill",
+      "Binance",
+      "USDT (TRC20)",
+      "Mostaql"
+    ]
   },
-  "tg_title": {
-   "en": "Telegram",
-   "ar": "تيليجرام"
-  },
-  "tg_lede": {
-   "en": "Three places. Pick the one that matches what you need.",
-   "ar": "ثلاثة أماكن. اختر ما يناسب حاجتك."
-  },
-  "tg": [
-   {
-    "label": {
-     "en": "Channel",
-     "ar": "القناة"
+  "nav": [
+    {
+      "key": "strategies",
+      "href": "strategies/",
+      "label": {
+        "en": "Strategies",
+        "ar": "الاستراتيجيات"
+      }
     },
-    "note": {
-     "en": "Offers, updates and new EAs.",
-     "ar": "العروض والتحديثات والمستشارات الجديدة."
+    {
+      "key": "eas",
+      "href": "ea/",
+      "label": {
+        "en": "Expert advisors",
+        "ar": "المستشارات"
+      }
     },
-    "url": "https://t.me/Arman_MT4"
-   },
-   {
-    "label": {
-     "en": "Public chat",
-     "ar": "المجموعة العامة"
+    {
+      "key": "work",
+      "href": "#work",
+      "label": {
+        "en": "Work and prices",
+        "ar": "العمل والأسعار"
+      }
     },
-    "note": {
-     "en": "Questions, feedback and what others say.",
-     "ar": "أسئلة وملاحظات وما يقوله الآخرون."
+    {
+      "key": "how",
+      "href": "#how",
+      "label": {
+        "en": "How it works",
+        "ar": "كيف يعمل"
+      }
     },
-    "url": "https://t.me/Samir_Forex_Arman"
-   },
-   {
-    "label": {
-     "en": "Personal account",
-     "ar": "الحساب الشخصي"
-    },
-    "note": {
-     "en": "Work on your own EA, and where payment details are arranged privately.",
-     "ar": "العمل على مستشارك، وحيث تُرتّب تفاصيل الدفع بخصوصية."
-    },
-    "url": "https://t.me/SamirArman"
-   }
+    {
+      "key": "questions",
+      "href": "#questions",
+      "label": {
+        "en": "Questions",
+        "ar": "أسئلة"
+      }
+    }
   ],
-  "pay_title": {
-   "en": "Payment",
-   "ar": "الدفع"
-  },
-  "pay_lede": {
-   "en": "I accept these methods. The transfer details are sent privately, after we agree the work.",
-   "ar": "أقبل هذه الطرق. وتُرسل تفاصيل التحويل بخصوصية بعد أن نتفق على العمل."
-  },
-  "pay_methods": [
-   "Skrill",
-   "Binance",
-   "USDT (TRC20)",
-   "Mostaql"
-  ]
- },
- "nav": [
-  {
-   "key": "strategies",
-   "href": "strategies/",
-   "label": {
-    "en": "Strategies",
-    "ar": "الاستراتيجيات"
-   }
-  },
-  {
-   "key": "eas",
-   "href": "ea/",
-   "label": {
-    "en": "Expert advisors",
-    "ar": "المستشارات"
-   }
-  },
-  {
-   "key": "work",
-   "href": "#work",
-   "label": {
-    "en": "Work and prices",
-    "ar": "العمل والأسعار"
-   }
-  },
-  {
-   "key": "how",
-   "href": "#how",
-   "label": {
-    "en": "How it works",
-    "ar": "كيف يعمل"
-   }
-  },
-  {
-   "key": "questions",
-   "href": "#questions",
-   "label": {
-    "en": "Questions",
-    "ar": "أسئلة"
-   }
-  }
- ],
- "cta": {
-  "en": "Send me the EA",
-  "ar": "أرسل لي المستشار"
- },
- "hero": {
-  "eyebrow": {
-   "en": "MetaTrader 4 and MetaTrader 5 · Arabic and English",
-   "ar": "MetaTrader 4 و MetaTrader 5 · بالعربية والإنجليزية"
-  },
-  "title": {
-   "en": "I build, fix and finish MetaTrader expert advisors.",
-   "ar": "أبني مستشارات ميتاتريدر، وأصلحها، وأُتمّها."
-  },
-  "lede": {
-   "en": "I am Samir Arman. Thirty-five expert advisors published on the MQL5 Market, and more than ten years writing MetaTrader code. If your EA is broken, half-finished, or you want a new one built from your own specification, send it to me.",
-   "ar": "أنا سمير أرمان. خمسة وثلاثون مستشارًا خبيرًا منشورًا على سوق MQL5، وأكثر من عشر سنوات في كتابة كود ميتاتريدر. إن كان مستشارك معطّلًا أو ناقصًا، أو أردت واحدًا جديدًا من مواصفاتك، فأرسله إليّ."
-  },
-  "facts": [
-   {
-    "en": "Replies within one working day",
-    "ar": "الرد خلال يوم عمل واحد"
-   },
-   {
-    "en": "Your source stays private",
-    "ar": "كودك يبقى خاصًا"
-   },
-   {
-    "en": "Open source in, open source out",
-    "ar": "مفتوح المصدر دخولًا وخروجًا"
-   }
-  ]
- },
- "catalogue": {
-  "eyebrow": {
-   "en": "The catalogue",
-   "ar": "الكتالوج"
-  },
-  "title": {
-   "en": "Thirty-five expert advisors, one catalogue.",
-   "ar": "خمسة وثلاثون مستشارًا خبيرًا في كتالوج واحد."
-  },
-  "lede": {
-   "en": "Every one is published on the MQL5 Market, where the licence, the activation limit and the reviews are handled by MQL5.",
-   "ar": "كل واحد منها منشور على سوق MQL5، حيث تُدار الرخصة وحد التنشيط والتقييمات."
-  },
-  "filters_label": {
-   "en": "Filter",
-   "ar": "تصفية"
-  },
-  "all": {
-   "en": "All",
-   "ar": "الكل"
-  },
-  "search_placeholder": {
-   "en": "Search by name",
-   "ar": "ابحث بالاسم"
-  },
-  "empty_title": {
-   "en": "Nothing matches that.",
-   "ar": "لا شيء يطابق هذا."
-  },
-  "empty_body": {
-   "en": "Try a shorter word, or clear the filter to see all thirty-five.",
-   "ar": "جرّب كلمة أقصر، أو أزل التصفية لعرض الخمسة والثلاثين."
-  },
-  "picks_title": {
-   "en": "My own picks",
-   "ar": "اختياراتي"
-  },
-  "picks_note": {
-   "en": "Four I would start with. The rest are grouped by what they actually do.",
-   "ar": "أربعة أبدأ بها. والباقي مجموع حسب ما يفعله فعلًا."
-  },
-  "details": {
-   "en": "Details",
-   "ar": "التفاصيل"
-  },
-  "stats": [
-   {
-    "en": "28 for MT4",
-    "ar": "28 لـ MT4"
-   },
-   {
-    "en": "7 for MT5",
-    "ar": "7 لـ MT5"
-   },
-   {
-    "en": "six families",
-    "ar": "ست عائلات"
-   },
-   {
-    "en": "price on the MQL5 page",
-    "ar": "السعر على صفحة MQL5"
-   }
-  ]
- },
- "families": {
-  "hedging": {
-   "name": {
-    "en": "Hedging and basket",
-    "ar": "الهيدج والسلة"
-   },
-   "note": {
-    "en": "Both directions at once, closed as one basket.",
-    "ar": "اتجاهان في الوقت نفسه، تُغلقان كسلة واحدة."
-   },
-   "short": {
-    "en": "Hedging",
-    "ar": "هيدج"
-   }
-  },
-  "gold": {
-   "name": {
-    "en": "Gold and XAU",
-    "ar": "الذهب و XAU"
-   },
-   "note": {
-    "en": "Built for XAUUSD: gap, grid, trend and correlation.",
-    "ar": "مبنية لـ XAUUSD: غاب وشبكة واتجاه وارتباط."
-   },
-   "short": {
-    "en": "Gold & XAU",
-    "ar": "ذهب وXAU"
-   }
-  },
-  "grid": {
-   "name": {
-    "en": "Grid and recovery",
-    "ar": "الشبكة والاسترداد"
-   },
-   "note": {
-    "en": "Adds into the move against you, then closes on a target.",
-    "ar": "يضيف في اتجاه الحركة ضدك، ثم يُغلق على هدف."
-   },
-   "short": {
-    "en": "Grid",
-    "ar": "شبكة"
-   }
-  },
-  "breakout": {
-   "name": {
-    "en": "Breakout and pending orders",
-    "ar": "الاختراق والأوامر المعلّقة"
-   },
-   "note": {
-    "en": "Entries placed ahead of the move, not after it.",
-    "ar": "دخولات تُوضع قبل الحركة لا بعدها."
-   },
-   "short": {
-    "en": "Breakout",
-    "ar": "اختراق"
-   }
-  },
-  "trend": {
-   "name": {
-    "en": "Trend and momentum",
-    "ar": "الاتجاه والزخم"
-   },
-   "note": {
-    "en": "Direction first, entry second.",
-    "ar": "الاتجاه أولًا، ثم الدخول."
-   },
-   "short": {
-    "en": "Trend",
-    "ar": "اتجاه"
-   }
-  },
-  "protect": {
-   "name": {
-    "en": "Protection and account safety",
-    "ar": "الحماية وأمان الحساب"
-   },
-   "note": {
-    "en": "Built to stop a bad day becoming a bad month.",
-    "ar": "مبنية لتوقف يومًا سيئًا قبل أن يصبح شهرًا سيئًا."
-   },
-   "short": {
-    "en": "Protection",
-    "ar": "حماية"
-   }
-  }
- },
- "work": {
-  "eyebrow": {
-   "en": "The work",
-   "ar": "العمل"
-  },
-  "title": {
-   "en": "Three kinds of work, on your own open-source code.",
-   "ar": "ثلاثة أنواع من العمل، على كودك المفتوح المصدر."
-  },
-  "lede": {
-   "en": "Each job is quoted before it starts. If the job turns out bigger than the quote, I tell you the new price before I continue, and you can stop there.",
-   "ar": "كل عمل يُسعّر قبل أن يبدأ. وإن تبيّن أنه أكبر من العرض، أخبرك بالسعر الجديد قبل أن أكمل، ولك أن تتوقف عندها."
-  },
-  "items": [
-   {
-    "n": "01",
-    "title": {
-     "en": "A new EA, indicator or script",
-     "ar": "مستشار أو مؤشر أو سكربت جديد"
-    },
-    "body": {
-     "en": "Written in MQL4 or MQL5 from your specification. You get the source code, so the finished file is yours and it stays open source.",
-     "ar": "مكتوب بـ MQL4 أو MQL5 من مواصفاتك. تستلم الكود المصدري، فالملف النهائي ملكك ويبقى مفتوح المصدر."
-    }
-   },
-   {
-    "n": "02",
-    "title": {
-     "en": "A change, a fix or an addition",
-     "ar": "تعديل أو إصلاح أو إضافة"
-    },
-    "body": {
-     "en": "Something in your file does not work, or you want a break-even, a trailing stop, a time filter, lot size rules or an extra entry condition. I work on your source, so the file has to be open source.",
-     "ar": "شيء في ملفك لا يعمل، أو تريد إضافة نقطة التعادل أو التريلينغ ستوب أو فلتر وقت أو قواعد لحجم اللوت أو شرط دخول إضافي. أعمل على كودك، لذا يجب أن يكون مفتوح المصدر."
-    }
-   },
-   {
-    "n": "03",
-    "title": {
-     "en": "A conversion between MQL4 and MT5",
-     "ar": "تحويل بين MQL4 و MT5"
-    },
-    "body": {
-     "en": "In either direction, from your open-source file. Your work stays private and is never seen by anyone else. A week after delivery, if there is no follow-up, everything is deleted.",
-     "ar": "في أي اتجاه، من ملفك المفتوح المصدر. يبقى عملك خاصًا ولا يراه أحد غيرك. وبعد أسبوع من التسليم، إن لم تكن هناك متابعة، يُحذف كل شيء."
-    }
-   },
-   {
-    "n": "04",
-    "title": {
-     "en": "The listing for your product",
-     "ar": "إدراج منتجك"
-    },
-    "body": {
-     "en": "A product description in English that explains every input, and the five images the product page needs: cover, three chart or test shots, and the input panel.",
-     "ar": "وصف للمنتج بالإنجليزية يشرح كل إدخال، وخمس صور تحتاجها صفحة المنتج: الغلاف، وثلاث صور للرسم أو الاختبار، ولوحة الإدخالات."
-    }
-   }
-  ]
- },
- "prices": {
-  "title": {
-   "en": "Prices",
-   "ar": "الأسعار"
-  },
-  "lede": {
-   "en": "If I cannot fix the fault we agreed on, you pay nothing for that job. Every job includes one round of changes and seven days of free fixes for any fault in the work I delivered. New features and unrelated problems are quoted separately.",
-   "ar": "إن لم أستطع إصلاح العطل الذي اتفقنا عليه، فلا تدفع شيئًا عن ذلك العمل. وكل عمل يشمل جولة تعديلات واحدة وسبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته. أما الميزات الجديدة والمشاكل غير المتصلة فتُسعّر منفصلة."
-  },
-  "head": {
-   "work": {
-    "en": "The work",
-    "ar": "العمل"
-   },
-   "covers": {
-    "en": "What it covers",
-    "ar": "ما يشمله"
-   },
-   "price": {
-    "en": "Price",
-    "ar": "السعر"
-   }
-  },
-  "rows": [
-   {
-    "work": {
-     "en": "A new EA, indicator or script",
-     "ar": "مستشار أو مؤشر أو سكربت جديد"
-    },
-    "covers": {
-     "en": "In MQL4 or MQL5, from your specification, delivered open source",
-     "ar": "بـ MQL4 أو MQL5، من مواصفاتك، ويُسلّم مفتوح المصدر"
-    },
-    "price": {
-     "en": "from US$50 · US$100 · US$150",
-     "ar": "من 50 · 100 · 150 دولارًا أمريكيًا"
-    },
-    "note": {
-     "en": "Simple, medium, complex",
-     "ar": "بسيط، متوسط، معقّد"
-    }
-   },
-   {
-    "work": {
-     "en": "A change, a fix or an addition",
-     "ar": "تعديل أو إصلاح أو إضافة"
-    },
-    "covers": {
-     "en": "On an existing open-source file of yours",
-     "ar": "على ملف مفتوح المصدر تملكه"
-    },
-    "price": {
-     "en": "US$25",
-     "ar": "25 دولارًا أمريكيًا"
-    },
-    "note": ""
-   },
-   {
-    "work": {
-     "en": "A conversion between MQL4 and MT5",
-     "ar": "تحويل بين MQL4 و MT5"
-    },
-    "covers": {
-     "en": "Either direction, open source in and open source out",
-     "ar": "في أي اتجاه، مفتوح المصدر دخولًا وخروجًا"
-    },
-    "price": {
-     "en": "US$50",
-     "ar": "50 دولارًا أمريكيًا"
-    },
-    "note": ""
-   },
-   {
-    "work": {
-     "en": "The listing for your product",
-     "ar": "إدراج منتجك"
-    },
-    "covers": {
-     "en": "A description in English and five images for the product page",
-     "ar": "وصف بالإنجليزية وخمس صور لصفحة المنتج"
-    },
-    "price": {
-     "en": "US$35 · US$45 · US$70",
-     "ar": "35 · 45 · 70 دولارًا أمريكيًا"
-    },
-    "note": {
-     "en": "Description, images, or both",
-     "ar": "الوصف، أو الصور، أو الاثنان"
-    }
-   }
-  ],
-  "terms": {
-   "en": "Payment is up front: the full amount under US$100, and half up front with half on delivery above that. I send the payment details in my reply.",
-   "ar": "الدفع مقدّمًا: المبلغ كاملًا إن كان أقل من 100 دولار أمريكي، ونصفه مقدمًا ونصفه عند التسليم إن زاد. وأرسل تفاصيل الدفع في ردي."
-  },
-  "tiers": {
-   "en": "A new build is priced by its size: simple starts at US$50, medium at US$100, complex at US$150. I read the specification and tell you the tier before anything starts.",
-   "ar": "يُسعّر البناء الجديد بحسب حجمه: البسيط يبدأ من 50 دولارًا أمريكيًا، والمتوسط من 100، والمعقّد من 150. أقرأ المواصفات وأخبرك بالفئة قبل أن يبدأ أي شيء."
-  }
- },
- "how": {
-  "title": {
-   "en": "How it works",
-   "ar": "كيف يعمل"
-  },
-  "lede": {
-   "en": "Four steps, no account and no cart. Nothing starts before you agree to the price and the date.",
-   "ar": "أربع خطوات، بلا حساب وبلا سلة شراء. ولا شيء يبدأ قبل أن توافق على السعر والموعد."
-  },
-  "steps": [
-   {
-    "n": "1",
-    "title": {
-     "en": "You send the request",
-     "ar": "ترسل الطلب"
-    },
-    "body": {
-     "en": "A message on Telegram with the source file, what the EA should do and what it does instead. One sentence each is enough.",
-     "ar": "رسالة على تيليجرام مع ملف الكود، وما يجب أن يفعله المستشار وما يفعله بدلًا من ذلك. جملة واحدة لكل منهما تكفي."
-    }
-   },
-   {
-    "n": "2",
-    "title": {
-     "en": "I answer within one working day",
-     "ar": "أجيب خلال يوم عمل واحد"
-    },
-    "body": {
-     "en": "With the scope, the price, the delivery date and what I need from you. Nothing starts before you agree to that.",
-     "ar": "بالنطاق والسعر وموعد التسليم وما أحتاجه منك. ولا شيء يبدأ قبل موافقتك على ذلك."
-    }
-   },
-   {
-    "n": "3",
-    "title": {
-     "en": "You pay up front",
-     "ar": "تدفع مقدّمًا"
-    },
-    "body": {
-     "en": "The terms are in the price table above: the full amount under US$100, half up front and half on delivery above that.",
-     "ar": "الشروط في جدول الأسعار أعلاه: المبلغ كاملًا إن كان أقل من 100 دولار أمريكي، ونصفه مقدمًا ونصفه عند التسليم إن زاد."
-    }
-   },
-   {
-    "n": "4",
-    "title": {
-     "en": "You get the files",
-     "ar": "تستلم الملفات"
-    },
-    "body": {
-     "en": "Source and compiled, a short note of what changed, and seven days of free fixes for any fault in the work I delivered.",
-     "ar": "الكود المصدري والملف المُجمّع، وملاحظة قصيرة بما تغيّر، وسبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته."
-    }
-   }
-  ]
- },
- "questions": {
-  "title": {
-   "en": "Questions",
-   "ar": "أسئلة"
-  },
-  "items": [
-   {
-    "q": {
-     "en": "Do you sell your EAs here?",
-     "ar": "هل تبيع مستشاراتك هنا؟"
-    },
-    "a": {
-     "en": "No. Every EA I publish is sold on the MQL5 Market, and the button takes you there. That is where the licence, the activation limit and the buyer protection are.",
-     "ar": "لا. كل مستشار أنشره يُباع على سوق MQL5، والزر يأخذك إلى هناك. فهناك الرخصة وحد التنشيط وحماية المشتري."
-    }
-   },
-   {
-    "q": {
-     "en": "Can you guarantee my EA will make money?",
-     "ar": "هل تضمن أن مستشاري سيربح؟"
-    },
-    "a": {
-     "en": "No, and nobody honestly can. I fix code and build tools. What the market does afterwards is not mine to promise.",
-     "ar": "لا، ولا يستطيع أحد أن يضمن ذلك بصدق. أنا أصلح الكود وأبني الأدوات. وما يفعله السوق بعدها ليس شيئًا أعد به."
-    }
-   },
-   {
-    "q": {
-     "en": "What do you need to start?",
-     "ar": "ما الذي تحتاجه للبدء؟"
-    },
-    "a": {
-     "en": "The source file (.mq4 or .mq5), and a description of what the EA should do and what it does instead. If you do not have the source, tell me what you do have.",
-     "ar": "ملف الكود (.mq4 أو .mq5)، ووصف لما يجب أن يفعله المستشار وما يفعله بدلًا من ذلك. وإن لم يكن لديك الكود، فأخبرني بما لديك."
-    }
-   },
-   {
-    "q": {
-     "en": "What if you cannot fix it?",
-     "ar": "وماذا لو لم تستطع إصلاحه؟"
-    },
-    "a": {
-     "en": "You pay nothing for that job. If I cannot fix the fault we agreed on, the job is not delivered and it is not charged. Nothing else in the job is affected.",
-     "ar": "لا تدفع شيئًا عن ذلك العمل. إن لم أستطع إصلاح العطل الذي اتفقنا عليه، فالعمل لم يُسلّم ولم يُحتسب. ولا يؤثر ذلك على أي جزء آخر من العمل."
-    }
-   },
-   {
-    "q": {
-     "en": "What if the job turns out bigger?",
-     "ar": "وماذا لو تبيّن أن العمل أكبر؟"
-    },
-    "a": {
-     "en": "I tell you the new price before I continue, and you can stop there. The price you agreed to does not move without your word.",
-     "ar": "أخبرك بالسعر الجديد قبل أن أكمل، ولك أن تتوقف عندها. السعر الذي وافقت عليه لا يتغيّر دون موافقتك."
-    }
-   },
-   {
-    "q": {
-     "en": "Is my code private?",
-     "ar": "هل كودي خاص؟"
-    },
-    "a": {
-     "en": "Yes. I never share or resell your source, and a week after delivery, if there is no follow-up, everything is deleted.",
-     "ar": "نعم. لا أشارك كودك ولا أبيعه، وبعد أسبوع من التسليم، إن لم تكن هناك متابعة، يُحذف كل شيء."
-    }
-   }
-  ]
- },
- "broker": {
-  "title": {
-   "en": "Opening an account",
-   "ar": "فتح حساب"
-  },
-  "name": "Exness",
-  "body": {
-   "en": "Most of my EAs are tested on Exness accounts, and the account types suit the way they trade: Islamic, Standard Cent, Standard, and Zero Spread with commission.",
-   "ar": "معظم مستشاراتي تُختبر على حسابات Exness، وأنواع الحسابات تناسب طريقة عملها: إسلامي، وStandard Cent، وStandard، وZero Spread بعمولة."
-  },
   "cta": {
-   "en": "Open an account",
-   "ar": "افتح حسابًا"
+    "en": "Send me the EA",
+    "ar": "أرسل لي المستشار"
   },
-  "disclosure": {
-   "en": "This is an affiliate link. If you open an account through it I may earn a commission from Exness, at no extra cost to you. It does not change what I recommend, and you can open an account directly with Exness instead.",
-   "ar": "هذا رابط تسويق بالعمولة. إن فتحت حسابًا عبره فقد أحصل على عمولة من Exness دون أي تكلفة إضافية عليك. ولا يغيّر ذلك ما أنصح به، ويمكنك فتح حساب مباشرة مع Exness بدلًا من ذلك."
+  "hero": {
+    "eyebrow": {
+      "en": "MetaTrader 4 and MetaTrader 5 · Arabic and English",
+      "ar": "MetaTrader 4 و MetaTrader 5 · بالعربية والإنجليزية"
+    },
+    "title": {
+      "en": "I build, fix and finish MetaTrader expert advisors.",
+      "ar": "أبني مستشارات ميتاتريدر، وأصلحها، وأُتمّها."
+    },
+    "lede": {
+      "en": "I am Samir Arman. 35+ expert advisors published on the MQL5 Market, and more than ten years writing MetaTrader code. If your EA is broken, half-finished, or you want a new one built from your own specification, send it to me. I work from your source file, the .mq4 or .mq5, rather than a compiled EX4 or EX5. The finished file goes back to you, and I do not publish or share it.",
+      "ar": "أنا سمير أرمان. أكثر من 35 مستشارًا خبيرًا منشورًا على سوق MQL5، وأكثر من عشر سنوات في كتابة كود ميتاتريدر. إن كان مستشارك معطّلًا أو ناقصًا، أو أردت واحدًا جديدًا من مواصفاتك، فأرسله إليّ. أعمل على ملفك المصدري بصيغة mq4 أو mq5، لا على ملف مُجمَّع بصيغة EX4 أو EX5. والملف النهائي يعود إليك، ولا أنشره ولا أشاركه."
+    },
+    "facts": [
+      {
+        "en": "Replies within one working day",
+        "ar": "الرد خلال يوم عمل واحد"
+      },
+      {
+        "en": "Your source stays private",
+        "ar": "كودك يبقى خاصًا"
+      },
+      {
+        "en": "Full source in, full source out",
+        "ar": "الكود كاملًا دخولًا وخروجًا"
+      }
+    ]
+  },
+  "catalogue": {
+    "eyebrow": {
+      "en": "The catalogue",
+      "ar": "الكتالوج"
+    },
+    "title": {
+      "en": "35+ expert advisors, one catalogue.",
+      "ar": "أكثر من 35 مستشارًا خبيرًا في كتالوج واحد."
+    },
+    "lede": {
+      "en": "Every one is published on the MQL5 Market, where the licence, the activation limit and the reviews are handled by MQL5.",
+      "ar": "كل واحد منها منشور على سوق MQL5، حيث تُدار الرخصة وحد التنشيط والتقييمات."
+    },
+    "filters_label": {
+      "en": "Filter",
+      "ar": "تصفية"
+    },
+    "all": {
+      "en": "All",
+      "ar": "الكل"
+    },
+    "search_placeholder": {
+      "en": "Search by name",
+      "ar": "ابحث بالاسم"
+    },
+    "empty_title": {
+      "en": "Nothing matches that.",
+      "ar": "لا شيء يطابق هذا."
+    },
+    "empty_body": {
+      "en": "Try a shorter word, or clear the filter to see all of them.",
+      "ar": "جرّب كلمة أقصر، أو أزل التصفية لعرضها كلها."
+    },
+    "picks_title": {
+      "en": "My own picks",
+      "ar": "اختياراتي"
+    },
+    "picks_note": {
+      "en": "Four I would start with. The rest are grouped by what they actually do.",
+      "ar": "أربعة أبدأ بها. والباقي مجموع حسب ما يفعله فعلًا."
+    },
+    "details": {
+      "en": "Details",
+      "ar": "التفاصيل"
+    },
+    "stats": [
+      {
+        "en": "28 for MT4",
+        "ar": "28 لـ MT4"
+      },
+      {
+        "en": "7 for MT5",
+        "ar": "7 لـ MT5"
+      },
+      {
+        "en": "six families",
+        "ar": "ست عائلات"
+      },
+      {
+        "en": "price on the MQL5 page",
+        "ar": "السعر على صفحة MQL5"
+      }
+    ]
+  },
+  "families": {
+    "hedging": {
+      "name": {
+        "en": "Hedging and basket",
+        "ar": "الهيدج والسلة"
+      },
+      "note": {
+        "en": "Both directions at once, closed as one basket.",
+        "ar": "اتجاهان في الوقت نفسه، تُغلقان كسلة واحدة."
+      },
+      "short": {
+        "en": "Hedging",
+        "ar": "هيدج"
+      }
+    },
+    "gold": {
+      "name": {
+        "en": "Gold and XAU",
+        "ar": "الذهب و XAU"
+      },
+      "note": {
+        "en": "Built for XAUUSD: gap, grid, trend and correlation.",
+        "ar": "مبنية لـ XAUUSD: غاب وشبكة واتجاه وارتباط."
+      },
+      "short": {
+        "en": "Gold & XAU",
+        "ar": "ذهب وXAU"
+      }
+    },
+    "grid": {
+      "name": {
+        "en": "Grid and recovery",
+        "ar": "الشبكة والاسترداد"
+      },
+      "note": {
+        "en": "Adds into the move against you, then closes on a target.",
+        "ar": "يضيف في اتجاه الحركة ضدك، ثم يُغلق على هدف."
+      },
+      "short": {
+        "en": "Grid",
+        "ar": "شبكة"
+      }
+    },
+    "breakout": {
+      "name": {
+        "en": "Breakout and pending orders",
+        "ar": "الاختراق والأوامر المعلّقة"
+      },
+      "note": {
+        "en": "Entries placed ahead of the move, not after it.",
+        "ar": "دخولات تُوضع قبل الحركة لا بعدها."
+      },
+      "short": {
+        "en": "Breakout",
+        "ar": "اختراق"
+      }
+    },
+    "trend": {
+      "name": {
+        "en": "Trend and momentum",
+        "ar": "الاتجاه والزخم"
+      },
+      "note": {
+        "en": "Direction first, entry second.",
+        "ar": "الاتجاه أولًا، ثم الدخول."
+      },
+      "short": {
+        "en": "Trend",
+        "ar": "اتجاه"
+      }
+    },
+    "protect": {
+      "name": {
+        "en": "Protection and account safety",
+        "ar": "الحماية وأمان الحساب"
+      },
+      "note": {
+        "en": "Built to stop a bad day becoming a bad month.",
+        "ar": "مبنية لتوقف يومًا سيئًا قبل أن يصبح شهرًا سيئًا."
+      },
+      "short": {
+        "en": "Protection",
+        "ar": "حماية"
+      }
+    }
+  },
+  "work": {
+    "eyebrow": {
+      "en": "The work",
+      "ar": "العمل"
+    },
+    "title": {
+      "en": "Four ways I can help with your trading tools.",
+      "ar": "أربع طرق أساعدك بها في أدوات تداولك."
+    },
+    "lede": {
+      "en": "Each job is quoted before it starts. If the job turns out bigger than the quote, I tell you the new price before I continue, and you can stop there.",
+      "ar": "كل عمل يُسعّر قبل أن يبدأ. وإن تبيّن أنه أكبر من العرض، أخبرك بالسعر الجديد قبل أن أكمل، ولك أن تتوقف عندها."
+    },
+    "items": [
+      {
+        "n": "01",
+        "title": {
+          "en": "A new EA, indicator or script",
+          "ar": "مستشار أو مؤشر أو سكربت جديد"
+        },
+        "body": {
+          "en": "Written in MQL4 or MQL5 from your specification. You get the source code, so the finished file is yours.",
+          "ar": "مكتوب بـ MQL4 أو MQL5 من مواصفاتك. تستلم الكود المصدري، فالملف النهائي ملكك."
+        }
+      },
+      {
+        "n": "02",
+        "title": {
+          "en": "A change, a fix or an addition",
+          "ar": "تعديل أو إصلاح أو إضافة"
+        },
+        "body": {
+          "en": "Something in your file does not work, or you want a break-even, a trailing stop, a time filter, lot size rules or an extra entry condition. I work on your source, so the file has to be open source.",
+          "ar": "شيء في ملفك لا يعمل، أو تريد إضافة نقطة التعادل أو التريلينغ ستوب أو فلتر وقت أو قواعد لحجم اللوت أو شرط دخول إضافي. أعمل على ملفك المصدري."
+        }
+      },
+      {
+        "n": "03",
+        "title": {
+          "en": "A conversion between MQL4 and MQL5",
+          "ar": "تحويل بين MQL4 و MQL5"
+        },
+        "body": {
+          "en": "In either direction, from your source file. Your work stays private and is never seen by anyone else. A week after delivery, if there is no follow-up, everything is deleted.",
+          "ar": "في أي اتجاه، من ملفك المصدري. يبقى عملك خاصًا ولا يراه أحد غيرك. وبعد أسبوع من التسليم، إن لم تكن هناك متابعة، يُحذف كل شيء."
+        }
+      },
+      {
+        "n": "04",
+        "title": {
+          "en": "The listing for your product",
+          "ar": "إدراج منتجك"
+        },
+        "body": {
+          "en": "A product description in English that explains every input, and the five images the product page needs: cover, three chart or test shots, and the input panel. No source file is needed for this one: send the product and I write the listing around it.",
+          "ar": "وصف للمنتج بالإنجليزية يشرح كل إدخال، وخمس صور تحتاجها صفحة المنتج: الغلاف، وثلاث صور للرسم أو الاختبار، ولوحة الإدخالات. هذه الخدمة لا تحتاج ملفًا مصدريًا: أرسل المنتج وأكتب الإعلان حوله."
+        }
+      }
+    ]
+  },
+  "prices": {
+    "title": {
+      "en": "Prices",
+      "ar": "الأسعار"
+    },
+    "lede": {
+      "en": "If I cannot fix the fault we agreed on, you pay nothing for that job. Every job includes one round of changes and seven days of free fixes for any fault in the work I delivered. New features and unrelated problems are quoted separately.",
+      "ar": "إن لم أستطع إصلاح العطل الذي اتفقنا عليه، فلا تدفع شيئًا عن ذلك العمل. وكل عمل يشمل جولة تعديلات واحدة وسبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته. أما الميزات الجديدة والمشاكل غير المتصلة فتُسعّر منفصلة."
+    },
+    "head": {
+      "work": {
+        "en": "The work",
+        "ar": "العمل"
+      },
+      "covers": {
+        "en": "What it covers",
+        "ar": "ما يشمله"
+      },
+      "price": {
+        "en": "Price",
+        "ar": "السعر"
+      }
+    },
+    "rows": [
+      {
+        "work": {
+          "en": "A new EA, indicator or script",
+          "ar": "مستشار أو مؤشر أو سكربت جديد"
+        },
+        "covers": {
+          "en": "In MQL4 or MQL5, from your specification, delivered as full source that stays yours",
+          "ar": "بـ MQL4 أو MQL5، من مواصفاتك، ويُسلَّم كودًا كاملًا يبقى لك"
+        },
+        "price": {
+          "en": "from US$50 · US$100 · US$150",
+          "ar": "من 50 · 100 · 150 دولارًا أمريكيًا"
+        },
+        "note": {
+          "en": "Simple, medium, complex",
+          "ar": "بسيط، متوسط، معقّد"
+        }
+      },
+      {
+        "work": {
+          "en": "A change, a fix or an addition",
+          "ar": "تعديل أو إصلاح أو إضافة"
+        },
+        "covers": {
+          "en": "On an existing source file of yours",
+          "ar": "على ملف مصدري تملكه"
+        },
+        "price": {
+          "en": "US$25",
+          "ar": "25 دولارًا أمريكيًا"
+        },
+        "note": ""
+      },
+      {
+        "work": {
+          "en": "A conversion between MQL4 and MQL5",
+          "ar": "تحويل بين MQL4 و MQL5"
+        },
+        "covers": {
+          "en": "Either direction, full source in and full source out",
+          "ar": "في أي اتجاه، الكود كاملًا دخولًا وخروجًا"
+        },
+        "price": {
+          "en": "US$50",
+          "ar": "50 دولارًا أمريكيًا"
+        },
+        "note": ""
+      },
+      {
+        "work": {
+          "en": "The listing for your product",
+          "ar": "إدراج منتجك"
+        },
+        "covers": {
+          "en": "A description in English and five images for the product page",
+          "ar": "وصف بالإنجليزية وخمس صور لصفحة المنتج"
+        },
+        "price": {
+          "en": "US$35 · US$45 · US$70",
+          "ar": "35 · 45 · 70 دولارًا أمريكيًا"
+        },
+        "note": {
+          "en": "Description, images, or both",
+          "ar": "الوصف، أو الصور، أو الاثنان"
+        }
+      }
+    ],
+    "terms": {
+      "en": "Payment is up front: the full amount under US$100, and 50% up front and 50% on delivery for US$100 and above. I send the payment details in my reply.",
+      "ar": "الدفع مقدّمًا: المبلغ كاملًا إن كان أقل من 100 دولار أمريكي، و50% مقدمًا و50% عند التسليم عند 100 دولار أمريكي فأكثر. وأرسل تفاصيل الدفع في ردي."
+    },
+    "tiers": {
+      "en": "A new build is priced by its size: simple starts at US$50, medium at US$100, complex at US$150. I read the specification and tell you the tier before anything starts.",
+      "ar": "يُسعّر البناء الجديد بحسب حجمه: البسيط يبدأ من 50 دولارًا أمريكيًا، والمتوسط من 100، والمعقّد من 150. أقرأ المواصفات وأخبرك بالفئة قبل أن يبدأ أي شيء."
+    }
+  },
+  "how": {
+    "title": {
+      "en": "How it works",
+      "ar": "كيف يعمل"
+    },
+    "lede": {
+      "en": "Four steps, no account and no cart. Nothing starts before you agree to the price and the date.",
+      "ar": "أربع خطوات، بلا حساب وبلا سلة شراء. ولا شيء يبدأ قبل أن توافق على السعر والموعد."
+    },
+    "steps": [
+      {
+        "n": "1",
+        "title": {
+          "en": "You send the request",
+          "ar": "ترسل الطلب"
+        },
+        "body": {
+          "en": "A message on Telegram with the source file, what the EA should do and what it does instead. One sentence each is enough.",
+          "ar": "رسالة على تيليجرام مع ملف الكود، وما يجب أن يفعله المستشار وما يفعله بدلًا من ذلك. جملة واحدة لكل منهما تكفي."
+        }
+      },
+      {
+        "n": "2",
+        "title": {
+          "en": "I answer within one working day",
+          "ar": "أجيب خلال يوم عمل واحد"
+        },
+        "body": {
+          "en": "With the scope, the price, the delivery date and what I need from you. Nothing starts before you agree to that.",
+          "ar": "بالنطاق والسعر وموعد التسليم وما أحتاجه منك. ولا شيء يبدأ قبل موافقتك على ذلك."
+        }
+      },
+      {
+        "n": "3",
+        "title": {
+          "en": "You pay up front",
+          "ar": "تدفع مقدّمًا"
+        },
+        "body": {
+          "en": "The terms are in the price table above: the full amount under US$100, and 50% up front and 50% on delivery for US$100 and above.",
+          "ar": "الشروط في جدول الأسعار أعلاه: المبلغ كاملًا إن كان أقل من 100 دولار أمريكي، و50% مقدمًا و50% عند التسليم عند 100 دولار أمريكي فأكثر."
+        }
+      },
+      {
+        "n": "4",
+        "title": {
+          "en": "You get the files",
+          "ar": "تستلم الملفات"
+        },
+        "body": {
+          "en": "Source and compiled, a short note of what changed, and seven days of free fixes for any fault in the work I delivered.",
+          "ar": "الكود المصدري والملف المُجمّع، وملاحظة قصيرة بما تغيّر، وسبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "title": {
+      "en": "Questions",
+      "ar": "أسئلة"
+    },
+    "items": [
+      {
+        "q": {
+          "en": "Do you sell your EAs here?",
+          "ar": "هل تبيع مستشاراتك هنا؟"
+        },
+        "a": {
+          "en": "No. Every EA I publish is sold on the MQL5 Market, and the button takes you there. That is where the licence, the activation limit and the buyer protection are.",
+          "ar": "لا. كل مستشار أنشره يُباع على سوق MQL5، والزر يأخذك إلى هناك. فهناك الرخصة وحد التنشيط وحماية المشتري."
+        }
+      },
+      {
+        "q": {
+          "en": "Can you guarantee my EA will make money?",
+          "ar": "هل تضمن أن مستشاري سيربح؟"
+        },
+        "a": {
+          "en": "No, and nobody honestly can. I fix code and build tools. What the market does afterwards is not mine to promise.",
+          "ar": "لا، ولا يستطيع أحد أن يضمن ذلك بصدق. أنا أصلح الكود وأبني الأدوات. وما يفعله السوق بعدها ليس شيئًا أعد به."
+        }
+      },
+      {
+        "q": {
+          "en": "What do you need to start?",
+          "ar": "ما الذي تحتاجه للبدء؟"
+        },
+        "a": {
+          "en": "The source file (.mq4 or .mq5), and a description of what the EA should do and what it does instead. If you do not have the source, tell me what you do have.",
+          "ar": "ملف الكود (.mq4 أو .mq5)، ووصف لما يجب أن يفعله المستشار وما يفعله بدلًا من ذلك. وإن لم يكن لديك الكود، فأخبرني بما لديك."
+        }
+      },
+      {
+        "q": {
+          "en": "What if you cannot fix it?",
+          "ar": "وماذا لو لم تستطع إصلاحه؟"
+        },
+        "a": {
+          "en": "You pay nothing for that job. If I cannot fix the fault we agreed on, the job is not delivered and it is not charged. Nothing else in the job is affected.",
+          "ar": "لا تدفع شيئًا عن ذلك العمل. إن لم أستطع إصلاح العطل الذي اتفقنا عليه، فالعمل لم يُسلّم ولم يُحتسب. ولا يؤثر ذلك على أي جزء آخر من العمل."
+        }
+      },
+      {
+        "q": {
+          "en": "What if the job turns out bigger?",
+          "ar": "وماذا لو تبيّن أن العمل أكبر؟"
+        },
+        "a": {
+          "en": "I tell you the new price before I continue, and you can stop there. The price you agreed to does not move without your word.",
+          "ar": "أخبرك بالسعر الجديد قبل أن أكمل، ولك أن تتوقف عندها. السعر الذي وافقت عليه لا يتغيّر دون موافقتك."
+        }
+      },
+      {
+        "q": {
+          "en": "Is my code private?",
+          "ar": "هل كودي خاص؟"
+        },
+        "a": {
+          "en": "Yes. I never share or resell your source, and a week after delivery, if there is no follow-up, everything is deleted.",
+          "ar": "نعم. لا أشارك كودك ولا أبيعه، وبعد أسبوع من التسليم، إن لم تكن هناك متابعة، يُحذف كل شيء."
+        }
+      }
+    ]
+  },
+  "broker": {
+    "title": {
+      "en": "Opening an account",
+      "ar": "فتح حساب"
+    },
+    "name": "Exness",
+    "body": {
+      "en": "Most of my EAs are tested on Exness accounts, and the account types suit the way they trade: Islamic, Standard Cent, Standard, and Zero Spread with commission.",
+      "ar": "معظم مستشاراتي تُختبر على حسابات Exness، وأنواع الحسابات تناسب طريقة عملها: إسلامي، وStandard Cent، وStandard، وZero Spread بعمولة."
+    },
+    "cta": {
+      "en": "Open an account",
+      "ar": "افتح حسابًا"
+    },
+    "disclosure": {
+      "en": "This is an affiliate link. If you open an account through it I may earn a commission from Exness, at no extra cost to you. It does not change what I recommend, and you can open an account directly with Exness instead.",
+      "ar": "هذا رابط تسويق بالعمولة. إن فتحت حسابًا عبره فقد أحصل على عمولة من Exness دون أي تكلفة إضافية عليك. ولا يغيّر ذلك ما أنصح به، ويمكنك فتح حساب مباشرة مع Exness بدلًا من ذلك."
+    }
+  },
+  "about": {
+    "title": {
+      "en": "Who you are dealing with",
+      "ar": "من تتعامل معه"
+    },
+    "body": {
+      "en": "I am Samir Arman, an MQL4 and MQL5 developer in Egypt. I have published 35+ expert advisors on the MQL5 Market, and I have been writing MetaTrader code for more than ten years. I work in Arabic and English, and I answer my own messages.",
+      "ar": "أنا سمير أرمان، مطوّر MQL4 و MQL5 في مصر. نشرت أكثر من 35 مستشارًا خبيرًا على سوق MQL5، وأكتب كود ميتاتريدر منذ أكثر من عشر سنوات. أعمل بالعربية والإنجليزية، وأجيب على رسائلي بنفسي."
+    }
+  },
+  "footer": {
+    "tagline": {
+      "en": "MetaTrader expert advisors, built and fixed.",
+      "ar": "مستشارات ميتاتريدر، تُبنى وتُصلح."
+    },
+    "col_site": {
+      "en": "The site",
+      "ar": "الموقع"
+    },
+    "col_elsewhere": {
+      "en": "Elsewhere",
+      "ar": "في أماكن أخرى"
+    },
+    "rights": {
+      "en": "© 2026 Samir Arman",
+      "ar": "© 2026 سمير أرمان"
+    },
+    "note": {
+      "en": "Expert advisors are sold on the MQL5 Market only.",
+      "ar": "تُباع المستشارات على سوق MQL5 فقط."
+    }
+  },
+  "langs": {
+    "en": {
+      "name": "English",
+      "dir": "ltr",
+      "label": "EN"
+    },
+    "ar": {
+      "name": "العربية",
+      "dir": "rtl",
+      "label": "AR"
+    }
+  },
+  "links": {
+    "telegram_personal": "https://t.me/SamirArman",
+    "telegram_channel": "https://t.me/Arman_MT4",
+    "telegram_chat": "https://t.me/Samir_Forex_Arman",
+    "mql5": "https://www.mql5.com/en/users/arman1333/seller",
+    "youtube": "https://www.youtube.com/@samrarman",
+    "forexfactory": "https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea",
+    "broker_affiliate": "https://one.toexness.com/a/lmeqq9b7"
   }
- },
- "about": {
-  "title": {
-   "en": "Who you are dealing with",
-   "ar": "من تتعامل معه"
-  },
-  "body": {
-   "en": "I am Samir Arman, an MQL4 and MQL5 developer in Egypt. I have published thirty-five expert advisors on the MQL5 Market, and I have been writing MetaTrader code for more than ten years. I work in Arabic and English, and I answer my own messages.",
-   "ar": "أنا سمير أرمان، مطوّر MQL4 و MQL5 في مصر. نشرت خمسة وثلاثين مستشارًا خبيرًا على سوق MQL5، وأكتب كود ميتاتريدر منذ أكثر من عشر سنوات. أعمل بالعربية والإنجليزية، وأجيب على رسائلي بنفسي."
-  }
- },
- "footer": {
-  "tagline": {
-   "en": "MetaTrader expert advisors, built and fixed.",
-   "ar": "مستشارات ميتاتريدر، تُبنى وتُصلح."
-  },
-  "col_site": {
-   "en": "The site",
-   "ar": "الموقع"
-  },
-  "col_elsewhere": {
-   "en": "Elsewhere",
-   "ar": "في أماكن أخرى"
-  },
-  "rights": {
-   "en": "© 2026 Samir Arman",
-   "ar": "© 2026 سمير أرمان"
-  },
-  "note": {
-   "en": "Expert advisors are sold on the MQL5 Market only.",
-   "ar": "تُباع المستشارات على سوق MQL5 فقط."
-  }
- },
- "langs": {
-  "en": {
-   "name": "English",
-   "dir": "ltr",
-   "label": "EN"
-  },
-  "ar": {
-   "name": "العربية",
-   "dir": "rtl",
-   "label": "AR"
-  }
- },
- "links": {
-  "telegram_personal": "https://t.me/SamirArman",
-  "telegram_channel": "https://t.me/Arman_MT4",
-  "telegram_chat": "https://t.me/Samir_Forex_Arman",
-  "mql5": "https://www.mql5.com/en/users/arman1333/seller",
-  "youtube": "https://www.youtube.com/@samrarman",
-  "forexfactory": "https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea",
-  "broker_affiliate": "https://one.toexness.com/a/lmeqq9b7"
- }
 }

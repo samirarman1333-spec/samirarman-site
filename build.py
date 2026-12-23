@@ -373,9 +373,6 @@ def build_catalogue(lang, depth):
         n = sum(1 for e in EAS if e['family'] == f)
         chips.append(f'<button type="button" class="chip" data-kind="family" data-value="{f}" aria-pressed="false">'
                      f'{esc(t(SITE["families"][f]["short"], lang))}<span class="n">{n}</span></button>')
-    n_gold = sum(1 for e in EAS if 'gold' in e['markets'])
-    chips.append(f'<button type="button" class="chip" data-kind="market" data-value="gold" aria-pressed="false">'
-                 f'{esc({"en": "Gold", "ar": "الذهب"}[lang])}<span class="n">{n_gold}</span></button>')
 
     pick_cards = ''.join(card(lang, depth, e, pick=True) for e in picks)
     fam_blocks = []
@@ -908,25 +905,25 @@ REQUEST_OPTIONS = [
     {"key": "new",
      "title": {"en": "A new EA, indicator or script", "ar": "مستشار أو مؤشر أو سكربت جديد"},
      "body": {"en": "Written in MQL4 or MQL5 from your specification, delivered as open source.",
-              "ar": "مكتوب بـ MQL4 أو MQL5 من مواصفاتك، ويُسلّم مفتوح المصدر."},
+              "ar": "مكتوب بـ MQL4 أو MQL5 من مواصفاتك، ويُسلَّم كودًا كاملًا يبقى لك."},
      "msg": {"en": "Hello Samir, I want a new EA built.\nPlatform: MT4 / MT5\nWhat it should do: ...\nSymbol and timeframe: ...\nWhen you would like it: ...",
              "ar": "مرحبًا سمير، أريد بناء مستشار جديد.\nالمنصة: MT4 / MT5\nما يجب أن يفعله: ...\nالرمز والإطار الزمني: ...\nالموعد الذي تريده: ..."}},
     {"key": "change",
      "title": {"en": "A change, a fix or an addition", "ar": "تعديل أو إصلاح أو إضافة"},
-     "body": {"en": "On an open-source file you already own, with a price agreed before I start.",
-              "ar": "على ملف مفتوح المصدر تملكه، بسعر نتفق عليه قبل أن أبدأ."},
+     "body": {"en": "On an existing source file of yours, with a price agreed before I start.",
+              "ar": "على ملف مصدري تملكه، بسعر نتفق عليه قبل أن أبدأ."},
      "msg": {"en": "Hello Samir, I want a change on an EA I own.\nPlatform: MT4 / MT5\nWhat it does now: ...\nWhat it should do instead: ...",
              "ar": "مرحبًا سمير، أريد تعديلًا على مستشار أملكه.\nالمنصة: MT4 / MT5\nما يفعله الآن: ...\nوما يجب أن يفعله بدلًا من ذلك: ..."}},
     {"key": "convert",
-     "title": {"en": "A conversion between MQL4 and MT5", "ar": "تحويل بين MQL4 و MT5"},
-     "body": {"en": "In either direction, open source in and open source out.",
-              "ar": "في أي اتجاه، مفتوح المصدر دخولًا وخروجًا."},
+     "title": {"en": "A conversion between MQL4 and MQL5", "ar": "تحويل بين MQL4 و MQL5"},
+     "body": {"en": "In either direction, full source in and full source out.",
+              "ar": "في أي اتجاه، الكود كاملًا دخولًا وخروجًا."},
      "msg": {"en": "Hello Samir, I want an EA converted.\nFrom: MQL4 / MQL5\nTo: MQL5 / MQL4\nWhat it does: ...",
              "ar": "مرحبًا سمير، أريد تحويل مستشار.\nمن: MQL4 / MQL5\nإلى: MQL5 / MQL4\nما يفعله: ..."}},
     {"key": "listing",
      "title": {"en": "The listing for your product", "ar": "إدراج منتجك"},
-     "body": {"en": "A description in English and the five images the product page needs.",
-              "ar": "وصف بالإنجليزية وخمس صور تحتاجها صفحة المنتج."},
+     "body": {"en": "A description in English and the five images the product page needs. No source file is needed for this one.",
+              "ar": "وصف بالإنجليزية وخمس صور تحتاجها صفحة المنتج. هذه الخدمة لا تحتاج ملفًا مصدريًا."},
      "msg": {"en": "Hello Samir, I want the listing for a product.\nProduct: ...\nPlatform: MT4 / MT5\nDescription, images, or both: ...",
              "ar": "مرحبًا سمير، أريد إدراج منتج.\nالمنتج: ...\nالمنصة: MT4 / MT5\nالوصف أم الصور أم الاثنان: ..."}},
 ]
@@ -1017,7 +1014,7 @@ def main():
                 continue
             full = prefix(lang) + 'ea/%s/index.html' % ea['slug']
             globals()['_PAGE'] = 'ea/%s/index.html' % ea['slug']
-            written.append(write(full, build_ea_v2(lang, full.count('/'), ea)))
+            written.append(write(full, (build_ea_v4 if ea['slug'] in EAS_SHORT else build_ea_v2)(lang, full.count('/'), ea)))
         for st in STRATS:
             full = prefix(lang) + 'strategies/%s/index.html' % st['slug']
             globals()['_PAGE'] = 'strategies/%s/index.html' % st['slug']
@@ -1428,6 +1425,80 @@ def build_ea_v2(lang, depth, ea):
             + '</div></main>' + tpl.footer(lang, depth, lab))
 
 
+PILOT_EA = {'smart-hedging-armor'}
+EAS_SHORT = json.load(open(os.path.join(ROOT, 'data/eas-short.json'), encoding='utf-8'))
+
+
+def ea_cover(ea):
+    """The approved cover image for a product, or None. Only artwork that has been
+    approved counts: a product without one ships with no image at all, never with
+    the catalogue plate or a placeholder."""
+    slug = ea['slug']
+    plat = ea['platform'].lower()
+    candidates = ['assets/img/cover/%s.webp' % slug]
+    for rel_path in candidates:
+        if os.path.exists(os.path.join(ROOT, 'docs', rel_path)):
+            return rel_path
+    return None
+
+
+def build_ea_v4(lang, depth, ea):
+    """Four things and nothing else: cover, short description, the MQL5 link, the video."""
+    _wire_tpl()
+    lab = nav_labels(lang)
+    slug = ea['slug']
+    name = ea['name']
+    url = esc(ea['url'])
+    text = EAS_SHORT.get(slug, {}).get(lang) or t({'en': ea['blurb_en'], 'ar': ea['blurb_ar']}, lang)
+    page_title = name + ' — ' + SITE['brand']['name']
+    if lang == 'ar':
+        page_title = name + ' — مستشار ميتاتريدر من ' + SITE['brand']['name']
+
+    cover = ea_cover(ea)
+    if cover:
+        cover_html = ('<a class="ea-cover" href="%s" target="_blank" rel="noopener noreferrer" '
+                      'aria-label="%s">\n  <img src="%s" alt="%s" width="1280" height="800" '
+                      'decoding="async">\n</a>' % (url, esc(name), asset(cover, depth), esc(name)))
+    else:
+        cover_html = ''
+
+    vid = VIDEOS.get(slug)
+    video_html = ''
+    if vid:
+        play = {'en': 'Play the video', 'ar': 'شغّل الفيديو'}[lang]
+        watch = {'en': 'Watch it on YouTube', 'ar': 'شاهده على يوتيوب'}[lang]
+        poster = 'https://i.ytimg.com/vi/%s/maxresdefault.jpg' % vid
+        poster_fallback = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % vid
+        video_html = ('<div class="ea-video">\n  <button class="video-facade" type="button" '
+                      'data-video="%s" aria-label="%s: %s">\n'
+                      '    <img src="%s" alt="" width="1280" height="720" loading="lazy" decoding="async" '
+                      'onerror="this.onerror=null;this.src=\'%s\'">\n'
+                      '    <span class="video-shade" aria-hidden="true"></span>\n'
+                      '    <span class="video-title">%s</span>\n'
+                      '    <span class="video-play" aria-hidden="true"></span>\n'
+                      '    <span class="video-label">%s</span>\n  </button>\n'
+                      '  <p class="ea-video-alt"><a href="https://www.youtube.com/watch?v=%s" '
+                      'target="_blank" rel="noopener noreferrer">%s →</a></p>\n</div>'
+                      % (vid, esc(play), esc(name), poster, poster_fallback, esc(name), esc(play), vid, esc(watch)))
+
+    return (head(lang, depth, page_title, text, 'page-ea-one',
+                 path=prefix(lang) + 'ea/%s/index.html' % slug,
+                 ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))),
+                              (lab['eas'], page_url(prefix(lang) + 'ea/')), (name, None)]))
+            + tpl.header(lang, depth, 'eas', 'ea/%s/index.html' % slug, lab)
+            + '<main>' + SPRITE + '<div class="wrap ea-one">'
+            + tpl.crumb(lang, depth, [(lab['eas'], href(lang, 'ea/', depth)), (name, None)])
+            + cover_html
+            + '<h1 class="ea-h1">' + esc(name) + '</h1>'
+            + '<p class="ea-lede">' + esc(text) + '</p>'
+            + '<p class="ea-mql5"><a href="' + url + '" target="_blank" rel="noopener noreferrer">'
+            + {'en': 'See it on MQL5', 'ar': 'شاهده على MQL5'}[lang] + ' →</a></p>'
+            + video_html
+            + '</div></main>'
+            + script(lang, depth, 'video.js')
+            + tpl.footer(lang, depth, lab))
+
+
 def build_strategies_v2(lang, depth):
     _wire_tpl()
     lab = nav_labels(lang)
@@ -1533,12 +1604,12 @@ def build_home_v2(lang, depth):
             + tpl.article_head(lang, depth, [(SITE['brand']['name'], None)], t(h['title'], lang), t(h['lede'], lang), facts)
             + '<p class="mql5-link"><a href="' + MQL5_SELLER + '" rel="noopener" target="_blank">'
             + {'en': 'See the products on MQL5', 'ar': 'اطّلع على المستشارات على MQL5'}[lang] + ' →</a></p>'
-            + '<section class="section">' + tpl.head_block(t(SITE['work']['eyebrow'], lang), t(SITE['work']['title'], lang), t(SITE['work']['lede'], lang)) + tpl.steps_list(work) + '</section>'
-            + '<section class="section">' + tpl.head_block(t(SITE['prices']['title'], lang), t(SITE['prices']['title'], lang), t(SITE['prices']['lede'], lang)) + table
+            + '<section class="section" id="work">' + tpl.head_block(t(SITE['work']['eyebrow'], lang), t(SITE['work']['title'], lang), t(SITE['work']['lede'], lang)) + tpl.steps_list(work) + '</section>'
+            + '<section class="section" id="prices">' + tpl.head_block(t(SITE['prices']['title'], lang), t(SITE['prices']['title'], lang), t(SITE['prices']['lede'], lang)) + table
             + '<div class="prose"><p>' + esc(t(SITE['prices']['tiers'], lang)) + '</p><p>' + esc(t(SITE['prices']['terms'], lang)) + '</p></div></section>'
-            + '<section class="section">' + tpl.head_block(t(SITE['how']['title'], lang), t(SITE['how']['title'], lang), t(SITE['how']['lede'], lang)) + tpl.steps_list(how) + '</section>'
-            + '<section class="section">' + tpl.head_block(t(SITE['questions']['title'], lang), t(SITE['questions']['title'], lang)) + '<div class="prose">' + faq + '</div></section>'
-            + '<section class="section">' + tpl.head_block(t(c['title'], lang), t(c['title'], lang), t(c['lede'], lang))
+            + '<section class="section" id="how">' + tpl.head_block(t(SITE['how']['title'], lang), t(SITE['how']['title'], lang), t(SITE['how']['lede'], lang)) + tpl.steps_list(how) + '</section>'
+            + '<section class="section" id="questions">' + tpl.head_block(t(SITE['questions']['title'], lang), t(SITE['questions']['title'], lang)) + '<div class="prose">' + faq + '</div></section>'
+            + '<section class="section" id="contact">' + tpl.head_block(t(c['title'], lang), t(c['title'], lang), t(c['lede'], lang))
             + '<div class="prose"><h3>' + esc(t(c['tg_title'], lang)) + '</h3>' + tg
             + '<h3>' + esc(t(c['pay_title'], lang)) + '</h3><p>' + esc(t(c['pay_lede'], lang)) + '</p><p>' + esc(' · '.join(c['pay_methods'])) + '</p>'
             + '<h3>' + esc(t(br['title'], lang)) + '</h3><p>' + esc(t(br['body'], lang)) + '</p>'
