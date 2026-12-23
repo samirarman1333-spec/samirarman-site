@@ -158,8 +158,8 @@
    "ar": "خمسة وثلاثون مستشارًا خبيرًا في كتالوج واحد."
   },
   "lede": {
-   "en": "Every one is published on the MQL5 Market, where the licence, the activation limit and the reviews are handled by MQL5. The price, the rental and the trial are on the product page.",
-   "ar": "كل واحد منها منشور على سوق MQL5، حيث تُدار الرخصة وحد التنشيط والتقييمات. والسعر والإيجار والتجربة على صفحة المنتج."
+   "en": "Every one is published on the MQL5 Market, where the licence, the activation limit and the reviews are handled by MQL5.",
+   "ar": "كل واحد منها منشور على سوق MQL5، حيث تُدار الرخصة وحد التنشيط والتقييمات."
   },
   "filters_label": {
    "en": "Filter",
@@ -538,16 +538,6 @@
     "a": {
      "en": "No, and nobody honestly can. I fix code and build tools. What the market does afterwards is not mine to promise.",
      "ar": "لا، ولا يستطيع أحد أن يضمن ذلك بصدق. أنا أصلح الكود وأبني الأدوات. وما يفعله السوق بعدها ليس شيئًا أعد به."
-    }
-   },
-   {
-    "q": {
-     "en": "Can I test an EA before buying?",
-     "ar": "هل أستطيع تجربة المستشار قبل الشراء؟"
-    },
-    "a": {
-     "en": "Yes. Every EA on my MQL5 page can be tested in the Strategy Tester, and most can be rented by the month before you buy.",
-     "ar": "نعم. كل مستشار على صفحتي في MQL5 يمكن تجربته في Strategy Tester، ومعظمها يمكن استئجاره شهريًا قبل الشراء."
     }
    },
    {

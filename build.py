@@ -36,8 +36,8 @@ TELEGRAM = SITE['links']['telegram_personal']
 # One constant to change when the site moves to the old address.
 SITE_URL = 'https://samirarman1333-spec.github.io/samirarman-site-2'
 _PAGE = None
-# No price of any kind for an expert advisor appears on this site. The price,
-# the rental and the trial live on the MQL5 product page, which each card links to.
+# No price of any kind for an expert advisor appears on this site, and nothing
+# here points at a price, a rental or a trial. Each card links to the MQL5 product page.
 
 
 # ---------------------------------------------------------------- helpers
@@ -726,7 +726,7 @@ def build_home(lang, depth):
       <a class="branch" href="{href(lang, 'ea/', depth)}">
         <span class="k">{'Branch two' if lang == 'en' else 'الفرع الثاني'}</span>
         <h3>{esc(branch_eas)}</h3>
-        <p>{'Thirty-five published on the MQL5 Market, grouped by what they do, with the price and the rental on each product page.' if lang == 'en' else 'خمسة وثلاثون منشورًا على سوق MQL5، مجموعة حسب ما تفعله، والسعر والإيجار على صفحة كل منتج.'}</p>
+        <p>{'Thirty-five published on the MQL5 Market, grouped by what they do.' if lang == 'en' else 'خمسة وثلاثون منشورًا على سوق MQL5، مجموعة حسب ما تفعله.'}</p>
         <span class="more">{'Open the catalogue' if lang == 'en' else 'افتح الكتالوج'} →</span>
       </a>
     </div>
@@ -1011,8 +1011,8 @@ def build_ea(lang, depth, ea):
   </button>
 </figure>'''
     buy = {'en': 'See it on the MQL5 Market', 'ar': 'شاهده على سوق MQL5'}[lang]
-    buy_note = {'en': 'The price, the rental and the trial are on the product page, and the licence is handled by MQL5.',
-                'ar': 'السعر والإيجار والتجربة على صفحة المنتج، والرخصة تُدار من MQL5.'}[lang]
+    buy_note = {'en': 'The licence and the activation limit are handled by MQL5.',
+                'ar': 'الرخصة وحد التنشيط تُدار من MQL5.'}[lang]
     strat = next((st for st in STRATS if st.get('family') == ea['family']), None)
     strat_link = ''
     if strat:
@@ -1243,8 +1243,8 @@ def build_ea_v2(lang, depth, ea):
     cta = tpl.cta_block(
         {'en': 'Where to get it', 'ar': 'من أين تحصل عليه'}[lang],
         {'en': 'It is sold on the MQL5 Market.', 'ar': 'يُباع على سوق MQL5.'}[lang],
-        {'en': 'The price, the rental and the trial are on the product page, and the licence is handled by MQL5.',
-         'ar': 'السعر والإيجار والتجربة على صفحة المنتج، والرخصة تُدار من MQL5.'}[lang],
+        {'en': 'The licence and the activation limit are handled by MQL5.',
+         'ar': 'الرخصة وحد التنشيط تُدار من MQL5.'}[lang],
         {'en': 'Ask me about this one', 'ar': 'اسألني عن هذا المستشار'}[lang],
         tg_link({'en': 'Hello Samir, I am looking at %s on your site. I would like: ...' % name,
                  'ar': 'مرحبًا سمير، أطّلع على %s في موقعك. وأريد: ...' % name}[lang]),
