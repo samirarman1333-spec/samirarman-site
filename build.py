@@ -2729,6 +2729,63 @@ def review_proof(lang, slug):
     return '<p class="ea-proof">' + ' '.join(bits) + (q_html and '<span class="ea-quotes">' + q_html + '</span>' or '') + '</p>'
 
 
+# ---------------------------------------------------------------- EA facts
+# Everything here comes from the product's own MQL5 page: the "recommended
+# trading setup" block for symbols, timeframe and the minimum the author asks
+# for, the page's platform line, and whether the description explains its
+# inputs. A fact the page does not state is not rendered at all: no row, no
+# guess, no filler.
+EA_FACTS = json.load(open(os.path.join(ROOT, 'data/ea-facts.json'), encoding='utf-8'))
+
+DEPOSIT_LABEL = {
+    'Minimum deposit': ('Minimum deposit', 'أدنى إيداع'),
+    'Minimum balance': ('Minimum balance', 'أدنى رصيد'),
+    'Minimum capital': ('Minimum capital', 'أدنى رأس مال'),
+    'Suggested minimum capital': ('Suggested minimum capital', 'أدنى رأس مال مقترح'),
+    'Starting capital': ('Starting capital', 'رأس المال الابتدائي'),
+    'Account balance': ('Account balance', 'رصيد الحساب'),
+}
+
+# Two pairs of products describe almost the same method. Nothing is merged: the
+# note points at the sibling so a reader comparing the two finds the other one,
+# and the MQL5 pages stay the authority.
+NEAR_TWINS = {
+    'arman-flying-different': 'arman-flying-ea-x3',
+    'arman-flying-ea-x3': 'arman-flying-different',
+    'forex-safety': 'forex-safety-ea2',
+    'forex-safety-ea2': 'forex-safety',
+}
+
+
+def ea_facts_html(lang, depth, ea):
+    f = EA_FACTS.get(ea['slug']) or {}
+    rows = [(('Platform', 'المنصة')[0 if lang == 'en' else 1], f.get('platform') or ea['platform'], False)]
+    if f.get('symbols'):
+        rows.append((('Symbols', 'الرموز')[0 if lang == 'en' else 1], f['symbols'], True))
+    if f.get('timeframe'):
+        rows.append((('Timeframe', 'الإطار الزمني')[0 if lang == 'en' else 1], f['timeframe'], True))
+    if f.get('deposit'):
+        pair = DEPOSIT_LABEL.get(f.get('deposit_label') or 'Minimum deposit',
+                                 ('Minimum deposit', 'أدنى إيداع'))
+        rows.append((pair[0 if lang == 'en' else 1], f['deposit'], True))
+    cells = []
+    for label, value, latin in rows:
+        v = esc(value)
+        if latin and lang == 'ar':
+            v = '<bdi dir="ltr">%s</bdi>' % v
+        cells.append((label, v))
+    out = '<dl class="ea-spec">' + ''.join(
+        '<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), v) for k, v in cells) + '</dl>'
+    twin = NEAR_TWINS.get(ea['slug'])
+    if twin:
+        other = next((e for e in EAS if e['slug'] == twin), None)
+        if other:
+            out += ('<p class="ea-twin">%s <a href="%s">%s</a></p>' % (
+                esc({'en': 'Close to another product here:', 'ar': 'قريب من منتج آخر هنا:'}[lang]),
+                href(lang, 'ea/%s/' % twin, depth), esc(other['name'])))
+    return out
+
+
 def build_ea_v4(lang, depth, ea):
     """Four things and nothing else: cover, short description, the MQL5 link, the video."""
     _wire_tpl()
@@ -2786,6 +2843,7 @@ def build_ea_v4(lang, depth, ea):
             + tag_html
             + '<h1 class="ea-h1">' + esc(name) + '</h1>'
             + '<p class="ea-lede">' + esc(text) + '</p>'
+            + ea_facts_html(lang, depth, ea)
             + '<p class="ea-mql5"><a href="' + url + '" target="_blank" rel="noopener noreferrer">'
             + {'en': 'See it on MQL5', 'ar': 'شاهده على MQL5'}[lang] + ' →</a></p>'
             + review_proof(lang, slug)

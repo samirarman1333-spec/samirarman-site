@@ -967,3 +967,26 @@ table.wk td.s { text-align: end; }
   color: var(--ink-soft); white-space: nowrap;
 }
 .price-note { font-size: 12.5px; color: var(--ink-faint); margin: 10px 0 0; }
+
+/* The product facts under the short description: a list, not a table, and only
+   the rows the MQL5 page actually states. */
+.ea-spec {
+  margin: 26px 0 0; padding: 0; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 26px;
+}
+.ea-spec > div {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 13px 0 12px; border-bottom: 1px solid var(--line-soft);
+}
+.ea-spec dt {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink-faint);
+}
+.ea-spec dd { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+.ea-twin {
+  margin: 14px 0 0; font-size: 13.5px; color: var(--ink-soft);
+}
+.ea-twin a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .ea-spec { grid-template-columns: 1fr 1fr; gap: 0 18px; }
+}
