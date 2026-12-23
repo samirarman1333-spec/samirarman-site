@@ -18,6 +18,12 @@ import os
 import build as B
 
 NEWS_JSON = os.path.join(B.ROOT, 'data/news.json')
+# Arabic renderings of the official headlines, written by hand and keyed by the
+# item id. The Fed, ECB and BLS text is public domain or reusable with
+# attribution, so translating it is ours to do; a Global Voices headline is
+# somebody's own writing and is never translated here.
+NEWS_AR = os.path.join(B.ROOT, 'data/news-ar.json')
+OFFICIAL = ('fed', 'ecb')
 STALE_MS = 3 * 60 * 60 * 1000          # three hourly refreshes missed
 
 # Who issued it, in each language. The English name is what the body calls
@@ -88,6 +94,7 @@ T = {
                'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
         note=[
             '<b>ما يُحفظ وما لا يُحفظ.</b> العنوان كما نُشر بالضبط، والجهة أو الصحيفة التي أصدرته، والوقت، والرابط. لا ملخّص ولا مقتطف ولا نص مقال ولا صورة ولا ترجمة: العنوان المترجم عنوان معدَّل، فتبقى العناوين بلغتها التي كُتبت بها، ويُشار إلى لغتها حين تختلف عن لغة الصفحة.',
+            '<b>الترجمة.</b> عناوين الاحتياطي الفيدرالي والبنك المركزي الأوروبي مترجمة عندنا إلى العربية، ويبقى العنوان الأصلي ورابطه كما نُشر: اضغط العنوان للوصول إلى الأصل.',
             '<b>مجلس الاحتياطي الفيدرالي.</b> بيانات صحفية من الاحتياطي الفيدرالي. المعلومات المنشورة على موقعه ملك عام، يجوز نسخها وتوزيعها دون إذن، وتُنسب هنا إلى مجلس حكام نظام الاحتياطي الفيدرالي.',
             '<b>مكتب إحصاءات العمل الأمريكي.</b> أرقام من مكتب إحصاءات العمل، الذي ينشر بياناته في الملك العام ويطلب نسبتها إليه: U.S. Bureau of Labor Statistics، <a href="https://www.bls.gov/" rel="noopener" target="_blank">bls.gov</a>.',
             '<b>البنك المركزي الأوروبي.</b> بيانات صحفية من البنك المركزي الأوروبي، منشورة مع نسبة الفضل. المادة مجانية من البنك المركزي الأوروبي. العناوين منقولة حرفيًا دون تعديل، وهذه الصفحة لا تؤطّر موقع البنك. المصدر: European Central Bank، <a href="https://www.ecb.europa.eu/" rel="noopener" target="_blank">ecb.europa.eu</a>.',
@@ -120,6 +127,17 @@ JS = """
   }
 })();
 """
+
+
+def _load_ar():
+    try:
+        with open(NEWS_AR, encoding='utf-8') as fh:
+            return json.load(fh).get('items') or {}
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+AR_ITEMS = _load_ar()
 
 
 def load():
@@ -155,7 +173,10 @@ def row(lang, it):
     if it['lang'] != lang:
         lang_tag = '<span class="n-lang">%s</span>' % B.esc(T[lang]['other_lang'])
     head = B.esc(it['headline'])
-    if it['lang'] != lang:
+    if lang == 'ar' and it['source'] in OFFICIAL and it['id'] in AR_ITEMS:
+        head = B.esc(AR_ITEMS[it['id']])
+        lang_tag = '<span class="n-lang">%s</span>' % B.esc('ترجمة')
+    elif it['lang'] != lang:
         head = '<bdi dir="ltr">%s</bdi>' % head
     return (
         '<a class="nrow" href="%s" target="_blank" rel="noopener noreferrer">'
