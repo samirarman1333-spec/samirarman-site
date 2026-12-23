@@ -8,6 +8,8 @@ paths = ['/index.html', '/ar/index.html', '/ea/index.html', '/ar/ea/index.html',
          '/ar/request/index.html', '/strategies/index.html', '/ar/strategies/index.html']
 for f in sorted(glob.glob('docs/ea/*/index.html')) + sorted(glob.glob('docs/ar/ea/*/index.html')):
     paths.append('/' + f[len('docs/'):].replace('/index.html', '/'))
+for slug in ('privacy', 'terms', 'refund', 'risk'):
+    paths += ['/%s/' % slug, '/ar/%s/' % slug]
 bad = []
 try:
     with sync_playwright() as pw:
