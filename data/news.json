@@ -1,0 +1,332 @@
+{
+ "fetched_at": "2026-12-23T18:54:11Z",
+ "sources": {
+  "fed": {
+   "ok": true,
+   "items": 8,
+   "error": null
+  },
+  "ecb": {
+   "ok": true,
+   "items": 6,
+   "error": null
+  },
+  "gv": {
+   "ok": true,
+   "items": 10,
+   "error": null
+  },
+  "gdelt": {
+   "ok": false,
+   "items": 0,
+   "error": "HTTP Error 429: Too Many Requests"
+  }
+ },
+ "bls": {
+  "ok": true,
+  "fetched_at": "2026-12-23T18:55:09Z",
+  "source": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+  "series": [
+   {
+    "id": "LNS14000000",
+    "label_en": "Unemployment rate",
+    "label_ar": "معدل البطالة",
+    "unit": "percent",
+    "value": "4.0",
+    "year": "2026",
+    "month": 11
+   },
+   {
+    "id": "CES0500000003",
+    "label_en": "Average hourly earnings",
+    "label_ar": "متوسط الأجر بالساعة",
+    "unit": "usd",
+    "value": "38.10",
+    "year": "2026",
+    "month": 11
+   },
+   {
+    "id": "CUUR0000SA0",
+    "label_en": "Consumer price index",
+    "label_ar": "مؤشر أسعار المستهلك",
+    "unit": "index",
+    "value": "336.040",
+    "year": "2026",
+    "month": 11
+   }
+  ]
+ },
+ "bls_state": "fetched",
+ "counts": {
+  "fed": 8,
+  "ecb": 6,
+  "gv": 10,
+  "gdelt": 0
+ },
+ "items": [
+  {
+   "id": "d531088ef6edefd4",
+   "source": "fed",
+   "headline": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+   "publisher": "Federal Reserve Board",
+   "author": "",
+   "domain": "",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+   "published_at": "2026-12-21T21:00:00Z",
+   "lang": "en"
+  },
+  {
+   "id": "653662175e80b1c1",
+   "source": "ecb",
+   "headline": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+   "publisher": "European Central Bank",
+   "author": "",
+   "domain": "",
+   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+   "published_at": "2026-12-21T11:00:00Z",
+   "lang": "en"
+  },
+  {
+   "id": "27ec3546f95870ff",
+   "source": "ecb",
+   "headline": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
+   "publisher": "European Central Bank",
+   "author": "",
+   "domain": "",
+   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
+   "published_at": "2026-12-21T11:00:00Z",
+   "lang": "en"
+  },
+  {
+   "id": "35f3dda950bea4cf",
+   "source": "gv",
+   "headline": "يصوتون شبابًا ويحكمون شيوخًا، شباب غرب إفريقيا على أبواب السلطة",
+   "publisher": "Global Voices",
+   "author": "نصيرة بلامين",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/20/100267/",
+   "published_at": "2026-12-20T03:04:46Z",
+   "lang": "ar"
+  },
+  {
+   "id": "7377bbaa67d3cab7",
+   "source": "gv",
+   "headline": "كيف يجعل الناس في الجبل الأسود بلدهم أنظف",
+   "publisher": "Global Voices",
+   "author": "عمرو علي",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/19/101119/",
+   "published_at": "2026-12-19T10:53:05Z",
+   "lang": "ar"
+  },
+  {
+   "id": "25a7ec7b6010637c",
+   "source": "gv",
+   "headline": "ماما أليتا الإندونيسية: لا تنتظروا إذنًا لحماية أمنا الطبيعة",
+   "publisher": "Global Voices",
+   "author": "غيث محفوض",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/19/100895/",
+   "published_at": "2026-12-19T03:38:49Z",
+   "lang": "ar"
+  },
+  {
+   "id": "c98d49cdf8202060",
+   "source": "gv",
+   "headline": "هل أمريكا اللاتينية مستعدة لشيخوختها؟",
+   "publisher": "Global Voices",
+   "author": "إبراهيم رجب",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/18/101217/",
+   "published_at": "2026-12-18T14:18:13Z",
+   "lang": "ar"
+  },
+  {
+   "id": "f181092cdbafae73",
+   "source": "ecb",
+   "headline": "ECB wage tracker at 2.7% in 2027",
+   "publisher": "European Central Bank",
+   "author": "",
+   "domain": "",
+   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
+   "published_at": "2026-12-18T09:00:00Z",
+   "lang": "en"
+  },
+  {
+   "id": "b4314e635f408fe8",
+   "source": "fed",
+   "headline": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+   "publisher": "Federal Reserve Board",
+   "author": "",
+   "domain": "",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+   "published_at": "2026-12-17T20:30:00Z",
+   "lang": "en"
+  },
+  {
+   "id": "657db3d308b5e142",
+   "source": "fed",
+   "headline": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+   "publisher": "Federal Reserve Board",
+   "author": "",
+   "domain": "",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+   "published_at": "2026-12-17T16:00:00Z",
+   "lang": "en"
+  },
+  {
+   "id": "8bfcff3c68583960",
+   "source": "fed",
+   "headline": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+   "publisher": "Federal Reserve Board",
+   "author": "",
+   "domain": "",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+   "published_at": "2026-12-17T16:00:00Z",
+   "lang": "en"
+  },
+  {
+   "id": "8d20d65e79fba9e9",
+   "source": "ecb",
+   "headline": "Monetary policy decisions",
+   "publisher": "European Central Bank",
+   "author": "",
+   "domain": "",
+   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+   "published_at": "2026-12-17T13:15:00Z",
+   "lang": "en"
+  },
+  {
+   "id": "3f8d0e68442a5472",
+   "source": "gv",
+   "headline": "هل يمكن لسياسة سلام وطنية جديدة أن تعالج المشكلات الأمنية في نيجيريا؟",
+   "publisher": "Global Voices",
+   "author": "Wessam Osama",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/17/99293/",
+   "published_at": "2026-12-17T01:40:03Z",
+   "lang": "ar"
+  },
+  {
+   "id": "378da4bdedd928de",
+   "source": "gv",
+   "headline": "ما ثمن إعادة الشبكات الاجتماعية في الغابون؟",
+   "publisher": "Global Voices",
+   "author": "نصيرة بلامين",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/16/100467/",
+   "published_at": "2026-12-16T21:32:02Z",
+   "lang": "ar"
+  },
+  {
+   "id": "b756cd9bf8bfc13e",
+   "source": "gv",
+   "headline": "استمرار معاناة اللاجئين السوريين في لبنان بعد عام من فقدانهم للخدمات الطبية",
+   "publisher": "Global Voices",
+   "author": "Zahraa Haj Najeeb",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/16/100927/",
+   "published_at": "2026-12-16T01:30:46Z",
+   "lang": "ar"
+  },
+  {
+   "id": "ea0dc28bc7e0ee4f",
+   "source": "gv",
+   "headline": "صوت المقاومة",
+   "publisher": "Global Voices",
+   "author": "آية وصال دغموس",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/15/99707/",
+   "published_at": "2026-12-15T01:03:27Z",
+   "lang": "ar"
+  },
+  {
+   "id": "7b96042fdb8c2b83",
+   "source": "ecb",
+   "headline": "ECB selects design for new euro banknotes",
+   "publisher": "European Central Bank",
+   "author": "",
+   "domain": "",
+   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+   "published_at": "2026-12-14T16:40:00Z",
+   "lang": "en"
+  },
+  {
+   "id": "8205b0ecc9dc940e",
+   "source": "ecb",
+   "headline": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+   "publisher": "European Central Bank",
+   "author": "",
+   "domain": "",
+   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+   "published_at": "2026-12-14T15:00:00Z",
+   "lang": "en"
+  },
+  {
+   "id": "d9fc2069bf1818ad",
+   "source": "gv",
+   "headline": "يمكن لروبوت الدردشة العامل بالذكاء الاصطناعي شرح حقوقك. لكن هل يحقق العدالة؟",
+   "publisher": "Global Voices",
+   "author": "Hawraa Mohammed",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/14/100876/",
+   "published_at": "2026-12-14T03:03:10Z",
+   "lang": "ar"
+  },
+  {
+   "id": "4d4b672f335e56b5",
+   "source": "gv",
+   "headline": "ما تتركه شركات الاتصالات وراءها عندما تغادر البلاد",
+   "publisher": "Global Voices",
+   "author": "نصيرة بلامين",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/13/100689/",
+   "published_at": "2026-12-13T00:35:41Z",
+   "lang": "ar"
+  },
+  {
+   "id": "d0d0930caf4f908a",
+   "source": "fed",
+   "headline": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+   "publisher": "Federal Reserve Board",
+   "author": "",
+   "domain": "",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+   "published_at": "2026-12-11T16:00:00Z",
+   "lang": "en"
+  },
+  {
+   "id": "9e93363e538c4985",
+   "source": "fed",
+   "headline": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+   "publisher": "Federal Reserve Board",
+   "author": "",
+   "domain": "",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+   "published_at": "2026-12-10T16:45:00Z",
+   "lang": "en"
+  },
+  {
+   "id": "7d236629684d16d9",
+   "source": "fed",
+   "headline": "Federal Reserve issues FOMC statement",
+   "publisher": "Federal Reserve Board",
+   "author": "",
+   "domain": "",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "published_at": "2026-12-09T19:00:00Z",
+   "lang": "en"
+  },
+  {
+   "id": "df5e436ca74d4a86",
+   "source": "fed",
+   "headline": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+   "publisher": "Federal Reserve Board",
+   "author": "",
+   "domain": "",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+   "published_at": "2026-12-09T19:00:00Z",
+   "lang": "en"
+  }
+ ]
+}

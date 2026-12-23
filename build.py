@@ -2156,8 +2156,14 @@ def build_week_page(lang, depth):
 def build_sitemap():
 
     cal = load_calendar()
+    try:
+        news_ok = bool(json.load(open(os.path.join(ROOT, 'data/news.json'),
+                                      encoding='utf-8')).get('items'))
+    except (FileNotFoundError, ValueError):
+        news_ok = False
     pages = ['', 'ea/', 'strategies/', 'request/'] + \
             (['calendar/', 'week/'] if cal and cal.get('events') else []) + \
+            (['news/'] if news_ok else []) + \
             (['calendar/%s/' % e['slug'] for e in cal_curated()] if cal and cal.get('events') else []) + \
             ['%s/' % d for d in LEGAL_DOCS] + \
             ['strategies/%s/' % st['slug'] for st in STRATS] + \
@@ -2196,6 +2202,18 @@ def main():
                 full = prefix(lang) + 'calendar/%s/index.html' % ev['slug']
                 print('wrote', os.path.relpath(write(full, build_event_page(lang, full.count('/'), ev)), DIST))
         return
+    if only == 'news':
+        # The hourly news Action runs only this: it must not touch a single
+        # file outside the two news pages.
+        import news as N
+        for lang in LANGS:
+            full = prefix(lang) + 'news/index.html'
+            page = N.build_news_page(lang, full.count('/'))
+            if page is None:
+                print('no snapshot: left %s alone' % full)
+                continue
+            print('wrote', os.path.relpath(write(full, page), DIST))
+        return
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(DIST, exist_ok=True)
@@ -2217,6 +2235,13 @@ def main():
             if page is None:
                 print('skipped', full, '(no snapshot)')
                 continue
+            written.append(write(full, page))
+        import news as N
+        full = prefix(lang) + 'news/index.html'
+        page = N.build_news_page(lang, full.count('/'))
+        if page is None:
+            print('skipped', full, '(no snapshot)')
+        else:
             written.append(write(full, page))
         for ea in EAS:
             if not ea_available(lang, ea):

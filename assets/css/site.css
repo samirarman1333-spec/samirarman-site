@@ -903,3 +903,60 @@ table.wk td.s { text-align: end; }
   .ea-layout { grid-template-columns: 1fr; gap: 30px; }
   .ea-aside { position: static; }
 }
+/* ---------------------------------------------------------------- news
+   A headline is the only thing here: the body that issued it, the time, and
+   the link. The rows are hairlines, not cards, so a long list stays quiet. */
+.news-tz {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
+  margin: 0 0 4px;
+}
+.news-list { border-top: 1px solid var(--line); }
+.nrow {
+  display: block; padding: 16px 2px 15px; border-bottom: 1px solid var(--line-soft);
+  color: inherit; text-decoration: none;
+}
+.nrow:hover .n-head, .nrow:focus-visible .n-head { color: var(--teal); }
+.n-meta {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 6px;
+}
+.n-src { color: var(--ink-soft); }
+.n-lang {
+  border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px;
+  font-size: 10px; letter-spacing: .1em;
+}
+.n-meta time { margin-inline-start: auto; white-space: nowrap; }
+.n-head {
+  display: block; font-family: var(--serif); font-size: 19px; line-height: 1.38;
+  color: var(--ink); text-wrap: pretty;
+}
+
+.news-nums {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px; margin-top: 6px;
+}
+.news-num {
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 16px 18px; background: var(--paper-2);
+}
+.news-num-label {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink-faint); margin: 0 0 8px;
+}
+.news-num-value {
+  font-family: var(--serif); font-size: 34px; line-height: 1; margin: 0 0 8px;
+  color: var(--ink);
+}
+.news-num-value .unit { font-size: 18px; color: var(--ink-soft); margin-inline-start: 2px; }
+.news-num-meta {
+  font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin: 0;
+}
+.news-num-meta a {
+  color: var(--ink-faint); text-decoration: underline; text-underline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .n-head { font-size: 17px; }
+  .n-meta time { margin-inline-start: 0; }
+  .news-num-value { font-size: 30px; }
+}
