@@ -26,6 +26,8 @@
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --arabic: "Noto Naskh Arabic", "Traditional Arabic", "Geeza Pro", "Al Bayan",
+            "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
   --head-h: 66px;
 }
 
@@ -361,17 +363,132 @@ p { margin: 0 0 1em; }
   .grid { grid-template-columns: 1fr; }
 }
 
+
+/* ---------- economic calendar ---------- */
+/* One page, two languages, no third-party request. The table is a real table
+   on a desktop and one block per release on a phone. */
+
+.nextup {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  border: 1px solid var(--line); border-radius: var(--radius); background: #fff;
+  padding: 16px 20px; margin-bottom: 22px; box-shadow: var(--shadow-card);
+}
+.nextup .who {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--gold);
+}
+.nextup .when { font-family: var(--mono); font-size: 20px; letter-spacing: -.02em; color: var(--ink); }
+.nextup .what { font-family: var(--serif); font-size: 18px; color: var(--ink); }
+.nextup .cd {
+  margin-inline-start: auto; font-family: var(--mono); font-size: 12px; letter-spacing: .06em;
+  color: var(--teal-dark); background: var(--teal-wash); padding: 6px 10px;
+  border-radius: 999px; white-space: nowrap;
+}
+
+.cal { width: 100%; border-collapse: collapse; }
+.cal thead th {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-faint); text-align: start; padding: 0 10px 9px;
+  border-bottom: 1px solid var(--line); font-weight: 500;
+}
+.cal thead th.num { text-align: end; }
+.cal tr.day { border-bottom: 0; }
+.cal tr.day td {
+  padding: 26px 10px 8px; font-family: var(--serif); font-size: 19px; color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.cal tr.day .today {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--teal-dark); background: var(--teal-wash); padding: 3px 7px; border-radius: 4px;
+  margin-inline-start: 10px; vertical-align: 3px;
+}
+.cal tr.day .cnt {
+  float: inline-end; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-faint);
+}
+.cal tr.ev td { padding: 11px 10px; border-bottom: 1px solid var(--line-soft); vertical-align: baseline; }
+.cal tr.ev:hover td { background: var(--paper-2); }
+.cal .t { font-family: var(--mono); font-size: 13px; color: var(--ink); white-space: nowrap; }
+.cal .t small { display: block; font-size: 10px; letter-spacing: .06em; color: var(--ink-faint); }
+.cal .cur {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; color: var(--ink-soft);
+  border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px;
+}
+.cal .name { font-size: 15px; color: var(--ink); }
+.cal td.num {
+  text-align: end; font-family: var(--mono); font-size: 13px; color: var(--ink-faint);
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.cal td.act { color: var(--ink); font-weight: 600; }
+.cal td.act.pending { color: #b6bac0; font-weight: 400; }
+.imp {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 3px 6px; border-radius: 4px; white-space: nowrap;
+}
+.imp-h { color: #7a5713; background: var(--gold-wash); border: 1px solid rgba(168, 125, 36, .3); }
+.imp-m { color: var(--ink-faint); background: var(--paper-2); border: 1px solid var(--line); }
+.src { font-family: var(--mono); font-size: 10px; color: #b6bac0; }
+.src:hover { color: var(--teal); }
+
+.cal-cur { margin-inline-end: 0; }
+.cal-tz { flex-basis: 100%; font-size: 12.5px; margin: 0; }
+.cal-noscript { font-size: 13px; color: var(--ink-faint); margin: 0 0 14px; }
+/* Countdowns are written by the script. Without it they stay empty, and an
+   empty pill or an empty time cell would just be a gap. */
+[data-count]:empty { display: none; }
+
+.foot-note {
+  margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--ink-faint); max-width: 78ch;
+}
+.foot-note b { color: var(--ink-soft); font-weight: 600; }
+.foot-note p { margin: 0 0 8px; }
+
+@media (max-width: 720px) {
+  /* The catalogue lets its chips scroll sideways. Here a hidden currency
+     filter would be a hidden control, so the chips wrap instead. */
+  .filter-in .chips {
+    width: 100%; max-width: 100%; min-width: 0; margin-inline-end: 0; margin-bottom: 8px;
+    flex-wrap: wrap; overflow-x: visible;
+  }
+  .cal thead { display: none; }
+  .cal, .cal tbody, .cal tr, .cal td { display: block; }
+  .cal tr.day td { padding: 26px 0 8px; }
+  .cal tr.day .cnt { float: none; display: block; margin-top: 4px; }
+  .cal tr.ev {
+    display: grid; grid-template-columns: auto auto auto 1fr; align-items: center;
+    column-gap: 10px; row-gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .cal tr.ev td { border: 0; padding: 0; }
+  .cal tr.ev td.t { grid-column: 1; grid-row: 1; font-size: 12.5px; color: var(--ink-faint); }
+  .cal tr.ev td.c { grid-column: 2; grid-row: 1; display: block; }
+  .cal tr.ev td.s { grid-column: 3; grid-row: 1; display: block; }
+  .cal tr.ev td.i { grid-column: 4; grid-row: 1; justify-self: end; }
+  .cal tr.ev td.n { grid-column: 1 / -1; grid-row: 2; font-size: 15.5px; margin-top: 2px; }
+  .cal tr.ev td.num { grid-column: auto; grid-row: 3; text-align: start; font-size: 12.5px; }
+  .cal tr.ev td.num::before {
+    content: attr(data-l) " "; color: #b6bac0; font-family: var(--mono);
+    font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .nextup { padding: 14px 16px; }
+  .nextup .cd { margin-inline-start: 0; }
+  .nextup .what { font-size: 16.5px; }
+}
+
 /* ---------- Arabic ---------- */
 [dir="rtl"] body {
-  font-family: "Segoe UI", "Noto Naskh Arabic", "Geeza Pro", "Tahoma", "Arial", sans-serif;
+  font-family: var(--arabic);
   line-height: 1.75;
 }
 [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4,
-[dir="rtl"] .brand-name, [dir="rtl"] .card-name {
-  font-family: "Segoe UI", "Noto Naskh Arabic", "Geeza Pro", "Tahoma", "Arial", sans-serif;
+[dir="rtl"] .brand-name, [dir="rtl"] .card-name, [dir="rtl"] .cal tr.day td,
+[dir="rtl"] .nextup .what {
+  font-family: var(--arabic);
   letter-spacing: 0;
   line-height: 1.3;
 }
+[dir="rtl"] .cal tr.day td { line-height: 1.45; }
+[dir="rtl"] .cal .name { font-size: 15.5px; line-height: 1.5; }
 [dir="rtl"] h1 { letter-spacing: -.005em; }
 [dir="rtl"] .eyebrow, [dir="rtl"] .stats, [dir="rtl"] .crumbs,
 [dir="rtl"] .fam-count, [dir="rtl"] .section-head .count { letter-spacing: .04em; }
@@ -455,7 +572,7 @@ p { margin: 0 0 1em; }
 .faq summary::after { content: "+"; margin-inline-start: auto; font-family: var(--mono); color: var(--gold); font-size: 16px; }
 .faq details[open] summary::after { content: "–"; }
 .faq .a { padding: 0 0 20px; color: var(--ink-soft); font-size: 15px; max-width: 70ch; }
-[dir="rtl"] .faq summary { font-family: "Segoe UI", "Noto Naskh Arabic", Tahoma, sans-serif; }
+[dir="rtl"] .faq summary { font-family: var(--arabic); }
 
 /* contact */
 .contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; }
@@ -618,7 +735,7 @@ p { margin: 0 0 1em; }
 .aside-link a { font-size: 14px; font-weight: 600; }
 .aside-link span { font-size: 12px; color: var(--ink-faint); }
 .prose p.sub { font-size: 1.06rem; color: var(--ink-soft); font-family: var(--serif); margin: 0 0 22px; }
-[dir="rtl"] .prose p.sub { font-family: "Segoe UI", "Noto Naskh Arabic", Tahoma, sans-serif; }
+[dir="rtl"] .prose p.sub { font-family: var(--arabic); }
 .prose h2:first-of-type { margin-top: 8px; }
 @media (max-width: 900px) {
   .ea-layout { grid-template-columns: 1fr; gap: 30px; }

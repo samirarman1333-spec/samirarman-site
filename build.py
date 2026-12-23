@@ -14,11 +14,13 @@ can be copied to another address (or another repository) without a rewrite.
 Run:  python3 build.py
 """
 import collections
+import datetime as dt
 import html
 import json
 import re
 import os
 import shutil
+import sys
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -1156,8 +1158,359 @@ def build_request(lang, depth):
 
 
 # ---------------------------------------------------------------- sitemap
+# ---------------------------------------------------------------- calendar
+# The economic calendar. Data: data/calendar.json, written every half hour by
+# .github/workflows/calendar.yml from biquote.io's free feed.
+#
+# The snapshot is baked into the markup, so a visitor never requests anything
+# from a third party. The browser does two things only: it turns each UTC
+# instant into the reader's own clock, and it groups the rows into the
+# reader's own days. The server-rendered day rows are the no-JavaScript
+# fallback and are grouped in UTC; the script replaces them.
+CAL_JSON = os.path.join(ROOT, 'data/calendar.json')
+
+CAL_MONTHS = {
+    'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+           'August', 'September', 'October', 'November', 'December'],
+    'ar': ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
+           'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+}
+CAL_DAYS = {
+    'en': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    'ar': ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'],
+}
+CAL_MAJOR = ('USD', 'EUR', 'GBP', 'JPY', 'CAD', 'AUD', 'CHF', 'NZD')
+CAL_AGENCY = (
+    ('bea.gov', 'BEA'), ('bls.gov', 'BLS'), ('census.gov', 'Census'),
+    ('dol.gov', 'DoL'), ('eia.gov', 'EIA'), ('treasury.gov', 'Treasury'),
+    ('cftc.gov', 'CFTC'), ('ecb.europa.eu', 'ECB'), ('eurostat', 'Eurostat'),
+    ('bankofcanada', 'BoC'), ('statcan', 'StatCan'), ('ons.gov.uk', 'ONS'),
+    ('stat.go.jp', 'Stat JP'), ('meti.go.jp', 'METI'), ('inegi', 'INEGI'),
+    ('rba.gov.au', 'RBA'), ('abs.gov.au', 'ABS'), ('snb.ch', 'SNB'),
+    ('boj.or.jp', 'BoJ'), ('bankofengland', 'BoE'), ('stats.gov.cn', 'NBS'),
+)
+
+
+def load_calendar():
+    try:
+        with open(CAL_JSON, encoding='utf-8') as fh:
+            return json.load(fh)
+    except (FileNotFoundError, ValueError):
+        return None
+
+
+def cal_dt(s):
+    return dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
+
+
+def cal_range(first, last, lang):
+    m = CAL_MONTHS[lang]
+    if first.month == last.month:
+        return '%d–%d %s %d' % (first.day, last.day, m[first.month - 1], first.year)
+    if first.year == last.year:
+        return '%d %s – %d %s %d' % (first.day, m[first.month - 1], last.day,
+                                    m[last.month - 1], first.year)
+    return '%d %s %d – %d %s %d' % (first.day, m[first.month - 1], first.year,
+                                    last.day, m[last.month - 1], last.year)
+
+
+def cal_stamp(model, lang):
+    """The "fetched" stamp, in the page's own language."""
+    d = cal_dt(model['fetched_at'])
+    if lang == 'en':
+        return '%d:%02d GMT, %d %s %d' % (d.hour, d.minute, d.day,
+                                          CAL_MONTHS['en'][d.month - 1], d.year)
+    return '%d:%02d GMT، %d %s %d' % (d.hour, d.minute, d.day,
+                                      CAL_MONTHS['ar'][d.month - 1], d.year)
+
+
+def cal_agency(url):
+    host = re.sub(r'^https?://', '', url or '').split('/')[0].lower()
+    for key, label in CAL_AGENCY:
+        if key in host:
+            return label
+    return host[4:] if host.startswith('www.') else host
+
+
+CAL_T = {
+    'en': dict(
+        crumb=('Home', 'Economic calendar'),
+        eyebrow='This week · %s',
+        h1='The economic week, in your own time.',
+        lede='Every release worth knowing about for the rest of this week, with the print that came in. The times follow your device’s clock, so the page reads the same in Cairo, London or New York.',
+        next_k='Next high impact',
+        chip_all='Everything on the page', chip_high='High impact only', cur_all='Any currency',
+        th=('Time', 'Cur', 'Event', 'Impact', 'Actual', 'Forecast', 'Previous'),
+        today='Today', releases='releases',
+        lbl_act='Act', lbl_fc='Fc', lbl_prev='Prev',
+        imp={'high': 'High', 'medium': 'Med'},
+        tz='Times in <b id="tzname">UTC</b>, your device’s zone, not the server’s.',
+        noscript='JavaScript is off, so the times below are in UTC and the days are grouped by UTC.',
+        nomatch='No release matches that filter.',
+        note=(
+            '<b>Where the numbers come from.</b> The calendar is biquote.io’s free feed, pulled every half hour by a GitHub Action that rebuilds this page from the saved file. The numbers are baked into the page, so no visitor calls a third party, and each release links to the agency that published it.',
+            '<b>What it does not do.</b> It does not paint a print green or red as a beat or a miss. Consensus figures differ between providers: the same release can carry a different forecast in two calendars, so a coloured arrow would sometimes contradict the calendar the reader already trusts. Actual, forecast and previous sit side by side.',
+            '<b>If the feed dies.</b> The page keeps the last good copy and the stamp above stops moving. It never shows an empty table.',
+            '<b>Source and limits.</b> Figures are biquote.io’s, as published; the agency linked in each row is the authority. This page is information, not a trading signal, and it does not predict what a release will do to price.',
+        ),
+    ),
+    'ar': dict(
+        crumb=('الرئيسية', 'التقويم الاقتصادي'),
+        eyebrow='هذا الأسبوع · %s',
+        h1='الأسبوع الاقتصادي، بتوقيتك أنت.',
+        lede='كل بيان يستحق الانتباه في بقية هذا الأسبوع، مع الرقم الذي صدر فعلًا. الأوقات تتبع ساعة جهازك، فتقرأ الصفحة نفسها في القاهرة ولندن ونيويورك.',
+        next_k='التالي عالي التأثير',
+        chip_all='كل ما على الصفحة', chip_high='عالي التأثير فقط', cur_all='كل العملات',
+        th=('الوقت', 'العملة', 'الحدث', 'التأثير', 'الفعلي', 'المتوقع', 'السابق'),
+        today='اليوم', releases='بيانًا',
+        lbl_act='فعلي', lbl_fc='متوقع', lbl_prev='سابق',
+        imp={'high': 'عالي', 'medium': 'متوسط'},
+        tz='الأوقات بتوقيت <b id="tzname">UTC</b>، توقيت جهازك، لا توقيت الخادم.',
+        noscript='جافاسكريبت متوقفة، فالأوقات أدناه بتوقيت UTC والأيام مجمَّعة به.',
+        nomatch='لا يوجد بيان يطابق هذا الفلتر.',
+        note=(
+            '<b>من أين تأتي الأرقام.</b> التقويم من تغذية biquote.io المجانية، تُسحب كل نصف ساعة عبر GitHub Action يعيد بناء هذه الصفحة من الملف المحفوظ. الأرقام مدمجة في الصفحة، فلا يتصل زائر بأي طرف ثالث، وكل بيان يربط بالجهة التي نشرته.',
+            '<b>وما لا تفعله.</b> لا تُلوّن الرقم أخضر أو أحمر كـ«أفضل أو أسوأ من المتوقع». أرقام التوقعات تختلف بين المصادر: البيان الواحد قد يحمل توقعين مختلفين في تقويمين، فسهم ملوّن قد يناقض التقويم الذي يثق به القارئ. الفعلي والمتوقع والسابق جنبًا إلى جنب.',
+            '<b>وإن انقطعت التغذية.</b> تبقى آخر نسخة سليمة، ويتوقف ختم التحديث عن الحركة. لا تظهر الصفحة فارغة أبدًا.',
+            '<b>المصدر والحدود.</b> الأرقام من biquote.io كما نُشرت، والجهة المرتبطة في آخر كل سطر هي المرجع. هذه الصفحة معلومة لا إشارة تداول، ولا تتنبأ بما سيفعله السعر بعد الخبر.',
+        ),
+    ),
+}
+
+CAL_JS = """
+(function () {
+  var T = {today: '%%TODAY%%', releases: '%%RELEASES%%', nomatch: '%%NOMATCH%%'};
+  var loc = '%%LOCALE%%';
+  var tz = 'UTC';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+  var el = document.getElementById('tzname');
+  if (el) el.textContent = tz;
+  function fmt(o) {
+    try { o.timeZone = tz; return new Intl.DateTimeFormat(loc, o); } catch (e) { return null; }
+  }
+  var fTime = fmt({hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+  var fDay = fmt({weekday: 'long', day: 'numeric', month: 'long'});
+  var fKey = new Intl.DateTimeFormat('en-CA', {year: 'numeric', month: '2-digit', day: '2-digit', timeZone: tz});
+  var todayKey = fKey.format(new Date());
+
+  var tbody = document.querySelector('.cal tbody');
+  if (!tbody) return;
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr.ev'));
+
+  Array.prototype.forEach.call(document.querySelectorAll('time[data-utc]'), function (t) {
+    if (!fTime) return;
+    var d = new Date(t.getAttribute('data-utc'));
+    if (!isNaN(d)) t.textContent = fTime.format(d);
+  });
+
+  var state = {imp: 'all', cur: 'all'};
+
+  function render() {
+    Array.prototype.slice.call(tbody.querySelectorAll('tr.day')).forEach(function (d) { d.remove(); });
+    var day = null, head = null, n = 0, shown = 0;
+    rows.forEach(function (r) {
+      var d = new Date(r.getAttribute('data-utc'));
+      var key = isNaN(d) ? '' : fKey.format(d);
+      var ok = key && key >= todayKey &&
+               (state.imp === 'all' || r.getAttribute('data-imp') === state.imp) &&
+               (state.cur === 'all' || r.getAttribute('data-cur') === state.cur);
+      r.style.display = ok ? '' : 'none';
+      if (!ok) return;
+      shown++;
+      if (key !== day) {
+        if (head) head.querySelector('.cnt').textContent = n + ' ' + T.releases;
+        day = key; n = 0;
+        head = document.createElement('tr');
+        head.className = 'day';
+        var td = document.createElement('td');
+        td.setAttribute('colspan', '8');
+        td.appendChild(document.createTextNode(fDay ? fDay.format(d) : key));
+        if (key === todayKey) {
+          var s = document.createElement('span');
+          s.className = 'today'; s.textContent = T.today;
+          td.appendChild(s);
+        }
+        var c = document.createElement('span');
+        c.className = 'cnt';
+        td.appendChild(c);
+        head.appendChild(td);
+        tbody.insertBefore(head, r);
+      }
+      n++;
+    });
+    if (head) head.querySelector('.cnt').textContent = n + ' ' + T.releases;
+    var empty = document.getElementById('calempty');
+    if (empty) empty.className = shown ? 'empty' : 'empty is-on';
+  }
+
+  var fmtLeft = function (ms) {
+    var m = Math.max(0, Math.round(ms / 60000)), d = Math.floor(m / 1440),
+        h = Math.floor((m % 1440) / 60), mm = m % 60, ar = loc.indexOf('ar') === 0;
+    if (d) return d + (ar ? 'ي ' : 'd ') + h + (ar ? 'س' : 'h');
+    if (h) return h + (ar ? 'س ' : 'h ') + mm + (ar ? 'د' : 'm');
+    return mm + (ar ? ' دقيقة' : ' min');
+  };
+  var now = Date.now();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (c) {
+    var d = new Date(c.getAttribute('data-count'));
+    if (isNaN(d)) return;
+    if (d.getTime() <= now) { c.remove(); return; }
+    c.textContent = (loc.indexOf('ar') === 0 ? 'بعد ' : 'in ') + fmtLeft(d.getTime() - now);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-f]'), function (b) {
+    b.addEventListener('click', function () {
+      var kind = b.getAttribute('data-f');
+      state[kind] = b.getAttribute('data-v');
+      Array.prototype.forEach.call(document.querySelectorAll('.chip[data-f="' + kind + '"]'), function (o) {
+        o.setAttribute('aria-pressed', String(o === b));
+      });
+      render();
+    });
+  });
+
+  render();
+})();
+"""
+
+
+def cal_table(lang, T, shown):
+    """The table, with the day rows the server can group in UTC. The script
+    replaces those with the reader's own days."""
+    out = ['<table class="cal"><thead><tr>']
+    for i, h in enumerate(T['th']):
+        cls = ' class="num"' if i >= 4 else ''
+        out.append('<th%s>%s</th>' % (cls, esc(h)))
+    out.append('<th></th></tr></thead><tbody>')
+
+    groups = []
+    for r in shown:
+        d = cal_dt(r['utc'])
+        if not groups or groups[-1][0] != d.date():
+            groups.append((d.date(), []))
+        groups[-1][1].append(r)
+
+    for day, rows in groups:
+        label = '%s %d %s' % (CAL_DAYS[lang][day.weekday()], day.day, CAL_MONTHS[lang][day.month - 1])
+        out.append('<tr class="day" data-day="%s"><td colspan="8">%s'
+                   '<span class="cnt">%d %s</span></td></tr>'
+                   % (day.isoformat(), esc(label), len(rows), esc(T['releases'])))
+        for r in rows:
+            d = cal_dt(r['utc'])
+            pending = not r['released']
+            utc = r['utc']
+            imp = r['imp'] if r['imp'] in ('high', 'medium') else 'medium'
+            src = r.get('source') or ''
+            out.append(
+                '<tr class="ev" data-utc="%s" data-imp="%s" data-cur="%s">' % (utc, imp, esc(r['cur'])) +
+                '<td class="t"><time data-utc="%s">%s</time>' % (utc, d.strftime('%H:%M')) +
+                ('<small data-count="%s"></small>' % utc if pending else '') + '</td>' +
+                '<td class="c"><span class="cur">%s</span></td>' % esc(r['cur']) +
+                '<td class="n name">%s</td>' % esc(r['name']) +
+                '<td class="i"><span class="imp imp-%s">%s</span></td>' % (imp[0], esc(T['imp'][imp])) +
+                '<td class="num act%s" data-l="%s">%s</td>' % (
+                    ' pending' if pending else '', esc(T['lbl_act']),
+                    '<bdi dir="ltr">%s</bdi>' % esc(r['actual']) if r['actual'] else '\u2014') +
+                '<td class="num" data-l="%s">%s</td>' % (
+                    esc(T['lbl_fc']),
+                    '<bdi dir="ltr">%s</bdi>' % esc(r['forecast']) if r['forecast'] else '\u2014') +
+                '<td class="num" data-l="%s">%s</td>' % (
+                    esc(T['lbl_prev']),
+                    '<bdi dir="ltr">%s</bdi>' % esc(r['previous']) if r['previous'] else '\u2014') +
+                '<td class="s">%s</td>' % (
+                    '<a class="src" href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
+                    % (esc(src), esc(cal_agency(src))) if src else '') +
+                '</tr>')
+    out.append('</tbody></table>')
+    return ''.join(out)
+
+
+def build_calendar_page(lang, depth):
+    model = load_calendar()
+    if not model or not model.get('events'):
+        return None
+    T = CAL_T[lang]
+    events = model['events']
+    shown = [r for r in events if r['imp'] in ('high', 'medium')]
+    if not shown:
+        return None
+    high = [r for r in shown if r['imp'] == 'high']
+    curs = collections.Counter(r['cur'] for r in shown)
+    major = [c for c in CAL_MAJOR if c in curs]
+    today_utc = cal_dt(model['fetched_at']).date()
+    forward = [r for r in shown if cal_dt(r['utc']).date() >= today_utc] or shown
+    first, last = cal_dt(forward[0]['utc']), cal_dt(shown[-1]['utc'])
+    released = sum(1 for r in shown if r['released'])
+    nxt = next((r for r in high if cal_dt(r['utc']) > cal_dt(model['fetched_at'])), None)
+
+    stats = [
+        '%d %s' % (len(high), 'high impact' if lang == 'en' else 'أحداث عالية التأثير'),
+        '%d %s' % (len(shown), 'on the page' if lang == 'en' else 'على الصفحة'),
+        '%d %s' % (released, 'already released' if lang == 'en' else 'صدرت بالفعل'),
+        '%s %s' % ('fetched' if lang == 'en' else 'محدَّث', cal_stamp(model, lang)),
+    ]
+    stats_html = ''.join('<li>%s</li>' % esc(s) for s in stats)
+
+    chips = (
+        '<button type="button" class="chip" data-f="imp" data-v="all" aria-pressed="true">%s<span class="n">%d</span></button>'
+        '<button type="button" class="chip" data-f="imp" data-v="high" aria-pressed="false">%s<span class="n">%d</span></button>'
+        % (esc(T['chip_all']), len(shown), esc(T['chip_high']), len(high)))
+    cur_chips = ('<button type="button" class="chip" data-f="cur" data-v="all" aria-pressed="true">%s</button>' % esc(T['cur_all'])) + \
+        ''.join('<button type="button" class="chip" data-f="cur" data-v="%s" aria-pressed="false">%s<span class="n">%d</span></button>'
+                % (c, c, curs[c]) for c in major)
+
+    next_html = ''
+    if nxt:
+        d = cal_dt(nxt['utc'])
+        next_html = (
+            '<div class="nextup">'
+            '<div><div class="who">%s</div><div class="when"><time data-utc="%s">%s</time> · %s</div></div>'
+            '<div class="what">%s</div>'
+            '<div class="cd" data-count="%s"></div>'
+            '</div>') % (esc(T['next_k']), nxt['utc'], d.strftime('%H:%M'), esc(nxt['cur']),
+                         esc(nxt['name']), nxt['utc'])
+
+    notes = ''.join('<p>%s</p>' % p for p in T['note'])
+    js = (CAL_JS.replace('%%TODAY%%', T['today']).replace('%%RELEASES%%', T['releases'])
+          .replace('%%NOMATCH%%', T['nomatch'])
+          .replace('%%LOCALE%%', 'en-GB' if lang == 'en' else 'ar-u-nu-latn'))
+
+    body = (
+        '<section class="page-head"><div class="wrap">'
+        '<p class="crumbs"><a href="%s">%s</a><span aria-hidden="true">/</span><span>%s</span></p>'
+        '<p class="eyebrow">%s</p><h1>%s</h1><p class="lede">%s</p>'
+        '<ul class="stats">%s</ul></div></section>'
+        '<div class="wrap">%s'
+        '<div class="filters"><div class="filter-in">'
+        '<div class="chips">%s</div><div class="chips cal-cur">%s</div>'
+        '<p class="muted cal-tz">%s</p></div></div>'
+        '%s<div class="empty" id="calempty"><p>%s</p></div>'
+        '<noscript><p class="cal-noscript">%s</p></noscript>'
+        '<div class="foot-note">%s</div>'
+        '</div>') % (
+            href(lang, '', depth), esc(T['crumb'][0]), esc(T['crumb'][1]),
+            esc(T['eyebrow'] % cal_range(first, last, lang)),
+            esc(T['h1']), esc(T['lede']), stats_html, next_html,
+            chips, cur_chips, T['tz'],
+            cal_table(lang, T, shown), esc(T['nomatch']), esc(T['noscript']), notes)
+
+    title = '%s — %s' % (T['h1'], 'Samir Arman' if lang == 'en' else 'سمير أرمان')
+    desc = T['lede']
+    path = prefix(lang) + 'calendar/index.html'
+    html_out = head(lang, depth, title, desc, page_class='page-calendar', sheet='catalogue',
+                    path=path)
+    html_out += header(lang, depth, current='', page='calendar/index.html')
+    html_out += body
+    html_out += footer(lang, depth)
+    html_out += '<script>%s</script>\n</body>\n</html>\n' % js
+    return html_out
+
+
 def build_sitemap():
-    pages = ['', 'ea/', 'strategies/', 'request/'] + ['%s/' % d for d in LEGAL_DOCS] + \
+    cal = load_calendar()
+    pages = ['', 'ea/', 'strategies/', 'request/'] + \
+            (['calendar/'] if cal and cal.get('events') else []) + \
+            ['%s/' % d for d in LEGAL_DOCS] + \
             ['strategies/%s/' % st['slug'] for st in STRATS] + \
             ['ea/%s/' % e['slug'] for e in EAS if ea_available('en', e) and ea_available('ar', e)]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1176,6 +1529,19 @@ def build_sitemap():
 
 # ---------------------------------------------------------------- main
 def main():
+    argv = sys.argv[1:]
+    only = argv[argv.index('--only') + 1] if '--only' in argv else None
+    if only == 'calendar':
+        # The half-hourly Action runs only this: it must not touch a single
+        # file outside the two calendar pages.
+        for lang in LANGS:
+            full = prefix(lang) + 'calendar/index.html'
+            page = build_calendar_page(lang, full.count('/'))
+            if page is None:
+                print('no snapshot: left %s alone' % full)
+                continue
+            print('wrote', os.path.relpath(write(full, page), DIST))
+        return
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(DIST, exist_ok=True)
@@ -1187,11 +1553,16 @@ def main():
             ('ea/index.html', build_catalogue),
             ('strategies/index.html', build_strategies_v2),
             ('request/index.html', build_request_v2),
+            ('calendar/index.html', build_calendar_page),
         ]
         for path, fn in pages:
             full = prefix(lang) + path
             depth = full.count('/')
-            written.append(write(full, fn(lang, depth)))
+            page = fn(lang, depth)
+            if page is None:
+                print('skipped', full, '(no snapshot)')
+                continue
+            written.append(write(full, page))
         for ea in EAS:
             if not ea_available(lang, ea):
                 continue

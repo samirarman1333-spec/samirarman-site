@@ -373,3 +373,37 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
 .site-foot .foot-contact { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: baseline;
   gap: 6px 18px; min-width: 0; }
 .site-foot .foot-contact a { overflow-wrap: anywhere; }
+
+/* ==========================================================================
+   Arabic type
+   --arabic has been in the tokens since v1 and nothing ever read it, so every
+   Arabic page here fell back to whatever face the device happened to ship:
+   the serif stack above has no Arabic glyphs at all, so a heading landed in
+   the browser's default Arabic font and the body in another. This applies
+   the token to the Arabic side of the site. Latin labels keep the mono face.
+   ========================================================================== */
+[dir="rtl"] body {
+  font-family: var(--arabic);
+  line-height: 1.78;
+}
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4,
+[dir="rtl"] p, [dir="rtl"] li, [dir="rtl"] dt, [dir="rtl"] dd,
+[dir="rtl"] td, [dir="rtl"] th, [dir="rtl"] blockquote, [dir="rtl"] figcaption,
+[dir="rtl"] .h1, [dir="rtl"] .h2, [dir="rtl"] .standfirst, [dir="rtl"] .lede,
+[dir="rtl"] .brand-name, [dir="rtl"] .step-h, [dir="rtl"] .wb-block h3,
+[dir="rtl"] .vp-title, [dir="rtl"] .cta h2, [dir="rtl"] .next-nav a,
+[dir="rtl"] .ea-h1, [dir="rtl"] .ea-lede, [dir="rtl"] .legal h2,
+[dir="rtl"] .row-name, [dir="rtl"] .ea-name,
+[dir="rtl"] .page-home table.spec td.val {
+  font-family: var(--arabic);
+}
+/* Connected script: negative display tracking and tight leading are wrong. */
+[dir="rtl"] .h1, [dir="rtl"] .h2, [dir="rtl"] .brand-name, [dir="rtl"] .ea-h1,
+[dir="rtl"] .vp-title, [dir="rtl"] .cta h2, [dir="rtl"] .next-nav a,
+[dir="rtl"] .row-name, [dir="rtl"] .ea-name, [dir="rtl"] .wb-block h3 {
+  letter-spacing: 0;
+}
+[dir="rtl"] .h1, [dir="rtl"] .ea-h1 { line-height: 1.16; }
+[dir="rtl"] .h2, [dir="rtl"] .vp-title, [dir="rtl"] .cta h2 { line-height: 1.24; }
+[dir="rtl"] .standfirst, [dir="rtl"] .ea-lede { line-height: 1.72; }
+[dir="rtl"] table.spec td, [dir="rtl"] .legal p, [dir="rtl"] .legal li { line-height: 1.85; }

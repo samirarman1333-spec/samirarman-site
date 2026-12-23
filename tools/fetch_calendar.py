@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Fetch the free economic calendar and write the snapshot the site renders.
+
+Source: https://biquote.io/api/calendar  (no key, no auth, CORS open)
+Terms:  https://biquote.io/terms  (commercial display, caching and derived
+        products allowed; reselling the raw feed is not; no SLA)
+
+Run by .github/workflows/calendar.yml every 30 minutes. On any failure it
+exits non-zero and leaves the previous file untouched, so the page keeps the
+last good snapshot and its "fetched" stamp stops moving.
+
+The snapshot is timezone-neutral: every event keeps its UTC instant, and no
+day grouping is baked in. The page groups the events into days in the
+reader's own zone, in the browser, so a reader in New York and a reader in
+Cairo each see their own Wednesday.
+
+    python tools/fetch_calendar.py --out data/calendar.json
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+
+URL = 'https://biquote.io/api/calendar'
+TERMS = 'https://biquote.io/terms'
+UA = 'samirarman-site/1.0 (+https://samirarman1333-spec.github.io/samirarman-site-2/)'
+
+# How much of the past to keep. Enough that a reader whose clock is a few
+# hours behind UTC still has their whole "today" on the page; the browser
+# drops the rows that are behind the reader's own today.
+LOOK_BACK = dt.timedelta(hours=26)
+LOOK_AHEAD = dt.timedelta(days=7)
+
+
+def fmt(v, e):
+    """Format one figure using the feed's own unit / multiplier / digits."""
+    if v is None:
+        return None
+    d = e.get('digits') or 0
+    u, m = e.get('unit'), e.get('multiplier')
+    if u == 'percent':
+        return f'{v:.{d}f}%'
+    if u in ('currency', 'usd'):
+        if m == 'billions':
+            return f'${v:,.{d}f}B'
+        if m == 'millions':
+            return f'${v:,.{d}f}M'
+        if m == 'thousands':
+            return f'${v:,.{d}f}K'
+        return f'${v:,.{d}f}'
+    if m == 'thousands':
+        return f'{v:,.0f}K' if d == 0 else f'{v:,.{d}f}K'
+    if m == 'millions':
+        if u == 'barrel':
+            return f'{v:.2f}M bbl'
+        return f'{v * 1000:,.0f}K' if abs(v) < 5 else f'{v:,.2f}M'
+    if m == 'billions':
+        if u == 'cubicfeet':
+            return f'{v:,.0f}B cf'
+        return f'{v:,.{d}f}B'
+    if u == 'rig':
+        return f'{v:,.0f}'
+    if u == 'position':
+        return f'{v:,.{d}f}K'
+    return f'{v:,.{d}f}' if d else f'{v:,.0f}'
+
+
+def get(url, tries=3):
+    last = None
+    for i in range(tries):
+        req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json'})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                if r.status != 200:
+                    raise RuntimeError(f'HTTP {r.status}')
+                return json.loads(r.read().decode('utf-8'))
+        except (urllib.error.URLError, urllib.error.HTTPError, ValueError, RuntimeError) as exc:
+            last = exc
+            if i < tries - 1:
+                import time
+                time.sleep(5 * (i + 1))
+    raise RuntimeError(f'fetch failed: {last}')
+
+
+def build(rows, now):
+    if not isinstance(rows, list):
+        raise RuntimeError('feed did not return a list')
+    start = now - LOOK_BACK
+    end = now + LOOK_AHEAD
+
+    kept = []
+    for e in rows:
+        if not isinstance(e, dict) or 'time' not in e:
+            continue
+        if e.get('type') == 'holiday':
+            continue
+        try:
+            t = dt.datetime.fromisoformat(e['time'].replace('Z', '+00:00'))
+        except ValueError:
+            continue
+        if not (start <= t < end):
+            continue
+        kept.append({
+            'utc': t.astimezone(dt.timezone.utc).isoformat().replace('+00:00', 'Z'),
+            'cur': e.get('currency') or '',
+            'name': e.get('name') or '',
+            'imp': e.get('importance') or 'low',
+            'actual': fmt(e.get('actual'), e),
+            'forecast': fmt(e.get('forecast'), e),
+            'previous': fmt(e.get('previous'), e),
+            'revised': fmt(e.get('revisedPrevious'), e),
+            'released': e.get('actual') is not None,
+            'source': e.get('sourceUrl') or '',
+        })
+    if not kept:
+        raise RuntimeError('no events in the window — refusing to overwrite the snapshot')
+    kept.sort(key=lambda r: r['utc'])
+
+    counts = {k: sum(1 for r in kept if r['imp'] == k) for k in ('high', 'medium', 'low', 'none')}
+    shown = [r for r in kept if r['imp'] in ('high', 'medium')]
+
+    return {
+        'fetched_at': now.isoformat().replace('+00:00', 'Z'),
+        'fetched_label': now.strftime('%-H:%M GMT, %-d %B %Y'),
+        'source': URL,
+        'terms': TERMS,
+        'counts': counts,
+        'shown': len(shown),
+        'released': sum(1 for r in shown if r['released']),
+        'events': kept,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default='data/calendar.json')
+    ap.add_argument('--url', default=URL)
+    args = ap.parse_args()
+
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    try:
+        model = build(get(args.url), now)
+    except Exception as exc:                       # keep the last good snapshot
+        print(f'calendar snapshot failed: {exc}', file=sys.stderr)
+        return 1
+
+    d = os.path.dirname(os.path.abspath(args.out))
+    os.makedirs(d, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=d, suffix='.tmp')
+    with os.fdopen(fd, 'w', encoding='utf-8') as f:
+        json.dump(model, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    os.replace(tmp, args.out)
+    print(f'wrote {args.out}: {model["shown"]} shown, {model["counts"]["high"]} high impact')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
