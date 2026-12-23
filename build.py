@@ -1177,8 +1177,8 @@ def build_request(lang, depth):
 
 # ---------------------------------------------------------------- sitemap
 # ---------------------------------------------------------------- calendar
-# The economic calendar. Data: data/calendar.json, written every half hour by
-# .github/workflows/calendar.yml from biquote.io's free feed.
+# The economic calendar. Data: data/calendar.json, written by the calendar job
+# in .github/workflows/refresh.yml from biquote.io's free feed.
 #
 # The snapshot is baked into the markup, so a visitor never requests anything
 # from a third party. The browser does two things only: it turns each UTC

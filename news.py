@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The news section: /news/ and /ar/news/.
 
-Data: data/news.json, written by tools/fetch_news.py and refreshed hourly by
-.github/workflows/news.yml. The snapshot is baked into the markup, so a
+Data: data/news.json, written by tools/fetch_news.py and refreshed by the news
+job in .github/workflows/refresh.yml. The snapshot is baked into the markup, so a
 visitor never calls a third party and the page works with the scripts off.
 
 The rule the page keeps: every line is a headline exactly as published, the

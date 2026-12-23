@@ -1,0 +1,124 @@
+name: site refresh
+
+# One workflow for both snapshots: the economic calendar and the news section.
+#
+# Why one file: GitHub's own scheduler has never once fired on this repository,
+# so nothing may depend on it. The workflow is dispatched from outside on a
+# timer, and there is only one thing to keep alive. The cron entries below stay
+# as a bonus for the day GitHub's scheduler starts working; the dispatch is what
+# actually runs.
+#
+# One run, two jobs, two commits. The jobs do not depend on each other on
+# purpose: a broken news fetch must not stop the calendar, and a failed calendar
+# fetch must not stop the news. Each writes only its own files, so the commits
+# stay separate and a reviewer can revert one without the other.
+#
+#   calendar  biquote.io's free economic calendar, then the four pages built
+#             from it. A fetch failure leaves the last good snapshot in place,
+#             so the page keeps showing the last good week and its stamp stops.
+#   news      one pass over the five permitted sources, then the two news pages.
+#             If one source fails the others still publish; if every source
+#             fails the job fails and the last committed snapshot stays.
+#
+# Dispatch inputs let a single run refresh only one side when that is all that
+# is wanted: all (default), calendar, news.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+    - cron: '7,37 * * * *'
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'What to refresh'
+        type: choice
+        default: all
+        options:
+          - all
+          - calendar
+          - news
+
+permissions:
+  contents: write
+
+jobs:
+  calendar:
+    # On a schedule: every cron slot except the news one. On a dispatch: unless
+    # the caller asked for news only.
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule != '17 * * * *')
+      || (github.event_name == 'workflow_dispatch' && inputs.target != 'news')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: calendar-snapshot
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch the calendar
+        run: python tools/fetch_calendar.py --out data/calendar.json
+
+      - name: Rebuild the pages built from the snapshot
+        run: python build.py --only calendar
+
+      - name: Commit if it changed
+        run: |
+          git config user.name  "calendar snapshot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/calendar.json data/calendar_history.json docs/calendar docs/ar/calendar docs/week docs/ar/week
+          if git diff --cached --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git commit -m "calendar snapshot $(date -u +%FT%TZ)"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            echo "push attempt $attempt lost a race, retrying"
+            sleep 10
+          done
+          echo "push failed three times" >&2
+          exit 1
+
+  news:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '17 * * * *')
+      || (github.event_name == 'workflow_dispatch' && inputs.target != 'calendar')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: news-snapshot
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch the sources
+        run: python tools/fetch_news.py --out data/news.json
+
+      - name: Rebuild the two news pages
+        run: python build.py --only news
+
+      - name: Commit if it changed
+        run: |
+          git config user.name  "news snapshot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/news.json docs/news docs/ar/news
+          if git diff --cached --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git commit -m "news snapshot $(date -u +%FT%TZ)"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            echo "push attempt $attempt lost a race, retrying"
+            sleep 10
+          done
+          echo "push failed three times" >&2
+          exit 1

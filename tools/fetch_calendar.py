@@ -5,7 +5,7 @@ Source: https://biquote.io/api/calendar  (no key, no auth, CORS open)
 Terms:  https://biquote.io/terms  (commercial display, caching and derived
         products allowed; reselling the raw feed is not; no SLA)
 
-Run by .github/workflows/calendar.yml every 30 minutes. On any failure it
+Run by the calendar job in .github/workflows/refresh.yml. On any failure it
 exits non-zero and leaves the previous file untouched, so the page keeps the
 last good snapshot and its "fetched" stamp stops moving.
 

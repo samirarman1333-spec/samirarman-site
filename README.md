@@ -24,7 +24,7 @@ run python3 tools/plates.py then python3 build.py.
     data/calendar.json               the snapshot the page renders, in UTC
     tools/fetch_calendar.py          pulls biquote.io's free feed, writes that file
     build.py --only calendar         writes docs/calendar/ and docs/ar/calendar/
-    .github/workflows/calendar.yml   every 30 minutes, commits only if it changed
+    .github/workflows/refresh.yml    the calendar job, commits only if it changed
 
 The snapshot is baked into the markup, so a visitor never requests the JSON and
 never calls a third party: one local stylesheet, one inline script, nothing
