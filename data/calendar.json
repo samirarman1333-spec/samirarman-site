@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-23T17:44:50Z",
- "fetched_label": "17:44 GMT, 23 December 2026",
+ "fetched_at": "2026-12-23T17:53:36Z",
+ "fetched_label": "17:53 GMT, 23 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -941,22 +941,6 @@
    "id": "a:840020009"
   },
   {
-   "utc": "2026-12-23T15:00:00Z",
-   "cur": "USD",
-   "name": "Dallas Fed Trimmed Mean PCE Inflation Rate",
-   "imp": "low",
-   "actual": null,
-   "forecast": null,
-   "previous": null,
-   "revised": null,
-   "a": null,
-   "f": null,
-   "p": null,
-   "released": false,
-   "source": "https://www.dallasfed.org",
-   "id": "a:840060005"
-  },
-  {
    "utc": "2026-12-23T15:30:00Z",
    "cur": "USD",
    "name": "EIA Crude Oil Stocks Change",
@@ -1147,6 +1131,22 @@
    "released": true,
    "source": "https://www.bcb.gov.br/en",
    "id": "a:76020013"
+  },
+  {
+   "utc": "2026-12-23T17:51:00Z",
+   "cur": "USD",
+   "name": "Dallas Fed Trimmed Mean PCE Inflation Rate",
+   "imp": "low",
+   "actual": "2.4%",
+   "forecast": null,
+   "previous": null,
+   "revised": "2.8%",
+   "a": 2.4,
+   "f": null,
+   "p": null,
+   "released": true,
+   "source": "https://www.dallasfed.org",
+   "id": "a:840060005"
   },
   {
    "utc": "2026-12-23T18:00:00Z",
