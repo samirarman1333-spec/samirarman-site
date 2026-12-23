@@ -487,6 +487,12 @@ p { margin: 0 0 1em; }
 }
 .door h2 { font-family: var(--serif); font-size: 23px; font-weight: 600; margin: 0 0 10px; color: var(--ink); }
 .door p { font-size: 15.5px; line-height: 1.66; color: var(--ink-soft); margin: 0 0 16px; }
+.stale-note {
+  margin: 0 0 14px; padding: 11px 15px; border: 1px solid rgba(168, 125, 36, .35);
+  border-radius: 8px; background: var(--gold-wash); font-size: 14px; line-height: 1.55;
+  color: #7a5713; max-width: 78ch;
+}
+.stale-note[hidden] { display: none; }
 .cal-stale {
   margin: 0 0 14px; padding: 10px 14px; border: 1px solid rgba(168, 125, 36, .35);
   border-radius: 8px; background: var(--gold-wash); font-size: 13.5px; color: #7a5713;

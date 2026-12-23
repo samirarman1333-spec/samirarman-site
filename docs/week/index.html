@@ -112,18 +112,17 @@
     if (s && fDay) s.textContent = fDay.format(d);
   });
   var now = Date.now();
-  Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (c) {
+  var stale = document.getElementById('stalewarn');
+  var at = stale ? new Date(stale.getAttribute('data-fetched')) : null;
+  var isStale = !!(at && !isNaN(at.getTime()) && (now - at.getTime()) > 5400000);
+  if (isStale) stale.hidden = false;
+  if (!isStale) Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (c) {
     var d = new Date(c.getAttribute('data-count'));
     if (isNaN(d)) return;
     if (d.getTime() <= now) { c.remove(); return; }
     var left = d.getTime() - now;
     c.textContent = c.hasAttribute('data-long') ? leftLong(left) : leftShort(left);
   });
-  var stale = document.getElementById('stalewarn');
-  if (stale) {
-    var at = new Date(stale.getAttribute('data-fetched'));
-    if (!isNaN(at) && (now - at.getTime()) > 10800000) stale.hidden = false;
-  }
 })();
 </script>
 </body>

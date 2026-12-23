@@ -7,9 +7,16 @@ name: calendar snapshot
 # Only the snapshot and the four pages built from it are written: this job
 # never rebuilds the rest of the site.
 
+# GitHub's scheduler drops runs under load and delays them most at the top of
+# the hour, so the cadence is doubled up at an offset minute: if the :00 or :30
+# slot is dropped, :07 or :37 still runs within the half hour, and the page is
+# never more than about half an hour behind. The page also stops trusting its
+# own countdowns once a snapshot is ninety minutes old, so a longer outage shows
+# as a stated age rather than a confident wrong number.
 on:
   schedule:
     - cron: '*/30 * * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 permissions:

@@ -1253,10 +1253,11 @@ CAL_T = {
         tz='Times in <b id="tzname">UTC</b>, your device’s zone, not the server’s.',
         noscript='JavaScript is off, so the times below are in UTC and the days are grouped by UTC.',
         nomatch='No release matches that filter.',
+        stale='The feed stopped answering after %s. This is the last good copy, more than ninety minutes old, so a release below may already have printed and the countdowns are switched off.',
         note=(
             '<b>Where the numbers come from.</b> The calendar is biquote.io’s free feed, pulled every half hour by a GitHub Action that rebuilds this page from the saved file. The numbers are baked into the page, so no visitor calls a third party, and each release links to the agency that published it.',
             '<b>What the colour means.</b> Where the direction of a series is known, a print lands green when it is on the strong side of the forecast for the dollar and red when it is on the weak side. Both figures are biquote.io’s own, from the same feed, so the comparison is like for like and no second source is mixed in. Jobless claims and the unemployment rate run the other way: higher is the weaker number. A colour says nothing about what price did next.',
-            '<b>If the feed dies.</b> The page keeps the last good copy and the stamp above stops moving. It never shows an empty table.',
+            '<b>If the feed dies.</b> The page keeps the last good copy and the stamp above stops moving. Once that copy is more than ninety minutes old the page says so at the top and the countdowns stop, because a countdown running from a frozen snapshot is a guess dressed as a fact. It never shows an empty table.',
             '<b>Source and limits.</b> Figures are biquote.io’s, as published; the agency linked in each row is the authority. This page is information, not a trading signal, and it does not predict what a release will do to price.',
         ),
     ),
@@ -1274,10 +1275,11 @@ CAL_T = {
         tz='الأوقات بتوقيت <b id="tzname">UTC</b>، توقيت جهازك، لا توقيت الخادم.',
         noscript='جافاسكريبت متوقفة، فالأوقات أدناه بتوقيت UTC والأيام مجمَّعة به.',
         nomatch='لا يوجد بيان يطابق هذا الفلتر.',
+        stale='توقفت التغذية عن الإجابة بعد %s. هذه آخر نسخة سليمة، وأقدم من تسعين دقيقة، فقد يكون بيان أدناه صدر فعلًا والعدّادات موقوفة.',
         note=(
             '<b>من أين تأتي الأرقام.</b> التقويم من تغذية biquote.io المجانية، تُسحب كل نصف ساعة عبر GitHub Action يعيد بناء هذه الصفحة من الملف المحفوظ. الأرقام مدمجة في الصفحة، فلا يتصل زائر بأي طرف ثالث، وكل بيان يربط بالجهة التي نشرته.',
             '<b>وماذا يعني اللون.</b> حيث يكون اتجاه السلسلة معروفًا، يظهر الرقم أخضر إذا جاء على الجانب القوي من المتوقع بالنسبة للدولار، وأحمر إذا جاء على الجانب الضعيف. والرقمان رقمًا biquote.io من التغذية نفسها، فالمقارنة بينهما صادقة ولا مصدر ثانٍ مخلوط. وطلبات إعانة البطالة ومعدل البطالة يسيران بالعكس: الأعلى هو الأضعف. واللون لا يقول شيئًا عما فعله السعر بعدها.',
-            '<b>وإن انقطعت التغذية.</b> تبقى آخر نسخة سليمة، ويتوقف ختم التحديث عن الحركة. لا تظهر الصفحة فارغة أبدًا.',
+            '<b>وإن انقطعت التغذية.</b> تبقى آخر نسخة سليمة، ويتوقف ختم التحديث عن الحركة. وإذا صارت هذه النسخة أقدم من تسعين دقيقة قالت الصفحة ذلك في الأعلى وأوقفت العدّادات، لأن عدّادًا يجري على نسخة متجمدة تخمينٌ في ثوب حقيقة. ولا تظهر الصفحة فارغة أبدًا.',
             '<b>المصدر والحدود.</b> الأرقام من biquote.io كما نُشرت، والجهة المرتبطة في آخر كل سطر هي المرجع. هذه الصفحة معلومة لا إشارة تداول، ولا تتنبأ بما سيفعله السعر بعد الخبر.',
         ),
     ),
@@ -1383,7 +1385,15 @@ CAL_JS = """
   }
 
   var now = Date.now();
-  Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (c) {
+  // A snapshot that stopped moving makes every countdown a guess, so when the
+  // page is older than the limit the countdowns stay empty and the page says
+  // its age in words instead.
+  var staleEl = document.getElementById('stalewarn');
+  var fetchedAt = staleEl ? new Date(staleEl.getAttribute('data-fetched')) : null;
+  var isStale = !!(fetchedAt && !isNaN(fetchedAt.getTime()) &&
+                   (now - fetchedAt.getTime()) > %%STALE_MS%%);
+  if (isStale) staleEl.hidden = false;
+  if (!isStale) Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (c) {
     var d = new Date(c.getAttribute('data-count'));
     if (isNaN(d)) return;
     if (d.getTime() <= now) { c.remove(); return; }
@@ -1513,8 +1523,11 @@ def build_calendar_page(lang, depth):
                          esc(nxt['name']), nxt['utc'])
 
     notes = ''.join('<p>%s</p>' % p for p in T['note'])
+    stale_html = ('<p class="stale-note" id="stalewarn" data-fetched="%s" hidden>%s</p>'
+                  % (model['fetched_at'], esc(T['stale'] % cal_stamp(model, lang))))
     js = (CAL_JS.replace('%%TODAY%%', T['today']).replace('%%RELEASES%%', T['releases'])
           .replace('%%NOMATCH%%', T['nomatch']).replace('%%COUNT%%', COUNT_JS)
+          .replace('%%STALE_MS%%', str(SNAPSHOT_STALE_MS))
           .replace('%%LOCALE%%', 'en-GB' if lang == 'en' else 'ar-u-nu-latn'))
 
     body = (
@@ -1522,7 +1535,7 @@ def build_calendar_page(lang, depth):
         '<p class="crumbs"><a href="%s">%s</a><span aria-hidden="true">/</span><span>%s</span></p>'
         '<p class="eyebrow">%s</p><h1>%s</h1><p class="lede">%s</p>'
         '<ul class="stats">%s</ul></div></section>'
-        '<div class="wrap">%s'
+        '<div class="wrap">%s%s'
         '<div class="filters"><div class="filter-in">'
         '<div class="chips">%s</div><div class="chips cal-cur">%s</div>'
         '<p class="muted cal-tz">%s</p></div></div>'
@@ -1532,7 +1545,7 @@ def build_calendar_page(lang, depth):
         '</div>') % (
             href(lang, '', depth), esc(T['crumb'][0]), esc(T['crumb'][1]),
             esc(T['eyebrow'] % cal_range(first, last, lang)),
-            esc(T['h1']), esc(T['lede']), stats_html, next_html,
+            esc(T['h1']), esc(T['lede']), stats_html, stale_html, next_html,
             chips, cur_chips, T['tz'],
             cal_table(lang, T, shown), esc(T['nomatch']), esc(T['noscript']), notes)
 
@@ -1625,7 +1638,7 @@ EV_T = {
         door_p='Send me what it does now and what you want it to do instead. I read every message myself, and I answer with what can be changed and what cannot.',
         door_b=SITE['cta']['en'],
         imp={'high': 'high impact', 'medium': 'medium impact'},
-        stale='The prints below are older than three hours. The feed has not answered since, so read them as the last good copy.',
+        stale='The feed stopped answering after %s. This is the last good copy, more than ninety minutes old: a print may have landed since, and the countdown is switched off.',
         note=(
             '<b>Where these numbers come from.</b> The actual and the forecast in this table are both biquote.io figures, for the same series, from the same feed. That is what makes the comparison between them honest: the forecast is not borrowed from another calendar, and no second source is mixed in.',
             '<b>What the colour means.</b> Green is a print on the strong side of the forecast for the dollar, red on the weak side. For jobless claims a higher number is the weaker one, so the colour runs the other way. It says nothing about what price did next, and it is not a forecast of the next print.',
@@ -1650,7 +1663,7 @@ EV_T = {
         door_p='أرسل لي ما يفعله الآن وما تريده منه بدلًا من ذلك. أقرأ كل رسالة بنفسي، وأجيب بما يمكن تغييره وما لا يمكن.',
         door_b=SITE['cta']['ar'],
         imp={'high': 'عالي التأثير', 'medium': 'متوسط التأثير'},
-        stale='الأرقام أدناه أقدم من ثلاث ساعات. لم تجب التغذية منذ ذلك الحين، فاقرأها كآخر نسخة سليمة.',
+        stale='توقفت التغذية عن الإجابة بعد %s. هذه آخر نسخة سليمة، وأقدم من تسعين دقيقة: قد يكون رقم صدر منذ ذلك الحين، والعدّاد موقوف.',
         note=(
             '<b>من أين تأتي هذه الأرقام.</b> الفعلي والمتوقع في هذا الجدول رقمًا biquote.io، للسلسلة نفسها، من التغذية نفسها. وهذا ما يجعل المقارنة بينهما صادقة: المتوقع ليس مستعارًا من تقويم آخر، ولا مصدر ثانٍ مخلوط هنا.',
             '<b>وماذا يعني اللون.</b> الأخضر رقم على الجانب القوي من المتوقع بالنسبة للدولار، والأحمر على الجانب الضعيف. وفي طلبات إعانة البطالة الرقم الأعلى هو الأضعف، فينعكس اللون. واللون لا يقول شيئًا عما فعله السعر بعدها، وليس توقعًا للرقم القادم.',
@@ -1670,11 +1683,16 @@ EV_JS = """
 %%COUNT%%
   var tzn = document.getElementById('tzname');
   if (tzn) tzn.textContent = tz;
+  var staleEl = document.getElementById('stalewarn');
+  var fetchedAt = staleEl ? new Date(staleEl.getAttribute('data-fetched')) : null;
+  var isStale = !!(fetchedAt && !isNaN(fetchedAt.getTime()) &&
+                   (Date.now() - fetchedAt.getTime()) > %%STALE_MS%%);
+  if (isStale) staleEl.hidden = false;
   var els = document.querySelectorAll('[data-utc]');
   for (var i = 0; i < els.length; i++) {
     var el = els[i], d = new Date(el.getAttribute('data-utc'));
     if (isNaN(d.getTime())) continue;
-    if (el.hasAttribute('data-count')) { el.textContent = leftLong(d - Date.now()); continue; }
+    if (el.hasAttribute('data-count')) { if (!isStale) el.textContent = leftLong(d - Date.now()); continue; }
     try {
       el.textContent = new Intl.DateTimeFormat(loc, {weekday: 'short', day: 'numeric', month: 'short',
         hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz}).format(d);
@@ -1763,11 +1781,9 @@ def build_event_page(lang, depth, ev):
         prints_html = '<p class="muted">%s</p>' % esc(T['no_prints'])
 
     stale = ''
-    stamp = hist.get('fetched_at')
-    if stamp and model:
-        age = cal_dt(model['fetched_at']) - cal_dt(stamp)
-        if age > dt.timedelta(hours=3):
-            stale = '<p class="cal-stale">%s</p>' % esc(T['stale'])
+    if model:
+        stale = ('<p class="stale-note" id="stalewarn" data-fetched="%s" hidden>%s</p>'
+                 % (model['fetched_at'], esc(T['stale'] % cal_stamp(model, lang))))
 
     notes = ''.join('<p>%s</p>' % p for p in T['note'])
 
@@ -1802,6 +1818,7 @@ def build_event_page(lang, depth, ev):
             href(lang, 'request/', depth), esc(T['door_b']), notes)
 
     js = (EV_JS.replace('%%COUNT%%', COUNT_JS)
+          .replace('%%STALE_MS%%', str(SNAPSHOT_STALE_MS))
           .replace('%%LOCALE%%', 'en-GB' if lang == 'en' else 'ar-u-nu-latn'))
     title = '%s — %s' % (name, 'Samir Arman' if lang == 'en' else 'سمير أرمان')
     path = prefix(lang) + 'calendar/%s/index.html' % ev['slug']
@@ -1920,22 +1937,23 @@ WEEK_JS = """
     if (s && fDay) s.textContent = fDay.format(d);
   });
   var now = Date.now();
-  Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (c) {
+  var stale = document.getElementById('stalewarn');
+  var at = stale ? new Date(stale.getAttribute('data-fetched')) : null;
+  var isStale = !!(at && !isNaN(at.getTime()) && (now - at.getTime()) > %%STALE_MS%%);
+  if (isStale) stale.hidden = false;
+  if (!isStale) Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (c) {
     var d = new Date(c.getAttribute('data-count'));
     if (isNaN(d)) return;
     if (d.getTime() <= now) { c.remove(); return; }
     var left = d.getTime() - now;
     c.textContent = c.hasAttribute('data-long') ? leftLong(left) : leftShort(left);
   });
-  var stale = document.getElementById('stalewarn');
-  if (stale) {
-    var at = new Date(stale.getAttribute('data-fetched'));
-    if (!isNaN(at) && (now - at.getTime()) > %%STALE_MS%%) stale.hidden = false;
-  }
 })();
 """
 
-WEEK_STALE_MS = 3 * 60 * 60 * 1000
+# How old a snapshot may be before a page stops trusting its own countdowns.
+SNAPSHOT_STALE_MS = 90 * 60 * 1000
+WEEK_STALE_MS = SNAPSHOT_STALE_MS
 
 
 def ar_events(n):
