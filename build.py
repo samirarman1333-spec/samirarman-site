@@ -361,7 +361,8 @@ def build_catalogue(lang, depth):
     c = SITE['catalogue']
     title = t(c['title'], lang)
     lede = t(c['lede'], lang)
-    picks = [e for e in EAS if e['featured']]
+    _by = {e['slug']: e for e in EAS}
+    picks = [_by[x] for x in FEATURED_ORDER if x in _by]
     by_family = {f: [e for e in EAS if e['family'] == f] for f in FAMILY_ORDER}
 
     chips = [f'<button type="button" class="chip" data-kind="all" data-value="all" aria-pressed="true">'
@@ -1428,8 +1429,9 @@ def build_ea_v2(lang, depth, ea):
 PILOT_EA = {'smart-hedging-armor'}
 # 'v2' is the sixteen-section page that is published; 'v4' is the four-things page,
 # built and held until the cover artwork lands.
-EA_SHAPE = 'v2'
+EA_SHAPE = 'v4'
 EAS_SHORT = json.load(open(os.path.join(ROOT, 'data/eas-short.json'), encoding='utf-8'))
+EAS_REVIEWS = json.load(open(os.path.join(ROOT, 'data/eas-reviews.json'), encoding='utf-8'))
 
 
 def ea_cover(ea):
@@ -1443,6 +1445,26 @@ def ea_cover(ea):
         if os.path.exists(os.path.join(ROOT, 'docs', rel_path)):
             return rel_path
     return None
+
+
+def review_proof(lang, slug):
+    """The rating and a couple of buyer lines, small, right under the description.
+    Nothing is invented: if the harvested data has no entry for this product, the
+    page carries no proof block at all."""
+    r = EAS_REVIEWS.get(slug)
+    if not r:
+        return ''
+    bits = []
+    if r.get('rating'):
+        bits.append('<span class="ea-rating">★ %s</span>' % esc(str(r['rating'])))
+    if r.get('count'):
+        bits.append('<span class="ea-rcount">%s</span>' % esc(
+            {'en': '%s reviews on MQL5' % r['count'], 'ar': '%s تقييمًا على MQL5' % r['count']}[lang]))
+    quotes = r.get('quotes') or []
+    q_html = ''.join('<q>%s</q>' % esc(q) for q in quotes[:2])
+    if not bits and not q_html:
+        return ''
+    return '<p class="ea-proof">' + ' '.join(bits) + (q_html and '<span class="ea-quotes">' + q_html + '</span>' or '') + '</p>'
 
 
 def build_ea_v4(lang, depth, ea):
@@ -1496,6 +1518,7 @@ def build_ea_v4(lang, depth, ea):
             + '<p class="ea-lede">' + esc(text) + '</p>'
             + '<p class="ea-mql5"><a href="' + url + '" target="_blank" rel="noopener noreferrer">'
             + {'en': 'See it on MQL5', 'ar': 'شاهده على MQL5'}[lang] + ' →</a></p>'
+            + review_proof(lang, slug)
             + video_html
             + '</div></main>'
             + script(lang, depth, 'video.js')
@@ -1569,6 +1592,38 @@ def build_request_v2(lang, depth):
             + '</div></main>' + tpl.footer(lang, depth, lab))
 
 
+# The ten he chose for the top of the catalogue, in his order.
+FEATURED_ORDER = [
+    'hedging-forex-ea1',
+    'hedging-forex-ea4',
+    'the-king-hedging-forex',
+    'ninja-forex-ea',
+    'forex-safety',
+    'golden-gap-zone-recovery',
+    'smart-hedging-armor-mt5',
+    'hedging-forex-ea1-mt5-ar',
+    'arman-flying-ea-x3',
+    'gold-gap-trading-ea',
+]
+
+
+def featured_eas():
+    by_slug = {e['slug']: e for e in EAS}
+    out = [by_slug[s] for s in FEATURED_ORDER if s in by_slug]
+    return out, [e for e in EAS if e['slug'] not in FEATURED_ORDER]
+
+
+def ea_card(lang, depth, ea, small=False):
+    """One product in the home page lists: the name, the platform, and the line that
+    says what it does, linking to its own page."""
+    name = ea['name']
+    blurb = t({'en': ea['blurb_en'], 'ar': ea['blurb_ar']}, lang)
+    cls = 'ea-card' + (' ea-card--small' if small else '')
+    return ('<a class="%s" href="%s"><span class="ea-plat">%s</span>'
+            '<span class="ea-name">%s</span><span class="ea-blurb">%s</span></a>'
+            % (cls, href(lang, 'ea/%s/' % ea['slug'], depth), esc(ea['platform']), esc(name), esc(blurb)))
+
+
 def build_home_v2(lang, depth):
     _wire_tpl()
     lab = nav_labels(lang)
@@ -1595,6 +1650,15 @@ def build_home_v2(lang, depth):
     tg = ''.join('<p><a href="%s" rel="noopener" target="_blank">%s</a> — %s</p>'
                  % (esc(i['url']), esc(t(i['label'], lang)), esc(t(i['note'], lang))) for i in c['tg'])
     br = SITE['broker']
+    feat, rest = featured_eas()
+    picks_head = {'en': 'My expert advisors', 'ar': 'مستشاراتي'}
+    picks_lede = {'en': 'Ten I would start with. Every one is sold on the MQL5 Market, and most can be rented by the month before you buy.',
+                  'ar': 'عشرة أبدأ بها. كلها تُباع على سوق MQL5، وأكثرها يمكن استئجاره شهريًا قبل الشراء.'}
+    rest_head = {'en': 'The rest of my EAs', 'ar': 'بقية مستشاراتي'}
+    rest_lede = {'en': 'The other %d, in the catalogue with the filters and the search.' % len(rest),
+                 'ar': 'الـ%d الباقية، في الكتالوج مع الفلاتر والبحث.' % len(rest)}
+    picks_grid = '<div class="ea-grid">' + ''.join(ea_card(lang, depth, e) for e in feat) + '</div>'
+    rest_list = '<div class="ea-more">' + ''.join(ea_card(lang, depth, e, small=True) for e in rest) + '</div>'
     cta = tpl.cta_block({'en': 'The request', 'ar': 'الطلب'}[lang], t(SITE['cta'], lang),
                         {'en': 'Tell me what you need and I answer within one working day with a price and a date.',
                          'ar': 'أخبرني بما تحتاجه وأجيب خلال يوم عمل واحد بالسعر والموعد.'}[lang],
@@ -1611,19 +1675,22 @@ def build_home_v2(lang, depth):
             + '<section class="section" id="work">' + tpl.head_block(t(SITE['work']['eyebrow'], lang), t(SITE['work']['title'], lang), t(SITE['work']['lede'], lang)) + tpl.steps_list(work) + '</section>'
             + '<section class="section" id="prices">' + tpl.head_block(t(SITE['prices']['title'], lang), t(SITE['prices']['title'], lang), t(SITE['prices']['lede'], lang)) + table
             + '<div class="prose"><p>' + esc(t(SITE['prices']['tiers'], lang)) + '</p><p>' + esc(t(SITE['prices']['terms'], lang)) + '</p></div></section>'
+            + '<section class="section" id="eas">' + tpl.head_block(t(picks_head, lang), t(picks_head, lang), t(picks_lede, lang)) + picks_grid + '</section>'
+            + '<section class="section" id="more">' + tpl.head_block(t(rest_head, lang), t(rest_head, lang), t(rest_lede, lang)) + rest_list + '</section>'
+            + '<section class="section" id="broker">' + tpl.head_block(t(br['title'], lang), t(br['title'], lang), t(br['body'], lang))
+            + '<div class="prose"><p><a href="' + esc(SITE['links']['broker_affiliate']) + '" rel="noopener sponsored" target="_blank">' + esc(t(br['cta'], lang)) + ' · Exness ↗</a></p>'
+            + '<p><small>' + esc(t(br['disclosure'], lang)) + '</small></p></div></section>'
             + '<section class="section" id="how">' + tpl.head_block(t(SITE['how']['title'], lang), t(SITE['how']['title'], lang), t(SITE['how']['lede'], lang)) + tpl.steps_list(how) + '</section>'
+            + '<section class="section" id="about">' + tpl.head_block(t(SITE['about']['title'], lang), t(SITE['about']['title'], lang)) + '<div class="prose"><p>' + esc(t(SITE['about']['body'], lang)) + '</p></div></section>'
             + '<section class="section" id="questions">' + tpl.head_block(t(SITE['questions']['title'], lang), t(SITE['questions']['title'], lang)) + '<div class="prose">' + faq + '</div></section>'
+            + '<section class="section" id="request">' + cta + tpl.next_nav([(lab['strategies'], href(lang, 'strategies/', depth), lab['strategies']),
+                                                                 (lab['eas'], href(lang, 'ea/', depth), lab['eas'])]) + '</section>'
             + '<section class="section" id="contact">' + tpl.head_block(t(c['title'], lang), t(c['title'], lang), t(c['lede'], lang))
             + '<div class="prose"><h3>' + esc(t(c['tg_title'], lang)) + '</h3>' + tg
             + '<p>' + {'en': 'Or by email: ', 'ar': 'أو بالبريد: '}[lang]
             + '<a href="mailto:' + SITE['links']['email'] + '">' + SITE['links']['email'] + '</a></p>'
             + '<h3>' + esc(t(c['pay_title'], lang)) + '</h3><p>' + esc(t(c['pay_lede'], lang)) + '</p><p>' + esc(' · '.join(c['pay_methods'])) + '</p>'
-            + '<h3>' + esc(t(br['title'], lang)) + '</h3><p>' + esc(t(br['body'], lang)) + '</p>'
-            + '<p><a href="' + esc(SITE['links']['broker_affiliate']) + '" rel="noopener sponsored" target="_blank">' + esc(t(br['cta'], lang)) + ' · Exness ↗</a></p>'
-            + '<p><small>' + esc(t(br['disclosure'], lang)) + '</small></p>'
-            + '<h3>' + esc(t(SITE['about']['title'], lang)) + '</h3><p>' + esc(t(SITE['about']['body'], lang)) + '</p></div></section>'
-            + '<section class="section">' + cta + tpl.next_nav([(lab['strategies'], href(lang, 'strategies/', depth), lab['strategies']),
-                                                                 (lab['eas'], href(lang, 'ea/', depth), lab['eas'])]) + '</section>'
+            + '</div></section>'
             + '</div></main>' + tpl.footer(lang, depth, lab))
 
 if __name__ == '__main__':

@@ -88,3 +88,20 @@
 .site-foot .foot-contact a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
 .site-foot .foot-contact a:hover, .site-foot .foot-contact a:focus-visible { color: var(--brass); }
 .site-foot .foot-contact .dot { margin: 0 10px; color: var(--ink-3); }
+
+/* --- the two product lists on the home page ------------------------------
+   Ten he chose, above the rest: the same card in two sizes, so the top of the
+   page reads as a collection and the rest as an index. */
+.ea-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.ea-card { display: block; text-decoration: none; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--rule); border-radius: var(--r-md); padding: 18px 18px 20px; }
+.ea-card:hover, .ea-card:focus-visible { border-color: var(--brass); }
+.ea-plat { display: inline-block; font-family: var(--mono); font-size: var(--t-11);
+  letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
+.ea-name { display: block; font-family: var(--serif); font-size: var(--t-24); line-height: 1.14;
+  letter-spacing: -.01em; margin: 10px 0 6px; }
+.ea-blurb { display: block; color: var(--ink-2); font-size: var(--t-15); line-height: 1.45; }
+.ea-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 26px; }
+.ea-card--small { padding: 14px 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
+.ea-card--small .ea-name { font-size: var(--t-17); margin: 6px 0 3px; }
+.ea-card--small .ea-blurb { font-size: var(--t-13); color: var(--ink-3); }

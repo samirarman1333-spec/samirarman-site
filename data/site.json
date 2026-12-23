@@ -182,12 +182,12 @@
       "ar": "جرّب كلمة أقصر، أو أزل التصفية لعرضها كلها."
     },
     "picks_title": {
-      "en": "My own picks",
-      "ar": "اختياراتي"
+      "en": "My expert advisors",
+      "ar": "مستشاراتي"
     },
     "picks_note": {
-      "en": "Four I would start with. The rest are grouped by what they actually do.",
-      "ar": "أربعة أبدأ بها. والباقي مجموع حسب ما يفعله فعلًا."
+      "en": "Ten I would start with. The rest are grouped by what they actually do.",
+      "ar": "عشرة أبدأ بها. والبقية مجموعة بحسب ما تفعله فعلًا."
     },
     "details": {
       "en": "Details",

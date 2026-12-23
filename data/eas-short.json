@@ -1,0 +1,142 @@
+{
+  "arman-gold-sniper": {
+    "en": "Arman Gold Sniper trades gold against the dollar on MetaTrader 4. It reads the direction with SuperTrend and ATR, lets an ADX filter reject weak signals, and uses Bollinger Bands to decide whether the price is in the right place to enter. Every trade carries a stop and a target sized to the volatility of that moment, lot size can follow your balance automatically, and a panel on the chart shows your balance, the EA's own profit and the current spread. It runs on M5.",
+    "ar": "يتداول Arman Gold Sniper الذهب مقابل الدولار على MetaTrader 4. يقرأ الاتجاه من SuperTrend مع ATR، ويترك فلتر ADX يرفض الإشارات الضعيفة، ثم يستخدم Bollinger Bands ليحكم إن كان السعر في موضع دخول مناسب. كل صفقة تحمل وقفًا وهدفًا بحجم تقلّب السوق في تلك اللحظة، ويمكن أن يتبع حجم اللوت رصيدك تلقائيًا، وتُظهر لوحة على الشارت رصيدك وربح المستشار والسبريد الحالي. ويعمل على إطار M5."
+  },
+  "smart-hedging-armor": {
+    "en": "Smart Hedging Armor holds both sides of the market on one symbol and closes them as a basket. When the combined profit of all open trades reaches your target, it closes the best winners together with the worst losers, which is how it pulls a floating loss back instead of waiting for one trade to recover. Lot size can follow your equity or stay fixed, daily and weekly profit targets are built in, and a dashboard on the chart shows balance, equity, floating profit, drawdown and spread. It runs on M5, on a hedging account.",
+    "ar": "يحمل Smart Hedging Armor الجهتين على الرمز نفسه، ويُغلق الصفقات كسلة واحدة. حين يبلغ مجموع ربح الصفقات المفتوحة هدفك، يُغلق أفضل الصفقات الرابحة مع أسوأ الخاسرة معًا، وبهذا يسحب الخسارة العائمة بدل أن ينتظر صفقة واحدة لتعود. يمكن أن يتبع حجم اللوت رصيدك أو يبقى ثابتًا، وأهداف الربح اليومية والأسبوعية مدمجة، ولوحة على الشارت تُظهر الرصيد وحقوق الملكية والربح العائم والتراجع والسبريد. يعمل على إطار M5 على حساب هيدج."
+  },
+  "arman-flying-different": {
+    "en": "Arman Flying Different hangs pending orders that follow the price instead of sitting at a fixed level, so the entry waits for the market to come to it. Once a trade opens it closes on a stop loss or on a trailing stop that locks the profit in as the price keeps going. You choose whether the orders move with the price or stay static, and the lot size can be fixed or worked out from the risk you set. It is built for low-spread pairs such as USDJPY and EURUSD, and runs from M15 to H4.",
+    "ar": "يعلّق Arman Flying Different أوامر تتحرك مع السعر بدل أن تبقى على مستوى ثابت، فينتظر الدخولُ السوقَ بدل أن يطارده. وحين تُفتح الصفقة تُغلق على وقف خسارة أو على تريلينغ ستوب يحفظ الربح كلما استمر السعر في اتجاهه. تختار إن كانت الأوامر تتحرك مع السعر أو تبقى ثابتة، وحجم اللوت ثابت أو محسوب من نسبة المخاطرة التي تحددها. صُمّم للأزواج ذات السبريد المنخفض مثل USDJPY وEURUSD، ويعمل من إطار M15 إلى H4."
+  },
+  "arman-flying-ea-x3": {
+    "en": "Arman Flying EA X3 works with pending orders that hang in the market and move with the price until they are triggered, so the entry stays close to where the market actually is. After that the trade is managed by a stop loss and a trailing stop that follows the profit. Trading hours, a maximum spread and the step between consecutive orders are all configurable, and it works on any pair with a low spread, from M15 upward.",
+    "ar": "يعمل Arman Flying EA X3 بأوامر معلّقة تتحرك مع السعر حتى تُفعّل، فيبقى الدخول قريبًا من مكان السوق الفعلي. بعد ذلك تُدار الصفقة بوقف خسارة وتريلينغ ستوب يتبع الربح. ساعات التداول والحد الأقصى للسبريد والمسافة بين الأوامر المتتالية كلها قابلة للضبط، ويعمل على أي زوج بسبريد منخفض من إطار M15 فما فوق."
+  },
+  "arman-flying-martingale": {
+    "en": "Arman Flying Martingale adds to a position only when the trend filters agree, so the recovery steps are taken in a direction the market is actually moving rather than at a fixed distance from a losing trade. Entries are pending orders that follow the price, and the step between recovery entries and the lot progression are yours to set. It is built to protect capital first, which matters most on a volatile instrument like gold, and it runs on M5 for gold and from M15 to H1 on forex pairs.",
+    "ar": "لا يضيف Arman Flying Martingale إلى الصفقة إلا حين تتفق فلاتر الاتجاه، فتُتخذ خطوات الاسترداد في اتجاه يتحرك فيه السوق فعلًا لا على مسافة ثابتة من صفقة خاسرة. الدخول بأوامر معلّقة تتبع السعر، والخطوة بين أوامر الاسترداد وتدرّج حجم اللوت بين يديك. بُني ليحمي رأس المال أولًا، وهذا ما يهم أكثر على أداة متقلبة مثل الذهب، ويعمل على M5 للذهب ومن M15 إلى H1 لأزواج الفوركس."
+  },
+  "btc-usd-smart-ea-x1": {
+    "en": "BTCUSD Smart EA X1 does not buy a breakout. It maps the previous range, watches price leave that range, and waits for it to come back inside before taking the reversal, so it trades the breakout that failed rather than the one that worked. One position at a time, a stop loss you set, a trailing stop, a spread guard and GMT trading hours keep it under control.",
+    "ar": "لا يشتري BTCUSD Smart EA X1 الاختراق. يرصد النطاق السابق، ويراقب السعر وهو يخرج منه، ثم ينتظر عودته إلى داخله قبل أن يأخذ الانعكاس، فيتداول الاختراق الذي فشل لا الذي نجح. صفقة واحدة في كل مرة، ووقف خسارة تحدده، وتريلينغ ستوب، وحماية من السبريد، وساعات تداول بتوقيت GMT."
+  },
+  "currency-strength-master-ea": {
+    "en": "Currency Strength Master EA runs from one chart and measures the eight major currencies against each other across 28 pairs, then trades the pair where the strongest meets the weakest once the moving average agrees with the direction. Each trade aims at a fixed seven points, and when the market moves against it the EA recovers with the same lot size rather than doubling, closing the series when it is in overall profit.",
+    "ar": "يعمل Currency Strength Master EA من شارت واحد، ويقيس قوة العملات الثماني الرئيسية بعضها مقابل بعض على 28 زوجًا، ثم يتداول الزوج الذي يلتقي فيه الأقوى مع الأضعف بعد أن يتفق المتوسط المتحرك مع الاتجاه. كل صفقة تستهدف سبع نقاط ثابتة، وحين يتحرك السوق ضدها يسترد بنفس حجم اللوت لا بمضاعفته، ويُغلق السلسلة حين تصبح رابحة إجمالًا."
+  },
+  "forex-dream-x": {
+    "en": "Forex Dream X follows the trend with moving averages, filters out the flat and low-volatility stretches, and then places a stop order in the direction the market is already moving rather than chasing the price. The stop loss and a trailing stop are managed for you, trading hours are yours to set, and it uses no grid, no martingale and no hedging. It is built for gold and the dollar pairs, and runs on M30.",
+    "ar": "يتبع Forex Dream X الاتجاه بالمتوسطات المتحركة، ويستبعد الفترات الهادئة قليلة التقلب، ثم يضع أمرًا معلّقًا في الاتجاه الذي يتحرك فيه السوق فعلًا بدل أن يطارد السعر. وقف الخسارة والتريلينغ ستوب يُدارَان عنك، وساعات التداول تحددها أنت، ولا شبكة ولا مارتينغيل ولا هيدج. صُمّم للذهب وأزواج الدولار، ويعمل على إطار M30."
+  },
+  "forex-safety": {
+    "en": "Forex Safety trades gold on M5, and the major pairs with it. The first trade carries a trailing stop that chases the early profit, recovery trades are added at fixed steps that adjust themselves to gold's pricing, and when the grid reaches its limit the EA opens one opposing trade to lock the exposure and pauses before it starts again, instead of letting a one-way move drain the account. A profit target in account currency closes the basket.",
+    "ar": "يتداول Forex Safety الذهب على إطار M5، ومعه الأزواج الرئيسية. تحمل الصفقة الأولى تريلينغ ستوب يتبع الربح، وتُضاف صفقات الاسترداد على مسافات ثابتة تتكيف مع تسعير الذهب، وحين تبلغ الشبكة حدها يفتح صفقة معاكسة واحدة يُقفل بها التعرض ثم يتوقف مؤقتًا قبل أن يبدأ من جديد، بدل أن يترك حركة في اتجاه واحد تستنزف الحساب. وهدف ربح بعملة الحساب يُغلق السلة."
+  },
+  "forex-safety-ea2": {
+    "en": "Forex Safety EA2 trades only when ADX says the market is really trending, and then it puts a Buy Stop and a Sell Stop on either side of the price, so whichever way it breaks out is the way it goes. A trailing stop follows the winner, profitable orders are closed in groups to clear exposure while the cycle keeps running, and a dollar profit target or a dollar loss limit closes everything.",
+    "ar": "لا يتداول Forex Safety EA2 إلا حين يقول ADX إن السوق في اتجاه حقيقي، ثم يضع أمر Buy Stop وأمر Sell Stop على طرفي السعر، فيأخذ الاتجاه الذي يخرج منه أولًا. يتتبع تريلينغ ستوب الصفقة الرابحة، وتُغلق الصفقات الرابحة على مجموعات لتفريغ التعرض مع استمرار الدورة، وهدف ربح بالدولار أو حد خسارة بالدولار يُغلق كل شيء."
+  },
+  "gold-gap-trading-ea": {
+    "en": "Gold Gap Trading EA waits for a gap on gold to be retested instead of trading it the moment it opens. The trend is read on M15 with a 21-period moving average while the trade is executed on M5, so the entry goes with the larger move, and it fires only when price action breaks the recent high or low in that direction. It runs on MetaTrader 5.",
+    "ar": "ينتظر Gold Gap Trading EA أن يُعاد اختبار الفجوة على الذهب بدل أن يتداولها لحظة انفتاحها. يُقرأ الاتجاه على M15 بمتوسط 21، وتُنفَّذ الصفقة على M5، فيأتي الدخول مع الحركة الأكبر، ولا يتحرك إلا حين يكسر السعر أحدث قمة أو قاع في ذلك الاتجاه. ويعمل على MetaTrader 5."
+  },
+  "gold-hedging-ea": {
+    "en": "Gold Hedging EA trades gold on MetaTrader 4 and can hold it in both directions at once. When the market goes against it, recovery is added in stages, and at five defined levels the EA takes the profit from the winning side and uses it to close part of the losing side, so the basket is worked down step by step instead of being carried at full exposure. New cycles open only inside the trading window, with a spread limit and slippage protection.",
+    "ar": "يتداول Gold Hedging EA الذهب على MetaTrader 4، ويمكنه حمل الاتجاهين معًا. وحين يتحرك السوق ضده تُضاف مستويات الاسترداد على مراحل، وعند خمسة مستويات محددة يأخذ الربح من الجهة الرابحة ويستخدمه لإغلاق جزء من الجهة الخاسرة، فتُخفَّض السلة خطوة خطوة بدل أن تُحمل بكامل تعرضها. ولا تبدأ دورة جديدة إلا داخل نافذة التداول، مع حد للسبريد وحماية من الانزلاق."
+  },
+  "gold-martingale-smart-ea": {
+    "en": "Gold Martingale Smart EA takes the first trade only when the moving averages, RSI and a price action break all point the same way, so the grid behind it starts with the trend rather than against it. If the market turns, it averages in at a step you set, keeping the entries apart so it does not fill the whole recovery inside a narrow range, and it closes the basket as a whole at break-even or in profit. It is calibrated for gold and also trades the major pairs.",
+    "ar": "لا يأخذ Gold Martingale Smart EA الصفقة الأولى إلا حين تتفق المتوسطات المتحركة وRSI وكسر حركة السعر على اتجاه واحد، فتبدأ الشبكة خلفه مع الاتجاه لا ضده. وإن انعكس السوق فإنه يعدّل بمتوسط على خطوة تحددها، ويُبقي الدخولات متباعدة حتى لا تُستهلك الشبكة داخل نطاق ضيق، ثم يُغلق السلة كوحدة عند التعادل أو بالربح. مُعاير للذهب ويتداول الأزواج الرئيسية أيضًا."
+  },
+  "gold-smart-ea-x2": {
+    "en": "Gold Smart EA X2 trades gold only, and it does not read gold alone. It watches the dollar against AUD, CAD and CHF, works out which way the dollar is pushing, and then looks for confirmation on the gold chart before it opens anything. Stops, a trailing stop and the lot sizing are all yours to set, and it runs on M5.",
+    "ar": "يتداول Gold Smart EA X2 الذهب وحده، ولا يقرأ الذهب وحده. يراقب الدولار مقابل AUD وCAD وCHF، ويستنتج في أي اتجاه يدفع الدولار، ثم يبحث عن تأكيد على شارت الذهب قبل أن يفتح أي صفقة. الوقف والتريلينغ ستوب وحجم اللوت كلها بيدك، ويعمل على إطار M5."
+  },
+  "gold-synergy-pro": {
+    "en": "Gold Synergy Pro does not trade gold on gold alone. It builds a dollar index from seven major pairs, and only opens a gold trade when the dollar is pushing in the same direction as the gold chart, with RSI, adaptive moving averages and a price break agreeing. Every trade carries a stop loss, profit is protected with a trailing stop and break-even, and the three correlation pairs are read continuously.",
+    "ar": "لا يتداول Gold Synergy Pro الذهبَ بالذهب وحده. يبني مؤشرًا للدولار من سبعة أزواج رئيسية، ولا يفتح صفقة على الذهب إلا حين يدفع الدولار في الاتجاه نفسه الذي يشير إليه شارت الذهب، مع اتفاق RSI والمتوسطات التكيفية وكسر السعر. كل صفقة تحمل وقف خسارة، والربح محمي بتريلينغ ستوب ونقطة تعادل، وأزواج الارتباط الثلاثة تُقرأ باستمرار."
+  },
+  "golden-gap-hunter": {
+    "en": "Golden Gap Hunter works the gaps on gold at M5, but only in the direction the larger trend is already going, checked on M1, M15 and M30. When a position goes against it, the EA adds at fixed steps and then closes the recovery in groups, a few trades at a time, rather than waiting for the whole basket to turn green at once. It runs on MetaTrader 5.",
+    "ar": "يعمل Golden Gap Hunter على الفجوات في الذهب على إطار M5، لكن في اتجاه الترند الأكبر فقط، بعد التحقق عليه على M1 وM15 وM30. وإذا تحرك السوق ضد الصفقة يضيف على خطوات ثابتة، ثم يُغلق الاسترداد على مجموعات، بضع صفقات في كل مرة، بدل أن ينتظر أن تتحول السلة كلها إلى الربح دفعة واحدة. ويعمل على MetaTrader 5."
+  },
+  "golden-gap-zone-recovery": {
+    "en": "Golden Gap Zone Recovery hunts gaps on gold at M5 and only trades one that price comes back to test. Direction is confirmed with a 100-period moving average read across M30, M15 and M1, so the gap trade follows the bigger trend. When it goes wrong, recovery is stepped rather than doubled, and the terminal needs those three timeframes loaded to read the filter. It runs on MetaTrader 5.",
+    "ar": "يبحث Golden Gap Zone Recovery عن الفجوات في الذهب على إطار M5، ولا يتداول إلا الفجوة التي يعود السعر ليختبرها. يُؤكَّد الاتجاه بمتوسط 100 فترة يُقرأ على M30 وM15 وM1، فتتبع صفقة الفجوة الترند الأكبر. وإذا ساءت الصفقة فإن الاسترداد يجري على خطوات لا بمضاعفة، ويحتاج سجل الأسعار على تلك الأطر الثلاثة ليقرأ الفلتر. ويعمل على MetaTrader 5."
+  },
+  "hedge-gold-smart-arman": {
+    "en": "Hedge Gold Smart Arman waits for volatility to contract before it does anything. It reads Bollinger Bands at twenty periods and two deviations to see the bands tightening, uses ATR at fourteen to size its distances and profit targets to the market's own movement, and lets ADX judge whether a trend is really there. Then it works both sides of the trade with automated management instead of opening into any move at all.",
+    "ar": "ينتظر Hedge Gold Smart Arman أن ينكمش التقلب قبل أن يفعل شيئًا. يقرأ Bollinger Bands على عشرين فترة وانحرافين ليرى النطاقين يضيقان، ويستخدم ATR على أربع عشرة ليضبط مسافاته وأهداف ربحه على حركة السوق نفسها، ويترك ADX يحكم إن كان هناك اتجاه فعلًا. ثم يعمل على جهتي الصفقة بإدارة آلية بدل أن يدخل في أي حركة كانت."
+  },
+  "hedging-forex-ea1": {
+    "en": "Hedging Forex EA1 opens one trade, and when the market goes against it, it adds the other side and then keeps adding at set intervals, so the position becomes a basket rather than a single bet. The basket is watched as a whole and closed when the combined profit reaches your target, and an optional ATR take profit lets that target follow volatility instead of sitting at a fixed distance.",
+    "ar": "يفتح Hedging Forex EA1 صفقة واحدة، وحين يتحرك السوق ضدها يضيف الجهة الأخرى ثم يستمر في الإضافة على مسافات محددة، فتصبح الصفقة سلة لا رهانًا واحدًا. تُراقب السلة كوحدة واحدة وتُغلق حين يبلغ الربح المجموع هدفك، وهدف ربح اختياري بـ ATR يجعل الهدف يتبع التقلب بدل أن يبقى على مسافة ثابتة."
+  },
+  "hedging-forex-ea1-mt5-ar": {
+    "en": "The MetaTrader 5 build of Hedging Forex EA1: one entry, then the other side and a grid when the market moves against it, with the whole basket closed on a profit target. One thing is required on MT5 that MT4 did not need: the account has to be a hedging account, because a netting account cannot hold a buy and a sell on the same symbol at once, and the strategy depends on holding both.",
+    "ar": "نسخة MetaTrader 5 من Hedging Forex EA1: صفقة أولى، ثم الجهة الأخرى وشبكة حين يتحرك السوق ضدها، وتُغلق السلة كلها على هدف ربح. وفي MT5 شرط لم يكن في MT4: يجب أن يكون الحساب حساب هيدج، لأن حساب التسوية لا يستطيع حمل شراء وبيع على الرمز نفسه في الوقت ذاته، والاستراتيجية قائمة على حملهما معًا."
+  },
+  "hedging-forex-ea4": {
+    "en": "Hedging Forex EA4 opens a buy and a sell at the same time. When the pair reaches twenty points of profit it opens another buy and sell, and when a trade has to be cooled it does it by multiplying the combination, which is what keeps the two sides balanced. The take profit is set in points by hand, or handed to ATR when you switch Open_ATR on, so the target follows volatility.",
+    "ar": "يفتح Hedging Forex EA4 شراءً وبيعًا في الوقت نفسه. وحين يبلغ الزوجان عشرين نقطة ربحًا يفتح شراءً وبيعًا جديدين، وحين يلزم تبريد صفقة يفعله بمضاعفة التركيبة، وهذا ما يُبقي الجهتين متوازنتين. هدف الربح يُضبط بالنقاط يدويًا، أو يُترك لـ ATR عند تشغيل Open_ATR، فيتبع الهدف التقلب."
+  },
+  "market-pressure-sensor-pro": {
+    "en": "Market Pressure Sensor Pro waits for pressure to build before it trades at all: it reads price action and volatility to judge whether a strong move is coming, and stays out while the market is weak. It works in three ways, chosen by the settings rather than by a menu: a fixed stop with a trailing stop, a recovery zone that multiplies the lot and closes everything once the count passes four trades, or a martingale sequence that keeps the lot size flat.",
+    "ar": "لا يتداول Market Pressure Sensor Pro قبل أن يتكوّن ضغط فعلي: يقرأ حركة السعر والتقلب ليحكم إن كانت هناك حركة قوية قادمة، ويبقى خارج السوق ما دام ضعيفًا. ويعمل بثلاث طرق تُختار من الإعدادات لا من قائمة: وقف ثابت مع تريلينغ ستوب، أو منطقة استرداد تضاعف اللوت وتُغلق كل شيء حين يتجاوز عدد الصفقات أربعًا، أو تسلسل مارتينغيل بحجم لوت ثابت."
+  },
+  "mosalah-ea": {
+    "en": "MoSalah EA builds its levels from the previous daily candles: Fibonacci lines and a daily mean, recalculated every day. It buys when price breaks up through a level with RSI below seventy and price above the mean, sells the mirror of that, and then manages the trade with break-even and a trailing stop. If price goes the other way it recovers on a grid, adding hedging layers depending on how many orders are already open, and a dollar loss limit cuts the basket.",
+    "ar": "يبني MoSalah EA مستوياته من شموع الأيام السابقة: خطوط فيبوناتشي ومتوسط يومي يُعاد حسابهما كل يوم. يشتري حين يكسر السعر مستوى صاعدًا وRSI تحت السبعين والسعر فوق المتوسط، ويبيع في الحالة المعاكسة، ثم يدير الصفقة بنقطة تعادل وتريلينغ ستوب. وإن ذهب السعر في الاتجاه الآخر يسترد على شبكة، ويضيف طبقات هيدج بحسب عدد الصفوف المفتوحة، وحد خسارة بالدولار يقطع السلة."
+  },
+  "ninja-forex-ea": {
+    "en": "Ninja Forex EA carries two systems in one, and you choose between them in the settings: a contrarian mode that trades against the move, and a trend mode that goes with it. Entries are pending orders held at the price levels the EA tracks, and the trades are managed together as a basket. Spread protection, automated risk management and a live panel on the chart come with it.",
+    "ar": "يحمل Ninja Forex EA نظامين في واحد، وتختار بينهما من الإعدادات: وضع معاكس يتداول ضد الحركة، ووضع مع الاتجاه يسير معها. الدخول بأوامر معلّقة تُحفظ عند المستويات التي يرصدها المستشار، وتُدار الصفقات معًا كسلة. ومعه حماية من السبريد وإدارة آلية للمخاطرة ولوحة حيّة على الشارت."
+  },
+  "recovery-zone-ea5": {
+    "en": "Recovery Zone EA5 enters when two closed candles in a row point the same way, then switches to a zone recovery if the trade goes against it: alternating pending orders, a lot progression you control, a trailing stop, and protection at basket level. A panel on the chart shows what the cycle is doing while it runs, and it trades forex and metals.",
+    "ar": "يدخل Recovery Zone EA5 حين تشير شمعتان مغلقتان متتاليتان في الاتجاه نفسه، ثم ينتقل إلى استرداد بالنطاق إن تحركت الصفقة ضده: أوامر معلّقة متبادلة، وتدرّج في اللوت تضبطه أنت، وتريلينغ ستوب، وحماية على مستوى السلة. ولوحة على الشارت تُظهر ما تفعله الدورة أثناء عملها، ويعمل على الفوركس والمعادن."
+  },
+  "smart-counter-grid-pro": {
+    "en": "Smart Counter Grid Pro trades against the move, on purpose, and it does it with a grid that is kept in order: same lot size on every add, a breakeven on each trade as it comes into profit, and one target for the whole set, a hundred points across all positions. It also has logic for reducing a floating loss rather than letting it grow, which is the whole argument for a counter-trend system.",
+    "ar": "يتداول Smart Counter Grid Pro ضد الحركة عن قصد، ويفعلها بشبكة منظمة: حجم اللوت نفسه في كل إضافة، ونقطة تعادل لكل صفقة حين تصبح رابحة، وهدف واحد للمجموعة كلها، مئة نقطة على جميع الصفقات. ومعه منطق لتقليص الخسارة العائمة بدل أن يتركها تكبر، وهذا هو جوهر نظام يعمل ضد الاتجاه."
+  },
+  "smart-hedging-armor-mt5": {
+    "en": "The MetaTrader 5 build of Smart Hedging Armor: both sides held on one symbol and closed as a basket. When the combined profit of the open trades reaches your target, it closes the best winners with the worst losers, which is how a floating loss is pulled back instead of waited out. Auto lot from equity or a fixed lot, daily and weekly targets, and a dashboard on the chart.",
+    "ar": "نسخة MetaTrader 5 من Smart Hedging Armor: الجهتان على الرمز نفسه، وتُغلقان كسلة واحدة. حين يبلغ مجموع ربح الصفقات المفتوحة هدفك، يُغلق أفضل الرابحة مع أسوأ الخاسرة، وبهذا تُسحب الخسارة العائمة بدل انتظارها. لوت تلقائي من حقوق الملكية أو لوت ثابت، وأهداف يومية وأسبوعية، ولوحة على الشارت."
+  },
+  "smart-pending-breakout-ea": {
+    "en": "Smart Pending Breakout EA sets a Buy Stop and a Sell Stop on either side of the price, so it is ready for a break in either direction. When one fills, the other is deleted, and a trailing stop follows the winner. If the market reverses and fills both, the two are closed together with the basket rather than left fighting each other.",
+    "ar": "يضع Smart Pending Breakout EA أمر Buy Stop وأمر Sell Stop على طرفي السعر، فيكون جاهزًا للكسر في أي اتجاه. حين يُنفَّذ أحدهما يُلغى الآخر، ويتتبع تريلينغ ستوب الصفقة الرابحة. وإن انعكس السوق ونُفِّذ الأمران، يُغلقان مع السلة بدل أن يبقيا يتصارعان."
+  },
+  "the-king-hedging-forex": {
+    "en": "The King Hedging Forex opens buy and sell, then adds to them on a step and a lot progression you set, and closes the whole basket together when it reaches a weighted break-even. It is built for someone who understands averaging and the margin a basket can ask for, and it runs on MetaTrader 4.",
+    "ar": "يفتح The King Hedging Forex شراءً وبيعًا، ثم يضيف إليهما على خطوة وتدرّج في اللوت تحددهما أنت، ويُغلق السلة كلها معًا حين تبلغ تعادلًا مرجّحًا. صُنع لمن يفهم التعديل بمتوسط والهامش الذي قد تطلبه السلة، ويعمل على MetaTrader 4."
+  },
+  "the-king-hedging-forex-2r": {
+    "en": "The King Hedging Forex 2R opens a buy and a sell together and gives each side the same target: twenty points. When it has to cool a position it opens further trades with a different lot size and pauses the side that is working against it, then resumes. Either direction can end the cycle in profit.",
+    "ar": "يفتح The King Hedging Forex 2R شراءً وبيعًا معًا، ويعطي كل جهة الهدف نفسه: عشرين نقطة. وحين يلزم تبريد صفقة يفتح صفقات أخرى بحجم لوت مختلف ويوقف الجهة التي تعمل ضدها، ثم يعود. وأي اتجاه يمكن أن يُنهي الدورة بالربح."
+  },
+  "the-top-king-hedging-forex": {
+    "en": "The Top King Hedging Forex does not trade on arrival. It waits for a strong move across the previous four candles, and only when the market settles into a range after that move does it act, so it trades the calm after the volatility rather than the volatility itself. It runs on the fifteen-minute chart.",
+    "ar": "لا يتداول The Top King Hedging Forex عند وصوله. ينتظر حركة قوية على الشموع الأربع السابقة، ولا يتحرك إلا حين يستقر السوق في نطاق بعد تلك الحركة، فيتداول الهدوء الذي يعقب التقلب لا التقلب نفسه. ويعمل على شارت الخمس عشرة دقيقة."
+  },
+  "xau-smart-grid-pro": {
+    "en": "XAU Smart Grid Pro is a gold grid that only runs when there is a trend to run with. It reads the trend across timeframes and checks momentum with ADX, and when the market goes sideways it stays out, which is the case a grid handles worst. Entries come off closed candles, so the signal does not repaint, and the trend is confirmed on H1 before anything is executed on M5.",
+    "ar": "XAU Smart Grid Pro شبكة على الذهب لا تعمل إلا حين يوجد اتجاه تسير معه. يقرأ الاتجاه على أكثر من إطار ويتحقق من الزخم بـ ADX، ويبقى خارج السوق حين يتذبذب، وهي الحالة التي تُسيء إلى الشبكات أكثر من غيرها. الدخول من شموع مغلقة فلا تتغير الإشارة بعدها، ويُؤكَّد الاتجاه على H1 قبل التنفيذ على M5."
+  },
+  "xau-smart-trend-ea-x1": {
+    "en": "XAU Smart Trend EA X1 finds the swings in gold with ZigZag, then reads price action at those swing highs and lows to decide whether it is looking at a reversal or a continuation, and enters in that direction. If price moves against the position it adds at set intervals to improve the average entry of the basket, and it manages the basket from there. It runs on MetaTrader 4.",
+    "ar": "يجد XAU Smart Trend EA X1 الحركات الكبيرة في الذهب بمؤشر ZigZag، ثم يقرأ حركة السعر عند تلك القمم والقيعان ليحكم إن كان أمام انعكاس أو استمرار، ويدخل في ذلك الاتجاه. وإن تحرك السعر ضد الصفقة يضيف على مسافات محددة ليحسّن متوسط دخول السلة، ويدير السلة من هناك. ويعمل على MetaTrader 4."
+  },
+  "arman-gold-sniper-mt5": {
+    "en": "The MetaTrader 5 build of Arman Gold Sniper, with the same strategy: SuperTrend and ATR for direction, an ADX filter to reject weak signals, and Bollinger Bands for the entry condition, with every trade carrying an ATR-sized stop and target. What changes on MT5 is how positions are held, so check the position accounting on your account before you attach it. It runs on M5.",
+    "ar": "نسخة MetaTrader 5 من Arman Gold Sniper بالاستراتيجية نفسها: SuperTrend وATR للاتجاه، وفلتر ADX لرفض الإشارات الضعيفة، وBollinger Bands لشرط الدخول، وكل صفقة تحمل وقفًا وهدفًا بحجم ATR. الذي يتغير في MT5 هو طريقة حمل الصفقات، فتحقق من نوع حساب الصفقات قبل أن تشغّله. ويعمل على إطار M5."
+  },
+  "the-king-hedging-forex-2r-mt5": {
+    "en": "The King Hedging Forex 2R on MetaTrader 5: a buy and a sell opened together, each side with its own twenty-point target and its own pause, which is what the 2R in the name means. When a side needs cooling the EA adds with a different lot size. Holding both directions on one symbol needs a hedging account, because a netting account cannot carry a buy and a sell on the same symbol.",
+    "ar": "The King Hedging Forex 2R على MetaTrader 5: شراء وبيع يُفتحان معًا، ولكل جهة هدفها عند عشرين نقطة وتوقفها الخاص، وهذا معنى 2R في الاسم. وحين تحتاج جهة تبريدًا يضيف المستشار بحجم لوت مختلف. وحمل الاتجاهين على رمز واحد يحتاج حساب هيدج، لأن حساب التسوية لا يحمل شراءً وبيعًا على الرمز نفسه."
+  }
+}
