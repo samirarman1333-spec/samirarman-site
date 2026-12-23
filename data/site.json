@@ -108,6 +108,14 @@
       }
     },
     {
+      "key": "calendar",
+      "href": "calendar/",
+      "label": {
+        "en": "Economic calendar",
+        "ar": "التقويم الاقتصادي"
+      }
+    },
+    {
       "key": "questions",
       "href": "#questions",
       "label": {

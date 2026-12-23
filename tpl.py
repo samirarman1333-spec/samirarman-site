@@ -40,6 +40,8 @@ def header(lang, depth, current, page, labels):
     nav_items = [
         ('eas', labels['eas'], href(lang, 'ea/', depth)),
         ('strategies', labels['strategies'], href(lang, 'strategies/', depth)),
+        ('calendar', 'Economic calendar' if lang == 'en' else 'التقويم الاقتصادي',
+         href(lang, 'calendar/', depth)),
         ('request', labels['request'], href(lang, 'request/', depth)),
     ]
     nav = ''.join(

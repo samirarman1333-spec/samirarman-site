@@ -1533,7 +1533,7 @@ def build_calendar_page(lang, depth):
     path = prefix(lang) + 'calendar/index.html'
     html_out = head(lang, depth, title, desc, page_class='page-calendar', sheet='catalogue',
                     path=path)
-    html_out += header(lang, depth, current='', page='calendar/index.html')
+    html_out += header(lang, depth, current='calendar', page='calendar/index.html')
     html_out += body
     html_out += footer(lang, depth)
     html_out += '<script>%s</script>\n</body>\n</html>\n' % js

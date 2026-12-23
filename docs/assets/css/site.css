@@ -322,8 +322,22 @@ p { margin: 0 0 1em; }
 }
 
 /* ---------- responsive ---------- */
-@media (max-width: 900px) {
+/* Six items plus the brand and the button need about 1200px before the row
+   starts squeezing, so below that the wrapped row under the brand takes over.
+   The row wraps rather than scrolls: every item stays visible and the page
+   never scrolls sideways. */
+@media (max-width: 1200px) {
   .nav { display: none; }
+  .nav-mobile {
+    display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 18px 10px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .nav-mobile a {
+    font-size: 13px; color: var(--ink-soft); white-space: nowrap; padding: 6px 8px;
+    border-radius: 7px; background: var(--paper-2);
+  }
+}
+@media (max-width: 900px) {
   .picks { grid-template-columns: 1fr; }
   .foot-in { grid-template-columns: 1fr 1fr; }
 }
@@ -331,15 +345,6 @@ p { margin: 0 0 1em; }
   body { font-size: 16.5px; }
   .wrap { padding-inline: 18px; }
   .head-in { min-height: 60px; gap: 12px; }
-  .nav-mobile {
-    display: flex; gap: 4px; overflow-x: auto; padding: 8px 18px 10px;
-    border-top: 1px solid var(--line-soft); scrollbar-width: none;
-  }
-  .nav-mobile::-webkit-scrollbar { display: none; }
-  .nav-mobile a {
-    font-size: 13.5px; color: var(--ink-soft); white-space: nowrap; padding: 6px 9px;
-    border-radius: 7px; background: var(--paper-2);
-  }
   .filters { padding-block: 12px; }
   .filter-in { gap: 8px; }
   .chips { margin-inline-end: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
