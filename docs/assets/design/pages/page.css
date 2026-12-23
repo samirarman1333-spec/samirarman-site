@@ -259,3 +259,13 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
   .fig-frame.pan { border-radius: 0; border-inline: 0; }
   .fig-frame.pan img { max-width: none; }
 }
+
+
+/* --- the MQL5 link in the top third -------------------------------------
+   The home page FAQ says the MQL5 button takes you there, and there was no such
+   link anywhere on the site. It sits under the standfirst, above the first
+   section, in both languages. */
+.mql5-link { margin: 22px 0 0; }
+.mql5-link a { font-size: var(--t-15); letter-spacing: .01em;
+  color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--brass); padding-bottom: 2px; }
+.mql5-link a:hover, .mql5-link a:focus-visible { color: var(--brass); border-bottom-color: var(--ink); }

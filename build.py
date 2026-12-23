@@ -73,6 +73,8 @@ def href(lang, path, depth, target_lang=None):
     return rel(depth) + prefix(tl) + path
 
 
+MQL5_SELLER = 'https://www.mql5.com/en/users/arman1333/seller'
+
 def tg_link(text):
     return TELEGRAM + '?text=' + urllib.parse.quote(text)
 
@@ -1418,6 +1420,8 @@ def build_ea_v2(lang, depth, ea):
             + '<main>' + SPRITE + '<div class="wrap">'
             + tpl.article_head(lang, depth, [(lab['eas'], href(lang, 'ea/', depth)), (name, None)],
                                name, blurb, '', spec)
+            + '<p class="mql5-link"><a href="' + esc(ea['url']) + '" rel="noopener" target="_blank">'
+            + {'en': 'See it on MQL5', 'ar': 'شاهده على MQL5'}[lang] + ' →</a></p>'
             + '<section class="section"><div class="prose">' + body + '</div></section>'
             + video
             + '<section class="section">' + cta + tpl.next_nav(nav_items) + '</section>'
@@ -1527,6 +1531,8 @@ def build_home_v2(lang, depth):
             + tpl.header(lang, depth, 'home', 'index.html', lab)
             + '<main>' + SPRITE + '<div class="wrap">'
             + tpl.article_head(lang, depth, [(SITE['brand']['name'], None)], t(h['title'], lang), t(h['lede'], lang), facts)
+            + '<p class="mql5-link"><a href="' + MQL5_SELLER + '" rel="noopener" target="_blank">'
+            + {'en': 'See the products on MQL5', 'ar': 'اطّلع على المستشارات على MQL5'}[lang] + ' →</a></p>'
             + '<section class="section">' + tpl.head_block(t(SITE['work']['eyebrow'], lang), t(SITE['work']['title'], lang), t(SITE['work']['lede'], lang)) + tpl.steps_list(work) + '</section>'
             + '<section class="section">' + tpl.head_block(t(SITE['prices']['title'], lang), t(SITE['prices']['title'], lang), t(SITE['prices']['lede'], lang)) + table
             + '<div class="prose"><p>' + esc(t(SITE['prices']['tiers'], lang)) + '</p><p>' + esc(t(SITE['prices']['terms'], lang)) + '</p></div></section>'

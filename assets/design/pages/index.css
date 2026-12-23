@@ -72,3 +72,13 @@
   .page-home table.spec td.val { margin-top: 10px; font-family: var(--serif); font-size: var(--t-24);
     line-height: 1.2; letter-spacing: -.014em; color: var(--ink); white-space: normal; text-align: start; }
 }
+
+
+/* --- the MQL5 link in the top third -------------------------------------
+   The home page FAQ says the MQL5 button takes you there, and there was no such
+   link anywhere on the site. It sits under the standfirst, above the first
+   section, in both languages. */
+.mql5-link { margin: 22px 0 0; }
+.mql5-link a { font-size: var(--t-15); letter-spacing: .01em;
+  color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--brass); padding-bottom: 2px; }
+.mql5-link a:hover, .mql5-link a:focus-visible { color: var(--brass); border-bottom-color: var(--ink); }
