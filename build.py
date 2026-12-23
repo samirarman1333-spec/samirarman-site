@@ -168,6 +168,9 @@ def head(lang, depth, title, description, page_class='', sheet='design', path='i
     fav = asset('assets/img/favicon.svg', depth)
     apple = asset('assets/img/apple-touch-icon.png', depth)
     canon = page_url(path)
+    base_path = path[len('ar/'):] if path.startswith('ar/') else path
+    en_url = page_url(base_path)
+    ar_url = page_url('ar/' + base_path)
     og_img = SITE_URL + '/assets/img/og.jpg'
     return f'''<!doctype html>
 <html lang="{HTML_LANG[lang]}" dir="{DIR[lang]}">
@@ -178,6 +181,9 @@ def head(lang, depth, title, description, page_class='', sheet='design', path='i
 <meta name="description" content="{esc(description)}">
 <meta name="theme-color" content="#14161a">
 <link rel="canonical" href="{canon}">
+<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="alternate" hreflang="ar" href="{ar_url}">
+<link rel="alternate" hreflang="x-default" href="{en_url}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:image" content="{og_img}">
@@ -1401,7 +1407,10 @@ def build_ea_v2(lang, depth, ea):
     if strat:
         nav_items.append(({'en': 'The strategy behind it', 'ar': 'الاستراتيجية التي تقف خلفه'}[lang],
                           href(lang, 'strategies/' + strat['slug'] + '/', depth), t(strat['title'], lang)))
-    return (head(lang, depth, name + ' — ' + SITE['brand']['name'], blurb, 'page-ea',
+    page_title = name + ' — ' + SITE['brand']['name']
+    if lang == 'ar':
+        page_title = name + ' — مستشار ميتاتريدر من ' + SITE['brand']['name']
+    return (head(lang, depth, page_title, blurb, 'page-ea',
                  path=prefix(lang) + 'ea/%s/index.html' % ea['slug'],
                  ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))),
                               (lab['eas'], page_url(prefix(lang) + 'ea/')), (name, None)]))
