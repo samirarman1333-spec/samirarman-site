@@ -321,3 +321,9 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
   .ea-one .video-play { right: 16px; width: 56px; height: 56px; }
   .ea-one .video-play::after { left: 22px; top: 18px; border-width: 10px 0 10px 16px; }
 }
+
+.site-foot .foot-contact { margin: 0 0 10px; font-size: var(--t-14);
+  text-transform: none; letter-spacing: 0; }
+.site-foot .foot-contact a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
+.site-foot .foot-contact a:hover, .site-foot .foot-contact a:focus-visible { color: var(--brass); }
+.site-foot .foot-contact .dot { margin: 0 10px; color: var(--ink-3); }

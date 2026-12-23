@@ -82,3 +82,9 @@
 .mql5-link a { font-size: var(--t-15); letter-spacing: .01em;
   color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--brass); padding-bottom: 2px; }
 .mql5-link a:hover, .mql5-link a:focus-visible { color: var(--brass); border-bottom-color: var(--ink); }
+
+.site-foot .foot-contact { margin: 0 0 10px; font-size: var(--t-14);
+  text-transform: none; letter-spacing: 0; }
+.site-foot .foot-contact a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
+.site-foot .foot-contact a:hover, .site-foot .foot-contact a:focus-visible { color: var(--brass); }
+.site-foot .foot-contact .dot { margin: 0 10px; color: var(--ink-3); }

@@ -1014,7 +1014,7 @@ def main():
                 continue
             full = prefix(lang) + 'ea/%s/index.html' % ea['slug']
             globals()['_PAGE'] = 'ea/%s/index.html' % ea['slug']
-            written.append(write(full, (build_ea_v4 if ea['slug'] in EAS_SHORT else build_ea_v2)(lang, full.count('/'), ea)))
+            written.append(write(full, (build_ea_v4 if (EA_SHAPE == 'v4' and ea['slug'] in EAS_SHORT) else build_ea_v2)(lang, full.count('/'), ea)))
         for st in STRATS:
             full = prefix(lang) + 'strategies/%s/index.html' % st['slug']
             globals()['_PAGE'] = 'strategies/%s/index.html' % st['slug']
@@ -1426,6 +1426,9 @@ def build_ea_v2(lang, depth, ea):
 
 
 PILOT_EA = {'smart-hedging-armor'}
+# 'v2' is the sixteen-section page that is published; 'v4' is the four-things page,
+# built and held until the cover artwork lands.
+EA_SHAPE = 'v2'
 EAS_SHORT = json.load(open(os.path.join(ROOT, 'data/eas-short.json'), encoding='utf-8'))
 
 
@@ -1559,7 +1562,8 @@ def build_request_v2(lang, depth):
                                tpl.meta_item(str(len(REQUEST_OPTIONS)), {'en': 'ways in', 'ar': 'طرق للإرسال'}[lang], last=True))
             + '<section class="section"><div class="req-body">' + rows + '</div></section>'
             + '<section class="section">' + tpl.head_block(t(c['tg_title'], lang), t(c['tg_title'], lang), t(c['tg_lede'], lang))
-            + '<div class="req-body">' + tg + '</div></section>'
+            + '<div class="req-body"><p>' + {'en': 'Two ways in: Telegram below, or email to ', 'ar': 'طريقتان للإرسال: تيليجرام أدناه، أو بريد إلى '}[lang]
+            + '<a href="mailto:' + SITE['links']['email'] + '">' + SITE['links']['email'] + '</a>' + {'en': '.', 'ar': '.'}[lang] + '</p>' + tg + '</div></section>'
             + '<section class="section">' + tpl.head_block(t(c['pay_title'], lang), t(c['pay_title'], lang), t(c['pay_lede'], lang))
             + '<div class="req-body"><p>' + esc(pay) + '</p></div></section>'
             + '</div></main>' + tpl.footer(lang, depth, lab))
@@ -1611,6 +1615,8 @@ def build_home_v2(lang, depth):
             + '<section class="section" id="questions">' + tpl.head_block(t(SITE['questions']['title'], lang), t(SITE['questions']['title'], lang)) + '<div class="prose">' + faq + '</div></section>'
             + '<section class="section" id="contact">' + tpl.head_block(t(c['title'], lang), t(c['title'], lang), t(c['lede'], lang))
             + '<div class="prose"><h3>' + esc(t(c['tg_title'], lang)) + '</h3>' + tg
+            + '<p>' + {'en': 'Or by email: ', 'ar': 'أو بالبريد: '}[lang]
+            + '<a href="mailto:' + SITE['links']['email'] + '">' + SITE['links']['email'] + '</a></p>'
             + '<h3>' + esc(t(c['pay_title'], lang)) + '</h3><p>' + esc(t(c['pay_lede'], lang)) + '</p><p>' + esc(' · '.join(c['pay_methods'])) + '</p>'
             + '<h3>' + esc(t(br['title'], lang)) + '</h3><p>' + esc(t(br['body'], lang)) + '</p>'
             + '<p><a href="' + esc(SITE['links']['broker_affiliate']) + '" rel="noopener sponsored" target="_blank">' + esc(t(br['cta'], lang)) + ' · Exness ↗</a></p>'

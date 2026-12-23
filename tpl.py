@@ -58,7 +58,9 @@ def header(lang, depth, current, page, labels):
 
 def footer(lang, depth, labels):
     f = SITE['footer']
+    email = SITE['links']['email']
     return f'''<footer class="site-foot"><div class="wrap">
+  <p class="foot-contact"><a href="mailto:{email}">{email}</a><span class="dot">·</span><a href="{SITE['links']['telegram_personal']}" rel="noopener" target="_blank">Telegram</a><span class="dot">·</span><a href="{SITE['links']['youtube']}" rel="noopener" target="_blank">YouTube</a></p>
   <span>{esc(t(f['rights'], lang))}</span>
   <span>{esc(t(f['note'], lang))}</span>
 </div></footer>'''
