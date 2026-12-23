@@ -262,6 +262,8 @@ def footer(lang, depth):
     site_links = [
         (t(SITE['nav'][0]['label'], lang), href(lang, 'strategies/', depth)),
         (t(SITE['nav'][1]['label'], lang), href(lang, 'ea/', depth)),
+        ('Economic calendar' if lang == 'en' else 'التقويم الاقتصادي',
+         href(lang, 'calendar/', depth)),
         (t(SITE['prices']['title'], lang), href(lang, '', depth) + '#prices'),
         (t(SITE['how']['title'], lang), href(lang, '', depth) + '#how'),
         (t(SITE['contact']['title'], lang), href(lang, '', depth) + '#contact'),
@@ -595,7 +597,9 @@ def build_legal(lang, depth, slug):
 # A Latin run inside Arabic prose drags neighbouring punctuation with it: "(...mq4 ...)"
 # loses its bracket to the left-hand side of the run. Each Latin run is wrapped in
 # <bdi> so it is isolated and the sentence keeps its own brackets and commas.
-_BDI_WORD = r'\.?[A-Za-z0-9]+(?:[.:/+%$#_@\-\u2013][A-Za-z0-9]+)*'
+_BDI_ENT = r'&[#A-Za-z0-9]+;'
+_BDI_WORD = (r'\.?[A-Za-z0-9]+(?:[.:/+%$#_@\-\u2013][A-Za-z0-9]+'
+             r'|' + _BDI_ENT + r'[A-Za-z0-9]+)*')
 # a whole Latin phrase stays one run, so "Samir Arman" and "Strategy Tester" are not
 # re-ordered word by word inside an Arabic sentence
 BDI_RUN = re.compile(_BDI_WORD + r'(?:[ \u00a0]+' + _BDI_WORD + r')*')
@@ -611,10 +615,11 @@ def bdi_isolate(page):
     if i < 0:
         return page
     head, body = page[:i], page[i:]
-    blocks = re.split(r'(<script\b.*?</script>|<style\b.*?</style>)', body, flags=re.S)
+    blocks = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<bdi\b[^>]*>.*?</bdi>)',
+                      body, flags=re.S)
     out = []
     for k, block in enumerate(blocks):
-        if k % 2:                      # a script or style block: leave it untouched
+        if k % 2:                      # script, style or an existing <bdi>: untouched
             out.append(block)
             continue
         chunks = re.split(r'(<[^>]*>)', block)
@@ -1406,7 +1411,7 @@ def cal_table(lang, T, shown):
                 '<td class="t"><time data-utc="%s">%s</time>' % (utc, d.strftime('%H:%M')) +
                 ('<small data-count="%s"></small>' % utc if pending else '') + '</td>' +
                 '<td class="c"><span class="cur">%s</span></td>' % esc(r['cur']) +
-                '<td class="n name">%s</td>' % esc(r['name']) +
+                '<td class="n name"><bdi dir="ltr">%s</bdi></td>' % esc(r['name']) +
                 '<td class="i"><span class="imp imp-%s">%s</span></td>' % (imp[0], esc(T['imp'][imp])) +
                 '<td class="num act%s" data-l="%s">%s</td>' % (
                     ' pending' if pending else '', esc(T['lbl_act']),
@@ -1418,7 +1423,8 @@ def cal_table(lang, T, shown):
                     esc(T['lbl_prev']),
                     '<bdi dir="ltr">%s</bdi>' % esc(r['previous']) if r['previous'] else '\u2014') +
                 '<td class="s">%s</td>' % (
-                    '<a class="src" href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
+                    '<a class="src" href="%s" target="_blank" rel="noopener noreferrer">'
+                    '<bdi dir="ltr">%s</bdi></a>'
                     % (esc(src), esc(cal_agency(src))) if src else '') +
                 '</tr>')
     out.append('</tbody></table>')
