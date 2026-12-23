@@ -30,6 +30,8 @@ HTML_LANG = {'en': 'en', 'ar': 'ar'}
 FAMILY_ORDER = ['hedging', 'gold', 'grid', 'breakout', 'trend', 'protect']
 
 TELEGRAM = SITE['links']['telegram_personal']
+# One constant to change when the site moves to the old address.
+SITE_URL = 'https://samirarman1333-spec.github.io/samirarman-site-2'
 _PAGE = None
 
 
@@ -686,6 +688,23 @@ def build_request(lang, depth):
             + footer(lang, depth))
 
 
+# ---------------------------------------------------------------- sitemap
+def build_sitemap():
+    pages = ['', 'ea/', 'strategies/', 'request/'] + ['strategies/%s/' % st['slug'] for st in STRATS]
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for pg in pages:
+        for lang, alt in (('en', 'ar'), ('ar', 'en')):
+            loc = '%s/%s%s' % (SITE_URL, prefix(lang), pg)
+            other = '%s/%s%s' % (SITE_URL, prefix(alt), pg)
+            out.append('  <url><loc>%s</loc>'
+                       '<xhtml:link rel="alternate" hreflang="%s" href="%s"/>'
+                       '<xhtml:link rel="alternate" hreflang="%s" href="%s"/></url>'
+                       % (loc, lang, loc, alt, other))
+    out.append('</urlset>')
+    return '\n'.join(out) + '\n'
+
+
 # ---------------------------------------------------------------- main
 def main():
     if os.path.isdir(DIST):
@@ -708,6 +727,8 @@ def main():
             full = prefix(lang) + 'strategies/%s/index.html' % st['slug']
             globals()['_PAGE'] = 'strategies/%s/index.html' % st['slug']
             written.append(write(full, build_strategy(lang, full.count('/'), st)))
+    write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE_URL)
+    write('sitemap.xml', build_sitemap())
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
     for w in written:
         print('wrote', os.path.relpath(w, DIST))
