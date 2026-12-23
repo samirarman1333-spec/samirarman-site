@@ -542,12 +542,32 @@
       },
       {
         "q": {
+          "en": "Can I test an EA before buying?",
+          "ar": "هل أستطيع تجربة المستشار قبل الشراء؟"
+        },
+        "a": {
+          "en": "Yes. Every EA on my MQL5 page can be tested in the Strategy Tester, and most can be rented by the month.",
+          "ar": "نعم. كل مستشار على صفحتي في MQL5 يمكن تجربته في Strategy Tester، وأكثرها يمكن استئجاره شهريًا."
+        }
+      },
+      {
+        "q": {
           "en": "What do you need to start?",
           "ar": "ما الذي تحتاجه للبدء؟"
         },
         "a": {
           "en": "The source file (.mq4 or .mq5), and a description of what the EA should do and what it does instead. If you do not have the source, tell me what you do have.",
           "ar": "ملف الكود (.mq4 أو .mq5)، ووصف لما يجب أن يفعله المستشار وما يفعله بدلًا من ذلك. وإن لم يكن لديك الكود، فأخبرني بما لديك."
+        }
+      },
+      {
+        "q": {
+          "en": "How do you deliver?",
+          "ar": "كيف تُسلّم العمل؟"
+        },
+        "a": {
+          "en": "Source and compiled file, with a short note of what changed. Seven days of free fixes for anything wrong with my work; new features or unrelated problems are quoted separately.",
+          "ar": "ملف مصدري وملف مُجمَّع، مع ملاحظة قصيرة بما تغيّر. وسبعة أيام إصلاحات مجانية لأي خلل في عملي؛ والميزات الجديدة أو المشاكل غير المتعلقة به تُسعَّر بشكل منفصل."
         }
       },
       {

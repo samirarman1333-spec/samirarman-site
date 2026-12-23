@@ -105,3 +105,9 @@
 .ea-card--small { padding: 14px 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
 .ea-card--small .ea-name { font-size: var(--t-17); margin: 6px 0 3px; }
 .ea-card--small .ea-blurb { font-size: var(--t-13); color: var(--ink-3); }
+
+/* the footer contact row wraps instead of pushing past the wrap in either direction */
+.site-foot .wrap { flex-wrap: wrap; }
+.site-foot .foot-contact { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 6px 18px; min-width: 0; }
+.site-foot .foot-contact a { overflow-wrap: anywhere; }
