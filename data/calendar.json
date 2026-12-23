@@ -1,33 +1,17 @@
 {
- "fetched_at": "2026-12-23T17:53:36Z",
- "fetched_label": "17:53 GMT, 23 December 2026",
+ "fetched_at": "2026-12-23T20:36:31Z",
+ "fetched_label": "20:36 GMT, 23 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
   "high": 10,
-  "medium": 32,
-  "low": 126,
+  "medium": 31,
+  "low": 127,
   "none": 0
  },
- "shown": 42,
- "released": 20,
+ "shown": 41,
+ "released": 22,
  "events": [
-  {
-   "utc": "2026-12-22T18:00:00Z",
-   "cur": "USD",
-   "name": "5-Year TIPS Auction",
-   "imp": "medium",
-   "actual": null,
-   "forecast": null,
-   "previous": null,
-   "revised": null,
-   "a": null,
-   "f": null,
-   "p": null,
-   "released": false,
-   "source": "https://home.treasury.gov/",
-   "id": "a:840220016"
-  },
   {
    "utc": "2026-12-22T23:50:00Z",
    "cur": "JPY",
@@ -1169,14 +1153,14 @@
    "cur": "USD",
    "name": "Baker Hughes US Oil Rig Count",
    "imp": "medium",
-   "actual": null,
+   "actual": "477",
    "forecast": null,
    "previous": "476",
    "revised": null,
-   "a": null,
+   "a": 477,
    "f": null,
    "p": 476,
-   "released": false,
+   "released": true,
    "source": "https://www.bakerhughes.com",
    "id": "a:840100001"
   },
@@ -1185,14 +1169,14 @@
    "cur": "USD",
    "name": "Baker Hughes US Total Rig Count",
    "imp": "medium",
-   "actual": null,
+   "actual": "614",
    "forecast": null,
    "previous": "612",
    "revised": null,
-   "a": null,
+   "a": 614,
    "f": null,
    "p": 612,
-   "released": false,
+   "released": true,
    "source": "https://www.bakerhughes.com",
    "id": "a:840100002"
   },
@@ -2699,6 +2683,22 @@
    "released": false,
    "source": "https://www.cftc.gov/",
    "id": "a:710520001"
+  },
+  {
+   "utc": "2026-12-28T20:30:00Z",
+   "cur": "CHF",
+   "name": "CFTC CHF Non-Commercial Net Positions",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "-20.8K",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": -20.8,
+   "released": false,
+   "source": "https://www.cftc.gov/",
+   "id": "a:756520001"
   }
  ]
 }
