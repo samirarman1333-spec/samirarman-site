@@ -904,7 +904,7 @@ def build_home(lang, depth):
 REQUEST_OPTIONS = [
     {"key": "new",
      "title": {"en": "A new EA, indicator or script", "ar": "مستشار أو مؤشر أو سكربت جديد"},
-     "body": {"en": "Written in MQL4 or MQL5 from your specification, delivered as open source.",
+     "body": {"en": "Written in MQL4 or MQL5 from your specification, delivered as full source that stays yours.",
               "ar": "مكتوب بـ MQL4 أو MQL5 من مواصفاتك، ويُسلَّم كودًا كاملًا يبقى لك."},
      "msg": {"en": "Hello Samir, I want a new EA built.\nPlatform: MT4 / MT5\nWhat it should do: ...\nSymbol and timeframe: ...\nWhen you would like it: ...",
              "ar": "مرحبًا سمير، أريد بناء مستشار جديد.\nالمنصة: MT4 / MT5\nما يجب أن يفعله: ...\nالرمز والإطار الزمني: ...\nالموعد الذي تريده: ..."}},

@@ -330,8 +330,8 @@
           "ar": "تعديل أو إصلاح أو إضافة"
         },
         "body": {
-          "en": "Something in your file does not work, or you want a break-even, a trailing stop, a time filter, lot size rules or an extra entry condition. I work on your source, so the file has to be open source.",
-          "ar": "شيء في ملفك لا يعمل، أو تريد إضافة نقطة التعادل أو التريلينغ ستوب أو فلتر وقت أو قواعد لحجم اللوت أو شرط دخول إضافي. أعمل على ملفك المصدري."
+          "en": "Something in your file does not work, or you want a break-even, a trailing stop, a time filter, lot size rules or an extra entry condition. I work on your source, so I need the .mq4 or .mq5 file rather than a compiled EX4 or EX5.",
+          "ar": "شيء في ملفك لا يعمل، أو تريد إضافة نقطة التعادل أو التريلينغ ستوب أو فلتر وقت أو قواعد لحجم اللوت أو شرط دخول إضافي. أعمل على ملفك المصدري، فأحتاج ملف mq4 أو mq5، لا ملفًا مُجمَّعًا بصيغة EX4 أو EX5."
         }
       },
       {
