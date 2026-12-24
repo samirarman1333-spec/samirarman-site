@@ -125,3 +125,10 @@
 @media (max-width: 560px) {
   .site-foot .foot-in { grid-template-columns: 1fr; gap: 22px; }
 }
+
+/* Some of the design stylesheets upper-case small text; inside the foot that
+   turns an address into SAMIRARMAN1333@GMAIL.COM and a Latin product name into
+   shouting. The foot keeps its own case. */
+.site-foot ul a, .site-foot .foot-base a, .site-foot .foot-name, .site-foot .foot-tag {
+  text-transform: none; letter-spacing: normal;
+}
