@@ -46,7 +46,9 @@ def header(lang, depth, current, page, labels):
          'how': {'en': 'How it works', 'ar': 'كيف يعمل'},
          'calendar': {'en': 'Economic calendar', 'ar': 'التقويم الاقتصادي'},
          'questions': {'en': 'Questions', 'ar': 'أسئلة'}}
-    nav_items = [(k, L[k][lang], href(lang, k + '/', depth)) for k in
+    PATH = {'strategies': 'strategies/', 'eas': 'ea/', 'work': 'work/',
+            'how': 'how/', 'calendar': 'calendar/', 'questions': 'questions/'}
+    nav_items = [(k, L[k][lang], href(lang, PATH[k], depth)) for k in
                  ('strategies', 'eas', 'work', 'how', 'calendar', 'questions')]
     def links(extra=''):
         return ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == current else '', esc(l))
@@ -59,8 +61,9 @@ def header(lang, depth, current, page, labels):
   <a class="brand" href="{href(lang, '', depth)}"><span class="brand-name">{esc(SITE['brand']['name'])}</span><span class="brand-role">MQL4 / MQL5 developer</span></a>
   <nav class="nav" aria-label="Main">{links()}</nav>
   <div class="head-tools"><div class="lang" role="group" aria-label="Language"><span aria-current="true">{lang.upper()}</span><a href="{lang_url}" hreflang="{other}" lang="{other}">{other.upper()}</a></div><a class="btn btn-sm" href="{cta}">{esc(cta_label)}</a></div>
+</div>
   <nav class="nav-mobile" aria-label="Sections">{links()}</nav>
-</div></header>'''
+</header>'''
 
 
 def footer(lang, depth, labels):

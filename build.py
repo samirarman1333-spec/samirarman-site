@@ -210,6 +210,7 @@ def head(lang, depth, title, description, page_class='', sheet='design', path='i
 <link rel="icon" href="{asset('assets/img/favicon-32.png', depth)}" sizes="32x32">
 <link rel="apple-touch-icon" href="{apple}">
 <link rel="stylesheet" href="{css}">
+<link rel="stylesheet" href="{asset('assets/css/head.css', depth)}">
 {ld}
 </head>
 <body class="{page_class}">
@@ -217,48 +218,13 @@ def head(lang, depth, title, description, page_class='', sheet='design', path='i
 
 
 def header(lang, depth, current='', page=None):
-    nav = []
-    nav_m = []
-    for item in SITE['nav']:
-        label = t(item['label'], lang)
-        url = item['href']
-        if url.startswith('#'):
-            link = href(lang, '', depth) + url
-        else:
-            link = href(lang, url, depth)
-        cur = ' aria-current="page"' if item['key'] == current else ''
-        nav.append(f'<a href="{link}"{cur}>{esc(label)}</a>')
-        nav_m.append(f'<a href="{link}"{cur}>{esc(label)}</a>')
-
-    other = 'ar' if lang == 'en' else 'en'
-    home_self = href(lang, '', depth)
-    page = page or 'index.html'
-    home_other = rel(depth) + prefix(other) + page
-    cta = href(lang, 'request/', depth)
-
-    lang_switch = (
-        f'<div class="lang" role="group" aria-label="Language">'
-        f'<span aria-current="true">{SITE["langs"][lang]["label"]}</span>'
-        f'<a href="{home_other}" hreflang="{other}" lang="{other}">{SITE["langs"][other]["label"]}</a>'
-        f'</div>'
-    )
-    return f'''<a class="skip" href="#main">{'Skip to content' if lang == 'en' else 'تخطَّ إلى المحتوى'}</a>
-<header class="site-head">
-  <div class="wrap head-in">
-    <a class="brand" href="{home_self}">
-      <span class="brand-name">{esc(SITE['brand']['name'])}</span>
-      <span class="brand-role">{esc(t(SITE['brand']['role'], lang))}</span>
-    </a>
-    <nav class="nav" aria-label="{'Main' if lang == 'en' else 'الرئيسية'}">{''.join(nav)}</nav>
-    <div class="head-tools">
-      {lang_switch}
-      <a class="btn btn-sm" href="{cta}">{esc(t(SITE['cta'], lang))}</a>
-    </div>
-  </div>
-  <nav class="nav-mobile" aria-label="{'Sections' if lang == 'en' else 'الأقسام'}">{''.join(nav_m)}</nav>
-</header>
-<main id="main">
-'''
+    """The site head, from one place only: tpl.header. Every section item is a
+    page of its own, so the calendar and week pages get the same six items as
+    every other page instead of their own copy of the navigation."""
+    _wire_tpl()
+    return (f'<a class="skip" href="#main">{"Skip to content" if lang == "en" else "تخطَّ إلى المحتوى"}</a>\n'
+            + tpl.header(lang, depth, current, page or 'index.html', {})
+            + '<main id="main">\n')
 
 
 def footer(lang, depth):
@@ -3522,7 +3488,7 @@ def build_work_index(lang, depth):
             'ar': 'الشيء الرابع الذي أعمله، كتابة إعلان منتج وصوره الخمس، لا يحتاج ملفًا مصدريًا. وهو موصوف في الرئيسية مع بقية الأسعار، ويبدأ بالطريقة نفسها: أرسل المنتج وأجيبك بالسعر.'}[lang]
     cta = {'en': 'Send me the file or the specification, and I reply within one working day with a price and a date.',
            'ar': 'أرسل لي الملف أو المواصفات، وأجيب خلال يوم عمل واحد بالسعر والموعد.'}[lang]
-    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-work', 'work/index.html',
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-work', 'index',
                  path=prefix(lang) + 'work/index.html',
                  ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))), (title, None)]))
             + tpl.header(lang, depth, 'work', 'work/index.html', lab)
@@ -3553,12 +3519,13 @@ def build_section_page(lang, depth, key):
     title = titles[key][lang]
     lede = ledes[key][lang]
     page = '%s/index.html' % key
-    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-' + key, page,
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-' + key, 'index',
                  path=prefix(lang) + page,
                  ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))), (title, None)]))
             + tpl.header(lang, depth, key, page, lab)
             + '<main>' + SPRITE + '<div class="wrap">'
-            + tpl.article_head(lang, depth, [(title, None)], title, lede)
+            + tpl.article_head(lang, depth, [(title, None)], title, lede,
+                               tpl.meta_item(SITE['brand']['name'], '', last=True))
             + '<section class="section">' + body + '</section>'
             + '</div></main>' + tpl.footer(lang, depth, lab))
 
