@@ -23,6 +23,14 @@
   "poster": "assets/img/ea-video/gold-smart-ea-x2.webp",
   "video": "8OZ6naP65oA"
  },
+ "gold-synergy-pro": {
+  "poster": "assets/img/ea-video/gold-synergy-pro.webp",
+  "video": "ondatOqn_e0"
+ },
+ "golden-gap-hunter": {
+  "poster": "assets/img/ea-video/golden-gap-hunter.webp",
+  "video": "yN2wtulhsNk"
+ },
  "golden-gap-zone-recovery": {
   "poster": "assets/img/ea-video/golden-gap-zone-recovery.webp",
   "video": "XlJAKDF3vEc"
@@ -62,5 +70,9 @@
  "the-king-hedging-forex-2r-mt5": {
   "poster": "assets/img/ea-video/the-king-hedging-forex-2r-mt5.webp",
   "video": "J7ZlpAJLC68"
+ },
+ "xau-smart-grid-pro": {
+  "poster": "assets/img/ea-video/xau-smart-grid-pro.webp",
+  "video": "fiUQaDYSbDs"
  }
 }
