@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-24T03:28:25Z",
- "fetched_label": "3:28 GMT, 24 December 2026",
+ "fetched_at": "2026-12-24T04:28:52Z",
+ "fetched_label": "4:28 GMT, 24 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 40,
  "released": 22,
  "events": [
-  {
-   "utc": "2026-12-23T04:00:00Z",
-   "cur": "THB",
-   "name": "New Car Sales YoY",
-   "imp": "low",
-   "actual": "17.08%",
-   "forecast": null,
-   "previous": "8.71%",
-   "revised": null,
-   "a": 17.08,
-   "f": null,
-   "p": 8.71,
-   "released": true,
-   "source": "",
-   "id": "b:th:total-vehicle-sales"
-  },
   {
    "utc": "2026-12-23T05:00:00Z",
    "cur": "SGD",
@@ -1249,14 +1233,14 @@
    "cur": "MYR",
    "name": "Coincident Index MoM",
    "imp": "low",
-   "actual": null,
+   "actual": "0.4%",
    "forecast": "0.4%",
    "previous": "0.8%",
    "revised": null,
-   "a": null,
+   "a": 0.4,
    "f": 0.4,
    "p": 0.8,
-   "released": false,
+   "released": true,
    "source": "",
    "id": "b:my:coincident-index"
   },
@@ -1265,14 +1249,14 @@
    "cur": "MYR",
    "name": "Leading Index MoM",
    "imp": "low",
-   "actual": null,
+   "actual": "0.2%",
    "forecast": "0.2%",
-   "previous": "-0.3%",
-   "revised": null,
-   "a": null,
+   "previous": "0.1%",
+   "revised": "-0.3%",
+   "a": 0.2,
    "f": 0.2,
-   "p": -0.3,
-   "released": false,
+   "p": 0.1,
+   "released": true,
    "source": "",
    "id": "b:my:leading-economic-index"
   },
@@ -2699,6 +2683,22 @@
    "released": false,
    "source": "https://www.cftc.gov/",
    "id": "a:554520001"
+  },
+  {
+   "utc": "2026-12-28T20:30:00Z",
+   "cur": "ZAR",
+   "name": "CFTC ZAR Non-Commercial Net Positions",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "-0.5K",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": -0.5,
+   "released": false,
+   "source": "https://www.cftc.gov/",
+   "id": "a:710520001"
   }
  ]
 }
