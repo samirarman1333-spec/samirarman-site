@@ -1,14 +1,26 @@
 {
- "hedging-forex-ea1": {
-  "poster": "assets/img/ea-video/hedging-forex-ea1.webp",
-  "video": "dCmsVcdMKFU"
- },
- "hedging-forex-ea4": {
-  "poster": "assets/img/ea-video/hedging-forex-ea4.webp",
-  "video": "sYZ42-peYiU"
- },
- "the-king-hedging-forex": {
-  "poster": "assets/img/ea-video/the-king-hedging-forex.webp",
-  "video": "DAggIEbIcno"
- }
+  "hedging-forex-ea1": {
+    "poster": "assets/img/ea-video/hedging-forex-ea1.webp",
+    "video": "dCmsVcdMKFU"
+  },
+  "hedging-forex-ea1-mt5-ar": {
+    "poster": "assets/img/ea-video/hedging-forex-ea1-mt5-ar.webp",
+    "video": "G8Tztu5ux-k"
+  },
+  "hedging-forex-ea4": {
+    "poster": "assets/img/ea-video/hedging-forex-ea4.webp",
+    "video": "sYZ42-peYiU"
+  },
+  "the-king-hedging-forex": {
+    "poster": "assets/img/ea-video/the-king-hedging-forex.webp",
+    "video": "DAggIEbIcno"
+  },
+  "the-king-hedging-forex-2r": {
+    "poster": "assets/img/ea-video/the-king-hedging-forex-2r.webp",
+    "video": "xm-A_b39rBY"
+  },
+  "the-king-hedging-forex-2r-mt5": {
+    "poster": "assets/img/ea-video/the-king-hedging-forex-2r-mt5.webp",
+    "video": "J7ZlpAJLC68"
+  }
 }
