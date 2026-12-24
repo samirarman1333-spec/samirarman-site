@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-12-24T16:33:04Z",
+ "fetched_at": "2026-12-24T17:33:03Z",
  "sources": {
   "fed": {
    "ok": true,
-   "items": 6,
+   "items": 5,
    "error": null
   },
   "ecb": {
@@ -53,7 +53,7 @@
  },
  "bls_state": "reused",
  "counts": {
-  "fed": 6,
+  "fed": 5,
   "ecb": 6,
   "gv": 10
  },
@@ -287,17 +287,6 @@
    "domain": "",
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
    "published_at": "2026-12-11T16:00:00Z",
-   "lang": "en"
-  },
-  {
-   "id": "9e93363e538c4985",
-   "source": "fed",
-   "headline": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
-   "publisher": "Federal Reserve Board",
-   "author": "",
-   "domain": "",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
-   "published_at": "2026-12-10T16:45:00Z",
    "lang": "en"
   }
  ]
