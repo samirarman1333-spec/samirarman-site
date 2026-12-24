@@ -3253,6 +3253,8 @@ def ea_settings_html(lang, ea):
     got = SETTINGS.get(ea['slug'])
     if not got:
         return ''
+    if got.get('kind') == 'recommended':
+        return ea_recommended_html(lang, got)
     head = {'en': 'Settings', 'ar': 'الإعدادات'}[lang]
     col_k = {'en': 'Input', 'ar': 'الإعداد'}[lang]
     col_v = {'en': 'What it does', 'ar': 'ما يفعله'}[lang]
@@ -3285,6 +3287,33 @@ def ea_settings_html(lang, ea):
             '</table></div></section>'
             % (esc(head), note, '', esc(col_k), esc(col_v),
                ''.join(rows)))
+
+
+def ea_recommended_html(lang, got):
+    """A product whose MQL5 page publishes no input list, only a block of
+    recommended values. Two columns, his labels and values exactly as printed -
+    no unit is converted and no missing value is filled in - under a heading that
+    says what it is, so nobody reads it as a full input reference."""
+    head = {'en': 'Recommended settings', 'ar': 'الإعدادات الموصى بها'}[lang]
+    lead = {'en': 'The values he recommends for a first test, exactly as published on MQL5. A starting configuration, not a full list of the EA inputs.',
+            'ar': 'القيم التي يوصي بها لأول اختبار، كما هي منشورة على MQL5. إعدادات بداية، وليست قائمة كاملة بمدخلات المستشار.'}[lang]
+    col_k = {'en': 'Setting', 'ar': 'الإعداد'}[lang]
+    col_v = {'en': 'Recommended value', 'ar': 'القيمة الموصى بها'}[lang]
+    rows = []
+    for r in got['rows']:
+        name = esc(r['name'])
+        val = esc(r['value'])
+        if lang == 'ar':
+            name = '<bdi dir="ltr">%s</bdi>' % name
+            val = '<bdi dir="ltr">%s</bdi>' % val
+        rows.append('<tr><td class="k">%s</td><td>%s</td></tr>' % (name, val))
+    return ('<section class="ea-settings">'
+            '<h2 class="ea-settings-h">%s</h2>'
+            '<p class="ea-settings-note">%s</p>'
+            '<div class="ea-settings-scroll"><table class="ea-settings-t">'
+            '<thead><tr><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody>'
+            '</table></div></section>'
+            % (esc(head), esc(lead), esc(col_k), esc(col_v), ''.join(rows)))
 
 
 def build_ea_v4(lang, depth, ea):

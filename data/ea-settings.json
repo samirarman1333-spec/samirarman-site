@@ -2013,5 +2013,67 @@
     "name": "Slippage"
    }
   ]
+ },
+ "btc-usd-smart-ea-x1": {
+  "kind": "recommended",
+  "heading": "Recommended settings",
+  "rows": [
+   {
+    "name": "Lot Mode",
+    "value": "Fixed Lot"
+   },
+   {
+    "name": "Fixed Lot",
+    "value": "0.01"
+   },
+   {
+    "name": "Risk Mode (alternative)",
+    "value": "0.5%"
+   },
+   {
+    "name": "Stop Loss Mode",
+    "value": "ATR"
+   },
+   {
+    "name": "ATR Period",
+    "value": "14"
+   },
+   {
+    "name": "ATR Multiplier",
+    "value": "1.5"
+   },
+   {
+    "name": "Take Profit",
+    "value": "0 (Disabled)"
+   },
+   {
+    "name": "Trailing Stop",
+    "value": "10 EA Points"
+   },
+   {
+    "name": "Trailing Step",
+    "value": "5 EA Points"
+   },
+   {
+    "name": "Lookback Bars",
+    "value": "20"
+   },
+   {
+    "name": "Maximum Spread",
+    "value": "10 EA Points"
+   },
+   {
+    "name": "GMT Start Time",
+    "value": "01:00"
+   },
+   {
+    "name": "GMT End Time",
+    "value": "17:00"
+   },
+   {
+    "name": "Magic Number",
+    "value": "2027"
+   }
+  ]
  }
 }
