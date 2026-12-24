@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-24T15:33:43Z",
- "fetched_label": "15:33 GMT, 24 December 2026",
+ "fetched_at": "2026-12-24T16:32:44Z",
+ "fetched_label": "16:32 GMT, 24 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 36,
  "released": 2,
  "events": [
-  {
-   "utc": "2026-12-23T16:00:00Z",
-   "cur": "RUB",
-   "name": "Consumer Confidence",
-   "imp": "low",
-   "actual": "-15",
-   "forecast": "-18",
-   "previous": "-16",
-   "revised": null,
-   "a": -15,
-   "f": -18,
-   "p": -16,
-   "released": true,
-   "source": "",
-   "id": "b:ru:consumer-confidence"
-  },
   {
    "utc": "2026-12-23T17:30:00Z",
    "cur": "BRL",
@@ -561,14 +545,14 @@
    "cur": "CAD",
    "name": "Budget Balance",
    "imp": "low",
-   "actual": null,
+   "actual": "$-0.471B",
    "forecast": "$-9.281B",
    "previous": "$-5.137B",
    "revised": null,
-   "a": null,
+   "a": -0.471,
    "f": -9.281,
    "p": -5.137,
-   "released": false,
+   "released": true,
    "source": "https://www.canada.ca/en/department-finance.html",
    "id": "a:124060001"
   },
@@ -577,14 +561,14 @@
    "cur": "CAD",
    "name": "Budget Balance, Fiscal Year",
    "imp": "low",
-   "actual": null,
+   "actual": "$-10.970B",
    "forecast": "$-13.977B",
    "previous": "$-10.499B",
    "revised": null,
-   "a": null,
+   "a": -10.97,
    "f": -13.977,
    "p": -10.499,
-   "released": false,
+   "released": true,
    "source": "https://www.canada.ca/en/department-finance.html",
    "id": "a:124060002"
   },
@@ -2699,6 +2683,22 @@
    "released": false,
    "source": "",
    "id": "b:at:producer-prices-change"
+  },
+  {
+   "utc": "2026-12-30T08:00:00Z",
+   "cur": "EUR",
+   "name": "Business Confidence",
+   "imp": "low",
+   "actual": null,
+   "forecast": "-10",
+   "previous": "-9",
+   "revised": null,
+   "a": null,
+   "f": -10,
+   "p": -9.3,
+   "released": false,
+   "source": "",
+   "id": "b:sk:business-confidence"
   }
  ]
 }
