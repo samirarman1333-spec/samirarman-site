@@ -1,4 +1,6 @@
 {
+ "arman-flying-different": {},
+ "arman-flying-ea-x3": {},
  "arman-flying-martingale": {
   "poster": "assets/img/ea-video/arman-flying-martingale.webp",
   "video": "IKtKBI9ql3I"
@@ -19,6 +21,7 @@
   "poster": "assets/img/ea-video/forex-dream-x.webp",
   "video": "P83jyOsilMw"
  },
+ "forex-safety-ea2": {},
  "gold-gap-trading-ea": {
   "poster": "assets/img/ea-video/gold-gap-trading-ea.webp",
   "video": "e9hNfawYpco"
@@ -67,10 +70,13 @@
   "poster": "assets/img/ea-video/market-pressure-sensor-pro.webp",
   "video": "RFD0X3hIeyY"
  },
+ "mosalah-ea": {},
+ "ninja-forex-ea": {},
  "recovery-zone-ea5": {
   "poster": "assets/img/ea-video/recovery-zone-ea5.webp",
   "video": "6-gG0Pp3Lcc"
  },
+ "smart-counter-grid-pro": {},
  "smart-hedging-armor": {
   "poster": "assets/img/ea-video/smart-hedging-armor.webp",
   "video": "MqqcXtCtFk8"
@@ -95,8 +101,10 @@
   "poster": "assets/img/ea-video/the-king-hedging-forex-2r-mt5.webp",
   "video": "J7ZlpAJLC68"
  },
+ "the-top-king-hedging-forex": {},
  "xau-smart-grid-pro": {
   "poster": "assets/img/ea-video/xau-smart-grid-pro.webp",
   "video": "fiUQaDYSbDs"
- }
+ },
+ "xau-smart-trend-ea-x1": {}
 }
