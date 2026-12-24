@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-24T10:30:36Z",
- "fetched_label": "10:30 GMT, 24 December 2026",
+ "fetched_at": "2026-12-24T11:35:27Z",
+ "fetched_label": "11:35 GMT, 24 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -845,22 +845,6 @@
    "id": "a:392070004"
   },
   {
-   "utc": "2026-12-24T01:00:00Z",
-   "cur": "CNY",
-   "name": "Foreign Direct Investment YTD y/y",
-   "imp": "low",
-   "actual": null,
-   "forecast": null,
-   "previous": null,
-   "revised": null,
-   "a": null,
-   "f": null,
-   "p": null,
-   "released": false,
-   "source": "http://english.mofcom.gov.cn/",
-   "id": "a:156050001"
-  },
-  {
    "utc": "2026-12-24T01:35:00Z",
    "cur": "PHP",
    "name": "Business Confidence",
@@ -1387,6 +1371,22 @@
    "released": false,
    "source": "https://www.mhlw.go.jp/english/",
    "id": "a:392050002"
+  },
+  {
+   "utc": "2026-12-25T01:00:00Z",
+   "cur": "CNY",
+   "name": "Foreign Direct Investment YTD y/y",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": null,
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": null,
+   "released": false,
+   "source": "http://english.mofcom.gov.cn/",
+   "id": "a:156050001"
   },
   {
    "utc": "2026-12-25T05:00:00Z",
