@@ -1,4 +1,8 @@
 {
+ "arman-flying-martingale": {
+  "poster": "assets/img/ea-video/arman-flying-martingale.webp",
+  "video": "IKtKBI9ql3I"
+ },
  "arman-gold-sniper": {
   "poster": "assets/img/ea-video/arman-gold-sniper.webp",
   "video": "rFuXnD-l0rc"
@@ -51,6 +55,10 @@
   "poster": "assets/img/ea-video/hedging-forex-ea4.webp",
   "video": "sYZ42-peYiU"
  },
+ "recovery-zone-ea5": {
+  "poster": "assets/img/ea-video/recovery-zone-ea5.webp",
+  "video": "6-gG0Pp3Lcc"
+ },
  "smart-hedging-armor": {
   "poster": "assets/img/ea-video/smart-hedging-armor.webp",
   "video": "MqqcXtCtFk8"
@@ -58,6 +66,10 @@
  "smart-hedging-armor-mt5": {
   "poster": "assets/img/ea-video/smart-hedging-armor-mt5.webp",
   "video": "A9pld7az9pk"
+ },
+ "smart-pending-breakout-ea": {
+  "poster": "assets/img/ea-video/smart-pending-breakout-ea.webp",
+  "video": "jZnzKgT_3TQ"
  },
  "the-king-hedging-forex": {
   "poster": "assets/img/ea-video/the-king-hedging-forex.webp",
