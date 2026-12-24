@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-24T01:27:27Z",
- "fetched_label": "1:27 GMT, 24 December 2026",
+ "fetched_at": "2026-12-24T02:27:47Z",
+ "fetched_label": "2:27 GMT, 24 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -1245,6 +1245,22 @@
    "id": "a:156050001"
   },
   {
+   "utc": "2026-12-24T01:35:00Z",
+   "cur": "PHP",
+   "name": "Business Confidence",
+   "imp": "low",
+   "actual": "-15.7",
+   "forecast": "-20.4",
+   "previous": "-22.6",
+   "revised": null,
+   "a": -15.7,
+   "f": -20.4,
+   "p": -22.6,
+   "released": true,
+   "source": "",
+   "id": "b:ph:business-confidence"
+  },
+  {
    "utc": "2026-12-24T04:00:00Z",
    "cur": "MYR",
    "name": "Coincident Index MoM",
@@ -2203,22 +2219,6 @@
    "released": false,
    "source": "",
    "id": "b:tr:economic-optimism-index"
-  },
-  {
-   "utc": "2026-12-28T07:00:00Z",
-   "cur": "PHP",
-   "name": "Business Confidence",
-   "imp": "low",
-   "actual": null,
-   "forecast": "-20.4",
-   "previous": "-22.6",
-   "revised": null,
-   "a": null,
-   "f": -20.4,
-   "p": -22.6,
-   "released": false,
-   "source": "",
-   "id": "b:ph:business-confidence"
   },
   {
    "utc": "2026-12-28T08:30:00Z",
