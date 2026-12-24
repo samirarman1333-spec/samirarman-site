@@ -70,7 +70,7 @@
      "items": [
       {
        "en": "The first entry. The EA takes a direction from its filter: a trend reading, a level, a gap, or simply a price move. One position opens, with a stop.",
-       "ar": "الدخول الأول. يأخذ المستشار اتجاهه من فلتره: قراءة اتجاه، أو مستوى، أو غاب، أو مجرد حركة سعر. تُفتح صفقة واحدة بوقف."
+       "ar": "الدخول الأول. يأخذ المستشار اتجاهه من فلتره: قراءة اتجاه، أو مستوى، أو فجوة، أو مجرد حركة سعر. تُفتح صفقة واحدة بوقف."
       },
       {
        "en": "The hedge. When price moves against that position by the hedge distance, the EA opens the opposite side at a size you set, usually the same size or a multiple.",
