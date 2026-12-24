@@ -132,3 +132,10 @@
 .site-foot ul a, .site-foot .foot-base a, .site-foot .foot-name, .site-foot .foot-tag {
   text-transform: none; letter-spacing: normal;
 }
+
+/* The strategies tree: the advisors that trade a family, under it. Plain
+   links, because the only thing they need to say is the name. */
+.tree-fam { margin-top: 40px; }
+.tree-eas { margin: 14px 0 0; font-size: 14.5px; line-height: 1.7; color: #4a4e57; }
+.tree-eas a { color: #14161a; text-decoration: none; border-bottom: 1px solid #d9d2c4; padding-bottom: 1px; }
+.tree-eas a:hover { color: #0c5f4e; border-bottom-color: #0c5f4e; }

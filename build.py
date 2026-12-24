@@ -3331,34 +3331,65 @@ def build_ea_v4(lang, depth, ea):
 
 
 def build_strategies_v2(lang, depth):
+    """The tree: the families the advisors fall into, the strategies written so
+    far under their family, and the advisors that trade each one.
+
+    Nothing is invented. A family with no strategy page says so and lists its
+    advisors; it does not get a page of my invention, and it does not pretend a
+    strategy is coming. No promise of a video on every page, and no closing
+    funnel: the sections stand alone and the header is the only connection."""
     _wire_tpl()
     lab = nav_labels(lang)
-    title = {'en': 'Strategies, explained one by one.', 'ar': 'الاستراتيجيات، واحدة واحدة.'}[lang]
-    lede = {'en': 'Each strategy is a page of its own: how it works, where it breaks, the drawings, the captures, the video, and the expert advisors that trade it. Every page ends with one tap to Telegram.',
-            'ar': 'كل استراتيجية صفحة مستقلة: كيف تعمل، وأين تنكسر، والرسوم، واللقطات، والفيديو، والمستشارات التي تتداولها. وكل صفحة تنتهي بضغطة واحدة إلى تيليجرام.'}[lang]
-    rows = ''
-    for st in STRATS:
-        # every row shows the same kind of thing: the plate of the first EA on the page
-        poster = 'assets/img/plates/%s.webp' % (st.get('eas') or [''])[0]
-        rows += ('<a class="row row-wide" href="%s"><span class="row-plate"><img src="%s" width="120" height="120" alt="" loading="lazy"></span>'
-                 '<span class="row-body"><span class="row-top"><span class="row-name">%s</span>'
-                 '<span class="row-meta">%s</span></span><span class="row-line">%s</span></span></a>'
-                 % (href(lang, 'strategies/' + st['slug'] + '/', depth), asset(poster, depth),
-                    esc(t(st['title'], lang)),
-                    ('%d min' % _rm(st, lang)) if lang == 'en' else ('%d دقائق' % _rm(st, lang)),
-                    esc(t(st.get('line') or st['summary'], lang))))
+    title = {'en': 'Strategies, one by one.', 'ar': 'الاستراتيجيات، واحدة واحدة.'}[lang]
+    lede = {'en': 'The tree: the families my expert advisors fall into, the strategies written so far under each one, and the advisors that trade it. Each strategy has a page of its own that says how it works and where it breaks.',
+            'ar': 'الشجرة: العائلات التي تنقسم إليها مستشاراتي، والاستراتيجيات المكتوبة حتى الآن تحت كل عائلة، والمستشارات التي تتداولها. ولكل استراتيجية صفحة مستقلة تقول كيف تعمل وأين تنكسر.'}[lang]
+    by_slug = {e['slug']: e for e in EAS}
+    def ea_links(slugs):
+        out = []
+        for sl in slugs:
+            e = by_slug.get(sl)
+            if not e:
+                continue
+            out.append('<a href="%s">%s</a>' % (href(lang, 'ea/%s/' % sl, depth), esc(e['name'])))
+        return ' · '.join(out)
+    blocks = []
+    for fam_key in FAMILY_ORDER:
+        fam = SITE['families'][fam_key]
+        fam_eas = [e for e in EAS if e['family'] == fam_key]
+        if not fam_eas:
+            continue
+        strats = [st for st in STRATS if st.get('family') == fam_key]
+        inner = ''
+        for st in strats:
+            poster = 'assets/img/plates/%s.webp' % (st.get('eas') or [''])[0]
+            inner += ('<a class="row row-wide" href="%s"><span class="row-plate"><img src="%s" width="120" height="120" alt="" loading="lazy"></span>'
+                      '<span class="row-body"><span class="row-top"><span class="row-name">%s</span>'
+                      '<span class="row-meta">%s</span></span><span class="row-line">%s</span></span></a>'
+                      % (href(lang, 'strategies/' + st['slug'] + '/', depth), asset(poster, depth),
+                         esc(t(st['title'], lang)),
+                         ('%d min' % _rm(st, lang)) if lang == 'en' else ('%d دقائق' % _rm(st, lang)),
+                         esc(t(st.get('line') or st['summary'], lang))))
+        if strats:
+            inner += '<p class="tree-eas">%s %s</p>' % (
+                {'en': 'The advisors that trade it:', 'ar': 'المستشارات التي تتداولها:'}[lang],
+                ea_links([sl for st in strats for sl in (st.get('eas') or [])]))
+        else:
+            inner += '<p class="tree-eas">%s %s</p>' % (
+                {'en': 'No strategy page is written for this family yet. The advisors are:',
+                 'ar': 'لا توجد صفحة استراتيجية لهذه العائلة بعد. أما المستشارات فهي:'}[lang],
+                ea_links([e['slug'] for e in fam_eas]))
+        blocks.append('<section class="section tree-fam"><div class="section-head"><h2 class="h2">%s</h2>'
+                      '<p class="section-note">%s</p></div><div class="index">%s</div></section>'
+                      % (esc(t(fam['name'], lang)), esc(t(fam['note'], lang)), inner))
     meta = (tpl.meta_item(str(len(STRATS)), {'en': 'strategies', 'ar': 'استراتيجية'}[lang])
-            + tpl.meta_item(str(len(EAS)), {'en': 'products', 'ar': 'منتجًا'}[lang], last=True))
-    nav = tpl.next_nav([(lab['eas'], href(lang, 'ea/', depth), lab['eas']),
-                        (lab['request'], href(lang, 'request/', depth), lab['request'])])
+            + tpl.meta_item(str(len(FAMILY_ORDER)), {'en': 'families', 'ar': 'عائلات'}[lang], last=True))
     return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-strategies', 'index',
                  path=prefix(lang) + 'strategies/index.html',
                  ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))), (lab['strategies'], None)]))
             + tpl.header(lang, depth, 'strategies', 'strategies/index.html', lab)
             + '<main>' + SPRITE + '<div class="wrap">'
             + tpl.article_head(lang, depth, [(lab['strategies'], None)], title, lede, meta)
-            + '<div class="index">' + rows + '</div>'
-            + '<section class="section">' + nav + '</section>'
+            + ''.join(blocks)
             + '</div></main>' + tpl.footer(lang, depth, lab))
 
 
