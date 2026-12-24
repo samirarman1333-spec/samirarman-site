@@ -168,7 +168,7 @@
      },
      "text": {
       "en": "The EA places an order on the other side of the last position, one fixed step away, and it places only one per bar. The step is 300 points (`Step`) and the lot is the previous lot multiplied by 1.8. When that order fills, it becomes the new reference, and the next order goes on the other side of it again. The ladder therefore walks with the market instead of stacking on one side: buy, sell stop above, sell, buy stop below.",
-      "ar": "يضع أمراً على الجانب الآخر من آخر صفقة، على مسافة خطوة ثابتة، وأمراً واحداً فقط في كل عمود. في النسخة التي قرأتها الخطوة 300 نقطة، وحجم العقد هو حجم العقد السابق مضروباً في 1.8. وعندما يُنفَّذ الأمر يصبح هو المرجع الجديد، ويذهب الأمر التالي إلى الجانب الآخر منه مرة أخرى. أي أن السلم يمشي مع السوق بدل أن يتراكم في جانب واحد: شراء، ثم بيع معلّق أعلاه، ثم بيع، ثم شراء معلّق أسفله."
+      "ar": "يضع أمراً على الجانب الآخر من آخر صفقة، على مسافة خطوة ثابتة، وأمراً واحداً فقط في كل عمود. الخطوة في هذه النسخة 300 نقطة، وحجم العقد هو حجم العقد السابق مضروباً في 1.8. وعندما يُنفَّذ الأمر يصبح هو المرجع الجديد، ويذهب الأمر التالي إلى الجانب الآخر منه مرة أخرى. أي أن السلم يمشي مع السوق بدل أن يتراكم في جانب واحد: شراء، ثم بيع معلّق أعلاه، ثم بيع، ثم شراء معلّق أسفله."
      }
     },
     {

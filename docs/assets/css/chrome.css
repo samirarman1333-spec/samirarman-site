@@ -139,3 +139,7 @@
 .tree-eas { margin: 14px 0 0; font-size: 14.5px; line-height: 1.7; color: #4a4e57; }
 .tree-eas a { color: #14161a; text-decoration: none; border-bottom: 1px solid #d9d2c4; padding-bottom: 1px; }
 .tree-eas a:hover { color: #0c5f4e; border-bottom-color: #0c5f4e; }
+
+/* A release whose time has passed and whose figure never arrived. It says so
+   in words rather than leaving a dash that reads as zero. */
+.cal .nofig { font-size: 12px; color: #787d87; font-style: italic; }

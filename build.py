@@ -338,6 +338,10 @@ def build_catalogue(lang, depth):
                      f'{esc(label)}<span class="n">{n}</span></button>')
 
     pick_cards = ''.join(card(lang, depth, e, pick=True) for e in picks)
+    # The ten featured cards sit in their own row above. They are not repeated
+    # in the family sections: the page lists each product once.
+    for f in FAMILY_ORDER:
+        by_family[f] = [e for e in by_family[f] if e['slug'] not in FEATURED_ORDER]
     fam_blocks = []
     for f in FAMILY_ORDER:
         items = by_family[f]
@@ -1191,7 +1195,7 @@ CAL_T = {
         chip_all='Everything on the page', chip_high='High impact only', cur_all='Any currency',
         th=('Time', 'Cur', 'Event', 'Impact', 'Actual', 'Forecast', 'Previous'),
         today='Today', releases='releases',
-        lbl_act='Act', lbl_fc='Fc', lbl_prev='Prev',
+        lbl_act='Act', lbl_fc='Fc', lbl_prev='Prev', nofig='no figure',
         imp={'high': 'High', 'medium': 'Med'},
         tz='Times in <b id="tzname">UTC</b>, your device’s zone, not the server’s.',
         noscript='JavaScript is off, so the times below are in UTC and the days are grouped by UTC.',
@@ -1201,6 +1205,7 @@ CAL_T = {
             '<b>Where the numbers come from.</b> The calendar is biquote.io’s free feed, pulled every half hour by a GitHub Action that rebuilds this page from the saved file. The numbers are baked into the page, so no visitor calls a third party, and each release links to the agency that published it.',
             '<b>What the colour means.</b> Where the direction of a series is known, a print lands green when it is on the strong side of the forecast for the dollar and red when it is on the weak side. Both figures are biquote.io’s own, from the same feed, so the comparison is like for like and no second source is mixed in. Jobless claims and the unemployment rate run the other way: higher is the weaker number. A colour says nothing about what price did next.',
             '<b>If the page stops being rebuilt.</b> The last good copy stays and the stamp above stops moving. Once that copy is more than ninety minutes old the page says so at the top and the countdowns stop, because a countdown running from a frozen snapshot is a guess dressed as a fact. It never shows an empty table.',
+            '<b>When a figure is missing.</b> The feed does not always deliver the print for a release it has already timed. Those rows say "no figure" in the Actual column instead of counting down to a moment that has passed, and they stay that way rather than being filled in from somewhere else.',
             '<b>Source and limits.</b> Figures are biquote.io’s, as published; the agency linked in each row is the authority. This page is information, not a trading signal, and it does not predict what a release will do to price.',
         ),
     ),
@@ -1213,7 +1218,7 @@ CAL_T = {
         chip_all='كل ما على الصفحة', chip_high='عالي التأثير فقط', cur_all='كل العملات',
         th=('الوقت', 'العملة', 'الحدث', 'التأثير', 'الفعلي', 'المتوقع', 'السابق'),
         today='اليوم', releases='بيانًا',
-        lbl_act='فعلي', lbl_fc='متوقع', lbl_prev='سابق',
+        lbl_act='فعلي', lbl_fc='متوقع', lbl_prev='سابق', nofig='لم يصل الرقم',
         imp={'high': 'عالي', 'medium': 'متوسط'},
         tz='الأوقات بتوقيت <b id="tzname">UTC</b>، توقيت جهازك، لا توقيت الخادم.',
         noscript='جافاسكريبت متوقفة، فالأوقات أدناه بتوقيت UTC والأيام مجمَّعة به.',
@@ -1223,6 +1228,7 @@ CAL_T = {
             '<b>من أين تأتي الأرقام.</b> التقويم من تغذية biquote.io المجانية، تُسحب كل نصف ساعة عبر GitHub Action يعيد بناء هذه الصفحة من الملف المحفوظ. الأرقام مدمجة في الصفحة، فلا يتصل زائر بأي طرف ثالث، وكل بيان يربط بالجهة التي نشرته.',
             '<b>وماذا يعني اللون.</b> حيث يكون اتجاه السلسلة معروفًا، يظهر الرقم أخضر إذا جاء على الجانب القوي من المتوقع بالنسبة للدولار، وأحمر إذا جاء على الجانب الضعيف. والرقمان رقمًا biquote.io من التغذية نفسها، فالمقارنة بينهما صادقة ولا مصدر ثانٍ مخلوط. وطلبات إعانة البطالة ومعدل البطالة يسيران بالعكس: الأعلى هو الأضعف. واللون لا يقول شيئًا عما فعله السعر بعدها.',
             '<b>وإن توقف تحديث الصفحة.</b> تبقى آخر نسخة سليمة، ويتوقف ختم التحديث عن الحركة. وإذا صارت هذه النسخة أقدم من تسعين دقيقة قالت الصفحة ذلك في الأعلى وأوقفت العدّادات، لأن عدّادًا يجري على نسخة متجمدة تخمينٌ في ثوب حقيقة. ولا تظهر الصفحة فارغة أبدًا.',
+            '<b>وإذا غاب الرقم.</b> لا تصل التغذية دائمًا برقم البيان الذي حان وقته. وفي هذه الحالات تقول خانة الفعلي «لم يصل الرقم» بدل أن تعدّ إلى وقت مضى، وتبقى كذلك ولا تُملأ من مصدر آخر.',
             '<b>المصدر والحدود.</b> الأرقام من biquote.io كما نُشرت، والجهة المرتبطة في آخر كل سطر هي المرجع. هذه الصفحة معلومة لا إشارة تداول، ولا تتنبأ بما سيفعله السعر بعد الخبر.',
         ),
     ),
@@ -1360,7 +1366,7 @@ CAL_JS = """
 """
 
 
-def cal_table(lang, T, shown):
+def cal_table(lang, T, shown, fetched_at=None):
     """The table, with the day rows the server can group in UTC. The script
     replaces those with the reader's own days."""
     out = ['<table class="cal"><thead><tr>']
@@ -1384,6 +1390,11 @@ def cal_table(lang, T, shown):
         for r in rows:
             d = cal_dt(r['utc'])
             pending = not r['released']
+            # A release whose time has passed and for which the feed delivered
+            # no figure is not "upcoming". It is a print we do not have, and the
+            # row says so instead of counting down to a moment already gone.
+            overdue = bool(pending and fetched_at and
+                           d < cal_dt(fetched_at) - dt.timedelta(minutes=15))
             utc = r['utc']
             imp = r['imp'] if r['imp'] in ('high', 'medium') else 'medium'
             src = r.get('source') or ''
@@ -1395,14 +1406,15 @@ def cal_table(lang, T, shown):
             out.append(
                 '<tr class="ev" data-utc="%s" data-imp="%s" data-cur="%s">' % (utc, imp, esc(r['cur'])) +
                 '<td class="t"><time data-utc="%s">%s</time>' % (utc, d.strftime('%H:%M')) +
-                ('<small data-count="%s"></small>' % utc if pending else '') + '</td>' +
+                ('<small data-count="%s"></small>' % utc if pending and not overdue else '') + '</td>' +
                 '<td class="c"><span class="cur">%s</span></td>' % esc(r['cur']) +
                 '<td class="n name">%s</td>' % name_cell +
                 '<td class="i"><span class="imp imp-%s">%s</span></td>' % (imp[0], esc(T['imp'][imp])) +
                 '<td class="num act%s" data-l="%s">%s</td>' % (
-                    (' pending' if pending else '') + (' sur-%s' % sur if sur else ''),
+                    (' pending' if pending and not overdue else '') + (' overdue' if overdue else '') + (' sur-%s' % sur if sur else ''),
                     esc(T['lbl_act']),
-                    '<bdi dir="ltr">%s</bdi>' % esc(r['actual']) if r['actual'] else '\u2014') +
+                    ('<span class="nofig">%s</span>' % esc(T['nofig'])) if overdue
+                    else ('<bdi dir="ltr">%s</bdi>' % esc(r['actual']) if r['actual'] else '\u2014')) +
                 '<td class="num" data-l="%s">%s</td>' % (
                     esc(T['lbl_fc']),
                     '<bdi dir="ltr">%s</bdi>' % esc(r['forecast']) if r['forecast'] else '\u2014') +
@@ -1488,7 +1500,7 @@ def build_calendar_page(lang, depth):
             esc(T['eyebrow'] % cal_range(first, last, lang)),
             esc(T['h1']), esc(T['lede']), stats_html, stale_html, next_html,
             chips, cur_chips, T['tz'],
-            cal_table(lang, T, shown), esc(T['nomatch']), esc(T['noscript']), notes)
+            cal_table(lang, T, shown, model.get('fetched_at')), esc(T['nomatch']), esc(T['noscript']), notes)
 
     title = '%s — %s' % (T['h1'], 'Samir Arman' if lang == 'en' else 'سمير أرمان')
     desc = T['lede']
@@ -3061,11 +3073,10 @@ EAS_REVIEWS = json.load(open(os.path.join(ROOT, 'data/eas-reviews.json'), encodi
 
 # Nine products whose own artwork already carries MT4 or MT5, so the page adds no
 # tag under the cover: a second badge would only repeat what the logo says.
-TAGLESS = {
-    'arman-flying-martingale', 'arman-gold-sniper', 'arman-gold-sniper-mt5',
-    'gold-hedging-ea', 'gold-martingale-smart-ea', 'gold-synergy-pro',
-    'golden-gap-zone-recovery', 'market-pressure-sensor-pro', 'hedging-forex-ea1-mt5-ar',
-}
+TAGLESS = set()
+# The covers are all drawn on one template now, and the badge on the artwork is
+# small. The tag under the card is the field that answers "which platform is
+# this?", so it is on every card, always: no product is left without one.
 # Logos drawn on a white ground, which would read as a lighter rectangle on the
 # paper. Multiply lets the white take the paper's colour and leaves the artwork.
 WHITE_GROUND = set(json.load(open(os.path.join(ROOT, 'data/cover-white-ground.json'), encoding='utf-8')))
@@ -3507,6 +3518,21 @@ def build_section_page(lang, depth, key):
     body = PAGE_SECTIONS.get(lang, {}).get(key, '')
     if not body:
         return None
+    # The home page's section opens with its own eyebrow and heading; the page
+    # already has an H1 and a standfirst above this, so that block is dropped
+    # rather than printed a second time.
+    cut = body.find('<ol class="steps">') if key == 'how' else body.find('<div class="prose">')
+    if cut > 0:
+        body = body[cut:]
+    if key == 'how':
+        # On the home page this step points at the price table further up that
+        # page. This page has no table, so the terms are stated here instead.
+        body = body.replace(
+            'The terms are in the price table above: the full amount under US$100, and 50% up front and 50% on delivery for US$100 and above.',
+            'The terms: the full amount under US$100, and 50% up front and 50% on delivery for US$100 and above.')
+        body = body.replace(
+            'الشروط في جدول الأسعار أعلاه:',
+            'الشروط:')
     title = titles[key][lang]
     lede = ledes[key][lang]
     page = '%s/index.html' % key
