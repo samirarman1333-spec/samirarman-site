@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-24T16:32:44Z",
- "fetched_label": "16:32 GMT, 24 December 2026",
+ "fetched_at": "2026-12-24T17:33:05Z",
+ "fetched_label": "17:33 GMT, 24 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 36,
  "released": 2,
  "events": [
-  {
-   "utc": "2026-12-23T17:30:00Z",
-   "cur": "BRL",
-   "name": "Foreign Exchange Flows",
-   "imp": "low",
-   "actual": "$-2.842B",
-   "forecast": "$0.002B",
-   "previous": "$-1.515B",
-   "revised": null,
-   "a": -2.842,
-   "f": 0.002,
-   "p": -1.515,
-   "released": true,
-   "source": "https://www.bcb.gov.br/en",
-   "id": "a:76020013"
-  },
   {
    "utc": "2026-12-23T17:51:00Z",
    "cur": "USD",
@@ -2699,6 +2683,22 @@
    "released": false,
    "source": "",
    "id": "b:sk:business-confidence"
+  },
+  {
+   "utc": "2026-12-30T08:00:00Z",
+   "cur": "EUR",
+   "name": "PPI MoM",
+   "imp": "low",
+   "actual": null,
+   "forecast": "0.7%",
+   "previous": "1.3%",
+   "revised": null,
+   "a": null,
+   "f": 0.7,
+   "p": 1.3,
+   "released": false,
+   "source": "",
+   "id": "b:at:producer-price-inflation-mom"
   }
  ]
 }
