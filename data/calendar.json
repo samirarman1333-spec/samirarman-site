@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-24T20:46:33Z",
- "fetched_label": "20:46 GMT, 24 December 2026",
+ "fetched_at": "2026-12-24T21:34:29Z",
+ "fetched_label": "21:34 GMT, 24 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 35,
  "released": 0,
  "events": [
-  {
-   "utc": "2026-12-23T21:00:00Z",
-   "cur": "KRW",
-   "name": "Consumer Confidence",
-   "imp": "low",
-   "actual": "102.0",
-   "forecast": "107.0",
-   "previous": "103.1",
-   "revised": null,
-   "a": 102,
-   "f": 107,
-   "p": 103.1,
-   "released": true,
-   "source": "https://www.bok.or.kr/eng/main/main.do",
-   "id": "a:410010001"
-  },
   {
    "utc": "2026-12-23T23:50:00Z",
    "cur": "JPY",
@@ -2699,6 +2683,22 @@
    "released": false,
    "source": "https://www.ine.es/en/",
    "id": "a:724010002"
+  },
+  {
+   "utc": "2026-12-30T08:00:00Z",
+   "cur": "EUR",
+   "name": "HICP m/m",
+   "imp": "low",
+   "actual": null,
+   "forecast": "-0.1%",
+   "previous": "-0.8%",
+   "revised": null,
+   "a": null,
+   "f": -0.1,
+   "p": -0.8,
+   "released": false,
+   "source": "https://www.ine.es/en/",
+   "id": "a:724010003"
   }
  ]
 }
