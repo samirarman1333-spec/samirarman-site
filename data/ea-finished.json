@@ -1,26 +1,42 @@
 {
-  "hedging-forex-ea1": {
-    "poster": "assets/img/ea-video/hedging-forex-ea1.webp",
-    "video": "dCmsVcdMKFU"
-  },
-  "hedging-forex-ea1-mt5-ar": {
-    "poster": "assets/img/ea-video/hedging-forex-ea1-mt5-ar.webp",
-    "video": "G8Tztu5ux-k"
-  },
-  "hedging-forex-ea4": {
-    "poster": "assets/img/ea-video/hedging-forex-ea4.webp",
-    "video": "sYZ42-peYiU"
-  },
-  "the-king-hedging-forex": {
-    "poster": "assets/img/ea-video/the-king-hedging-forex.webp",
-    "video": "DAggIEbIcno"
-  },
-  "the-king-hedging-forex-2r": {
-    "poster": "assets/img/ea-video/the-king-hedging-forex-2r.webp",
-    "video": "xm-A_b39rBY"
-  },
-  "the-king-hedging-forex-2r-mt5": {
-    "poster": "assets/img/ea-video/the-king-hedging-forex-2r-mt5.webp",
-    "video": "J7ZlpAJLC68"
-  }
+ "gold-hedging-ea": {
+  "poster": "assets/img/ea-video/gold-hedging-ea.webp",
+  "video": "eDQ7c76oIFc"
+ },
+ "golden-gap-zone-recovery": {
+  "poster": "assets/img/ea-video/golden-gap-zone-recovery.webp",
+  "video": "XlJAKDF3vEc"
+ },
+ "hedge-gold-smart-arman": {
+  "poster": "assets/img/ea-video/hedge-gold-smart-arman.webp",
+  "video": "EadK8Zhi1zo"
+ },
+ "hedging-forex-ea1": {
+  "poster": "assets/img/ea-video/hedging-forex-ea1.webp",
+  "video": "dCmsVcdMKFU"
+ },
+ "hedging-forex-ea1-mt5-ar": {
+  "poster": "assets/img/ea-video/hedging-forex-ea1-mt5-ar.webp",
+  "video": "G8Tztu5ux-k"
+ },
+ "hedging-forex-ea4": {
+  "poster": "assets/img/ea-video/hedging-forex-ea4.webp",
+  "video": "sYZ42-peYiU"
+ },
+ "smart-hedging-armor": {
+  "poster": "assets/img/ea-video/smart-hedging-armor.webp",
+  "video": "MqqcXtCtFk8"
+ },
+ "the-king-hedging-forex": {
+  "poster": "assets/img/ea-video/the-king-hedging-forex.webp",
+  "video": "DAggIEbIcno"
+ },
+ "the-king-hedging-forex-2r": {
+  "poster": "assets/img/ea-video/the-king-hedging-forex-2r.webp",
+  "video": "xm-A_b39rBY"
+ },
+ "the-king-hedging-forex-2r-mt5": {
+  "poster": "assets/img/ea-video/the-king-hedging-forex-2r-mt5.webp",
+  "video": "J7ZlpAJLC68"
+ }
 }

@@ -619,7 +619,12 @@ BDI_RUN = re.compile(_BDI_WORD + r'(?:[ \u00a0]+' + _BDI_WORD + r')*')
 
 
 def _bdi_segment(text):
-    return BDI_RUN.sub(lambda m: '<bdi>%s</bdi>' % m.group(0), text)
+    """Latin runs get <bdi>, HTML entities are left whole: wrapping one splits
+    "&quot;" into "&<bdi>quot</bdi>;" and the page then prints the entity."""
+    out = []
+    for k, part in enumerate(re.split(r'(&[#A-Za-z0-9]+;)', text)):
+        out.append(part if k % 2 else BDI_RUN.sub(lambda m: '<bdi>%s</bdi>' % m.group(0), part))
+    return ''.join(out)
 
 
 def bdi_isolate(page):
@@ -3261,8 +3266,9 @@ def ea_settings_html(lang, ea):
         name = esc(r['name'])
         if lang == 'ar':
             name = '<bdi dir="ltr">%s</bdi>' % name
-        rows.append('<tr><td class="k">%s</td><td>%s</td></tr>'
-                    % (name, esc(ar_rows.get(r['name']) or r['desc'])))
+        # his copy keeps its own line breaks, and one cell must keep them too
+        text = esc(ar_rows.get(r['name']) or r['desc']).replace('\n', '<br>')
+        rows.append('<tr><td class="k">%s</td><td>%s</td></tr>' % (name, text))
     note = ''
     if lang == 'ar':
         note = ('<p class="ea-settings-note">%s</p>'
