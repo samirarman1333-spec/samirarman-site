@@ -3226,6 +3226,11 @@ def ea_facts_html(lang, depth, ea):
         # around; a value with Arabic in it is left to the page's own direction
         if lang == 'ar' and not re.search(r'[\u0600-\u06FF]', value):
             v = '<bdi dir="ltr">%s</bdi>' % v
+        elif lang == 'ar':
+            # a mixed value ("$1,000 فأكثر") keeps its amount in one piece: left
+            # to the page direction, "1,000" is split around the comma and reads
+            # as 000,1
+            v = re.sub(r'(\$?\d[\d,.]*)', r'<bdi dir="ltr">\1</bdi>', v)
         cells.append((label, v))
     out = '<dl class="ea-spec">' + ''.join(
         '<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), v) for k, v in cells) + '</dl>'
