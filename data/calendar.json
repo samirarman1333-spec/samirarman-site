@@ -1,33 +1,17 @@
 {
- "fetched_at": "2026-12-24T07:29:34Z",
- "fetched_label": "7:29 GMT, 24 December 2026",
+ "fetched_at": "2026-12-24T07:40:36Z",
+ "fetched_label": "7:40 GMT, 24 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
   "high": 10,
-  "medium": 29,
-  "low": 129,
+  "medium": 30,
+  "low": 128,
   "none": 0
  },
- "shown": 39,
+ "shown": 40,
  "released": 20,
  "events": [
-  {
-   "utc": "2026-12-23T07:30:00Z",
-   "cur": "HUF",
-   "name": "Current Account",
-   "imp": "low",
-   "actual": "$0.46B",
-   "forecast": "$1.10B",
-   "previous": "$-0.25B",
-   "revised": null,
-   "a": 0.46,
-   "f": 1.1,
-   "p": -0.25,
-   "released": true,
-   "source": "",
-   "id": "b:hu:current-account"
-  },
   {
    "utc": "2026-12-23T08:00:00Z",
    "cur": "CZK",
@@ -2699,6 +2683,22 @@
    "released": false,
    "source": "https://www.cftc.gov/",
    "id": "a:840520003"
+  },
+  {
+   "utc": "2026-12-28T20:30:00Z",
+   "cur": "USD",
+   "name": "CFTC Crude Oil Non-Commercial Net Positions",
+   "imp": "medium",
+   "actual": null,
+   "forecast": null,
+   "previous": "28.8K",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": 28.8,
+   "released": false,
+   "source": "https://www.cftc.gov/",
+   "id": "a:840520004"
   }
  ]
 }
