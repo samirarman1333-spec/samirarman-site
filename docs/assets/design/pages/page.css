@@ -495,7 +495,7 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
   letter-spacing: 0; text-transform: none; font-size: 13px;
 }
 [dir="rtl"] .ea-settings-t td { line-height: 1.75; }
-[dir="rtl"] .ea-settings-t td.k { direction: ltr; text-align: start; }
+[dir="rtl"] .ea-settings-t td.k { direction: ltr; text-align: right; }
 
 /* Air between the Arabic explanation and the Latin input name, so the first
    letter of the sentence never sits flush against the identifier. Phone layout
