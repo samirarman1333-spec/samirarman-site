@@ -66,21 +66,49 @@ def header(lang, depth, current, page, labels):
 </header>'''
 
 
-def footer(lang, depth, labels):
+def footer(lang, depth, labels=None):
+    """The foot: one component for the whole site.
+
+    Every link is a page of its own. Nothing points at a home-page anchor and
+    nothing points at a page that does not exist: the price table, which lives
+    only on the home page, is not linked from here for that reason."""
     f = SITE['footer']
+    L = {'en': 'English', 'ar': 'العربية'}
+    site = [('strategies/', {'en': 'Strategies', 'ar': 'الاستراتيجيات'}),
+            ('ea/', {'en': 'Expert advisors', 'ar': 'المستشارات'}),
+            ('work/', {'en': 'Work', 'ar': 'العمل'}),
+            ('how/', {'en': 'How it works', 'ar': 'كيف يعمل'}),
+            ('calendar/', {'en': 'Economic calendar', 'ar': 'التقويم الاقتصادي'}),
+            ('questions/', {'en': 'Questions', 'ar': 'أسئلة'})]
+    more = [('week/', {'en': 'The week', 'ar': 'الأسبوع'}),
+            ('news/', {'en': 'News', 'ar': 'الأخبار'}),
+            ('request/', {'en': 'Send me the EA', 'ar': 'أرسل لي المستشار'})]
+    elsewhere = [('MQL5', SITE['links']['mql5']),
+                 ('YouTube', SITE['links']['youtube']),
+                 ('Telegram', SITE['links']['telegram_personal']),
+                 ('Forex Factory', SITE['links']['forexfactory'])]
+    def li_ext(pairs):
+        return ''.join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>'
+                       % (esc(u), esc(l)) for l, u in pairs)
+    def li(pairs):
+        return ''.join('<li><a href="%s"%s>%s</a></li>'
+                       % (href(lang, p, depth) if not p.startswith('http') else p,
+                          ' rel="noopener" target="_blank"' if p.startswith('http') else '',
+                          esc(t(v, lang) if isinstance(v, dict) else v))
+                       for p, v in pairs)
+    legal = ''.join('<a href="%s">%s</a><span class="sep"> · </span>'
+                    % (href(lang, '%s/' % k, depth), esc(t(v, lang)))
+                    for k, v in f['legal'].items())
     email = SITE['links']['email']
-    legal = ('<a href="%s">%s</a>' % (href(lang, 'calendar/', depth),
-                                      'Economic calendar' if lang == 'en' else 'التقويم الاقتصادي')
-             + '<a href="%s">%s</a>' % (href(lang, 'week/', depth),
-                                        'The week' if lang == 'en' else 'الأسبوع')
-             + ''.join('<a href="%s">%s</a>' % (href(lang, '%s/' % k, depth), esc(t(v, lang)))
-                       for k, v in f['legal'].items()))
-    return f'''<footer class="site-foot"><div class="wrap">
-  <p class="foot-contact"><a href="mailto:{email}">{email}</a><a href="{SITE['links']['telegram_personal']}" rel="noopener" target="_blank">Telegram</a><a href="{SITE['links']['youtube']}" rel="noopener" target="_blank">YouTube</a></p>
-  <p class="foot-legal">{legal}</p>
-  <span>{esc(t(f['rights'], lang))}</span>
-  <span>{esc(t(f['note'], lang))}</span>
-</div></footer>'''
+    return f'''<footer class="site-foot" id="site-foot"><div class="foot-in">
+  <div><p class="foot-name">{esc(SITE['brand']['name'])}</p><p class="foot-tag">{esc(t(f['tagline'], lang))}</p></div>
+  <div><h4>{esc(t(f['col_site'], lang))}</h4><ul>{li(site)}</ul></div>
+  <div><h4>{'More' if lang == 'en' else 'المزيد'}</h4><ul>{li(more)}</ul></div>
+  <div><h4>{esc(t(f['col_elsewhere'], lang))}</h4><ul>{li_ext(elsewhere)}</ul></div>
+</div>
+<div class="foot-base"><p style="margin:0">{legal}<a href="mailto:{email}">{esc(email)}</a></p>
+  <span>{esc(t(f['rights'], lang))}</span><span>{esc(t(f['note'], lang))}</span></div>
+</footer>'''
 
 
 def video_plate(lang, depth, st):

@@ -84,3 +84,44 @@
   .site-head .head-in { min-height: 60px; gap: 12px; padding-inline: 18px; }
   .site-head .brand-role { display: none; }
 }
+
+/* ---------- the foot ----------
+   Same idea as the head: one component, literal values, scoped so it renders
+   the same whichever stylesheet the page loaded. Every link is a page. No link
+   points back into a home-page anchor, and nothing here points nowhere. */
+.site-foot {
+  border-top: 1px solid #e6e1d6; background: #fdfcfa; margin-top: 64px;
+  padding-block: 44px 30px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.site-foot .foot-in {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px;
+  max-width: 1180px; margin-inline: auto; padding-inline: 24px;
+}
+.site-foot .foot-name {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: 19px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 6px; color: #14161a;
+}
+.site-foot .foot-tag { font-size: 14px; line-height: 1.5; color: #787d87; margin: 0; max-width: 30ch; }
+.site-foot h4 {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+  color: #787d87; font-weight: 600; margin: 0 0 12px;
+}
+.site-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.site-foot ul a { font-size: 14px; color: #4a4e57; text-decoration: none; }
+.site-foot ul a:hover { color: #14161a; }
+.site-foot .foot-base {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px;
+  max-width: 1180px; margin: 34px auto 0; padding: 18px 24px 0;
+  border-top: 1px solid #efeae0; font-size: 12.5px; color: #787d87;
+}
+.site-foot .foot-base a { color: #787d87; text-decoration: none; }
+.site-foot .foot-base a:hover { color: #14161a; }
+.site-foot .foot-base .sep { color: #c9c3b6; }
+@media (max-width: 900px) {
+  .site-foot .foot-in { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .site-foot .foot-in { grid-template-columns: 1fr; gap: 22px; }
+}

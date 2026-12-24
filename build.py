@@ -210,7 +210,7 @@ def head(lang, depth, title, description, page_class='', sheet='design', path='i
 <link rel="icon" href="{asset('assets/img/favicon-32.png', depth)}" sizes="32x32">
 <link rel="apple-touch-icon" href="{apple}">
 <link rel="stylesheet" href="{css}">
-<link rel="stylesheet" href="{asset('assets/css/head.css', depth)}">
+<link rel="stylesheet" href="{asset('assets/css/chrome.css', depth)}">
 {ld}
 </head>
 <body class="{page_class}">
@@ -228,49 +228,9 @@ def header(lang, depth, current='', page=None):
 
 
 def footer(lang, depth):
-    f = SITE['footer']
-    cols = []
-    site_links = [
-        (t(SITE['nav'][0]['label'], lang), href(lang, 'strategies/', depth)),
-        (t(SITE['nav'][1]['label'], lang), href(lang, 'ea/', depth)),
-        ('Economic calendar' if lang == 'en' else 'التقويم الاقتصادي',
-         href(lang, 'calendar/', depth)),
-        ('The week' if lang == 'en' else 'الأسبوع', href(lang, 'week/', depth)),
-        (t(SITE['prices']['title'], lang), href(lang, '', depth) + '#prices'),
-        (t(SITE['how']['title'], lang), href(lang, '', depth) + '#how'),
-        (t(SITE['contact']['title'], lang), href(lang, '', depth) + '#contact'),
-    ]
-    elsewhere = [
-        ('MQL5', SITE['links']['mql5']),
-        ('YouTube', SITE['links']['youtube']),
-        ('Telegram', SITE['links']['telegram_personal']),
-        ('Forex Factory', SITE['links']['forexfactory']),
-    ]
-    def links(pairs):
-        out = []
-        for label, url in pairs:
-            ext = ' rel="noopener"' if url.startswith('http') else ''
-            out.append('<li><a href="%s"%s>%s</a></li>' % (url, ext, esc(label)))
-        return ''.join(out)
-    return f'''</main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-in">
-      <div>
-        <p class="brand-name" style="margin:0 0 6px">{esc(SITE['brand']['name'])}</p>
-        <p class="muted" style="font-size:14px;max-width:34ch;margin:0">{esc(t(f['tagline'], lang))}</p>
-      </div>
-      <div><h4>{esc(t(f['col_site'], lang))}</h4><ul class="foot-links">{links(site_links)}</ul></div>
-      <div><h4>{esc(t(f['col_elsewhere'], lang))}</h4><ul class="foot-links">{links(elsewhere)}</ul></div>
-    </div>
-    <div class="foot-base">
-      <span>{esc(t(f['rights'], lang))}</span>
-      <span>{esc(t(f['note'], lang))}</span>
-    </div>
-  </div>
-</footer>
-'''
-
+    """The site foot, from one place only: tpl.footer."""
+    _wire_tpl()
+    return tpl.footer(lang, depth)
 
 def script(lang, depth, name):
     return f'<script src="{asset("assets/js/" + name, depth)}" defer></script>\n</body>\n</html>\n'
