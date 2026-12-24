@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-24T06:29:16Z",
- "fetched_label": "6:29 GMT, 24 December 2026",
+ "fetched_at": "2026-12-24T07:18:54Z",
+ "fetched_label": "7:18 GMT, 24 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -10,56 +10,8 @@
   "none": 0
  },
  "shown": 39,
- "released": 21,
+ "released": 20,
  "events": [
-  {
-   "utc": "2026-12-23T07:00:00Z",
-   "cur": "THB",
-   "name": "Interest Rate Decision",
-   "imp": "medium",
-   "actual": "1%",
-   "forecast": "1%",
-   "previous": "1%",
-   "revised": null,
-   "a": 1,
-   "f": 1.0,
-   "p": 1,
-   "released": true,
-   "source": "",
-   "id": "b:th:interest-rate"
-  },
-  {
-   "utc": "2026-12-23T07:00:00Z",
-   "cur": "PHP",
-   "name": "Budget Balance",
-   "imp": "low",
-   "actual": "$-198B",
-   "forecast": "$-15B",
-   "previous": "$14B",
-   "revised": null,
-   "a": -198,
-   "f": -15.0,
-   "p": 13.7,
-   "released": true,
-   "source": "",
-   "id": "b:ph:government-budget-value"
-  },
-  {
-   "utc": "2026-12-23T07:00:00Z",
-   "cur": "NOK",
-   "name": "General Public Domestic Loan Debt y/y",
-   "imp": "low",
-   "actual": "5.1%",
-   "forecast": "5.2%",
-   "previous": "4.9%",
-   "revised": null,
-   "a": 5.1,
-   "f": 5.2,
-   "p": 4.9,
-   "released": true,
-   "source": "https://www.ssb.no/en/",
-   "id": "a:578020020"
-  },
   {
    "utc": "2026-12-23T07:30:00Z",
    "cur": "HUF",
@@ -2699,6 +2651,54 @@
    "released": false,
    "source": "https://www.cftc.gov/",
    "id": "a:756520001"
+  },
+  {
+   "utc": "2026-12-28T20:30:00Z",
+   "cur": "USD",
+   "name": "CFTC Copper Non-Commercial Net Positions",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "13.7K",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": 13.7,
+   "released": false,
+   "source": "https://www.cftc.gov/",
+   "id": "a:840520001"
+  },
+  {
+   "utc": "2026-12-28T20:30:00Z",
+   "cur": "USD",
+   "name": "CFTC Silver Non-Commercial Net Positions",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "13.5K",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": 13.5,
+   "released": false,
+   "source": "https://www.cftc.gov/",
+   "id": "a:840520002"
+  },
+  {
+   "utc": "2026-12-28T20:30:00Z",
+   "cur": "USD",
+   "name": "CFTC Gold Non-Commercial Net Positions",
+   "imp": "medium",
+   "actual": null,
+   "forecast": null,
+   "previous": "168.6K",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": 168.6,
+   "released": false,
+   "source": "https://www.cftc.gov/",
+   "id": "a:840520003"
   }
  ]
 }
