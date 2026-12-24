@@ -2178,8 +2178,8 @@ def build_sitemap():
                                       encoding='utf-8')).get('items'))
     except (FileNotFoundError, ValueError):
         news_ok = False
-    pages = ['', 'ea/', 'strategies/', 'request/', 'work/new-ea/', 'work/fix/',
-             'work/conversion/'] + \
+    pages = ['', 'ea/', 'strategies/', 'request/', 'work/', 'how/', 'questions/',
+             'work/new-ea/', 'work/fix/', 'work/conversion/'] + \
             (['calendar/', 'week/'] if cal and cal.get('events') else []) + \
             (['news/'] if news_ok else []) + \
             (['calendar/%s/' % e['slug'] for e in cal_curated()] if cal and cal.get('events') else []) + \
@@ -2665,6 +2665,9 @@ def main():
             ('request/index.html', build_request_v2),
             ('calendar/index.html', build_calendar_page),
             ('week/index.html', build_week_page),
+            ('work/index.html', build_work_index),
+            ('how/index.html', lambda l, d: build_section_page(l, d, 'how')),
+            ('questions/index.html', lambda l, d: build_section_page(l, d, 'questions')),
             ('work/new-ea/index.html', lambda l, d: build_work_page(l, d, 'new-ea')),
             ('work/fix/index.html', lambda l, d: build_work_page(l, d, 'fix')),
             ('work/conversion/index.html', lambda l, d: build_work_page(l, d, 'conversion')),
@@ -3465,6 +3468,98 @@ def build_request_v2(lang, depth):
             + '<a href="mailto:' + SITE['links']['email'] + '">' + SITE['links']['email'] + '</a>' + {'en': '.', 'ar': '.'}[lang] + '</p>' + tg + '</div></section>'
             + '<section class="section">' + tpl.head_block(t(c['pay_title'], lang), t(c['pay_title'], lang), t(c['pay_lede'], lang))
             + '<div class="req-body"><p>' + esc(pay) + '</p></div></section>'
+            + '</div></main>' + tpl.footer(lang, depth, lab))
+
+
+# The text of two home-page sections, lifted verbatim so the standalone pages
+# say exactly what the home page says. Written once, in the home page, and read
+# here instead of being typed a second time.
+try:
+    PAGE_SECTIONS = json.load(open(os.path.join(ROOT, 'data/page-sections.json'), encoding='utf-8'))
+except FileNotFoundError:
+    PAGE_SECTIONS = {}
+
+WORK_KINDS = [
+    ('new-ea',
+     {'en': 'A new expert advisor, indicator or script',
+      'ar': 'مستشار أو مؤشر أو سكربت جديد'},
+     {'en': 'Written in MQL4 or MQL5 from your specification. You receive the source code, so the file is yours.',
+      'ar': 'مكتوب بـ MQL4 أو MQL5 من مواصفاتك. تستلم الكود المصدري، فالملف النهائي ملكك.'},
+     {'en': 'What I need to start: what it should do, what it should do instead when it should not trade, and the symbol and timeframe you have in mind.',
+      'ar': 'ما أحتاجه للبدء: ما يجب أن يفعله، وما يجب أن يفعله بدلًا من ذلك حين لا يجب أن يتداول، والرمز والإطار الزمني اللذان تفكر فيهما.'}),
+    ('fix',
+     {'en': 'A change, a fix or an addition',
+      'ar': 'تعديل أو إصلاح أو إضافة'},
+     {'en': 'Something in your file does not work, or you want break-even, a trailing stop, a time filter, lot rules or one more entry condition added.',
+      'ar': 'شيء في ملفك لا يعمل، أو تريد إضافة نقطة التعادل أو التريلينغ ستوب أو فلتر وقت أو قواعد لحجم اللوت أو شرط دخول إضافي.'},
+     {'en': 'What I need to start: your source file, .mq4 or .mq5. I do not work on a compiled EX4 or EX5.',
+      'ar': 'ما أحتاجه للبدء: ملفك المصدري، mq4 أو mq5. أنا لا أعمل على ملف مُجمَّع بصيغة EX4 أو EX5.'}),
+    ('conversion',
+     {'en': 'A conversion between MQL4 and MQL5',
+      'ar': 'تحويل بين MQL4 و MQL5'},
+     {'en': 'In either direction, from your source file, with the whole thing carried across: orders, position management, trailing, sessions, spread handling and magic numbers.',
+      'ar': 'في أي اتجاه، من ملفك المصدري، وينتقل كل شيء: الأوامر، وإدارة الصفقات، والتريلينغ، والجلسات، والتعامل مع السبريد، وأرقام الماجيك.'},
+     {'en': 'What I need to start: the source file you have, and which platform you are moving to.',
+      'ar': 'ما أحتاجه للبدء: الملف المصدري الذي لديك، والمنصة التي تنتقل إليها.'}),
+]
+
+
+def build_work_index(lang, depth):
+    """The Work page: the three kinds of work, each pointing at its own page.
+    No price is printed here - the prices on the home page are the ones in
+    question, and a second copy of them would be a second place to be wrong."""
+    _wire_tpl()
+    lab = nav_labels(lang)
+    title = {'en': 'Work', 'ar': 'العمل'}[lang]
+    lede = {'en': 'Three kinds of work on MetaTrader code, each with a page of its own. I read the file or the specification first, then quote a price and a date. Nothing starts before you agree to both.',
+            'ar': 'ثلاثة أنواع من العمل على كود ميتاتريدر، ولكل نوع صفحته. أقرأ الملف أو المواصفات أولًا، ثم أخبرك بالسعر والموعد. ولا شيء يبدأ قبل أن توافق على الاثنين.'}[lang]
+    blocks = ''
+    for key, h, what, need in WORK_KINDS:
+        blocks += ('<h3><a href="%s">%s</a></h3><p>%s</p><p>%s</p>'
+                   % (href(lang, 'work/%s/' % key, depth), esc(h[lang]),
+                      esc(what[lang]), esc(need[lang])))
+    note = {'en': 'The fourth thing I do, writing a product listing and its five images, needs no source file. It is described on the home page with the rest of the prices, and it starts the same way: send the product and I reply with a price.',
+            'ar': 'الشيء الرابع الذي أعمله، كتابة إعلان منتج وصوره الخمس، لا يحتاج ملفًا مصدريًا. وهو موصوف في الرئيسية مع بقية الأسعار، ويبدأ بالطريقة نفسها: أرسل المنتج وأجيبك بالسعر.'}[lang]
+    cta = {'en': 'Send me the file or the specification, and I reply within one working day with a price and a date.',
+           'ar': 'أرسل لي الملف أو المواصفات، وأجيب خلال يوم عمل واحد بالسعر والموعد.'}[lang]
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-work', 'work/index.html',
+                 path=prefix(lang) + 'work/index.html',
+                 ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))), (title, None)]))
+            + tpl.header(lang, depth, 'work', 'work/index.html', lab)
+            + '<main>' + SPRITE + '<div class="wrap">'
+            + tpl.article_head(lang, depth, [(title, None)], title, lede,
+                               tpl.meta_item('3', {'en': 'kinds of work', 'ar': 'أنواع من العمل'}[lang], last=True))
+            + '<section class="section"><div class="req-body">' + blocks + '<p>' + esc(note) + '</p></div></section>'
+            + '<section class="section"><div class="req-body"><p>' + esc(cta) + '</p>'
+            + '<p><a class="btn" href="' + href(lang, 'request/', depth) + '">'
+            + {'en': 'Send me the EA', 'ar': 'أرسل لي المستشار'}[lang] + '</a></p></div></section>'
+            + '</div></main>' + tpl.footer(lang, depth, lab))
+
+
+def build_section_page(lang, depth, key):
+    """A home-page section given a page of its own: How it works, and Questions.
+    The text is the home page's own, lifted verbatim."""
+    _wire_tpl()
+    lab = nav_labels(lang)
+    titles = {'how': {'en': 'How it works', 'ar': 'كيف يعمل'},
+              'questions': {'en': 'Questions', 'ar': 'أسئلة'}}
+    ledes = {'how': {'en': 'Four steps, no account and no cart. Nothing starts before you agree to the price and the date.',
+                     'ar': 'أربع خطوات، بلا حساب وبلا سلة شراء. ولا شيء يبدأ قبل أن توافق على السعر والموعد.'},
+             'questions': {'en': 'What people ask before they send a file, answered plainly.',
+                           'ar': 'ما يسأله الناس قبل أن يرسلوا ملفًا، بإجابة صريحة.'}}
+    body = PAGE_SECTIONS.get(lang, {}).get(key, '')
+    if not body:
+        return None
+    title = titles[key][lang]
+    lede = ledes[key][lang]
+    page = '%s/index.html' % key
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-' + key, page,
+                 path=prefix(lang) + page,
+                 ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))), (title, None)]))
+            + tpl.header(lang, depth, key, page, lab)
+            + '<main>' + SPRITE + '<div class="wrap">'
+            + tpl.article_head(lang, depth, [(title, None)], title, lede)
+            + '<section class="section">' + body + '</section>'
             + '</div></main>' + tpl.footer(lang, depth, lab))
 
 

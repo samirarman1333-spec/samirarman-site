@@ -34,27 +34,32 @@ def crumb(lang, depth, trail):
 
 
 def header(lang, depth, current, page, labels):
-    """Site head: brand, three nav links, and the details menu for phones.
-    Every menu link is a page change, so the panel is gone with the page."""
+    """Site head: the six sections, each one a page of its own.
+
+    Every item is a page change. No item is an anchor back into the home page:
+    a section that has no page of its own does not appear here. The button is
+    the same destination from every page."""
     other = 'ar' if lang == 'en' else 'en'
-    nav_items = [
-        ('eas', labels['eas'], href(lang, 'ea/', depth)),
-        ('strategies', labels['strategies'], href(lang, 'strategies/', depth)),
-        ('calendar', 'Economic calendar' if lang == 'en' else 'التقويم الاقتصادي',
-         href(lang, 'calendar/', depth)),
-        ('request', labels['request'], href(lang, 'request/', depth)),
-    ]
-    nav = ''.join(
-        '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == current else '', esc(l))
-        for k, l, u in nav_items)
-    menu = ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == current else '', esc(l))
-                   for k, l, u in nav_items)
+    L = {'strategies': {'en': 'Strategies', 'ar': 'الاستراتيجيات'},
+         'eas': {'en': 'Expert advisors', 'ar': 'المستشارات'},
+         'work': {'en': 'Work', 'ar': 'العمل'},
+         'how': {'en': 'How it works', 'ar': 'كيف يعمل'},
+         'calendar': {'en': 'Economic calendar', 'ar': 'التقويم الاقتصادي'},
+         'questions': {'en': 'Questions', 'ar': 'أسئلة'}}
+    nav_items = [(k, L[k][lang], href(lang, k + '/', depth)) for k in
+                 ('strategies', 'eas', 'work', 'how', 'calendar', 'questions')]
+    def links(extra=''):
+        return ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == current else '', esc(l))
+                       for k, l, u in nav_items)
+    cta_label = {'en': 'Send me the EA', 'ar': 'أرسل لي المستشار'}[lang]
+    cta = href(lang, 'request/', depth)
     lang_label = SITE['langs'][other]['name']
     lang_url = rel(depth) + prefix(other) + page
-    return f'''<header class="site-head"><div class="wrap">
-  <a class="brand" href="{href(lang, '', depth)}"><span class="brand-name">{esc(SITE['brand']['name'])}</span><span class="brand-mark">MQL4 · MQL5</span></a>
-  <nav class="nav">{nav}<a href="{lang_url}" lang="{other}" dir="{SITE['langs'][other]['dir']}" hreflang="{other}">{esc(lang_label)}</a></nav>
-  <details class="menu"><summary>{'Menu' if lang == 'en' else 'القائمة'}</summary><div class="menu-panel">{menu}<a href="{lang_url}" lang="{other}" dir="{SITE['langs'][other]['dir']}">{esc(lang_label)}</a></div></details>
+    return f'''<header class="site-head"><div class="wrap head-in">
+  <a class="brand" href="{href(lang, '', depth)}"><span class="brand-name">{esc(SITE['brand']['name'])}</span><span class="brand-role">MQL4 / MQL5 developer</span></a>
+  <nav class="nav" aria-label="Main">{links()}</nav>
+  <div class="head-tools"><div class="lang" role="group" aria-label="Language"><span aria-current="true">{lang.upper()}</span><a href="{lang_url}" hreflang="{other}" lang="{other}">{other.upper()}</a></div><a class="btn btn-sm" href="{cta}">{esc(cta_label)}</a></div>
+  <nav class="nav-mobile" aria-label="Sections">{links()}</nav>
 </div></header>'''
 
 
