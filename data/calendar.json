@@ -1,49 +1,17 @@
 {
- "fetched_at": "2026-12-24T14:32:04Z",
- "fetched_label": "14:32 GMT, 24 December 2026",
+ "fetched_at": "2026-12-24T15:03:29Z",
+ "fetched_label": "15:03 GMT, 24 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
-  "high": 5,
-  "medium": 33,
+  "high": 4,
+  "medium": 34,
   "low": 130,
   "none": 0
  },
  "shown": 38,
- "released": 6,
+ "released": 4,
  "events": [
-  {
-   "utc": "2026-12-23T15:00:00Z",
-   "cur": "USD",
-   "name": "New Home Sales",
-   "imp": "high",
-   "actual": "562K",
-   "forecast": "767K",
-   "previous": "701K",
-   "revised": "632K",
-   "a": 0.562,
-   "f": 0.767,
-   "p": 0.701,
-   "released": true,
-   "source": "https://census.gov",
-   "id": "a:840020008"
-  },
-  {
-   "utc": "2026-12-23T15:00:00Z",
-   "cur": "USD",
-   "name": "New Home Sales m/m",
-   "imp": "medium",
-   "actual": "-11.1%",
-   "forecast": "0.7%",
-   "previous": "14.2%",
-   "revised": "2.8%",
-   "a": -11.1,
-   "f": 0.7,
-   "p": 14.2,
-   "released": true,
-   "source": "https://census.gov",
-   "id": "a:840020009"
-  },
   {
    "utc": "2026-12-23T15:30:00Z",
    "cur": "USD",
@@ -2699,6 +2667,38 @@
    "released": false,
    "source": "",
    "id": "b:gb:nationwide-housing-prices-yoy"
+  },
+  {
+   "utc": "2026-12-30T07:00:00Z",
+   "cur": "GBP",
+   "name": "Nationwide Housing Prices MoM",
+   "imp": "medium",
+   "actual": null,
+   "forecast": "-0.4%",
+   "previous": "-0.2%",
+   "revised": null,
+   "a": null,
+   "f": -0.4,
+   "p": -0.2,
+   "released": false,
+   "source": "",
+   "id": "b:gb:nationwide-housing-prices-mom"
+  },
+  {
+   "utc": "2026-12-30T07:00:00Z",
+   "cur": "TRY",
+   "name": "Unemployment Rate",
+   "imp": "medium",
+   "actual": null,
+   "forecast": "8.4%",
+   "previous": "8.3%",
+   "revised": null,
+   "a": null,
+   "f": 8.4,
+   "p": 8.3,
+   "released": false,
+   "source": "",
+   "id": "b:tr:unemployment-rate"
   }
  ]
 }
