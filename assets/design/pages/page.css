@@ -313,6 +313,8 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
 .ea-video-alt a { font-size: var(--t-13); color: var(--ink-3); text-decoration: none;
   border-bottom: 1px solid var(--rule-strong); padding-bottom: 1px; }
 .ea-video-alt a:hover, .ea-video-alt a:focus-visible { color: var(--brass); }
+.ea-video-credit { margin: 8px 0 0; font-size: var(--t-13); color: var(--ink-3);
+  letter-spacing: .01em; }
 
 @media (max-width: 760px) {
   .ea-one { padding-bottom: 56px; }

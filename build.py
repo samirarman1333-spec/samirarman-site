@@ -3363,6 +3363,9 @@ def build_ea_v4(lang, depth, ea):
             img_html = ('    <img src="%s" alt="" width="1280" height="720" loading="lazy" '
                         'decoding="async" onerror="this.onerror=null;this.src=\'%s\'">\n'
                         % (poster, poster_fallback))
+        credit = ('<p class="ea-video-credit">%s</p>\n'
+                  % esc({'en': "Samir's own recording of this expert.",
+                         'ar': 'تسجيل سامر نفسه لهذا المستشار.'}[lang]))
         video_html = ('<div class="ea-video">\n  <button class="video-facade" type="button" '
                       'data-video="%s" aria-label="%s: %s">\n'
                       '%s'
@@ -3371,8 +3374,10 @@ def build_ea_v4(lang, depth, ea):
                       '    <span class="video-play" aria-hidden="true"></span>\n'
                       '    <span class="video-label">%s</span>\n  </button>\n'
                       '  <p class="ea-video-alt"><a href="https://www.youtube.com/watch?v=%s" '
-                      'target="_blank" rel="noopener noreferrer">%s →</a></p>\n</div>'
-                      % (vid, esc(play), esc(name), img_html, esc(name), esc(play), vid, esc(watch)))
+                      'target="_blank" rel="noopener noreferrer">%s →</a></p>\n'
+                      '%s</div>'
+                      % (vid, esc(play), esc(name), img_html, esc(name), esc(play), vid, esc(watch),
+                         credit))
 
     return (head(lang, depth, page_title, text, 'page-ea-one',
                  path=prefix(lang) + 'ea/%s/index.html' % slug,

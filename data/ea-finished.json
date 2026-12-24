@@ -1,6 +1,12 @@
 {
- "arman-flying-different": {},
- "arman-flying-ea-x3": {},
+ "arman-flying-different": {
+  "video": "hoZPpAcG9q0",
+  "poster": "assets/img/ea-video/arman-flying-different.webp"
+ },
+ "arman-flying-ea-x3": {
+  "video": "nVVHkKVeWas",
+  "poster": "assets/img/ea-video/arman-flying-ea-x3.webp"
+ },
  "arman-flying-martingale": {
   "poster": "assets/img/ea-video/arman-flying-martingale.webp",
   "video": "IKtKBI9ql3I"
@@ -21,8 +27,14 @@
   "poster": "assets/img/ea-video/forex-dream-x.webp",
   "video": "P83jyOsilMw"
  },
- "forex-safety": {},
- "forex-safety-ea2": {},
+ "forex-safety": {
+  "video": "5IqdDrfjWxI",
+  "poster": "assets/img/ea-video/forex-safety.webp"
+ },
+ "forex-safety-ea2": {
+  "video": "87uJhvZclHM",
+  "poster": "assets/img/ea-video/forex-safety-ea2.webp"
+ },
  "gold-gap-trading-ea": {
   "poster": "assets/img/ea-video/gold-gap-trading-ea.webp",
   "video": "e9hNfawYpco"
@@ -72,12 +84,18 @@
   "video": "RFD0X3hIeyY"
  },
  "mosalah-ea": {},
- "ninja-forex-ea": {},
+ "ninja-forex-ea": {
+  "video": "4dEUpQGz2Zs",
+  "poster": "assets/img/ea-video/ninja-forex-ea.webp"
+ },
  "recovery-zone-ea5": {
   "poster": "assets/img/ea-video/recovery-zone-ea5.webp",
   "video": "6-gG0Pp3Lcc"
  },
- "smart-counter-grid-pro": {},
+ "smart-counter-grid-pro": {
+  "video": "ZjP8ez_Fess",
+  "poster": "assets/img/ea-video/smart-counter-grid-pro.webp"
+ },
  "smart-hedging-armor": {
   "poster": "assets/img/ea-video/smart-hedging-armor.webp",
   "video": "MqqcXtCtFk8"
@@ -102,7 +120,10 @@
   "poster": "assets/img/ea-video/the-king-hedging-forex-2r-mt5.webp",
   "video": "J7ZlpAJLC68"
  },
- "the-top-king-hedging-forex": {},
+ "the-top-king-hedging-forex": {
+  "video": "e228uimFYsA",
+  "poster": "assets/img/ea-video/the-top-king-hedging-forex.webp"
+ },
  "xau-smart-grid-pro": {
   "poster": "assets/img/ea-video/xau-smart-grid-pro.webp",
   "video": "fiUQaDYSbDs"
