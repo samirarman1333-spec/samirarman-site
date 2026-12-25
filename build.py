@@ -3781,6 +3781,21 @@ FACT_LABELS = {
     'timeframe': ('Timeframe', 'الإطار الزمني'),
     'deposit': ('Minimum deposit', 'أدنى إيداع'),
 }
+# His own word for the deposit figure, stored per product in data/ea-facts.json
+# as deposit_label. A listing that says "suggested starting capital" must not
+# reach the page as "minimum deposit", because that turns a reference amount
+# into a requirement he never made. A product with no label, or one not listed
+# here, falls back to the plain words above.
+DEPOSIT_LABELS = {
+    'Minimum deposit': ('Minimum deposit', 'أدنى إيداع'),
+    'Minimum balance': ('Minimum balance', 'أدنى رصيد'),
+    'Starting capital': ('Starting capital', 'رأس مال البداية'),
+    'Minimum capital': ('Minimum capital', 'أدنى رأس مال'),
+    'Suggested starting capital': ('Suggested starting capital', 'رأس مال بداية مقترح'),
+    'Suggested minimum capital': ('Suggested minimum capital', 'أدنى رأس مال مقترح'),
+    'Account balance': ('Account balance', 'رصيد الحساب'),
+}
+
 
 # Two pairs of products describe almost the same method. Nothing is merged: the
 # note points at the sibling so a reader comparing the two finds the other one,
@@ -3808,7 +3823,10 @@ def ea_facts_html(lang, depth, ea, platform_row=True):
     for key in ('symbols', 'timeframe', 'deposit'):
         value = (disp.get(key) or {}).get(lang)
         if value:
-            rows.append((FACT_LABELS[key][0 if lang == 'en' else 1], value))
+            label = FACT_LABELS[key]
+            if key == 'deposit':
+                label = DEPOSIT_LABELS.get(f.get('deposit_label') or '', label)
+            rows.append((label[0 if lang == 'en' else 1], value))
     cells = []
     for label, value in rows:
         v = esc(value)
