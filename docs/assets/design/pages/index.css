@@ -82,7 +82,7 @@
    1300 there is room for the unwrapped table; below 761 the stacked layout
    above takes over. */
 @media (min-width: 761px) and (max-width: 1299px) {
-  .page-home table.spec td.val { white-space: normal; }
+  .page-home table.spec td.val { white-space: normal; padding-inline-start: 20px; }
   .page-home table.spec td .code { white-space: normal; }
   .page-home table.spec td, .page-home table.spec th { overflow-wrap: anywhere; }
 }
