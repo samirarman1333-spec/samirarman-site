@@ -4322,6 +4322,7 @@ def build_home_v2(lang, depth):
             + '<span class="video-play" aria-hidden="true"></span>'
             + '<span class="video-label">' + esc(tour_label[lang]) + '</span>'
             + '</button></div></section>'
+            + script(lang, depth, 'video.js')
             + '<section class="section" id="work">' + tpl.head_block(t(SITE['work']['eyebrow'], lang), t(SITE['work']['title'], lang), t(SITE['work']['lede'], lang)) + work + '</section>'
             + '<section class="section" id="prices">' + tpl.head_block(t(SITE['prices']['title'], lang), t(SITE['prices']['title'], lang), t(SITE['prices']['lede'], lang)) + table
             + '<div class="prose"><p>' + esc(t(SITE['prices']['tiers'], lang)) + '</p><p>' + esc(t(SITE['prices']['terms'], lang)) + '</p></div></section>'

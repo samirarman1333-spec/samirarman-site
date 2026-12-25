@@ -293,5 +293,7 @@
 @media (max-width: 760px) {
   .tour-video .video-play { width: 56px; height: 56px; right: 18px; }
   .tour-video .video-play::before { border-inline-start-width: 15px; border-top-width: 9px; border-bottom-width: 9px; }
-  .tour-video .video-label { inset-inline: 14px; bottom: 12px; font-size: 10.5px; }
+  /* the poster's own title runs along the bottom left at this size, so the
+     label would land on top of it. The play button says what it does. */
+  .tour-video .video-label { display: none; }
 }
