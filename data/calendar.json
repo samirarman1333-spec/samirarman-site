@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-25T08:47:48Z",
- "fetched_label": "8:47 GMT, 25 December 2026",
+ "fetched_at": "2026-12-25T09:38:42Z",
+ "fetched_label": "9:38 GMT, 25 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,38 +12,6 @@
  "shown": 37,
  "released": 2,
  "events": [
-  {
-   "utc": "2026-12-24T09:30:00Z",
-   "cur": "EUR",
-   "name": "Tourist Arrivals YoY",
-   "imp": "low",
-   "actual": "2.0%",
-   "forecast": "3.2%",
-   "previous": "6.3%",
-   "revised": null,
-   "a": 2.0,
-   "f": 3.2,
-   "p": 6.3,
-   "released": true,
-   "source": "",
-   "id": "b:si:tourist-arrivals"
-  },
-  {
-   "utc": "2026-12-24T09:30:00Z",
-   "cur": "EUR",
-   "name": "Business Confidence",
-   "imp": "low",
-   "actual": "-3",
-   "forecast": "-4",
-   "previous": "-2",
-   "revised": null,
-   "a": -3,
-   "f": -4,
-   "p": -2,
-   "released": true,
-   "source": "",
-   "id": "b:si:business-confidence"
-  },
   {
    "utc": "2026-12-24T11:30:00Z",
    "cur": "TRY",
@@ -2731,6 +2699,38 @@
    "released": false,
    "source": "",
    "id": "b:hu:calendar"
+  },
+  {
+   "utc": "2026-12-30T11:00:00Z",
+   "cur": "GEL",
+   "name": "Current Account",
+   "imp": "low",
+   "actual": null,
+   "forecast": "$-166.0M",
+   "previous": "$-145.2M",
+   "revised": null,
+   "a": null,
+   "f": -166.0,
+   "p": -145.2,
+   "released": false,
+   "source": "",
+   "id": "b:ge:current-account"
+  },
+  {
+   "utc": "2026-12-30T11:00:00Z",
+   "cur": "EUR",
+   "name": "Inflation Rate MoM Prel",
+   "imp": "low",
+   "actual": null,
+   "forecast": "0.1%",
+   "previous": "-0.7%",
+   "revised": null,
+   "a": null,
+   "f": 0.1,
+   "p": -0.7,
+   "released": false,
+   "source": "",
+   "id": "b:pt:inflation-rate-mom"
   }
  ]
 }
