@@ -30,8 +30,11 @@ EAS = json.load(open(os.path.join(ROOT, 'data/eas.json'), encoding='utf-8'))
 # The old site's own tags per product ("mt4 gold hedging trend"): the filter
 # chips match any tag, so a product can sit in Gold and Hedging at once.
 EA_TAGS = json.load(open(os.path.join(ROOT, 'data/ea-tags.json'), encoding='utf-8'))
-# Read from each product page on the MQL5 Market, anonymous, on the date inside.
-EA_PRICES = json.load(open(os.path.join(ROOT, 'data/ea-prices.json'), encoding='utf-8'))
+# data/ea-prices.json is kept as a record of what the product pages said on one
+# date. It is deliberately not loaded and never rendered: no price of any kind
+# for an expert advisor appears on this site, and a number printed here would be
+# a number someone has to remember to change. The price lives on the product's
+# own MQL5 page, and the buy button goes there.
 
 LANGS = ('en', 'ar')
 DIR = {'en': 'ltr', 'ar': 'rtl'}
@@ -236,44 +239,6 @@ def script(lang, depth, name):
     return f'<script src="{asset("assets/js/" + name, depth)}" defer></script>\n</body>\n</html>\n'
 
 
-# ---------------------------------------------------------------- cards
-def card(lang, depth, ea, pick=False):
-    name = ea['name']
-    blurb = t({'en': ea['blurb_en'], 'ar': ea['blurb_ar']}, lang)
-    cover = ea_cover(ea)
-    art = asset('assets/img/plate/%s.webp' % ea['slug'], depth)
-    url = (rel(depth) + prefix(lang) + 'ea/%s/' % ea['slug']) if ea_available(lang, ea) else ea['url']
-    ext = '' if ea_available(lang, ea) else ' rel="noopener" target="_blank"'
-    plat = ea['platform']
-    tag_cls = 'tag' + (' tag-mt5' if plat == 'MT5' else '')
-    go = ('<span class="card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>')
-    cls = 'card pick' if pick else 'card'
-    flag = f'<span class="pick-flag">{"Pick" if lang == "en" else "اختيار"}</span>' if pick else ''
-    if cover:
-        art_html = ('<div class="plate plate-cover%s">%s<img src="%s" alt="" width="800" height="800" '
-                    'loading="lazy" decoding="async"></div>'
-                    % (' blend' if ea['slug'] in WHITE_GROUND else '', flag, asset(cover, depth)))
-    else:
-        art_html = ('<div class="plate">%s<img src="%s" alt="" width="640" height="480" '
-                    'loading="lazy" decoding="async"></div>' % (flag, art))
-    tag_html = ('<span class="%s">%s</span>' % (tag_cls, plat)
-                if (not cover or ea['slug'] not in TAGLESS) else '')
-    return f'''<a class="{cls}" href="{esc(url)}"{ext}
-   data-platform="{plat}" data-family="{ea['family']}" data-markets="{' '.join(ea['markets'])}"
-   data-name="{esc(name.lower())}">
-  {art_html}
-  <div class="card-body">
-    <h3 class="card-name">{esc(name)}</h3>
-    <p class="card-line">{esc(blurb)}</p>
-  </div>
-  <div class="card-foot">
-    {tag_html}
-    <span class="card-market">{esc(MARKET_LABEL[ea['markets'][0]][lang])}</span>
-    {go}
-  </div>
-</a>'''
-
-
 # ---------------------------------------------------------------- catalogue
 def card(lang, depth, ea, pick=False):
     name = ea['name']
@@ -296,7 +261,8 @@ def card(lang, depth, ea, pick=False):
                     'loading="lazy" decoding="async"></div>' % (flag, art))
     tag_html = ('<span class="%s">%s</span>' % (tag_cls, plat)
                 if (not cover or ea['slug'] not in TAGLESS) else '')
-    price_html = (EA_PRICES.get('items', {}).get(ea['slug']) or {}).get('price') or ''
+    # No price on a card, ever: the price lives on the MQL5 product page and
+    # changes there. A number here would be a number someone has to remember.
     return f'''<a class="{cls}" href="{esc(url)}"{ext}
    data-platform="{plat}" data-family="{ea['family']}" data-markets="{' '.join(ea['markets'])}"
    data-tags="{' '.join(EA_TAGS.get(ea['slug'], [plat.lower()]))}"
@@ -308,7 +274,6 @@ def card(lang, depth, ea, pick=False):
   </div>
   <div class="card-foot">
     {tag_html}
-    <span class="card-price">{esc(price_html)}</span>
     <span class="card-market">{esc(MARKET_LABEL[ea['markets'][0]][lang])}</span>
     {go}
   </div>
@@ -384,7 +349,7 @@ def build_catalogue(lang, depth):
       <input type="search" id="ea-search" placeholder="{esc(t(c['search_placeholder'], lang))}" aria-label="{esc(t(c['search_placeholder'], lang))}">
     </label>
   </div>
-  <div class="wrap"><p class="price-note">{esc(t({'en': 'Prices are as published on the MQL5 Market and can change; the product page is the one that counts.', 'ar': 'الأسعار كما هي منشورة على سوق MQL5 وقد تتغير؛ صفحة المنتج هي المرجع.'}, lang))}</p></div>
+  <div class="wrap"><p class="price-note">{esc(t({'en': 'No price is printed here on purpose: the price is on each product page on the MQL5 Market, and that page is the one that counts.', 'ar': 'لا سعر مطبوع هنا عن قصد: السعر على صفحة كل منتج في سوق MQL5، وتلك الصفحة هي المرجع.'}, lang))}</p></div>
 </div>
 <div class="wrap">
   <section class="section" id="picks" data-group="picks">
@@ -3265,8 +3230,8 @@ def ea_cta_html(lang, url):
     where the money, the licence and the reviews actually live. No price here:
     the price is on MQL5 and changes there."""
     label = {'en': 'Buy on MQL5', 'ar': 'اشتري من MQL5'}[lang]
-    note = {'en': 'Sold on the MQL5 Market. The price, the licence and the reviews are on that page.',
-            'ar': 'البيع على سوق MQL5: السعر والرخصة والتقييمات كلها في تلك الصفحة.'}[lang]
+    note = {'en': 'Opens his product page on the MQL5 Market, where you pay, the licence is issued and the reviews are.',
+            'ar': 'يفتح صفحة المنتج على سوق MQL5: الدفع هناك، والرخصة تُصدر هناك، والتقييمات هناك.'}[lang]
     return ('<p class="ea-cta"><a class="btn" href="%s" target="_blank" rel="noopener noreferrer">'
             '%s <span class="arw" aria-hidden="true">→</span></a></p><p class="ea-cta-note">%s</p>'
             % (url, esc(label), esc(note)))
