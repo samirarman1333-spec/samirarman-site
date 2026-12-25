@@ -249,3 +249,49 @@
 @media (max-width: 860px) {
   .broker-panel { grid-template-columns: 1fr; gap: 26px; }
 }
+
+/* ==========================================================================
+   The tour of the site, under the hero
+   A poster and a play button. Nothing is requested from YouTube - no script,
+   no cookie, no iframe - until the button is pressed, so the page costs a
+   visitor who never presses it one small webp and no more.
+   ========================================================================== */
+.home-tour .tour-video { max-width: 760px; margin-top: 4px; }
+.tour-video .video-facade {
+  position: relative; display: block; width: 100%; padding: 0; margin: 0; border: 1px solid rgba(20,22,26,.16);
+  border-radius: 2px; overflow: hidden; background: #050505; cursor: pointer;
+  box-shadow: 0 24px 50px -30px rgba(18,20,24,.55);
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+.tour-video .video-facade:hover { border-color: rgba(20,22,26,.34); box-shadow: 0 28px 58px -30px rgba(18,20,24,.62); }
+.tour-video .video-facade img { display: block; width: 100%; height: auto; }
+.tour-video .video-facade::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 40%;
+  background: linear-gradient(180deg, rgba(5,5,5,0), rgba(5,5,5,.78)); pointer-events: none;
+}
+.tour-video .video-shade { position: absolute; inset: 0; background: rgba(5,5,5,.06); }
+.tour-video .video-play {
+  /* over the mask, not over the words: the poster has its own title on the
+     left, and a button in the middle would sit on top of it */
+  position: absolute; right: 44px; top: 50%; transform: translateY(-50%);
+  width: 76px; height: 76px; border-radius: 50%; background: rgba(252,248,240,.95);
+  display: grid; place-items: center; box-shadow: 0 10px 26px rgba(0,0,0,.42);
+  transition: transform .22s ease;
+}
+.tour-video .video-play::before {
+  content: ""; width: 0; height: 0; margin-inline-start: 5px;
+  border-inline-start: 19px solid #14161a;
+  border-top: 12px solid transparent; border-bottom: 12px solid transparent;
+}
+.tour-video .video-facade:hover .video-play { transform: translateY(-50%) scale(1.06); }
+.tour-video .video-label {
+  position: absolute; inset-inline: 20px; bottom: 16px; text-align: start;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: #e8dfc6;
+}
+.tour-video .video-play, .tour-video .video-label { z-index: 1; }
+.tour-video .video-frame { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #050505; }
+@media (max-width: 760px) {
+  .tour-video .video-play { width: 56px; height: 56px; right: 18px; }
+  .tour-video .video-play::before { border-inline-start-width: 15px; border-top-width: 9px; border-bottom-width: 9px; }
+  .tour-video .video-label { inset-inline: 14px; bottom: 12px; font-size: 10.5px; }
+}

@@ -4283,6 +4283,17 @@ def build_home_v2(lang, depth):
                         t(SITE['cta'], lang), href(lang, 'request/', depth),
                         {'en': 'No form, no upload, and nothing is sent until you send it.',
                          'ar': 'لا نموذج ولا رفع ملفات، ولا يُرسل شيء حتى ترسله أنت.'}[lang])
+    # the tour of the site: no claim about what it shows beyond what it is,
+    # and nothing to press that carries a promise
+    tour_head = {
+        'en': ('The site, on video', 'Seven minutes, the whole site.',
+               'A tour of the site in one pass, filmed in English.'),
+        'ar': ('الموقع بالفيديو', 'سبع دقائق، الموقع كله.',
+               'جولة على الموقع في مرة واحدة، مسجّلة بالإنجليزية.'),
+    }
+    tour_label = {'en': 'Play the tour', 'ar': 'شغّل الجولة'}
+    tour_aria = {'en': 'Play the seven-minute tour of the site',
+                 'ar': 'شغّل جولة الموقع، سبع دقائق'}
     return (head(lang, depth, SITE['brand']['name'] + ' — ' + t(h['title'], lang), t(h['lede'], lang), 'page-home', 'index',
                  path=prefix(lang) + 'index.html', ld=preload_hero(depth) + ld_home(lang))
             + tpl.header(lang, depth, 'home', 'index.html', lab)
@@ -4295,6 +4306,22 @@ def build_home_v2(lang, depth):
             + {'en': 'See the products on MQL5', 'ar': 'اطّلع على المستشارات على MQL5'}[lang] + ' →</a></p>'
             + '</div></div>'
             + '<div class="wrap">'
+            # The tour, right under the hero: a visitor who wants the whole site
+            # in one pass meets it before the catalogue rather than after it.
+            # Nothing is requested from YouTube until the play button is pressed.
+            + '<section class="section home-tour" id="tour">'
+            + tpl.head_block(*tour_head[lang])
+            + '<div class="tour-video"><button class="video-facade" type="button" data-video="_rO71frGVZE" '
+            + 'aria-label="' + esc(tour_aria[lang]) + '">'
+            + '<img src="' + asset('assets/img/site-tour-480.webp', depth) + '" '
+            + 'srcset="' + asset('assets/img/site-tour-480.webp', depth) + ' 480w, '
+            + asset('assets/img/site-tour-960.webp', depth) + ' 960w" '
+            + 'sizes="(max-width: 760px) 92vw, 760px" width="960" height="540" '
+            + 'loading="lazy" decoding="async" alt="">'
+            + '<span class="video-shade" aria-hidden="true"></span>'
+            + '<span class="video-play" aria-hidden="true"></span>'
+            + '<span class="video-label">' + esc(tour_label[lang]) + '</span>'
+            + '</button></div></section>'
             + '<section class="section" id="work">' + tpl.head_block(t(SITE['work']['eyebrow'], lang), t(SITE['work']['title'], lang), t(SITE['work']['lede'], lang)) + work + '</section>'
             + '<section class="section" id="prices">' + tpl.head_block(t(SITE['prices']['title'], lang), t(SITE['prices']['title'], lang), t(SITE['prices']['lede'], lang)) + table
             + '<div class="prose"><p>' + esc(t(SITE['prices']['tiers'], lang)) + '</p><p>' + esc(t(SITE['prices']['terms'], lang)) + '</p></div></section>'
