@@ -1232,6 +1232,10 @@ def cal_agency(url):
     return host[4:] if host.startswith('www.') else host
 
 
+# The refresh cadence in these sentences (calendar, detail and week pages, both
+# languages) must match the dispatch interval in .github/workflows/refresh.yml.
+# The page states what the Action does; if the timer changes, this text changes
+# in the same commit.
 CAL_T = {
     'en': dict(
         crumb=('Home', 'Economic calendar'),
@@ -1249,7 +1253,7 @@ CAL_T = {
         nomatch='No release matches that filter.',
         stale='This page has not been updated since %s. It is the last good copy, more than ninety minutes old, so a release below may already have printed and the countdowns are switched off.',
         note=(
-            '<b>Where the numbers come from.</b> The calendar is biquote.io’s free feed, pulled every half hour by a GitHub Action that rebuilds this page from the saved file. The numbers are baked into the page, so no visitor calls a third party, and each release links to the agency that published it.',
+            '<b>Where the numbers come from.</b> The calendar is biquote.io’s free feed, pulled every hour by a GitHub Action that rebuilds this page from the saved file. The numbers are baked into the page, so no visitor calls a third party, and each release links to the agency that published it.',
             '<b>What the colour means.</b> Where the direction of a series is known, a print lands green when it is on the strong side of the forecast for the dollar and red when it is on the weak side. Both figures are biquote.io’s own, from the same feed, so the comparison is like for like and no second source is mixed in. Jobless claims and the unemployment rate run the other way: higher is the weaker number. A colour says nothing about what price did next.',
             '<b>If the page stops being rebuilt.</b> The last good copy stays and the stamp above stops moving. Once that copy is more than ninety minutes old the page says so at the top and the countdowns stop, because a countdown running from a frozen snapshot is a guess dressed as a fact. It never shows an empty table.',
             '<b>When a figure is missing.</b> The feed does not always deliver the print for a release it has already timed. Those rows say "no figure" in the Actual column instead of counting down to a moment that has passed, and they stay that way rather than being filled in from somewhere else.',
@@ -1272,7 +1276,7 @@ CAL_T = {
         nomatch='لا يوجد بيان يطابق هذا الفلتر.',
         stale='لم تُحدَّث هذه الصفحة منذ %s. هذه آخر نسخة سليمة، وأقدم من تسعين دقيقة، فقد يكون بيان أدناه صدر فعلًا، والعدّادات موقوفة.',
         note=(
-            '<b>من أين تأتي الأرقام.</b> التقويم من تغذية biquote.io المجانية، تُسحب كل نصف ساعة عبر GitHub Action يعيد بناء هذه الصفحة من الملف المحفوظ. الأرقام مدمجة في الصفحة، فلا يتصل زائر بأي طرف ثالث، وكل بيان يربط بالجهة التي نشرته.',
+            '<b>من أين تأتي الأرقام.</b> التقويم من تغذية biquote.io المجانية، تُسحب كل ساعة عبر GitHub Action يعيد بناء هذه الصفحة من الملف المحفوظ. الأرقام مدمجة في الصفحة، فلا يتصل زائر بأي طرف ثالث، وكل بيان يربط بالجهة التي نشرته.',
             '<b>وماذا يعني اللون.</b> حيث يكون اتجاه السلسلة معروفًا، يظهر الرقم أخضر إذا جاء على الجانب القوي من المتوقع بالنسبة للدولار، وأحمر إذا جاء على الجانب الضعيف. والرقمان رقمًا biquote.io من التغذية نفسها، فالمقارنة بينهما صادقة ولا مصدر ثانٍ مخلوط. وطلبات إعانة البطالة ومعدل البطالة يسيران بالعكس: الأعلى هو الأضعف. واللون لا يقول شيئًا عما فعله السعر بعدها.',
             '<b>وإن توقف تحديث الصفحة.</b> تبقى آخر نسخة سليمة، ويتوقف ختم التحديث عن الحركة. وإذا صارت هذه النسخة أقدم من تسعين دقيقة قالت الصفحة ذلك في الأعلى وأوقفت العدّادات، لأن عدّادًا يجري على نسخة متجمدة تخمينٌ في ثوب حقيقة. ولا تظهر الصفحة فارغة أبدًا.',
             '<b>وإذا غاب الرقم.</b> لا تصل التغذية دائمًا برقم البيان الذي حان وقته. وفي هذه الحالات تقول خانة الفعلي «لم يصل الرقم» بدل أن تعدّ إلى وقت مضى، وتبقى كذلك ولا تُملأ من مصدر آخر.',
@@ -1315,7 +1319,8 @@ COUNT_JS = """
 
 CAL_JS = """
 (function () {
-  var T = {today: '%%TODAY%%', releases: '%%RELEASES%%', nomatch: '%%NOMATCH%%'};
+  var T = {today: '%%TODAY%%', releases: '%%RELEASES%%', nomatch: '%%NOMATCH%%',
+           range: %%RANGE%%};
   var loc = '%%LOCALE%%';
 %%COUNT%%
   var tz = 'UTC';
@@ -1339,6 +1344,58 @@ CAL_JS = """
     var d = new Date(t.getAttribute('data-utc'));
     if (!isNaN(d)) t.textContent = fTime.format(d);
   });
+
+  // The counts and the week range above the table are written by the server
+  // from the whole snapshot, in UTC. The reader's own day decides which rows
+  // survive, so both are rewritten here from the rows actually on the page.
+  function setNum(id, n) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = n;
+  }
+  function rangeText(a, b) {
+    function part(d, o) {
+      try { o.timeZone = tz; return new Intl.DateTimeFormat(loc, o).format(d); }
+      catch (e) { return ''; }
+    }
+    var d1 = part(a, {day: 'numeric'}), d2 = part(b, {day: 'numeric'});
+    var m1 = part(a, {month: 'long'}), m2 = part(b, {month: 'long'});
+    var y1 = part(a, {year: 'numeric'}), y2 = part(b, {year: 'numeric'});
+    if (m1 === m2 && y1 === y2) return d1 + '\u2013' + d2 + ' ' + m1 + ' ' + y1;
+    if (y1 === y2) return d1 + ' ' + m1 + ' \u2013 ' + d2 + ' ' + m2 + ' ' + y1;
+    return d1 + ' ' + m1 + ' ' + y1 + ' \u2013 ' + d2 + ' ' + m2 + ' ' + y2;
+  }
+  (function () {
+    var n = 0, high = 0, rel = 0, perCur = {}, first = null, last = null;
+    rows.forEach(function (r) {
+      var d = new Date(r.getAttribute('data-utc'));
+      var key = isNaN(d) ? '' : fKey.format(d);
+      if (!key || key < todayKey) return;
+      n++;
+      if (r.getAttribute('data-imp') === 'high') high++;
+      if (r.getAttribute('data-rel') === '1') rel++;
+      var c = r.getAttribute('data-cur');
+      perCur[c] = (perCur[c] || 0) + 1;
+      if (!first) first = d;
+      last = d;
+    });
+    setNum('st-high', high);
+    setNum('st-shown', n);
+    setNum('st-released', rel);
+    var chipAll = document.querySelector('.chip[data-f="imp"][data-v="all"] .n');
+    if (chipAll) chipAll.textContent = n;
+    var chipHigh = document.querySelector('.chip[data-f="imp"][data-v="high"] .n');
+    if (chipHigh) chipHigh.textContent = high;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-f="cur"]'), function (b) {
+      var v = b.getAttribute('data-v');
+      if (v === 'all') return;
+      var k = perCur[v] || 0;
+      var span = b.querySelector('.n');
+      if (span) span.textContent = k;
+      b.style.display = k ? '' : 'none';
+    });
+    var range = document.getElementById('calrange');
+    if (range && first && last) range.textContent = T.range.replace('%s', rangeText(first, last));
+  })();
 
   var state = {imp: 'all', cur: 'all'};
 
@@ -1451,7 +1508,8 @@ def cal_table(lang, T, shown, fetched_at=None):
                 name_cell = '<a class="evn" href="%s/">%s</a>' % (esc(cur_ev['slug']), name_cell)
             sur = cal_surprise(r, cur_ev)
             out.append(
-                '<tr class="ev" data-utc="%s" data-imp="%s" data-cur="%s">' % (utc, imp, esc(r['cur'])) +
+                '<tr class="ev" data-utc="%s" data-imp="%s" data-cur="%s" data-rel="%d">'
+                % (utc, imp, esc(r['cur']), 1 if r['released'] else 0) +
                 '<td class="t"><time data-utc="%s">%s</time>' % (utc, d.strftime('%H:%M')) +
                 ('<small data-count="%s"></small>' % utc if pending and not overdue else '') + '</td>' +
                 '<td class="c"><span class="cur">%s</span></td>' % esc(r['cur']) +
@@ -1495,13 +1553,18 @@ def build_calendar_page(lang, depth):
     released = sum(1 for r in shown if r['released'])
     nxt = next((r for r in high if cal_dt(r['utc']) > cal_dt(model['fetched_at'])), None)
 
+    # The three counts carry an id so the page script can keep them equal to the
+    # rows the reader can actually see: the server counts every row in the
+    # snapshot, and the script drops the ones before the reader's own today.
     stats = [
-        '%d %s' % (len(high), 'high impact' if lang == 'en' else 'أحداث عالية التأثير'),
-        '%d %s' % (len(shown), 'on the page' if lang == 'en' else 'على الصفحة'),
-        '%d %s' % (released, 'already released' if lang == 'en' else 'صدرت بالفعل'),
-        '%s %s' % ('fetched' if lang == 'en' else 'محدَّث', cal_stamp(model, lang)),
+        ('st-high', len(high), 'high impact' if lang == 'en' else 'أحداث عالية التأثير'),
+        ('st-shown', len(shown), 'on the page' if lang == 'en' else 'على الصفحة'),
+        ('st-released', released, 'already released' if lang == 'en' else 'صدرت بالفعل'),
     ]
-    stats_html = ''.join('<li>%s</li>' % esc(s) for s in stats)
+    stats_html = ''.join('<li><span id="%s">%d</span> %s</li>' % (sid, n, esc(lbl))
+                         for sid, n, lbl in stats)
+    stats_html += '<li>%s %s</li>' % ('fetched' if lang == 'en' else 'محدَّث',
+                                      esc(cal_stamp(model, lang)))
 
     chips = (
         '<button type="button" class="chip" data-f="imp" data-v="all" aria-pressed="true">%s<span class="n">%d</span></button>'
@@ -1527,13 +1590,14 @@ def build_calendar_page(lang, depth):
                   % (model['fetched_at'], esc(T['stale'] % cal_stamp(model, lang))))
     js = (CAL_JS.replace('%%TODAY%%', T['today']).replace('%%RELEASES%%', T['releases'])
           .replace('%%NOMATCH%%', T['nomatch']).replace('%%COUNT%%', COUNT_JS)
+          .replace('%%RANGE%%', json.dumps(T['eyebrow']))
           .replace('%%STALE_MS%%', str(SNAPSHOT_STALE_MS))
           .replace('%%LOCALE%%', 'en-GB' if lang == 'en' else 'ar-u-nu-latn'))
 
     body = (
         '<section class="page-head"><div class="wrap">'
         '<p class="crumbs"><a href="%s">%s</a><span aria-hidden="true">/</span><span>%s</span></p>'
-        '<p class="eyebrow">%s</p><h1>%s</h1><p class="lede">%s</p>'
+        '<p class="eyebrow" id="calrange">%s</p><h1>%s</h1><p class="lede">%s</p>'
         '<ul class="stats">%s</ul></div></section>'
         '<div class="wrap">%s%s'
         '<div class="filters"><div class="filter-in">'
@@ -1675,7 +1739,7 @@ EV_T = {
         note=(
             '<b>Where these numbers come from.</b> The actual and the forecast in this table are both biquote.io figures, for the same series, from the same feed. That is what makes the comparison between them honest: the forecast is not borrowed from another calendar, and no second source is mixed in.',
             '<b>What the colour means.</b> Green is a print on the strong side of the forecast for the dollar, red on the weak side. For jobless claims a higher number is the weaker one, so the colour runs the other way. It says nothing about what price did next, and it is not a forecast of the next print.',
-            '<b>How the page stays current.</b> A GitHub Action rebuilds it every half an hour from the saved feed, so no visitor calls a third party. If the rebuild stops, the page keeps its last good copy and says so at the top.',
+            '<b>How the page stays current.</b> A GitHub Action rebuilds it every hour from the saved feed, so no visitor calls a third party. If the rebuild stops, the page keeps its last good copy and says so at the top.',
             '<b>Source and limits.</b> Figures are biquote.io’s, as published; the agency linked in each row is the authority for that figure. This page is information, not a trading signal.',
         ),
     ),
@@ -1696,7 +1760,7 @@ EV_T = {
         note=(
             '<b>من أين تأتي هذه الأرقام.</b> الفعلي والمتوقع في هذا الجدول رقمًا biquote.io، للسلسلة نفسها، من التغذية نفسها. وهذا ما يجعل المقارنة بينهما صادقة: المتوقع ليس مستعارًا من تقويم آخر، ولا مصدر ثانٍ مخلوط هنا.',
             '<b>وماذا يعني اللون.</b> الأخضر رقم على الجانب القوي من المتوقع بالنسبة للدولار، والأحمر على الجانب الضعيف. وفي طلبات إعانة البطالة الرقم الأعلى هو الأضعف، فينعكس اللون. واللون لا يقول شيئًا عما فعله السعر بعدها، وليس توقعًا للرقم القادم.',
-            '<b>وكيف تبقى الصفحة محدثة.</b> يعيد GitHub Action بناءها كل نصف ساعة من التغذية المحفوظة، فلا يتصل زائر بأي طرف ثالث. وإن توقف البناء بقيت آخر نسخة سليمة وقالت ذلك في الأعلى.',
+            '<b>وكيف تبقى الصفحة محدثة.</b> يعيد GitHub Action بناءها كل ساعة من التغذية المحفوظة، فلا يتصل زائر بأي طرف ثالث. وإن توقف البناء بقيت آخر نسخة سليمة وقالت ذلك في الأعلى.',
             '<b>المصدر والحدود.</b> الأرقام من biquote.io كما نُشرت، والجهة المرتبطة في كل سطر هي المرجع في رقمه. هذه الصفحة معلومة لا إشارة تداول.',
         ),
     ),
@@ -1741,6 +1805,12 @@ def ev_next(ev, model):
                 return r
     nxt = (cal_history().get('next') or {}).get(ev['id'])
     if nxt and nxt.get('utc'):
+        # The stored date is only rewritten when the history call sees a print
+        # ahead of it, so a series that has stopped reporting keeps whatever
+        # date it last had. A date already behind the snapshot is not a next
+        # print: the page says it has none rather than showing a past day.
+        if model and cal_dt(nxt['utc']) <= cal_dt(model['fetched_at']):
+            return None
         return {'utc': nxt['utc'], 'forecast': nxt.get('forecast')}
     return None
 
@@ -1896,7 +1966,7 @@ WEEK_T = {
         act='actual',
         stale='This page has not been updated since %s, so the figures below may be behind.',
         note=(
-            '<b>Where the numbers come from.</b> The same free feed as the calendar, biquote.io, pulled every half hour by a GitHub Action that rebuilds this page from the saved file. The figures are baked into the page, so no visitor calls a third party, and every one links to the agency that published it.',
+            '<b>Where the numbers come from.</b> The same free feed as the calendar, biquote.io, pulled every hour by a GitHub Action that rebuilds this page from the saved file. The figures are baked into the page, so no visitor calls a third party, and every one links to the agency that published it.',
             '<b>What is written and what is computed.</b> The verdict, the three numbers and the table are computed from the snapshot and change with it. The paragraphs about how these EAs behave are mechanism: they are true in any week and are not a comment on this one.',
             '<b>What it does not do.</b> It does not colour the figures, because a week is not a trade: the calendar page carries the colour, against biquote.io’s own forecast, and this page keeps actual, forecast and previous side by side. It is not a trading signal, it does not predict what a release will do to price, and nothing here promises a profit.',
             '<b>Source and limits.</b> Figures are biquote.io’s, as published; the agency linked in each row is the authority. The feed has no SLA. If the rebuild stops, this page keeps its last good snapshot and says so at the top.',
@@ -1933,7 +2003,7 @@ WEEK_T = {
         act='فعلي',
         stale='لم تُحدَّث هذه الصفحة منذ %s، فالأرقام أدناه قد تكون متأخرة.',
         note=(
-            '<b>من أين تأتي الأرقام.</b> نفس التغذية المجانية التي يستخدمها التقويم، biquote.io، تُسحب كل نصف ساعة عبر GitHub Action يعيد بناء هذه الصفحة من الملف المحفوظ. الأرقام مدمجة في الصفحة، فلا يتصل زائر بأي طرف ثالث، وكل رقم مرتبط بالجهة التي نشرته.',
+            '<b>من أين تأتي الأرقام.</b> نفس التغذية المجانية التي يستخدمها التقويم، biquote.io، تُسحب كل ساعة عبر GitHub Action يعيد بناء هذه الصفحة من الملف المحفوظ. الأرقام مدمجة في الصفحة، فلا يتصل زائر بأي طرف ثالث، وكل رقم مرتبط بالجهة التي نشرته.',
             '<b>ما هو مكتوب وما هو محسوب.</b> الحكم والأرقام الثلاثة والجدول محسوبة من النسخة وتتغيّر معها. الفقرتان عن سلوك هذه المستشارات ميكانيكا: صحيحتان في أي أسبوع، وليستا تعليقًا على هذا الأسبوع.',
             '<b>وما لا تفعله.</b> لا تُلوّن الأرقام، لأن الأسبوع ليس صفقة: صفحة التقويم هي التي تحمل اللون، مقابل توقع biquote.io نفسه، وهذه الصفحة تبقي الفعلي والمتوقع والسابق جنبًا إلى جنب. ليست إشارة تداول، ولا تتنبأ بما سيفعله السعر بعد البيانات، ولا شيء فيها يوعد بربح.',
             '<b>المصدر والحدود.</b> الأرقام من biquote.io كما نُشرت، والجهة المرتبطة في كل سطر هي المرجع. لا يوجد التزام بحدود الخدمة في التغذية. وإن توقف البناء، احتفظت الصفحة بآخر نسخة سليمة وقالت ذلك في أعلاها.',
@@ -3134,7 +3204,7 @@ def main():
     argv = sys.argv[1:]
     only = argv[argv.index('--only') + 1] if '--only' in argv else None
     if only == 'calendar':
-        # The half-hourly Action runs only this: it must not touch a single
+        # The hourly Action runs only this: it must not touch a single
         # file outside the four pages built from the snapshot.
         for lang in LANGS:
             for name, fn in (('calendar/index.html', build_calendar_page),
@@ -4021,12 +4091,9 @@ def build_strategies_v2(lang, depth):
                          ('%d min' % _rm(st, lang)) if lang == 'en' else ('%d دقائق' % _rm(st, lang)),
                          esc(t(st.get('line') or st['summary'], lang))))
         if strats:
-            # Every advisor in the family, not only the ones attached to a
-            # written strategy: a family page lists its own advisors, and a
-            # family with twelve must not read as if it had four.
             inner += '<p class="tree-eas">%s %s</p>' % (
-                {'en': 'The advisors in this family:', 'ar': 'المستشارات في هذه العائلة:'}[lang],
-                ea_links([e['slug'] for e in fam_eas]))
+                {'en': 'The advisors that trade it:', 'ar': 'المستشارات التي تتداولها:'}[lang],
+                ea_links([sl for st in strats for sl in (st.get('eas') or [])]))
         else:
             inner += '<p class="tree-eas">%s %s</p>' % (
                 {'en': 'No strategy page is written for this family yet. The advisors are:',
