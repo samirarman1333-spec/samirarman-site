@@ -62,4 +62,4 @@ pair: /refund/
 
 ## التواصل
 
-samirarman1333@gmail.com، أو تيليجرام @SamirArman. أجيب في أقرب وقت ممكن.
+samirarman1333@gmail.com، أو تيليجرام @SamirArman. أجيب خلال يوم عمل واحد.

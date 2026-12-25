@@ -62,4 +62,4 @@ If it cannot be, the [terms of service](../terms/) say which law and which court
 
 ## Contact
 
-samirarman1333@gmail.com, or Telegram @SamirArman. I answer as soon as possible.
+samirarman1333@gmail.com, or Telegram @SamirArman. I answer within one working day.

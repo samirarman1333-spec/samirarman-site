@@ -368,8 +368,8 @@
    "ar": "الأسعار"
   },
   "lede": {
-   "en": "If I cannot fix the fault we agreed on, you pay nothing for that job. Every job includes one round of changes and seven days of free fixes for any fault in the work I delivered. New features and unrelated problems are quoted separately.",
-   "ar": "إن لم أستطع إصلاح العطل الذي اتفقنا عليه، فلا تدفع شيئًا عن ذلك العمل. وكل عمل يشمل جولة تعديلات واحدة وسبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته. أما الميزات الجديدة والمشاكل غير المتصلة فتُسعّر منفصلة."
+   "en": "If I cannot fix the fault we agreed on, you pay nothing for that job. Every job includes one round of changes. New features and unrelated problems are quoted separately.",
+   "ar": "إن لم أستطع إصلاح العطل الذي اتفقنا عليه، فلا تدفع شيئًا عن ذلك العمل. وكل عمل يشمل جولة تعديلات واحدة. أما الميزات الجديدة والمشاكل غير المتصلة فتُسعّر منفصلة."
   },
   "head": {
    "work": {
@@ -516,8 +516,8 @@
      "ar": "تستلم الملفات"
     },
     "body": {
-     "en": "Source and compiled, a short note of what changed, and seven days of free fixes for any fault in the work I delivered.",
-     "ar": "الكود المصدري والملف المُجمّع، وملاحظة قصيرة بما تغيّر، وسبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته."
+     "en": "Source and compiled, and a short note of what changed.",
+     "ar": "الكود المصدري والملف المُجمّع، وملاحظة قصيرة بما تغيّر."
     }
    }
   ]
@@ -574,8 +574,8 @@
      "ar": "كيف تُسلّم العمل؟"
     },
     "a": {
-     "en": "Source and compiled file, with a short note of what changed. Seven days of free fixes for anything wrong with my work; new features or unrelated problems are quoted separately.",
-     "ar": "ملف مصدري وملف مُجمَّع، مع ملاحظة قصيرة بما تغيّر. وسبعة أيام إصلاحات مجانية لأي خلل في عملي؛ والميزات الجديدة أو المشاكل غير المتعلقة به تُسعَّر بشكل منفصل."
+     "en": "Source and compiled file, with a short note of what changed. New features or unrelated problems are quoted separately.",
+     "ar": "ملف مصدري وملف مُجمَّع، مع ملاحظة قصيرة بما تغيّر. والميزات الجديدة أو المشاكل غير المتعلقة به تُسعَّر بشكل منفصل."
     }
    },
    {

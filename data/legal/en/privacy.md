@@ -71,7 +71,7 @@ Write to me at samirarman1333@gmail.com, or on Telegram at @SamirArman, and tell
 - a correction,
 - deletion of everything.
 
-I answer as soon as possible, the same as any other message, and I do what you ask unless the law requires me to keep a record.
+I answer within one working day, the same as any other message, and I do what you ask unless the law requires me to keep a record.
 
 ## If this page changes
 
