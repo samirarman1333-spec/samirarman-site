@@ -246,7 +246,7 @@ def script(lang, depth, name):
 
 
 # ---------------------------------------------------------------- catalogue
-def card(lang, depth, ea, pick=False):
+def card(lang, depth, ea, pick=False, grid_pick=False):
     name = ea['name']
     blurb = t({'en': ea['blurb_en'], 'ar': ea['blurb_ar']}, lang)
     cover = ea_cover(ea)
@@ -256,7 +256,7 @@ def card(lang, depth, ea, pick=False):
     plat = ea['platform']
     tag_cls = 'tag' + (' tag-mt5' if plat == 'MT5' else '')
     go = ('<span class="card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>')
-    cls = 'card pick' if pick else 'card'
+    cls = 'card pick' if pick else ('card grid-pick' if grid_pick else 'card')
     flag = f'<span class="pick-flag">{"Pick" if lang == "en" else "اختيار"}</span>' if pick else ''
     if cover:
         art_html = ('<div class="plate plate-cover%s">%s<img src="%s" alt="" width="800" height="800" '
@@ -305,18 +305,17 @@ def build_catalogue(lang, depth):
              f'{esc(t(c["all"], lang))}<span class="n">{len(EAS)}</span></button>']
     for tag, label in TAG_CHIPS:
         # The number on a chip must equal what appears when it is pressed.
-        # Pressing a chip hides the featured strip, so the ten picks are not
-        # in the result and must not be counted in the label either.
-        n = sum(1 for e in EAS if tag in EA_TAGS.get(e['slug'], [])
-                and e['slug'] not in FEATURED_ORDER)
+        # A filter shows every product that matches, the ten featured ones
+        # included, so the label counts the whole catalogue.
+        n = sum(1 for e in EAS if tag in EA_TAGS.get(e['slug'], []))
         chips.append(f'<button type="button" class="chip" data-kind="tag" data-value="{tag}" aria-pressed="false">'
                      f'{esc(label)}<span class="n">{n}</span></button>')
 
     pick_cards = ''.join(card(lang, depth, e, pick=True) for e in picks)
-    # The ten featured cards sit in their own row above. They are not repeated
-    # in the family sections: the page lists each product once.
-    for f in FAMILY_ORDER:
-        by_family[f] = [e for e in by_family[f] if e['slug'] not in FEATURED_ORDER]
+    # The ten featured cards sit in their own row above, and they are also in
+    # the family sections, marked grid-pick and hidden while the strip is
+    # showing. A filter hides the strip and lets every match through, so a
+    # featured product is reachable through its own platform chip too.
     fam_blocks = []
     for f in FAMILY_ORDER:
         items = by_family[f]
@@ -326,10 +325,10 @@ def build_catalogue(lang, depth):
         fam_blocks.append(f'''<section class="family" data-family="{f}">
   <div class="family-head">
     <h3>{esc(t(fam['name'], lang))}</h3>
-    <span class="fam-count">{len(items)}</span>
+    <span class="fam-count">{sum(1 for e in items if e['slug'] not in FEATURED_ORDER)}</span>
     <p class="fam-note">{esc(t(fam['note'], lang))}</p>
   </div>
-  <div class="grid">{''.join(card(lang, depth, e) for e in items)}</div>
+  <div class="grid">{''.join(card(lang, depth, e, grid_pick=e['slug'] in FEATURED_ORDER) for e in items)}</div>
 </section>''')
 
     n_mt4 = sum(1 for e in EAS if e['platform'] == 'MT4')

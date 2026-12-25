@@ -29,15 +29,24 @@
     if (kind === 'tag' && (card.dataset.tags || '').split(' ').indexOf(value) === -1) return false;
     if (kind === 'market' && (card.dataset.markets || '').split(' ').indexOf(value) === -1) return false;
     if (state.q && card.dataset.name.indexOf(state.q) === -1) return false;
-    // any chip other than All hides the featured strip, and so does a search,
-    // so a pick card can only appear under All with an empty search
-    if (card.classList.contains('pick') && !(kind === 'all' && !state.q)) return false;
     return true;
   }
 
+  // A filter shows every product that matches, the featured ones included,
+  // and the strip steps aside so nothing is on screen twice. The ten featured
+  // products also sit in their family grid, marked grid-pick, and only join
+  // the results while a filter is running.
+  function filtering() { return !(state.kind === 'all' && !state.q); }
+
   function countFor(chip) {
+    var active = !(chip.dataset.kind === 'all' && !state.q);
     var n = 0;
-    cards.forEach(function (card) { if (matchesChip(card, chip)) n++; });
+    cards.forEach(function (card) {
+      if (!matchesChip(card, chip)) return;
+      if (card.classList.contains('pick')) { if (!active) n++; return; }
+      if (card.classList.contains('grid-pick') && !active) return;
+      n++;
+    });
     return n;
   }
 
@@ -68,8 +77,11 @@
 
   function apply() {
     var visible = 0;
-    Array.prototype.forEach.call(document.querySelectorAll('.card'), function (card) {
+    var active = filtering();
+    cards.forEach(function (card) {
+      if (card.classList.contains('pick')) return; // the strip has its own toggle
       var on = matches(card);
+      if (on && card.classList.contains('grid-pick') && !active) on = false;
       card.style.display = on ? '' : 'none';
       if (on) visible++;
     });
@@ -80,8 +92,7 @@
     if (picks) {
       // the featured strip is an introduction, not a result: it steps aside
       // the moment the visitor filters or searches, so results start at the top
-      var browsing = state.kind === 'all' && !state.q;
-      picks.style.display = browsing ? '' : 'none';
+      picks.style.display = active ? 'none' : '';
     }
     if (empty) empty.classList.toggle('is-on', visible === 0);
     relabel();
@@ -126,5 +137,7 @@
     });
   }
 
-  relabel();
+  // the rest state hides the featured products inside the family grids, so
+  // nothing is on screen twice until a filter brings them into the results
+  apply();
 })();
