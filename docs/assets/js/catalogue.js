@@ -9,6 +9,10 @@
   var empty = document.getElementById('ea-empty');
   var picks = document.getElementById('picks');
   var families = Array.prototype.slice.call(document.querySelectorAll('.family'));
+  // the line of totals under the page title describes the whole catalogue:
+  // 28 for MT4, 7 for MT5. With a filter or a search running it would sit above
+  // a list of four and claim 28, so it steps aside while one is active.
+  var stats = document.querySelector('.page-head .stats');
   var state = { kind: 'all', value: 'all', q: '' };
 
   function matches(card) {
@@ -95,6 +99,7 @@
       picks.style.display = active ? 'none' : '';
     }
     if (empty) empty.classList.toggle('is-on', visible === 0);
+    if (stats) stats.style.display = active ? 'none' : '';
     relabel();
   }
 
