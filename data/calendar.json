@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-25T01:01:58Z",
- "fetched_label": "1:01 GMT, 25 December 2026",
+ "fetched_at": "2026-12-25T01:35:55Z",
+ "fetched_label": "1:35 GMT, 25 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 37,
  "released": 2,
  "events": [
-  {
-   "utc": "2026-12-24T01:35:00Z",
-   "cur": "PHP",
-   "name": "Business Confidence",
-   "imp": "low",
-   "actual": "-15.7",
-   "forecast": "-20.4",
-   "previous": "-22.6",
-   "revised": null,
-   "a": -15.7,
-   "f": -20.4,
-   "p": -22.6,
-   "released": true,
-   "source": "",
-   "id": "b:ph:business-confidence"
-  },
   {
    "utc": "2026-12-24T04:00:00Z",
    "cur": "MYR",
@@ -2731,6 +2715,22 @@
    "released": false,
    "source": "https://www.ecb.europa.eu/home/html/index.en.html",
    "id": "a:999010027"
+  },
+  {
+   "utc": "2026-12-30T09:00:00Z",
+   "cur": "EUR",
+   "name": "Business Confidence",
+   "imp": "low",
+   "actual": null,
+   "forecast": "91.3",
+   "previous": "91.1",
+   "revised": null,
+   "a": null,
+   "f": 91.3,
+   "p": 91.1,
+   "released": false,
+   "source": "https://www.istat.it/en/",
+   "id": "a:380010018"
   }
  ]
 }
