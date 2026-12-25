@@ -4,6 +4,7 @@
    carries (platform, family, market). */
 (function () {
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   var search = document.getElementById('ea-search');
   var empty = document.getElementById('ea-empty');
   var picks = document.getElementById('picks');
@@ -17,6 +18,38 @@
     if (state.kind === 'market' && (card.dataset.markets || '').split(' ').indexOf(state.value) === -1) return false;
     if (state.q && card.dataset.name.indexOf(state.q) === -1) return false;
     return true;
+  }
+
+  // Would this card appear if that chip were the one pressed, with the search
+  // as it stands? The number on the chip has to equal what pressing it shows.
+  function matchesChip(card, chip) {
+    var kind = chip.dataset.kind, value = chip.dataset.value;
+    if (kind === 'platform' && card.dataset.platform !== value) return false;
+    if (kind === 'family' && card.dataset.family !== value) return false;
+    if (kind === 'tag' && (card.dataset.tags || '').split(' ').indexOf(value) === -1) return false;
+    if (kind === 'market' && (card.dataset.markets || '').split(' ').indexOf(value) === -1) return false;
+    if (state.q && card.dataset.name.indexOf(state.q) === -1) return false;
+    // any chip other than All hides the featured strip, and so does a search,
+    // so a pick card can only appear under All with an empty search
+    if (card.classList.contains('pick') && !(kind === 'all' && !state.q)) return false;
+    return true;
+  }
+
+  function countFor(chip) {
+    var n = 0;
+    cards.forEach(function (card) { if (matchesChip(card, chip)) n++; });
+    return n;
+  }
+
+  function relabel() {
+    chips.forEach(function (chip) {
+      var n = chip.querySelector('.n');
+      if (!n) return;
+      var v = countFor(chip);
+      // the Arabic page isolates the digits in a bdi; keep that wrapper
+      var bdi = n.querySelector('bdi');
+      if (bdi) bdi.textContent = v; else n.textContent = v;
+    });
   }
 
   function apply() {
@@ -37,6 +70,7 @@
       picks.style.display = browsing ? '' : 'none';
     }
     if (empty) empty.classList.toggle('is-on', visible === 0);
+    relabel();
   }
 
   chips.forEach(function (chip) {
@@ -77,4 +111,6 @@
       }, 90);
     });
   }
+
+  relabel();
 })();

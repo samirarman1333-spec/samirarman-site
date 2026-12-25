@@ -304,7 +304,11 @@ def build_catalogue(lang, depth):
     chips = [f'<button type="button" class="chip" data-kind="all" data-value="all" aria-pressed="true">'
              f'{esc(t(c["all"], lang))}<span class="n">{len(EAS)}</span></button>']
     for tag, label in TAG_CHIPS:
-        n = sum(1 for e in EAS if tag in EA_TAGS.get(e['slug'], []))
+        # The number on a chip must equal what appears when it is pressed.
+        # Pressing a chip hides the featured strip, so the ten picks are not
+        # in the result and must not be counted in the label either.
+        n = sum(1 for e in EAS if tag in EA_TAGS.get(e['slug'], [])
+                and e['slug'] not in FEATURED_ORDER)
         chips.append(f'<button type="button" class="chip" data-kind="tag" data-value="{tag}" aria-pressed="false">'
                      f'{esc(label)}<span class="n">{n}</span></button>')
 
