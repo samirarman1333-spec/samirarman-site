@@ -222,6 +222,15 @@ def refresh_history(events_path, out_path, base, now, max_age_hours, per_series=
     if failed:
         print('history: %d ok, %d kept from the old file (%s)'
               % (got, len(failed), '; '.join(failed[:3])), file=sys.stderr)
+    # A stored next date is only rewritten when the series reports a print ahead
+    # of it. A series that has gone quiet would otherwise carry a date that has
+    # already passed, which the page would print as "next".
+    for eid in list(nxt):
+        try:
+            if dt.datetime.fromisoformat(nxt[eid]['utc'].replace('Z', '+00:00')) <= now:
+                del nxt[eid]
+        except Exception:
+            del nxt[eid]
     if not got and not old.get('series'):
         return None
     return {
