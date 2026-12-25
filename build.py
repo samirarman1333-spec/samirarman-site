@@ -4315,6 +4315,7 @@ def build_home_v2(lang, depth):
             + 'aria-label="' + esc(tour_aria[lang]) + '">'
             + '<img src="' + asset('assets/img/site-tour-480.webp', depth) + '" '
             + 'srcset="' + asset('assets/img/site-tour-480.webp', depth) + ' 480w, '
+            + asset('assets/img/site-tour-720.webp', depth) + ' 720w, '
             + asset('assets/img/site-tour-960.webp', depth) + ' 960w" '
             + 'sizes="(max-width: 760px) 92vw, 760px" width="960" height="540" '
             + 'loading="lazy" decoding="async" alt="">'
