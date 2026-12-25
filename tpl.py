@@ -109,9 +109,19 @@ def footer(lang, depth, labels=None):
   <div><h4>{'More' if lang == 'en' else 'المزيد'}</h4><ul>{li(more)}</ul></div>
   <div><h4>{esc(t(f['col_elsewhere'], lang))}</h4><ul>{li_ext(elsewhere)}</ul></div>
 </div>
-<div class="foot-base"><p style="margin:0">{legal}<a href="mailto:{email}">{esc(email)}</a></p>
+<div class="foot-base"><p style="margin:0">{legal}<a href="mailto:{email}">{esc(email)}</a>
+  <button type="button" class="consent-open" id="consent-settings">{esc({'en': 'Cookies', 'ar': 'ملفات تعريف الارتباط'}[lang])}</button></p>
   <span>{esc(t(f['rights'], lang))}</span><span>{esc(t(f['note'], lang))}</span></div>
-</footer>'''
+</footer>
+<div class="consent" id="consent" hidden>
+  <div class="wrap consent-inner">
+    <p>{esc({'en': 'I would like to count visits with Google Analytics, so I know which pages are read. Nothing is loaded or sent until you agree, and you can change your mind at any time.', 'ar': 'أريد أن أحسب الزيارات بجوجل أناليتكس لأعرف أي الصفحات تُقرأ. لا شيء يُحمَّل ولا يُرسل قبل موافقتك، ويمكنك تغيير رأيك في أي وقت.'}[lang])}</p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-sm" id="consent-accept">{esc({'en': 'Allow analytics', 'ar': 'اسمح بالتحليل'}[lang])}</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="consent-reject">{esc({'en': 'No thanks', 'ar': 'لا شكرًا'}[lang])}</button>
+    </div>
+  </div>
+</div>'''
 
 
 def video_plate(lang, depth, st):

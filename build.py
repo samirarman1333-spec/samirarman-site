@@ -219,6 +219,7 @@ def head(lang, depth, title, description, page_class='', sheet='design', path='i
 <link rel="apple-touch-icon" href="{apple}">
 <link rel="stylesheet" href="{css}">
 <link rel="stylesheet" href="{asset('assets/css/chrome.css', depth)}">
+<script src="{asset('assets/js/consent.js', depth)}" defer></script>
 {ld}
 </head>
 <body class="{page_class}">
