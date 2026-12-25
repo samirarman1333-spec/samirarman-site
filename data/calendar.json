@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-25T03:36:35Z",
- "fetched_label": "3:36 GMT, 25 December 2026",
+ "fetched_at": "2026-12-25T04:37:07Z",
+ "fetched_label": "4:37 GMT, 25 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,38 +12,6 @@
  "shown": 37,
  "released": 2,
  "events": [
-  {
-   "utc": "2026-12-24T04:00:00Z",
-   "cur": "MYR",
-   "name": "Coincident Index MoM",
-   "imp": "low",
-   "actual": "0.4%",
-   "forecast": "0.4%",
-   "previous": "0.8%",
-   "revised": null,
-   "a": 0.4,
-   "f": 0.4,
-   "p": 0.8,
-   "released": true,
-   "source": "",
-   "id": "b:my:coincident-index"
-  },
-  {
-   "utc": "2026-12-24T04:00:00Z",
-   "cur": "MYR",
-   "name": "Leading Index MoM",
-   "imp": "low",
-   "actual": "0.2%",
-   "forecast": "0.2%",
-   "previous": "0.1%",
-   "revised": "-0.3%",
-   "a": 0.2,
-   "f": 0.2,
-   "p": 0.1,
-   "released": true,
-   "source": "",
-   "id": "b:my:leading-economic-index"
-  },
   {
    "utc": "2026-12-24T05:00:00Z",
    "cur": "JPY",
@@ -2731,6 +2699,38 @@
    "released": false,
    "source": "https://www.istat.it/en/",
    "id": "a:380010018"
+  },
+  {
+   "utc": "2026-12-30T09:00:00Z",
+   "cur": "EUR",
+   "name": "Consumer Confidence",
+   "imp": "low",
+   "actual": null,
+   "forecast": "92.0",
+   "previous": "91.3",
+   "revised": null,
+   "a": null,
+   "f": 92,
+   "p": 91.3,
+   "released": false,
+   "source": "https://www.istat.it/en/",
+   "id": "a:380010019"
+  },
+  {
+   "utc": "2026-12-30T09:00:00Z",
+   "cur": "CHF",
+   "name": "Credit Suisse Economic Expectations",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": null,
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": null,
+   "released": false,
+   "source": "https://www.credit-suisse.com/ch/en.html",
+   "id": "a:756080001"
   }
  ]
 }
