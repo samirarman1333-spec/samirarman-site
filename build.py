@@ -4094,6 +4094,27 @@ def ea_card(lang, depth, ea, small=False):
             % (cls, href(lang, 'ea/%s/' % ea['slug'], depth), esc(ea['platform']), esc(name), esc(blurb)))
 
 
+def broker_block(lang, depth):
+    """The broker section in the shape the old build had it: the wordmark, the
+    heading, the four account types as a ticked list, and the button. The one
+    addition is the affiliate disclosure, directly under the button: an
+    affiliate link without it is a risk to Samir, not to the reader."""
+    br = SITE['broker']
+    ticks = ''.join('<li>%s</li>' % esc(t(a, lang)) for a in br['accounts'])
+    art = ('<figure class="broker-art"><picture>'
+           '<source media="(max-width: 760px)" srcset="%s" type="image/webp">'
+           '<img src="%s" alt="%s" width="1920" height="1080" loading="lazy" decoding="async">'
+           '</picture></figure>'
+           % (asset(br['image_small'], depth), asset(br['image'], depth), esc(br['name'])))
+    return (tpl.head_block(t(br['eyebrow'], lang), t(br['title'], lang))
+            + '<div class="broker-panel">' + art
+            + '<div class="broker-copy"><ul class="ticks">' + ticks + '</ul>'
+            + '<p class="broker-cta"><a class="btn" href="' + esc(SITE['links']['broker_affiliate'])
+            + '" rel="sponsored nofollow noopener" target="_blank">' + esc(t(br['cta'], lang)) + '</a></p>'
+            + '<p class="broker-note"><small>' + esc(t(br['disclosure'], lang)) + '</small></p>'
+            + '</div></div>')
+
+
 def build_home_v2(lang, depth):
     _wire_tpl()
     lab = nav_labels(lang)
@@ -4147,17 +4168,17 @@ def build_home_v2(lang, depth):
                  path=prefix(lang) + 'index.html', ld=ld_home(lang))
             + tpl.header(lang, depth, 'home', 'index.html', lab)
             + '<main>' + SPRITE + '<div class="wrap">'
+            + '<div class="hero-dark">'
             + tpl.article_head(lang, depth, [(SITE['brand']['name'], None)], t(h['title'], lang), t(h['lede'], lang), facts)
             + '<p class="mql5-link"><a href="' + MQL5_SELLER + '" rel="noopener" target="_blank">'
             + {'en': 'See the products on MQL5', 'ar': 'اطّلع على المستشارات على MQL5'}[lang] + ' →</a></p>'
+            + '</div>'
             + '<section class="section" id="work">' + tpl.head_block(t(SITE['work']['eyebrow'], lang), t(SITE['work']['title'], lang), t(SITE['work']['lede'], lang)) + work + '</section>'
             + '<section class="section" id="prices">' + tpl.head_block(t(SITE['prices']['title'], lang), t(SITE['prices']['title'], lang), t(SITE['prices']['lede'], lang)) + table
             + '<div class="prose"><p>' + esc(t(SITE['prices']['tiers'], lang)) + '</p><p>' + esc(t(SITE['prices']['terms'], lang)) + '</p></div></section>'
             + '<section class="section" id="eas">' + tpl.head_block(t(picks_head, lang), t(picks_head, lang), t(picks_lede, lang)) + picks_grid + '</section>'
             + '<section class="section" id="more">' + tpl.head_block(t(rest_head, lang), t(rest_head, lang), t(rest_lede, lang)) + rest_list + '</section>'
-            + '<section class="section" id="broker">' + tpl.head_block(t(br['title'], lang), t(br['title'], lang), t(br['body'], lang))
-            + '<div class="prose"><p><a href="' + esc(SITE['links']['broker_affiliate']) + '" rel="noopener sponsored" target="_blank">' + esc(t(br['cta'], lang)) + ' · Exness ↗</a></p>'
-            + '<p><small>' + esc(t(br['disclosure'], lang)) + '</small></p></div></section>'
+            + '<section class="section" id="broker">' + broker_block(lang, depth) + '</section>'
             + '<section class="section" id="how">' + tpl.head_block(t(SITE['how']['title'], lang), t(SITE['how']['title'], lang), t(SITE['how']['lede'], lang)) + tpl.steps_list(how) + '</section>'
             + '<section class="section" id="about">' + tpl.head_block(t(SITE['about']['title'], lang), t(SITE['about']['title'], lang)) + '<div class="prose"><p>' + esc(t(SITE['about']['body'], lang)) + '</p></div></section>'
             + '<section class="section" id="questions">' + tpl.head_block(t(SITE['questions']['title'], lang), t(SITE['questions']['title'], lang)) + '<div class="prose">' + faq + '</div></section>'

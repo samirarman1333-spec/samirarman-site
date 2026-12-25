@@ -125,3 +125,121 @@
 .site-foot .foot-contact { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: baseline;
   gap: 6px 18px; min-width: 0; }
 .site-foot .foot-contact a { overflow-wrap: anywhere; }
+
+/* ==========================================================================
+   The home hero, dark (treatment B)
+   The mask is a licensed photograph, not a texture: it sits on the right at
+   desktop and the type sits on a scrim that runs to solid black under the
+   text column. On a phone the mask moves above the type instead of behind it,
+   so every glyph sits on solid colour. Both files are separate: a phone never
+   downloads the 2000px one.
+   ========================================================================== */
+.hero-dark { position: relative; padding-block: 66px 44px; }
+.hero-dark::before, .hero-dark::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw;
+  transform: translateX(-50%); pointer-events: none; z-index: 0;
+}
+.hero-dark::before {
+  background: #050505 url(../../img/brand/mask-hero-2000.webp) right center/cover no-repeat;
+}
+.hero-dark::after {
+  /* solid under the whole text column, then a fade. The stop is tied to the
+     column, not to a percentage of the viewport: at 1024 the mask sits closer
+     to the type, and a percentage scrim left the meta row at 2.4:1. */
+  background: linear-gradient(90deg, #050505 0, #050505 max(64vw, 720px),
+              rgba(5,5,5,.72) calc(max(64vw, 720px) + 60px),
+              rgba(5,5,5,.38) calc(max(64vw, 720px) + 200px),
+              rgba(5,5,5,.12) 100%);
+}
+.hero-dark > * { position: relative; z-index: 1; }
+/* the type never leaves the solid part of the scrim */
+.hero-dark .article-head, .hero-dark .mql5-link { max-width: 680px; }
+.hero-dark .h1 { color: #fcf8f0; max-width: 15ch; }
+.hero-dark .standfirst { color: #e2dbcd; max-width: 52ch; }
+.hero-dark .crumb, .hero-dark .crumb a { color: #cdc5b4; }
+.hero-dark .crumb .here { color: #e6c46f; }
+.hero-dark .meta-row {
+  color: #c2b9a8; border-top-color: rgba(255,255,255,.26); border-bottom-color: rgba(255,255,255,.14);
+  gap: 0 30px;
+}
+/* Three items and two pipes do not fit the hero column, and a wrapped flex row
+   leaves a pipe at the end of a line and another at the start of the next. The
+   separators go and the gap does the work, so a wrap can never strand one. */
+.hero-dark .meta-row .dot { display: none; }
+.hero-dark .meta-row b { color: #f6f1e6; }
+.hero-dark .meta-row .dot { color: rgba(255,255,255,.30); }
+.hero-dark .mql5-link a { color: #efd28a; border-bottom-color: rgba(239,210,138,.55); }
+.hero-dark .mql5-link a:hover, .hero-dark .mql5-link a:focus-visible { color: #fff; border-bottom-color: #fff; }
+
+/* the photograph is cropped with the mask on the right; in Arabic the whole
+   image is mirrored, not merely repositioned, or the window shows the empty
+   side of the crop */
+[dir="rtl"] .hero-dark::before { transform: translateX(-50%) scaleX(-1); }
+/* Arabic: the type block sits against the right edge and the mask sits left,
+   so the solid part has to end at the text and then fall away fast, or the
+   mask's face lands in the heaviest part of the fade and disappears. */
+[dir="rtl"] .hero-dark::after {
+  background: linear-gradient(270deg, #050505 0, #050505 700px,
+              rgba(5,5,5,.80) 760px, rgba(5,5,5,.40) 860px, rgba(5,5,5,.10) 100%);
+}
+
+@media (max-width: 760px) {
+  /* the mask above the type, never behind it: a 250px band, the whole width of
+     the photograph, then solid black from 210px down so every glyph sits on
+     colour rather than on the mask. */
+  .hero-dark { padding-block: 250px 34px; }
+  .hero-dark::before {
+    background-image: url(../../img/brand/mask-hero-800.webp);
+    background-size: 100% auto; background-position: 50% 0;
+  }
+  /* stops in pixels, not percentages: the hero is ~1000px tall on a phone and
+     a percentage scrim put its solid part 750px down, under the whole column */
+  .hero-dark::after {
+    background: linear-gradient(180deg, rgba(5,5,5,.04) 0px, rgba(5,5,5,.32) 150px,
+                #050505 230px, #050505 100%);
+  }
+  .hero-dark .h1 { max-width: none; }
+  .hero-dark .article-head, .hero-dark .mql5-link { max-width: none; }
+  /* the band sits at the top in both directions; only the scrim mirrors */
+  [dir="rtl"] .hero-dark::before { transform: translateX(-50%) scaleX(-1); }
+  [dir="rtl"] .hero-dark::after {
+    background: linear-gradient(180deg, rgba(5,5,5,.04) 0px, rgba(5,5,5,.32) 150px,
+                #050505 230px, #050505 100%);
+  }
+}
+
+/* ==========================================================================
+   The broker section: the wordmark, the four account types, the button, the
+   disclosure. Elements and order as the old build had them; type and spacing
+   as this one has them.
+   ========================================================================== */
+.broker-panel {
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 44px; align-items: center; margin-top: 6px;
+}
+.broker-art {
+  margin: 0; border-radius: var(--r-xs); overflow: hidden;
+  border: 1px solid rgba(20,22,26,.12);
+  /* a light placeholder, not navy: if the image has not arrived the card must
+     not sit there pretending to be the logo */
+  background: var(--sand);
+}
+.broker-art img { display: block; width: 100%; height: auto; }
+.ticks { list-style: none; margin: 0 0 26px; padding: 0; }
+.ticks li {
+  position: relative; margin: 0 0 13px; padding-inline-start: 28px;
+  font-size: var(--t-15); line-height: 1.5; color: var(--ink-2);
+}
+.ticks li:last-child { margin-bottom: 0; }
+.ticks li::before {
+  content: ""; position: absolute; inset-inline-start: 3px; top: .42em;
+  width: 12px; height: 6px; border-inline-start: 2px solid var(--green);
+  border-bottom: 2px solid var(--green); transform: rotate(-45deg);
+}
+[dir="rtl"] .ticks li::before { transform: rotate(45deg); }
+.broker-cta { margin: 0; }
+.broker-note { margin: 18px 0 0; max-width: 46ch; }
+.broker-note small { font-size: 13.5px; line-height: 1.62; color: var(--ink-2); }
+@media (max-width: 860px) {
+  .broker-panel { grid-template-columns: 1fr; gap: 26px; }
+}

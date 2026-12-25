@@ -608,22 +608,46 @@
  },
  "broker": {
   "title": {
-   "en": "Opening an account",
-   "ar": "فتح حساب"
+   "en": "We recommend opening an account with this broker",
+   "ar": "نوصي بفتح حساب من هذا الوسيط"
   },
   "name": "Exness",
   "body": {
-   "en": "Most of my EAs are tested on Exness accounts, and the account types suit the way they trade: Islamic, Standard Cent, Standard, and Zero Spread with commission.",
-   "ar": "معظم مستشاراتي تُختبر على حسابات Exness، وأنواع الحسابات تناسب طريقة عملها: إسلامي، وStandard Cent، وStandard، وZero Spread بعمولة."
+   "en": "Most of my EAs are tested on Exness accounts.",
+   "ar": "معظم مستشاراتي تُختبر على حسابات Exness."
   },
   "cta": {
    "en": "Open an account",
-   "ar": "افتح حسابًا"
+   "ar": "افتح حساب"
   },
   "disclosure": {
    "en": "This is an affiliate link. If you open an account through it I may earn a commission from Exness, at no extra cost to you. It does not change what I recommend, and you can open an account directly with Exness instead.",
    "ar": "هذا رابط تسويق بالعمولة. إن فتحت حسابًا عبره فقد أحصل على عمولة من Exness دون أي تكلفة إضافية عليك. ولا يغيّر ذلك ما أنصح به، ويمكنك فتح حساب مباشرة مع Exness بدلًا من ذلك."
-  }
+  },
+  "eyebrow": {
+   "en": "Exness",
+   "ar": "Exness"
+  },
+  "accounts": [
+   {
+    "en": "Islamic accounts",
+    "ar": "حسابات إسلامية"
+   },
+   {
+    "en": "Standard Cent accounts",
+    "ar": "حسابات Standard Cent"
+   },
+   {
+    "en": "Standard accounts",
+    "ar": "حسابات Standard"
+   },
+   {
+    "en": "Zero Spread accounts with commission",
+    "ar": "حسابات Zero Spread بعمولة"
+   }
+  ],
+  "image": "assets/img/brand/exness-logo.jpg",
+  "image_small": "assets/img/brand/exness-logo-1200.webp"
  },
  "about": {
   "title": {

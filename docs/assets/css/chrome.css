@@ -169,3 +169,12 @@
   .consent-actions { justify-content: stretch; }
   .consent-actions .btn { flex: 1 1 0; justify-content: center; }
 }
+
+/* The photograph credit. Required by the licence, so it is a line of its own
+   above the legal row and it is not shrunk into decoration. */
+.site-foot .foot-credit {
+  max-width: 1260px; margin: 30px auto 0; padding: 0 24px;
+  font-size: 12px; line-height: 1.6; color: #8b8f98;
+}
+.site-foot .foot-credit a { color: #6d727b; text-decoration: underline; text-underline-offset: 2px; }
+.site-foot .foot-credit a:hover { color: #14161a; }

@@ -103,12 +103,17 @@ def footer(lang, depth, labels=None):
                     % (href(lang, '%s/' % k, depth), esc(t(v, lang)))
                     for k, v in f['legal'].items())
     email = SITE['links']['email']
+    FILE = 'https://commons.wikimedia.org/wiki/File:King_Tut_Burial_Mask_(23785641449).jpg'
+    LIC = 'https://creativecommons.org/licenses/by-sa/2.0/'
+    credit = {'en': 'Photograph of the mask: <a href="%s" rel="noopener" target="_blank">King Tut Burial Mask</a> by Mark Fischer, <a href="%s" rel="noopener nofollow" target="_blank">CC BY-SA 2.0</a>, via Wikimedia Commons. The cropped and darkened copies on this site are offered under the same licence.' % (FILE, LIC),
+              'ar': 'صورة القناع: <a href="%s" rel="noopener" target="_blank">King Tut Burial Mask</a> لـ Mark Fischer، برخصة <a href="%s" rel="noopener nofollow" target="_blank">CC BY-SA 2.0</a>، عبر ويكيميديا كومنز. والنسخ المقصوصة والمُعتّمة في هذا الموقع معروضة بالترخيص نفسه.' % (FILE, LIC)}[lang]
     return f'''<footer class="site-foot" id="site-foot"><div class="foot-in">
   <div><p class="foot-name">{esc(SITE['brand']['name'])}</p><p class="foot-tag">{esc(t(f['tagline'], lang))}</p></div>
   <div><h4>{esc(t(f['col_site'], lang))}</h4><ul>{li(site)}</ul></div>
   <div><h4>{'More' if lang == 'en' else 'المزيد'}</h4><ul>{li(more)}</ul></div>
   <div><h4>{esc(t(f['col_elsewhere'], lang))}</h4><ul>{li_ext(elsewhere)}</ul></div>
 </div>
+<p class="foot-credit">{credit}</p>
 <div class="foot-base"><p style="margin:0">{legal}<a href="mailto:{email}">{esc(email)}</a>
   <button type="button" class="consent-open" id="consent-settings">{esc({'en': 'Cookies', 'ar': 'ملفات تعريف الارتباط'}[lang])}</button></p>
   <span>{esc(t(f['rights'], lang))}</span><span>{esc(t(f['note'], lang))}</span></div>
