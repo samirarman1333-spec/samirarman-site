@@ -20,11 +20,15 @@ import json
 import re
 import os
 import shutil
+import subprocess
 import sys
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DIST = os.path.join(ROOT, 'docs')
+# Where the pages are written, and the address every absolute URL points
+# at. Both can be overridden for a deploy build, so the move to another
+# address is one run and never an edit to this file.
+DIST = os.environ.get('DIST_DIR') or os.path.join(ROOT, 'docs')
 SITE = json.load(open(os.path.join(ROOT, 'data/site.json'), encoding='utf-8'))
 EAS = json.load(open(os.path.join(ROOT, 'data/eas.json'), encoding='utf-8'))
 # The old site's own tags per product ("mt4 gold hedging trend"): the filter
@@ -45,7 +49,8 @@ SPRITE = '<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n  <symb
 
 TELEGRAM = SITE['links']['telegram_personal']
 # One constant to change when the site moves to the old address.
-SITE_URL = 'https://samirarman1333-spec.github.io/samirarman-site-2'
+SITE_URL = (os.environ.get('SITE_URL')
+            or 'https://samirarman1333-spec.github.io/samirarman-site-2')
 _PAGE = None
 # No price of any kind for an expert advisor appears on this site, and nothing
 # here points at a price, a rental or a trial. Each card links to the MQL5 product page.
@@ -3080,6 +3085,12 @@ def main():
         for ev in cal_curated():
             full = prefix(lang) + 'calendar/%s/index.html' % ev['slug']
             written.append(write(full, build_event_page(lang, full.count('/'), ev)))
+    # The old build used /ea/<slug>.html for every product. Those addresses are
+    # in Telegram posts and video descriptions, so each one gets a small page
+    # that sends the visitor to the same product here, at whichever address this
+    # build is for. It runs for every build, so the two trees never disagree.
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'make_redirects.py'),
+                    SITE_URL, DIST], check=False)
     write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE_URL)
     write('sitemap.xml', build_sitemap())
     open(os.path.join(DIST, '.nojekyll'), 'w').close()

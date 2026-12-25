@@ -4,10 +4,12 @@ import io, json, os, sys
 # old catalogue index. Each one becomes a small page that sends the visitor to
 # the same product on the new build, and tells a search engine the new address
 # is the real one.
-OLD = ['ea/'] + ['ea/%s.html' % e['slug'] for e in
-                 json.load(io.open('data/eas.json', encoding='utf-8'))]
-OLD.append('index.html')
-OLD.append('')
+# Only the old product addresses. The old home page and the old catalogue were
+# /index.html and /ea/, and both of those paths belong to the new build already:
+# writing a redirect over them would replace the new home page and the new
+# catalogue with a redirect to themselves.
+OLD = ['ea/%s.html' % e['slug'] for e in
+       json.load(io.open('data/eas.json', encoding='utf-8'))]
 
 SITE = sys.argv[1].rstrip('/') if len(sys.argv) > 1 else 'https://samirarman1333-spec.github.io/samirarman-site'
 DIST = sys.argv[2] if len(sys.argv) > 2 else 'docs'
@@ -42,11 +44,11 @@ def target(path):
 
 n = 0
 for path in OLD:
-    if path == '':
-        continue
-    if path.endswith('/'):
-        path = path + 'index.html'
     full = os.path.join(DIST, path)
+    if os.path.exists(full):
+        # a real page lives at this path in the new build: never overwrite it
+        print('  kept the built page at', path)
+        continue
     os.makedirs(os.path.dirname(full) or '.', exist_ok=True)
     with io.open(full, 'w', encoding='utf-8') as fh:
         fh.write(TPL.format(new=target(path)))
