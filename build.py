@@ -3088,13 +3088,14 @@ def review_proof(lang, slug):
 # guess, no filler.
 EA_FACTS = json.load(open(os.path.join(ROOT, 'data/ea-facts.json'), encoding='utf-8'))
 
-DEPOSIT_LABEL = {
-    'Minimum deposit': ('Minimum deposit', 'أدنى إيداع'),
-    'Minimum balance': ('Minimum balance', 'أدنى رصيد'),
-    'Minimum capital': ('Minimum capital', 'أدنى رأس مال'),
-    'Suggested minimum capital': ('Suggested minimum capital', 'أدنى رأس مال مقترح'),
-    'Starting capital': ('Starting capital', 'رأس المال الابتدائي'),
-    'Account balance': ('Account balance', 'رصيد الحساب'),
+# One label set for every product page. The same fact was being called five
+# different things across the 35 pages, which reads as five different facts.
+# The money row is called what his own MQL5 listings call it.
+FACT_LABELS = {
+    'platform': ('Platform', 'المنصة'),
+    'symbols': ('Symbols', 'الرموز'),
+    'timeframe': ('Timeframe', 'الإطار الزمني'),
+    'deposit': ('Minimum deposit', 'أدنى إيداع'),
 }
 
 # Two pairs of products describe almost the same method. Nothing is merged: the
@@ -3118,16 +3119,12 @@ def ea_facts_html(lang, depth, ea, platform_row=True):
     disp = f.get('display') or {}
     rows = []
     if platform_row:
-        rows.append((('Platform', 'المنصة')[0 if lang == 'en' else 1],
+        rows.append((FACT_LABELS['platform'][0 if lang == 'en' else 1],
                      f.get('platform') or ea['platform']))
-    if disp.get('symbols'):
-        rows.append((('Symbols', 'الرموز')[0 if lang == 'en' else 1], disp['symbols'][lang]))
-    if disp.get('timeframe'):
-        rows.append((('Timeframe', 'الإطار الزمني')[0 if lang == 'en' else 1], disp['timeframe'][lang]))
-    if disp.get('deposit'):
-        pair = DEPOSIT_LABEL.get(f.get('deposit_label') or 'Minimum deposit',
-                                 ('Minimum deposit', 'أدنى إيداع'))
-        rows.append((pair[0 if lang == 'en' else 1], disp['deposit'][lang]))
+    for key in ('symbols', 'timeframe', 'deposit'):
+        value = (disp.get(key) or {}).get(lang)
+        if value:
+            rows.append((FACT_LABELS[key][0 if lang == 'en' else 1], value))
     cells = []
     for label, value in rows:
         v = esc(value)
@@ -3141,6 +3138,10 @@ def ea_facts_html(lang, depth, ea, platform_row=True):
             # as 000,1
             v = re.sub(r'(\$?\d[\d,.]*)', r'<bdi dir="ltr">\1</bdi>', v)
         cells.append((label, v))
+    # a fact with no value gets no row, and a product with no facts gets no
+    # row at all: the page never ships an empty label strip
+    if not rows:
+        return ''
     out = '<dl class="ea-spec">' + ''.join(
         '<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), v) for k, v in cells) + '</dl>'
     twin = NEAR_TWINS.get(ea['slug'])
@@ -3161,7 +3162,9 @@ def ea_settings_html(lang, ea):
         return ''
     got = SETTINGS.get(ea['slug'])
     if not got:
-        return ''
+        return ('<p class="ea-settings-note">%s</p>'
+                % esc({'en': 'His MQL5 listing publishes no list of inputs for this expert, so there is no table here to copy. The description above is his own account of what the settings do.',
+                       'ar': 'لا ينشر وصفه على MQL5 قائمة بمدخلات هذا المستشار، فلا يوجد جدول هنا. الشرح أعلاه كلامه هو عن عمل الإعدادات.'}[lang]))
     if got.get('kind') == 'recommended':
         return ea_recommended_html(lang, got)
     head = {'en': 'Settings', 'ar': 'الإعدادات'}[lang]
@@ -3183,12 +3186,15 @@ def ea_settings_html(lang, ea):
         if lang == 'ar':
             name = '<bdi dir="ltr">%s</bdi>' % name
         # his copy keeps its own line breaks, and one cell must keep them too
-        text = esc(ar_rows.get(r['name']) or r['desc']).replace('\n', '<br>')
+        own = ar_rows.get(r['name'])
+        text = esc(own or r['desc']).replace('\n', '<br>')
+        if lang == 'ar' and not own:
+            # no Arabic for this row, so the cell is his English sentence: set
+            # it left to right inside the Arabic table instead of letting the
+            # page direction break it up
+            text = '<span dir="ltr">%s</span>' % text
         rows.append('<tr><td class="k">%s</td><td>%s</td></tr>' % (name, text))
     note = ''
-    if lang == 'ar':
-        note = ('<p class="ea-settings-note">%s</p>'
-                % esc('الشرح مترجم من وصفه على MQL5، والنسخة الأصلية على MQL5 هي المرجع.'))
     return ('<section class="ea-settings">'
             '<h2 class="ea-settings-h">%s</h2>%s'
             '<div class="ea-settings-scroll"><table class="ea-settings-t"%s>'
@@ -3230,8 +3236,8 @@ def ea_cta_html(lang, url):
     where the money, the licence and the reviews actually live. No price here:
     the price is on MQL5 and changes there."""
     label = {'en': 'Buy on MQL5', 'ar': 'اشتري من MQL5'}[lang]
-    note = {'en': 'Opens his product page on the MQL5 Market, where you pay, the licence is issued and the reviews are.',
-            'ar': 'يفتح صفحة المنتج على سوق MQL5: الدفع هناك، والرخصة تُصدر هناك، والتقييمات هناك.'}[lang]
+    note = {'en': 'Opens my product page on the MQL5 Market, where you pay, the licence is issued and the reviews are.',
+            'ar': 'يفتح صفحة المنتج الخاصة بي على سوق MQL5: الدفع هناك، والرخصة تُصدر هناك، والتقييمات هناك.'}[lang]
     return ('<p class="ea-cta"><a class="btn" href="%s" target="_blank" rel="noopener noreferrer">'
             '%s <span class="arw" aria-hidden="true">→</span></a></p><p class="ea-cta-note">%s</p>'
             % (url, esc(label), esc(note)))
@@ -3278,6 +3284,8 @@ def build_ea_v4(lang, depth, ea):
         tag_html = ('<div class="ea-plat"><span class="tag%s">%s</span></div>'
                     % (' tag-mt5' if plat == 'MT5' else '', esc(plat)))
 
+    owner = {'en': 'I built this expert. It is my own listing on the MQL5 Market, where you pay and where buyers leave the reviews.',
+             'ar': 'أنا بنيت هذا المستشار، وهذه صفحة المنتج الخاصة بي على سوق MQL5: الدفع هناك، والتقييمات يكتبها من اشتراه.'}[lang]
     vid = VIDEOS.get(slug) or FINISHED.get(slug, {}).get('video')
     video_html = ''
     if vid:
@@ -3314,6 +3322,13 @@ def build_ea_v4(lang, depth, ea):
                       % (vid, esc(play), esc(name), img_html, esc(name), esc(play), vid, esc(watch),
                          credit))
 
+    if not video_html:
+        # no recording exists for this one. Say so in one line: a gap where a
+        # player should be reads as a broken page, and a placeholder is a lie.
+        video_html = ('<p class="ea-video-none">%s</p>'
+                      % esc({'en': 'No recording of this one yet.',
+                             'ar': 'لا يوجد تسجيل لهذا المستشار بعد.'}[lang]))
+
     return (head(lang, depth, page_title, text, 'page-ea-one',
                  path=prefix(lang) + 'ea/%s/index.html' % slug,
                  ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))),
@@ -3329,6 +3344,7 @@ def build_ea_v4(lang, depth, ea):
             + tag_html
             + '<h1 class="ea-h1">' + esc(name) + '</h1>'
             + '<p class="ea-lede">' + esc(blurb) + '</p>'
+            + '<p class="ea-owner">' + esc(owner) + '</p>'
             + ea_facts_html(lang, depth, ea, platform_row=not tag_html)
             + ea_cta_html(lang, url)
             + '</div>'
@@ -3341,8 +3357,8 @@ def build_ea_v4(lang, depth, ea):
             + ea_settings_html(lang, ea)
             + ea_buy_panel_html(lang, url)
             + '</div></main>'
-            + script(lang, depth, 'video.js')
-            + tpl.footer(lang, depth, lab))
+            + tpl.footer(lang, depth, lab)
+            + script(lang, depth, 'video.js'))
 
 
 def build_strategies_v2(lang, depth):

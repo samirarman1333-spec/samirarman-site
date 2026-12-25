@@ -163,94 +163,94 @@
   "heading": "Settings",
   "rows": [
    {
-    "desc": "fixed lot size when automatic lot sizing is disabled.",
+    "desc": "Default 0.01. fixed lot size when automatic lot sizing is disabled.",
     "group": "Risk management",
-    "name": "Lot1 = 0.01"
+    "name": "Lot1"
    },
    {
-    "desc": "enables automatic lot calculation.",
+    "desc": "Default true. enables automatic lot calculation.",
     "group": "Risk management",
-    "name": "Auto_Lots = true"
+    "name": "Auto_Lots"
    },
    {
-    "desc": "input used by the lot-size formula.",
+    "desc": "Default 0.01. input used by the lot-size formula.",
     "group": "Risk management",
-    "name": "MaxRisk = 0.01"
+    "name": "MaxRisk"
    },
    {
-    "desc": "maximum spread in broker points for new entries.",
+    "desc": "Default 10. maximum spread in broker points for new entries.",
     "group": "Risk management",
-    "name": "Max_SPREAD = 10"
+    "name": "Max_SPREAD"
    },
    {
-    "desc": "ATR calculation period.",
+    "desc": "Default 14. ATR calculation period.",
     "group": "Strategy",
-    "name": "ATR_Period = 14"
+    "name": "ATR_Period"
    },
    {
-    "desc": "multiplier used in the SuperTrend calculation.",
+    "desc": "Default 2.0. multiplier used in the SuperTrend calculation.",
     "group": "Strategy",
-    "name": "SuperTrend_Multiplier = 2.0"
+    "name": "SuperTrend_Multiplier"
    },
    {
-    "desc": "ADX calculation period.",
+    "desc": "Default 14. ADX calculation period.",
     "group": "Strategy",
-    "name": "ADX_Period = 14"
+    "name": "ADX_Period"
    },
    {
-    "desc": "minimum ADX for an entry.",
+    "desc": "Default 20. minimum ADX for an entry.",
     "group": "Strategy",
-    "name": "ADX_Min_Level = 20"
+    "name": "ADX_Min_Level"
    },
    {
-    "desc": "ATR-based stop loss and take profit.",
+    "desc": "Default true. ATR-based stop loss and take profit.",
     "group": "Stop loss and take profit",
-    "name": "Open_ATR_TP_SL = true"
+    "name": "Open_ATR_TP_SL"
    },
    {
-    "desc": "fixed take profit when the ATR mode is disabled.",
+    "desc": "Default 0. fixed take profit when the ATR mode is disabled.",
     "group": "Stop loss and take profit",
-    "name": "TakeProfit = 0"
+    "name": "TakeProfit"
    },
    {
-    "desc": "fixed stop loss when the ATR mode is disabled.",
+    "desc": "Default 0. fixed stop loss when the ATR mode is disabled.",
     "group": "Stop loss and take profit",
-    "name": "StopLoss = 0"
+    "name": "StopLoss"
    },
    {
-    "desc": "trailing activation distance.",
+    "desc": "Default 100. trailing activation distance.",
     "group": "Trailing and break-even",
-    "name": "TrailingStop = 100"
+    "name": "TrailingStop"
    },
    {
-    "desc": "trailing adjustment distance.",
+    "desc": "Default 70. trailing adjustment distance.",
     "group": "Trailing and break-even",
-    "name": "TrailingStep = 70"
+    "name": "TrailingStep"
    },
    {
-    "desc": "break-even activation distance.",
+    "desc": "Default 100. break-even activation distance.",
     "group": "Trailing and break-even",
-    "name": "BreakEven = 100"
+    "name": "BreakEven"
    },
    {
-    "desc": "stop loss offset relative to the entry price.",
+    "desc": "Default 20. stop loss offset relative to the entry price.",
     "group": "Trailing and break-even",
-    "name": "MoveStopTo = 20"
+    "name": "MoveStopTo"
    },
    {
-    "desc": "close a position on an opposite signal.",
+    "desc": "Default false. close a position on an opposite signal.",
     "group": "Time",
-    "name": "Close_At_Next = false"
+    "name": "Close_At_Next"
    },
    {
-    "desc": "identifies the EA's positions.",
+    "desc": "Default 2027. identifies the EA's positions.",
     "group": "System",
-    "name": "MagicNumber = 2027"
+    "name": "MagicNumber"
    },
    {
-    "desc": "order comment.",
+    "desc": "Default Arman Gold Sniper. order comment.",
     "group": "System",
-    "name": "comment = Arman Gold Sniper"
+    "name": "comment"
    }
   ]
  },
@@ -258,94 +258,156 @@
   "heading": "Settings",
   "rows": [
    {
-    "desc": "fixed lot size when automatic lot sizing is disabled.",
+    "desc": "Default 0.01. fixed lot size when automatic lot sizing is disabled.",
     "group": "Risk management",
-    "name": "Lot1 = 0.01"
+    "name": "Lot1"
    },
    {
-    "desc": "enables automatic lot calculation.",
+    "desc": "Default true. enables automatic lot calculation.",
     "group": "Risk management",
-    "name": "Auto_Lots = true"
+    "name": "Auto_Lots"
    },
    {
-    "desc": "input used by the lot-size formula.",
+    "desc": "Default 0.01. input used by the lot-size formula.",
     "group": "Risk management",
-    "name": "MaxRisk = 0.01"
+    "name": "MaxRisk"
    },
    {
-    "desc": "maximum spread in broker points for new entries.",
+    "desc": "Default 10. maximum spread in broker points for new entries.",
     "group": "Risk management",
-    "name": "Max_SPREAD = 10"
+    "name": "Max_SPREAD"
    },
    {
-    "desc": "ATR calculation period.",
+    "desc": "Default 14. ATR calculation period.",
     "group": "Strategy",
-    "name": "ATR_Period = 14"
+    "name": "ATR_Period"
    },
    {
-    "desc": "multiplier used in the SuperTrend calculation.",
+    "desc": "Default 2.0. multiplier used in the SuperTrend calculation.",
     "group": "Strategy",
-    "name": "SuperTrend_Multiplier = 2.0"
+    "name": "SuperTrend_Multiplier"
    },
    {
-    "desc": "ADX calculation period.",
+    "desc": "Default 14. ADX calculation period.",
     "group": "Strategy",
-    "name": "ADX_Period = 14"
+    "name": "ADX_Period"
    },
    {
-    "desc": "minimum ADX for an entry.",
+    "desc": "Default 20. minimum ADX for an entry.",
     "group": "Strategy",
-    "name": "ADX_Min_Level = 20"
+    "name": "ADX_Min_Level"
    },
    {
-    "desc": "ATR-based stop loss and take profit.",
+    "desc": "Default true. ATR-based stop loss and take profit.",
     "group": "Stop loss and take profit",
-    "name": "Open_ATR_TP_SL = true"
+    "name": "Open_ATR_TP_SL"
    },
    {
-    "desc": "fixed take profit when the ATR mode is disabled.",
+    "desc": "Default 0. fixed take profit when the ATR mode is disabled.",
     "group": "Stop loss and take profit",
-    "name": "TakeProfit = 0"
+    "name": "TakeProfit"
    },
    {
-    "desc": "fixed stop loss when the ATR mode is disabled.",
+    "desc": "Default 0. fixed stop loss when the ATR mode is disabled.",
     "group": "Stop loss and take profit",
-    "name": "StopLoss = 0"
+    "name": "StopLoss"
    },
    {
-    "desc": "trailing activation distance.",
+    "desc": "Default 100. trailing activation distance.",
     "group": "Trailing and break-even",
-    "name": "TrailingStop = 100"
+    "name": "TrailingStop"
    },
    {
-    "desc": "trailing adjustment distance.",
+    "desc": "Default 70. trailing adjustment distance.",
     "group": "Trailing and break-even",
-    "name": "TrailingStep = 70"
+    "name": "TrailingStep"
    },
    {
-    "desc": "break-even activation distance.",
+    "desc": "Default 100. break-even activation distance.",
     "group": "Trailing and break-even",
-    "name": "BreakEven = 100"
+    "name": "BreakEven"
    },
    {
-    "desc": "stop loss offset relative to the entry price.",
+    "desc": "Default 20. stop loss offset relative to the entry price.",
     "group": "Trailing and break-even",
-    "name": "MoveStopTo = 20"
+    "name": "MoveStopTo"
    },
    {
-    "desc": "close a position on an opposite signal.",
+    "desc": "Default false. close a position on an opposite signal.",
     "group": "Time",
-    "name": "Close_At_Next = false"
+    "name": "Close_At_Next"
    },
    {
-    "desc": "identifies the EA's positions.",
+    "desc": "Default 2027. identifies the EA's positions.",
     "group": "System",
-    "name": "MagicNumber = 2027"
+    "name": "MagicNumber"
    },
    {
-    "desc": "order comment.",
+    "desc": "Default Arman Gold Sniper. order comment.",
     "group": "System",
-    "name": "comment = Arman Gold Sniper"
+    "name": "comment"
+   }
+  ]
+ },
+ "btc-usd-smart-ea-x1": {
+  "heading": "Recommended settings",
+  "kind": "recommended",
+  "rows": [
+   {
+    "name": "Lot Mode",
+    "value": "Fixed Lot"
+   },
+   {
+    "name": "Fixed Lot",
+    "value": "0.01"
+   },
+   {
+    "name": "Risk Mode (alternative)",
+    "value": "0.5%"
+   },
+   {
+    "name": "Stop Loss Mode",
+    "value": "ATR"
+   },
+   {
+    "name": "ATR Period",
+    "value": "14"
+   },
+   {
+    "name": "ATR Multiplier",
+    "value": "1.5"
+   },
+   {
+    "name": "Take Profit",
+    "value": "0 (Disabled)"
+   },
+   {
+    "name": "Trailing Stop",
+    "value": "10 EA Points"
+   },
+   {
+    "name": "Trailing Step",
+    "value": "5 EA Points"
+   },
+   {
+    "name": "Lookback Bars",
+    "value": "20"
+   },
+   {
+    "name": "Maximum Spread",
+    "value": "10 EA Points"
+   },
+   {
+    "name": "GMT Start Time",
+    "value": "01:00"
+   },
+   {
+    "name": "GMT End Time",
+    "value": "17:00"
+   },
+   {
+    "name": "Magic Number",
+    "value": "2027"
    }
   ]
  },
@@ -1383,214 +1445,214 @@
   "heading": "Inputs and Settings",
   "rows": [
    {
-    "desc": "Fixed starting lot for a new cycle when Auto_Lots is disabled.",
+    "desc": "Default 0.01. Fixed starting lot for a new cycle when Auto_Lots is disabled.",
     "group": "Money Management",
-    "name": "Lot1 = 0.01"
+    "name": "Lot1"
    },
    {
-    "desc": "Enables or disables automatic initial lot calculation.",
+    "desc": "Default false. Enables or disables automatic initial lot calculation.",
     "group": "Money Management",
-    "name": "Auto_Lots = false"
+    "name": "Auto_Lots"
    },
    {
-    "desc": "Sizing factor used when Auto_Lots is enabled. The calculation is based on account balance, not a guaranteed percentage of maximum trade loss.",
+    "desc": "Default 0.01. Sizing factor used when Auto_Lots is enabled. The calculation is based on account balance, not a guaranteed percentage of maximum trade loss.",
     "group": "Money Management",
-    "name": "MaxRisk = 0.01"
+    "name": "MaxRisk"
    },
    {
-    "desc": "Additive recovery increment and scale factor used by some internal basket targets.",
+    "desc": "Default 0.01. Additive recovery increment and scale factor used by some internal basket targets.",
     "group": "Money Management",
-    "name": "Lots = 0.01"
+    "name": "Lots"
    },
    {
-    "desc": "Recovery lot-growth threshold. This setting influences when the recovery lot increment stops being applied. It should not be interpreted as an absolute hard cap on every calculated recovery order.",
+    "desc": "Default 0.1. Recovery lot-growth threshold. This setting influences when the recovery lot increment stops being applied. It should not be interpreted as an absolute hard cap on every calculated recovery order.",
     "group": "Money Management",
-    "name": "Max_Lots = 0.1"
+    "name": "Max_Lots"
    },
    {
-    "desc": "Maximum number of positions permitted on each side, subject also to broker and account order limits.",
+    "desc": "Default 100. Maximum number of positions permitted on each side, subject also to broker and account order limits.",
     "group": "Money Management",
-    "name": "Max_Open = 100"
+    "name": "Max_Open"
    },
    {
-    "desc": "Controls the recovery-stage transition.",
+    "desc": "Default 3. Controls the recovery-stage transition.",
     "group": "Money Management",
-    "name": "Multiple_Total = 3"
+    "name": "Multiple_Total"
    },
    {
-    "desc": "true: The EA can continue starting new cycles when the required conditions are met. false: The EA removes itself after the current cycle has been closed.",
+    "desc": "Default true. true: The EA can continue starting new cycles when the required conditions are met. false: The EA removes itself after the current cycle has been closed.",
     "group": "Money Management",
-    "name": "Continuous_trading = true"
+    "name": "Continuous_trading"
    },
    {
-    "desc": "Closes the basket when its net floating profit reaches the specified amount in the account currency.",
+    "desc": "Default 0.5. Closes the basket when its net floating profit reaches the specified amount in the account currency.",
     "group": "Basket Exits",
-    "name": "win_USD = 0.5"
+    "name": "win_USD"
    },
    {
-    "desc": "Optional basket loss threshold.",
+    "desc": "Default 0. Optional basket loss threshold.",
     "group": "Basket Exits",
-    "name": "Loss_USD = 0"
+    "name": "Loss_USD"
    },
    {
-    "desc": "Distance in points used by the recovery-entry logic and the break-even-based exit calculation.",
+    "desc": "Default 25. Distance in points used by the recovery-entry logic and the break-even-based exit calculation.",
     "group": "Basket Exits",
-    "name": "TakeProfit = 25"
+    "name": "TakeProfit"
    },
    {
-    "desc": "Individual position stop-loss distance in points.",
+    "desc": "Default 0. Individual position stop-loss distance in points.",
     "group": "Basket Exits",
-    "name": "StopLoss = 0"
+    "name": "StopLoss"
    },
    {
-    "desc": "Session_1_Start = \"01:30\"\n Session_1_End = \"06:30\"",
+    "desc": "Default true. Session_1_Start = \"01:30\"\n Session_1_End = \"06:30\"",
     "group": "GMT Trading Sessions",
-    "name": "Enable_Session_1 = true"
+    "name": "Enable_Session_1"
    },
    {
-    "desc": "Session_2_Start = \"08:00\"\n Session_2_End = \"11:30\"",
+    "desc": "Default true. Session_2_Start = \"08:00\"\n Session_2_End = \"11:30\"",
     "group": "GMT Trading Sessions",
-    "name": "Enable_Session_2 = true"
+    "name": "Enable_Session_2"
    },
    {
-    "desc": "Session_3_Start = \"17:00\"\n Session_3_End = \"20:00\"",
+    "desc": "Default true. Session_3_Start = \"17:00\"\n Session_3_End = \"20:00\"",
     "group": "GMT Trading Sessions",
-    "name": "Enable_Session_3 = true"
+    "name": "Enable_Session_3"
    },
    {
-    "desc": "Enables or disables range authorization for new cycles.",
+    "desc": "Default true. Enables or disables range authorization for new cycles.",
     "group": "Range Detector Settings",
-    "name": "Use_Range_Filter = true"
+    "name": "Use_Range_Filter"
    },
    {
-    "desc": "Timeframe used for range calculations.",
+    "desc": "Default PERIOD_CURRENT. Timeframe used for range calculations.",
     "group": "Range Detector Settings",
-    "name": "Range_TF = PERIOD_CURRENT"
+    "name": "Range_TF"
    },
    {
-    "desc": "Lookback period for range measurements and moving-average crossings.",
+    "desc": "Default 30. Lookback period for range measurements and moving-average crossings.",
     "group": "Range Detector Settings",
-    "name": "Range_Bars = 30"
+    "name": "Range_Bars"
    },
    {
-    "desc": "ADX calculation period.",
+    "desc": "Default 14. ADX calculation period.",
     "group": "Range Detector Settings",
-    "name": "ADX_Period = 14"
+    "name": "ADX_Period"
    },
    {
-    "desc": "Maximum ADX level for the low-trend-strength condition.",
+    "desc": "Default 22.0. Maximum ADX level for the low-trend-strength condition.",
     "group": "Range Detector Settings",
-    "name": "ADX_Max = 22.0"
+    "name": "ADX_Max"
    },
    {
-    "desc": "Hard trend veto. A new cycle is not authorized when ADX reaches or exceeds this level.",
+    "desc": "Default 30.0. Hard trend veto. A new cycle is not authorized when ADX reaches or exceeds this level.",
     "group": "Range Detector Settings",
-    "name": "ADX_Veto = 30.0"
+    "name": "ADX_Veto"
    },
    {
-    "desc": "Efficiency Ratio lookback period.",
+    "desc": "Default 20. Efficiency Ratio lookback period.",
     "group": "Range Detector Settings",
-    "name": "ER_Bars = 20"
+    "name": "ER_Bars"
    },
    {
-    "desc": "Maximum Efficiency Ratio threshold. Lower values impose a stricter condition.",
+    "desc": "Default 0.30. Maximum Efficiency Ratio threshold. Lower values impose a stricter condition.",
     "group": "Range Detector Settings",
-    "name": "ER_Max = 0.30"
+    "name": "ER_Max"
    },
    {
-    "desc": "Maximum permitted range-box height relative to ATR.",
+    "desc": "Default 8.0. Maximum permitted range-box height relative to ATR.",
     "group": "Range Detector Settings",
-    "name": "Box_ATR_Max = 8.0"
+    "name": "Box_ATR_Max"
    },
    {
-    "desc": "Moving Average period.",
+    "desc": "Default 20. Moving Average period.",
     "group": "Range Detector Settings",
-    "name": "MA_Period = 20"
+    "name": "MA_Period"
    },
    {
-    "desc": "Minimum number of price crossings around the Moving Average.",
+    "desc": "Default 4. Minimum number of price crossings around the Moving Average.",
     "group": "Range Detector Settings",
-    "name": "Min_Crosses = 4"
+    "name": "Min_Crosses"
    },
    {
-    "desc": "Lookback period for measuring Moving Average slope.",
+    "desc": "Default 10. Lookback period for measuring Moving Average slope.",
     "group": "Range Detector Settings",
-    "name": "Slope_Bars = 10"
+    "name": "Slope_Bars"
    },
    {
-    "desc": "Maximum permitted Moving Average slope relative to ATR.",
+    "desc": "Default 1.5. Maximum permitted Moving Average slope relative to ATR.",
     "group": "Range Detector Settings",
-    "name": "Slope_ATR_Max = 1.5"
+    "name": "Slope_ATR_Max"
    },
    {
-    "desc": "Maximum ratio of current Bollinger Band width to its sampled recent average.",
+    "desc": "Default 1.15. Maximum ratio of current Bollinger Band width to its sampled recent average.",
     "group": "Range Detector Settings",
-    "name": "BBW_Ratio_Max = 1.15"
+    "name": "BBW_Ratio_Max"
    },
    {
-    "desc": "Enables higher-timeframe ADX confirmation.",
+    "desc": "Default true. Enables higher-timeframe ADX confirmation.",
     "group": "Range Detector Settings",
-    "name": "Use_HTF_Filter = true"
+    "name": "Use_HTF_Filter"
    },
    {
-    "desc": "Higher timeframe used for confirmation.",
+    "desc": "Default PERIOD_H1. Higher timeframe used for confirmation.",
     "group": "Range Detector Settings",
-    "name": "HTF = PERIOD_H1"
+    "name": "HTF"
    },
    {
-    "desc": "Maximum higher-timeframe ADX threshold.",
+    "desc": "Default 25.0. Maximum higher-timeframe ADX threshold.",
     "group": "Range Detector Settings",
-    "name": "HTF_ADX_Max = 25.0"
+    "name": "HTF_ADX_Max"
    },
    {
-    "desc": "Minimum required range score. The detector uses six conditions without the higher-timeframe filter and seven when it is enabled.",
+    "desc": "Default 5. Minimum required range score. The detector uses six conditions without the higher-timeframe filter and seven when it is enabled.",
     "group": "Range Detector Settings",
-    "name": "Min_Score = 5"
+    "name": "Min_Score"
    },
    {
-    "desc": "Number of consecutive completed bars required to confirm the range conditions.",
+    "desc": "Default 3. Number of consecutive completed bars required to confirm the range conditions.",
     "group": "Range Detector Settings",
-    "name": "Confirm_Bars = 3"
+    "name": "Confirm_Bars"
    },
    {
-    "desc": "Lower boundary of the permitted entry zone within the detected range.",
+    "desc": "Default 0.25. Lower boundary of the permitted entry zone within the detected range.",
     "group": "Range Detector Settings",
-    "name": "Zone_Low_Pct = 0.25"
+    "name": "Zone_Low_Pct"
    },
    {
-    "desc": "Upper boundary of the permitted entry zone within the detected range.",
+    "desc": "Default 0.75. Upper boundary of the permitted entry zone within the detected range.",
     "group": "Range Detector Settings",
-    "name": "Zone_High_Pct = 0.75"
+    "name": "Zone_High_Pct"
    },
    {
-    "desc": "Number of range-timeframe bars to wait after a cycle closes before authorizing another cycle.",
+    "desc": "Default 3. Number of range-timeframe bars to wait after a cycle closes before authorizing another cycle.",
     "group": "Range Detector Settings",
-    "name": "Cooldown_Bars = 3"
+    "name": "Cooldown_Bars"
    },
    {
-    "desc": "Displays the detected range box on the chart.",
+    "desc": "Default true. Displays the detected range box on the chart.",
     "group": "Range Detector Settings",
-    "name": "Show_Range_Box = true"
+    "name": "Show_Range_Box"
    },
    {
-    "desc": "Unique identifier for the EA's orders. Use a different number for each chart instance trading the same symbol.",
+    "desc": "Default 2027. Unique identifier for the EA's orders. Use a different number for each chart instance trading the same symbol.",
     "group": "Identification and Display",
-    "name": "MagicNumber = 2027"
+    "name": "MagicNumber"
    },
    {
-    "desc": "Order comment.",
+    "desc": "Default \"Smart Hedging Armor\". Order comment.",
     "group": "Identification and Display",
-    "name": "TradeComment = \"Smart Hedging Armor\""
+    "name": "TradeComment"
    },
    {
-    "desc": "Applies the optional dark chart theme.",
+    "desc": "Default true. Applies the optional dark chart theme.",
     "group": "Identification and Display",
-    "name": "ChartStyle = true"
+    "name": "ChartStyle"
    },
    {
-    "desc": "Displays the information panel.",
+    "desc": "Default true. Displays the information panel.",
     "group": "Identification and Display",
-    "name": "ShowPanel = true"
+    "name": "ShowPanel"
    }
   ]
  },
@@ -2011,68 +2073,6 @@
     "desc": "the allowed slippage for order execution.",
     "group": "Other settings",
     "name": "Slippage"
-   }
-  ]
- },
- "btc-usd-smart-ea-x1": {
-  "kind": "recommended",
-  "heading": "Recommended settings",
-  "rows": [
-   {
-    "name": "Lot Mode",
-    "value": "Fixed Lot"
-   },
-   {
-    "name": "Fixed Lot",
-    "value": "0.01"
-   },
-   {
-    "name": "Risk Mode (alternative)",
-    "value": "0.5%"
-   },
-   {
-    "name": "Stop Loss Mode",
-    "value": "ATR"
-   },
-   {
-    "name": "ATR Period",
-    "value": "14"
-   },
-   {
-    "name": "ATR Multiplier",
-    "value": "1.5"
-   },
-   {
-    "name": "Take Profit",
-    "value": "0 (Disabled)"
-   },
-   {
-    "name": "Trailing Stop",
-    "value": "10 EA Points"
-   },
-   {
-    "name": "Trailing Step",
-    "value": "5 EA Points"
-   },
-   {
-    "name": "Lookback Bars",
-    "value": "20"
-   },
-   {
-    "name": "Maximum Spread",
-    "value": "10 EA Points"
-   },
-   {
-    "name": "GMT Start Time",
-    "value": "01:00"
-   },
-   {
-    "name": "GMT End Time",
-    "value": "17:00"
-   },
-   {
-    "name": "Magic Number",
-    "value": "2027"
    }
   ]
  }

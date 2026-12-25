@@ -58,7 +58,7 @@ def header(lang, depth, current, page, labels):
     lang_label = SITE['langs'][other]['name']
     lang_url = rel(depth) + prefix(other) + page
     return f'''<header class="site-head"><div class="wrap head-in">
-  <a class="brand" href="{href(lang, '', depth)}"><span class="brand-name">{esc(SITE['brand']['name'])}</span><span class="brand-role">MQL4 / MQL5 developer</span></a>
+  <a class="brand" href="{href(lang, '', depth)}"><span class="brand-name">{esc(SITE['brand']['name'])}</span><span class="brand-role" dir="ltr">MQL4 / MQL5 developer</span></a>
   <nav class="nav" aria-label="Main">{links()}</nav>
   <div class="head-tools"><div class="lang" role="group" aria-label="Language"><span aria-current="true">{lang.upper()}</span><a href="{lang_url}" hreflang="{other}" lang="{other}">{other.upper()}</a></div><a class="btn btn-sm" href="{cta}">{esc(cta_label)}</a></div>
 </div>

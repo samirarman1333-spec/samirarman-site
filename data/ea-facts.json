@@ -1,741 +1,754 @@
 {
- "hedging-forex-ea1": {
-  "platform": "MT4",
-  "symbols": "GBPJPY EURJPY GBPUSD EURUSD AUDCAD USDCAD",
-  "timeframe": "this EA does not work from indicators, so the timeframe does not change its result",
-  "deposit": "$5,000 for the 0.02 initial-lot configuration",
-  "deposit_label": "Starting capital",
-  "inputs": true,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD",
-    "ar": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD"
-   },
-   "timeframe": {
-    "en": "Any",
-    "ar": "أي إطار زمني"
-   },
-   "deposit": {
-    "en": "$5,000",
-    "ar": "$5,000"
-   }
-  }
- },
- "smart-hedging-armor": {
-  "platform": "MT4",
-  "symbols": null,
-  "timeframe": "M5",
-  "inputs": false,
-  "setup_block": true,
-  "deposit": null,
-  "display": {
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   }
-  }
- },
- "golden-gap-zone-recovery": {
-  "platform": "MT5",
-  "symbols": "XAUUSD only",
-  "timeframe": "M5 only",
-  "deposit": "1,000 USD",
-  "deposit_label": "Minimum balance",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "XAUUSD",
-    "ar": "XAUUSD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$1,000",
-    "ar": "$1,000"
-   }
-  }
- },
- "forex-safety": {
-  "platform": "MT4",
-  "symbols": "Gold (XAUUSD), or major forex pairs with tight spreads",
-  "timeframe": "M5",
-  "deposit": "500 USD, or the equivalent in your account currency",
-  "deposit_label": "Minimum deposit",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "XAUUSD, major pairs",
-    "ar": "XAUUSD أو الأزواج الرئيسية"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$500",
-    "ar": "$500"
-   }
-  }
- },
- "gold-hedging-ea": {
-  "platform": "MT4",
-  "symbols": "XAUUSD (Gold)",
-  "timeframe": "M5",
-  "deposit": "3,000 USD on a standard account",
-  "deposit_label": "Minimum balance",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "XAUUSD",
-    "ar": "XAUUSD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$3,000",
-    "ar": "$3,000"
-   }
-  }
- },
- "hedge-gold-smart-arman": {
-  "platform": "MT4",
-  "symbols": null,
-  "timeframe": null,
-  "inputs": false,
-  "setup_block": true,
-  "deposit": null,
-  "display": {}
- },
- "hedging-forex-ea1-mt5-ar": {
-  "platform": "MT5",
-  "symbols": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD",
-  "timeframe": "M5",
-  "deposit": "5,000 USD for the 0.02 configuration",
-  "deposit_label": "Starting capital",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
-    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$5,000",
-    "ar": "$5,000"
-   }
-  }
- },
- "hedging-forex-ea4": {
-  "platform": "MT4",
-  "symbols": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair whose spread is below 8 pips",
-  "timeframe": "M5",
-  "deposit": "1,000 USD, or the equivalent in your account currency",
-  "deposit_label": "Minimum deposit",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
-    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$1,000",
-    "ar": "$1,000"
-   }
-  }
- },
- "ninja-forex-ea": {
-  "platform": "MT4",
-  "symbols": "major forex pairs and Gold (XAUUSD)",
-  "timeframe": "M5, M15, M30, H1 or H4",
-  "inputs": false,
-  "setup_block": true,
-  "deposit": null,
-  "display": {
-   "symbols": {
-    "en": "Major forex pairs, XAUUSD",
-    "ar": "الأزواج الرئيسية وXAUUSD"
-   },
-   "timeframe": {
-    "en": "M5, M15, M30, H1, H4",
-    "ar": "M5, M15, M30, H1, H4"
-   }
-  }
- },
- "smart-hedging-armor-mt5": {
-  "platform": "MT5",
-  "symbols": "EURUSD, GBPUSD, GBPJPY, EURJPY, USDJPY, AUDUSD, USDCAD, and other actively traded pairs",
-  "timeframe": "M5",
-  "deposit": "5,000 USD, or a cent account, which the author recommends for smaller capital",
-  "deposit_label": "Minimum balance",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "EURUSD, GBPUSD, GBPJPY, EURJPY, USDJPY, AUDUSD, USDCAD and others",
-    "ar": "EURUSD, GBPUSD, GBPJPY, EURJPY, USDJPY, AUDUSD, USDCAD وأزواج أخرى"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$5,000",
-    "ar": "$5,000"
-   }
-  }
- },
- "the-king-hedging-forex": {
-  "platform": "MT4",
-  "symbols": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair with low spreads",
-  "timeframe": "M5",
-  "deposit": "5,000 USD, or the equivalent in your account currency",
-  "deposit_label": "Minimum deposit",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
-    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$5,000",
-    "ar": "$5,000"
-   }
-  }
- },
- "the-king-hedging-forex-2r": {
-  "platform": "MT4",
-  "symbols": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair whose spread is below 8 pips",
-  "timeframe": "M15",
-  "deposit": "5,000 USD, or the equivalent in your account currency",
-  "deposit_label": "Minimum deposit",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
-    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
-   },
-   "timeframe": {
-    "en": "M15",
-    "ar": "M15"
-   },
-   "deposit": {
-    "en": "$5,000",
-    "ar": "$5,000"
-   }
-  }
- },
- "the-king-hedging-forex-2r-mt5": {
-  "platform": "MT5",
-  "symbols": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair whose spread is below 8 pips",
-  "timeframe": "M5",
-  "deposit": "5,000 USD, or the equivalent in your account currency",
-  "deposit_label": "Minimum deposit",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
-    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$5,000",
-    "ar": "$5,000"
-   }
-  }
- },
- "the-top-king-hedging-forex": {
-  "platform": "MT4",
-  "symbols": "Gold, EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair with a spread below 8 pips",
-  "timeframe": "M15",
-  "deposit": "5,000 USD, or the equivalent in your account currency",
-  "deposit_label": "Minimum deposit",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "Gold (XAUUSD), EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
-    "ar": "الذهب (XAUUSD) وEURUSD وGBPUSD وUSDJPY وUSDCHF وAUDUSD وEURJPY وUSDCAD"
-   },
-   "timeframe": {
-    "en": "M15",
-    "ar": "M15"
-   },
-   "deposit": {
-    "en": "$5,000",
-    "ar": "$5,000"
-   }
-  }
- },
- "arman-gold-sniper": {
-  "platform": "MT4",
-  "symbols": "XAUUSD",
-  "timeframe": "M5",
-  "deposit": "100 USD may be possible under suitable conditions, but that amount is not guaranteed to be enough for every broker or configuration Starting capital The right starting balance depends on the lot size, the stop loss distance, the broker's margin requirements, the contract specification and volatility",
-  "deposit_label": "Starting capital",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "XAUUSD",
-    "ar": "XAUUSD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   }
-  }
- },
- "arman-gold-sniper-mt5": {
-  "platform": "MT5",
-  "symbols": "XAUUSD, using the exact symbol name on your broker",
-  "timeframe": "M5",
-  "deposit": "100 USD may be possible under suitable conditions, but that amount is not guaranteed to be enough for every broker or configuration Starting capital The right starting balance depends on the lot size, the stop loss distance, the broker's margin requirements, the contract specification and volatility",
-  "deposit_label": "Starting capital",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "XAUUSD",
-    "ar": "XAUUSD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   }
-  }
- },
- "gold-gap-trading-ea": {
-  "platform": "MT5",
-  "symbols": "XAUUSD (Gold)",
-  "timeframe": "M5, with the M15 filter read internally",
-  "deposit": "100 USD",
-  "deposit_label": "Minimum deposit",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "XAUUSD",
-    "ar": "XAUUSD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$100",
-    "ar": "$100"
-   }
-  }
- },
- "gold-martingale-smart-ea": {
-  "platform": "MT4",
-  "symbols": null,
-  "timeframe": "M5",
-  "deposit": "$1,000 per trading pair, to keep safe margin levels",
-  "deposit_label": "Minimum capital",
-  "inputs": true,
-  "setup_block": true,
-  "display": {
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$1,000 per pair",
-    "ar": "$1,000 لكل زوج"
-   }
-  }
- },
- "gold-smart-ea-x2": {
-  "platform": "MT4",
-  "symbols": "XAUUSD",
-  "timeframe": "M5",
-  "deposit": "1,000 USD or more",
-  "deposit_label": "Minimum deposit",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "XAUUSD",
-    "ar": "XAUUSD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$1,000+",
-    "ar": "$1,000 فأكثر"
-   }
-  }
- },
- "gold-synergy-pro": {
-  "platform": "MT4",
-  "symbols": "XAUUSD only",
-  "timeframe": "M5",
-  "deposit": "100 USD",
-  "deposit_label": "Minimum balance",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "XAUUSD",
-    "ar": "XAUUSD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$100",
-    "ar": "$100"
-   }
-  }
- },
- "golden-gap-hunter": {
-  "platform": "MT5",
-  "symbols": "XAUUSD (Gold)",
-  "timeframe": "M5, strictly recommended",
-  "deposit": "1,000 USD, needed to carry the grid",
-  "deposit_label": "Minimum balance",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "XAUUSD",
-    "ar": "XAUUSD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$1,000",
-    "ar": "$1,000"
-   }
-  }
- },
- "xau-smart-grid-pro": {
-  "platform": "MT4",
-  "symbols": "XAUUSD (Gold)",
-  "timeframe": "M5",
-  "deposit": "1,000 USD, needed to carry the grid distance",
-  "deposit_label": "Minimum balance",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "XAUUSD",
-    "ar": "XAUUSD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$1,000",
-    "ar": "$1,000"
-   }
-  }
- },
- "xau-smart-trend-ea-x1": {
-  "platform": "MT4",
-  "symbols": "XAUUSD (Gold)",
-  "timeframe": "M5",
-  "deposit": "$1,000",
-  "deposit_label": "Minimum deposit",
-  "inputs": true,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "XAUUSD",
-    "ar": "XAUUSD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$1,000",
-    "ar": "$1,000"
-   }
-  }
- },
- "arman-flying-martingale": {
-  "platform": "MT4",
-  "symbols": "XAUUSD",
-  "timeframe": "M5 for gold; M15 to H1 for forex pairs",
-  "deposit": "from 100 USD, with a higher balance recommended",
-  "deposit_label": "Minimum balance",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "XAUUSD",
-    "ar": "XAUUSD"
-   },
-   "timeframe": {
-    "en": "M5 gold, M15–H1 FX",
-    "ar": "M5 للذهب، M15–H1 للفوركس"
-   },
-   "deposit": {
-    "en": "from $100",
-    "ar": "من $100"
-   }
-  }
- },
- "mosalah-ea": {
-  "platform": "MT4",
-  "symbols": "major forex pairs and Gold (XAUUSD)",
-  "timeframe": "the EA works from daily levels, so it can run on the M5 and M15 charts used for execution",
-  "deposit": "500 USD, or the equivalent in your account currency",
-  "deposit_label": "Minimum deposit",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "Major forex pairs, XAUUSD",
-    "ar": "الأزواج الرئيسية وXAUUSD"
-   },
-   "timeframe": {
-    "en": "M5, M15",
-    "ar": "M5, M15"
-   },
-   "deposit": {
-    "en": "$500",
-    "ar": "$500"
-   }
-  }
- },
- "recovery-zone-ea5": {
-  "platform": "MT4",
-  "symbols": "major forex pairs and Gold (XAUUSD)",
-  "timeframe": "M15",
-  "deposit": "5,000 USD",
-  "deposit_label": "Minimum capital",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "Major forex pairs, XAUUSD",
-    "ar": "الأزواج الرئيسية وXAUUSD"
-   },
-   "timeframe": {
-    "en": "M15",
-    "ar": "M15"
-   },
-   "deposit": {
-    "en": "$5,000",
-    "ar": "$5,000"
-   }
-  }
- },
- "smart-counter-grid-pro": {
-  "platform": "MT4",
-  "symbols": "GBPUSD, GBPJPY, GBPAUD, EURUSD, USDJPY",
-  "timeframe": "M5",
-  "deposit": "500 USD",
-  "deposit_label": "Minimum capital",
-  "inputs": false,
-  "setup_block": true,
-  "display": {
-   "symbols": {
-    "en": "GBPUSD, GBPJPY, GBPAUD, EURUSD, USDJPY",
-    "ar": "GBPUSD, GBPJPY, GBPAUD, EURUSD, USDJPY"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$500",
-    "ar": "$500"
-   }
-  }
- },
  "arman-flying-different": {
-  "platform": "MT4",
-  "symbols": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair with a spread below 0.3 pips",
-  "timeframe": "M15, M30, H1 or H4",
   "deposit": "500 USD",
   "deposit_label": "Minimum deposit",
-  "inputs": false,
-  "setup_block": true,
   "display": {
+   "deposit": {
+    "ar": "$500",
+    "en": "$500"
+   },
    "symbols": {
-    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
-    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
+    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
+    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
    },
    "timeframe": {
-    "en": "M15, M30, H1, H4",
-    "ar": "M15, M30, H1, H4"
-   },
-   "deposit": {
-    "en": "$500",
-    "ar": "$500"
+    "ar": "M15, M30, H1, H4",
+    "en": "M15, M30, H1, H4"
    }
-  }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair with a spread below 0.3 pips",
+  "timeframe": "M15, M30, H1 or H4"
  },
  "arman-flying-ea-x3": {
-  "platform": "MT4",
-  "symbols": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair whose spread is below the Max_SPREAD value of 0.3",
-  "timeframe": "M15, M30, H1 or H4",
   "deposit": "500 USD, or the equivalent in your account currency",
   "deposit_label": "Minimum deposit",
-  "inputs": false,
-  "setup_block": true,
   "display": {
+   "deposit": {
+    "ar": "$500",
+    "en": "$500"
+   },
    "symbols": {
-    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
-    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
+    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
+    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
    },
    "timeframe": {
-    "en": "M15, M30, H1, H4",
-    "ar": "M15, M30, H1, H4"
-   },
-   "deposit": {
-    "en": "$500",
-    "ar": "$500"
+    "ar": "M15, M30, H1, H4",
+    "en": "M15, M30, H1, H4"
    }
-  }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair whose spread is below the Max_SPREAD value of 0.3",
+  "timeframe": "M15, M30, H1 or H4"
+ },
+ "arman-flying-martingale": {
+  "deposit": "from 100 USD, with a higher balance recommended",
+  "deposit_label": "Minimum balance",
+  "display": {
+   "deposit": {
+    "ar": "من $100",
+    "en": "from $100"
+   },
+   "symbols": {
+    "ar": "XAUUSD",
+    "en": "XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5 للذهب، M15–H1 للفوركس",
+    "en": "M5 gold, M15–H1 FX"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "XAUUSD",
+  "timeframe": "M5 for gold; M15 to H1 for forex pairs"
+ },
+ "arman-gold-sniper": {
+  "deposit": "100 USD may be possible under suitable conditions, but that amount is not guaranteed to be enough for every broker or configuration Starting capital The right starting balance depends on the lot size, the stop loss distance, the broker's margin requirements, the contract specification and volatility",
+  "deposit_label": "Starting capital",
+  "display": {
+   "symbols": {
+    "ar": "XAUUSD",
+    "en": "XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "XAUUSD",
+  "timeframe": "M5"
+ },
+ "arman-gold-sniper-mt5": {
+  "deposit": "100 USD may be possible under suitable conditions, but that amount is not guaranteed to be enough for every broker or configuration Starting capital The right starting balance depends on the lot size, the stop loss distance, the broker's margin requirements, the contract specification and volatility",
+  "deposit_label": "Starting capital",
+  "display": {
+   "symbols": {
+    "ar": "XAUUSD",
+    "en": "XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT5",
+  "setup_block": true,
+  "symbols": "XAUUSD, using the exact symbol name on your broker",
+  "timeframe": "M5"
  },
  "btc-usd-smart-ea-x1": {
-  "platform": "MT4",
-  "symbols": "BTCUSD",
-  "timeframe": "M5",
-  "inputs": false,
-  "setup_block": true,
   "deposit": "$100",
   "deposit_label": "Starting capital",
-  "note": "symbols, timeframe and starting capital from the \"Recommended Timeframes / Trading Symbols / Account Capital\" lines in the description",
   "display": {
-   "symbols": {
-    "en": "BTCUSD",
-    "ar": "BTCUSD"
-   },
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
    "deposit": {
-    "en": "$100",
-    "ar": "$100"
-   }
-  }
- },
- "smart-pending-breakout-ea": {
-  "platform": "MT4",
-  "symbols": "XAUUSD, BTCUSD, and strongly trending forex pairs such as GBPJPY or EURUSD during strong moves",
-  "timeframe": "M5",
-  "inputs": false,
-  "setup_block": true,
-  "deposit": null,
-  "display": {
+    "ar": "$100",
+    "en": "$100"
+   },
    "symbols": {
-    "en": "XAUUSD, BTCUSD, trending FX pairs",
-    "ar": "XAUUSD وBTCUSD وأزواج تتجه بقوة"
+    "ar": "BTCUSD",
+    "en": "BTCUSD"
    },
    "timeframe": {
-    "en": "M5",
-    "ar": "M5"
+    "ar": "M5",
+    "en": "M5"
    }
-  }
+  },
+  "inputs": false,
+  "note": "symbols, timeframe and starting capital from the \"Recommended Timeframes / Trading Symbols / Account Capital\" lines in the description",
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "BTCUSD",
+  "timeframe": "M5"
  },
  "currency-strength-master-ea": {
-  "platform": "MT4",
-  "symbols": null,
-  "timeframe": "M5",
   "deposit": "1,000 USD minimum",
   "deposit_label": "Account balance",
-  "inputs": false,
-  "setup_block": true,
   "display": {
-   "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
    "deposit": {
-    "en": "$1,000",
-    "ar": "$1,000"
+    "ar": "$1,000",
+    "en": "$1,000"
+   },
+   "symbols": {
+    "ar": "28 زوجًا",
+    "en": "28 pairs"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
    }
-  }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": null,
+  "timeframe": "M5"
  },
  "forex-dream-x": {
-  "platform": "MT4",
-  "symbols": "Gold (XAUUSD) and major forex pairs",
-  "timeframe": "M30",
-  "inputs": true,
-  "setup_block": false,
   "deposit": null,
-  "note": "timeframe from \"Suggested Starting Timeframe: M30\"; symbols from the targets line in the description",
   "display": {
    "symbols": {
-    "en": "Gold (XAUUSD) and major pairs",
-    "ar": "الذهب (XAUUSD) والأزواج الرئيسية"
+    "ar": "الذهب (XAUUSD) والأزواج الرئيسية",
+    "en": "Gold (XAUUSD) and major pairs"
    },
    "timeframe": {
-    "en": "M30",
-    "ar": "M30"
+    "ar": "M30",
+    "en": "M30"
    }
-  }
- },
- "market-pressure-sensor-pro": {
-  "platform": "MT4",
-  "symbols": null,
-  "timeframe": null,
+  },
   "inputs": true,
-  "setup_block": true,
-  "deposit": null,
-  "display": {}
- },
- "forex-safety-ea2": {
+  "note": "timeframe from \"Suggested Starting Timeframe: M30\"; symbols from the targets line in the description",
   "platform": "MT4",
-  "symbols": "major forex pairs and Gold (XAUUSD)",
-  "timeframe": "M5",
+  "setup_block": false,
+  "symbols": "Gold (XAUUSD) and major forex pairs",
+  "timeframe": "M30"
+ },
+ "forex-safety": {
   "deposit": "500 USD, or the equivalent in your account currency",
   "deposit_label": "Minimum deposit",
-  "inputs": false,
-  "setup_block": true,
   "display": {
+   "deposit": {
+    "ar": "$500",
+    "en": "$500"
+   },
    "symbols": {
-    "en": "Major forex pairs, XAUUSD",
-    "ar": "الأزواج الرئيسية وXAUUSD"
+    "ar": "XAUUSD أو الأزواج الرئيسية",
+    "en": "XAUUSD, major pairs"
    },
    "timeframe": {
-    "en": "M5",
-    "ar": "M5"
-   },
-   "deposit": {
-    "en": "$500",
-    "ar": "$500"
+    "ar": "M5",
+    "en": "M5"
    }
-  }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "Gold (XAUUSD), or major forex pairs with tight spreads",
+  "timeframe": "M5"
+ },
+ "forex-safety-ea2": {
+  "deposit": "500 USD, or the equivalent in your account currency",
+  "deposit_label": "Minimum deposit",
+  "display": {
+   "deposit": {
+    "ar": "$500",
+    "en": "$500"
+   },
+   "symbols": {
+    "ar": "الأزواج الرئيسية وXAUUSD",
+    "en": "Major forex pairs, XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "major forex pairs and Gold (XAUUSD)",
+  "timeframe": "M5"
+ },
+ "gold-gap-trading-ea": {
+  "deposit": "100 USD",
+  "deposit_label": "Minimum deposit",
+  "display": {
+   "deposit": {
+    "ar": "$100",
+    "en": "$100"
+   },
+   "symbols": {
+    "ar": "XAUUSD",
+    "en": "XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT5",
+  "setup_block": true,
+  "symbols": "XAUUSD (Gold)",
+  "timeframe": "M5, with the M15 filter read internally"
+ },
+ "gold-hedging-ea": {
+  "deposit": "3,000 USD on a standard account",
+  "deposit_label": "Minimum balance",
+  "display": {
+   "deposit": {
+    "ar": "$3,000",
+    "en": "$3,000"
+   },
+   "symbols": {
+    "ar": "XAUUSD",
+    "en": "XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "XAUUSD (Gold)",
+  "timeframe": "M5"
+ },
+ "gold-martingale-smart-ea": {
+  "deposit": "$1,000 per trading pair, to keep safe margin levels",
+  "deposit_label": "Minimum capital",
+  "display": {
+   "deposit": {
+    "ar": "$1,000 لكل زوج",
+    "en": "$1,000 per pair"
+   },
+   "symbols": {
+    "ar": "XAUUSD وأزواج الفوركس الرئيسية",
+    "en": "XAUUSD and major forex pairs"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": true,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": null,
+  "timeframe": "M5"
+ },
+ "gold-smart-ea-x2": {
+  "deposit": "1,000 USD or more",
+  "deposit_label": "Minimum deposit",
+  "display": {
+   "deposit": {
+    "ar": "$1,000 فأكثر",
+    "en": "$1,000+"
+   },
+   "symbols": {
+    "ar": "XAUUSD",
+    "en": "XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "XAUUSD",
+  "timeframe": "M5"
+ },
+ "gold-synergy-pro": {
+  "deposit": "100 USD",
+  "deposit_label": "Minimum balance",
+  "display": {
+   "deposit": {
+    "ar": "$100",
+    "en": "$100"
+   },
+   "symbols": {
+    "ar": "XAUUSD",
+    "en": "XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "XAUUSD only",
+  "timeframe": "M5"
+ },
+ "golden-gap-hunter": {
+  "deposit": "1,000 USD, needed to carry the grid",
+  "deposit_label": "Minimum balance",
+  "display": {
+   "deposit": {
+    "ar": "$1,000",
+    "en": "$1,000"
+   },
+   "symbols": {
+    "ar": "XAUUSD",
+    "en": "XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT5",
+  "setup_block": true,
+  "symbols": "XAUUSD (Gold)",
+  "timeframe": "M5, strictly recommended"
+ },
+ "golden-gap-zone-recovery": {
+  "deposit": "1,000 USD",
+  "deposit_label": "Minimum balance",
+  "display": {
+   "deposit": {
+    "ar": "$1,000",
+    "en": "$1,000"
+   },
+   "symbols": {
+    "ar": "XAUUSD",
+    "en": "XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT5",
+  "setup_block": true,
+  "symbols": "XAUUSD only",
+  "timeframe": "M5 only"
+ },
+ "hedge-gold-smart-arman": {
+  "deposit": null,
+  "display": {
+   "symbols": {
+    "ar": "XAUUSD",
+    "en": "XAUUSD"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": null,
+  "timeframe": null
+ },
+ "hedging-forex-ea1": {
+  "deposit": "$5,000 for the 0.02 initial-lot configuration",
+  "deposit_label": "Starting capital",
+  "display": {
+   "deposit": {
+    "ar": "$5,000",
+    "en": "$5,000"
+   },
+   "symbols": {
+    "ar": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD",
+    "en": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD"
+   },
+   "timeframe": {
+    "ar": "M15",
+    "en": "M15"
+   }
+  },
+  "inputs": true,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "GBPJPY EURJPY GBPUSD EURUSD AUDCAD USDCAD",
+  "timeframe": "this EA does not work from indicators, so the timeframe does not change its result"
+ },
+ "hedging-forex-ea1-mt5-ar": {
+  "deposit": "5,000 USD for the 0.02 configuration",
+  "deposit_label": "Starting capital",
+  "display": {
+   "deposit": {
+    "ar": "$5,000",
+    "en": "$5,000"
+   },
+   "symbols": {
+    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
+    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT5",
+  "setup_block": true,
+  "symbols": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD",
+  "timeframe": "M5"
+ },
+ "hedging-forex-ea4": {
+  "deposit": "1,000 USD, or the equivalent in your account currency",
+  "deposit_label": "Minimum deposit",
+  "display": {
+   "deposit": {
+    "ar": "$1,000",
+    "en": "$1,000"
+   },
+   "symbols": {
+    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
+    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair whose spread is below 8 pips",
+  "timeframe": "M5"
+ },
+ "market-pressure-sensor-pro": {
+  "deposit": null,
+  "display": {},
+  "inputs": true,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": null,
+  "timeframe": null
+ },
+ "mosalah-ea": {
+  "deposit": "500 USD, or the equivalent in your account currency",
+  "deposit_label": "Minimum deposit",
+  "display": {
+   "deposit": {
+    "ar": "$500",
+    "en": "$500"
+   },
+   "symbols": {
+    "ar": "الأزواج الرئيسية وXAUUSD",
+    "en": "Major forex pairs, XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5 وM15 (مستويات يومية)",
+    "en": "M5, M15 (daily levels)"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "major forex pairs and Gold (XAUUSD)",
+  "timeframe": "the EA works from daily levels, so it can run on the M5 and M15 charts used for execution"
+ },
+ "ninja-forex-ea": {
+  "deposit": null,
+  "display": {
+   "symbols": {
+    "ar": "الأزواج الرئيسية وXAUUSD",
+    "en": "Major forex pairs, XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5, M15, M30, H1, H4",
+    "en": "M5, M15, M30, H1, H4"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "major forex pairs and Gold (XAUUSD)",
+  "timeframe": "M5, M15, M30, H1 or H4"
+ },
+ "recovery-zone-ea5": {
+  "deposit": "5,000 USD",
+  "deposit_label": "Minimum capital",
+  "display": {
+   "deposit": {
+    "ar": "$5,000",
+    "en": "$5,000"
+   },
+   "symbols": {
+    "ar": "الأزواج الرئيسية وXAUUSD",
+    "en": "Major forex pairs, XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M15",
+    "en": "M15"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "major forex pairs and Gold (XAUUSD)",
+  "timeframe": "M15"
+ },
+ "smart-counter-grid-pro": {
+  "deposit": "500 USD",
+  "deposit_label": "Minimum capital",
+  "display": {
+   "deposit": {
+    "ar": "$500",
+    "en": "$500"
+   },
+   "symbols": {
+    "ar": "GBPUSD, GBPJPY, GBPAUD, EURUSD, USDJPY",
+    "en": "GBPUSD, GBPJPY, GBPAUD, EURUSD, USDJPY"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "GBPUSD, GBPJPY, GBPAUD, EURUSD, USDJPY",
+  "timeframe": "M5"
+ },
+ "smart-hedging-armor": {
+  "deposit": null,
+  "display": {
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": null,
+  "timeframe": "M5"
+ },
+ "smart-hedging-armor-mt5": {
+  "deposit": "5,000 USD, or a cent account, which the author recommends for smaller capital",
+  "deposit_label": "Minimum balance",
+  "display": {
+   "deposit": {
+    "ar": "$5,000",
+    "en": "$5,000"
+   },
+   "symbols": {
+    "ar": "EURUSD, GBPUSD, GBPJPY, EURJPY, USDJPY, AUDUSD, USDCAD وأزواج أخرى",
+    "en": "EURUSD, GBPUSD, GBPJPY, EURJPY, USDJPY, AUDUSD, USDCAD and others"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT5",
+  "setup_block": true,
+  "symbols": "EURUSD, GBPUSD, GBPJPY, EURJPY, USDJPY, AUDUSD, USDCAD, and other actively traded pairs",
+  "timeframe": "M5"
+ },
+ "smart-pending-breakout-ea": {
+  "deposit": null,
+  "display": {
+   "symbols": {
+    "ar": "XAUUSD وBTCUSD وأزواج تتجه بقوة",
+    "en": "XAUUSD, BTCUSD, trending FX pairs"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "XAUUSD, BTCUSD, and strongly trending forex pairs such as GBPJPY or EURUSD during strong moves",
+  "timeframe": "M5"
+ },
+ "the-king-hedging-forex": {
+  "deposit": "5,000 USD, or the equivalent in your account currency",
+  "deposit_label": "Minimum deposit",
+  "display": {
+   "deposit": {
+    "ar": "$5,000",
+    "en": "$5,000"
+   },
+   "symbols": {
+    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
+    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair with low spreads",
+  "timeframe": "M5"
+ },
+ "the-king-hedging-forex-2r": {
+  "deposit": "5,000 USD, or the equivalent in your account currency",
+  "deposit_label": "Minimum deposit",
+  "display": {
+   "deposit": {
+    "ar": "$5,000",
+    "en": "$5,000"
+   },
+   "symbols": {
+    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
+    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
+   },
+   "timeframe": {
+    "ar": "M15",
+    "en": "M15"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair whose spread is below 8 pips",
+  "timeframe": "M15"
+ },
+ "the-king-hedging-forex-2r-mt5": {
+  "deposit": "5,000 USD, or the equivalent in your account currency",
+  "deposit_label": "Minimum deposit",
+  "display": {
+   "deposit": {
+    "ar": "$5,000",
+    "en": "$5,000"
+   },
+   "symbols": {
+    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
+    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT5",
+  "setup_block": true,
+  "symbols": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair whose spread is below 8 pips",
+  "timeframe": "M5"
+ },
+ "the-top-king-hedging-forex": {
+  "deposit": "5,000 USD, or the equivalent in your account currency",
+  "deposit_label": "Minimum deposit",
+  "display": {
+   "deposit": {
+    "ar": "$5,000",
+    "en": "$5,000"
+   },
+   "symbols": {
+    "ar": "الذهب (XAUUSD) وEURUSD وGBPUSD وUSDJPY وUSDCHF وAUDUSD وEURJPY وUSDCAD",
+    "en": "Gold (XAUUSD), EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
+   },
+   "timeframe": {
+    "ar": "M15",
+    "en": "M15"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "Gold, EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair with a spread below 8 pips",
+  "timeframe": "M15"
+ },
+ "xau-smart-grid-pro": {
+  "deposit": "1,000 USD, needed to carry the grid distance",
+  "deposit_label": "Minimum balance",
+  "display": {
+   "deposit": {
+    "ar": "$1,000",
+    "en": "$1,000"
+   },
+   "symbols": {
+    "ar": "XAUUSD",
+    "en": "XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": false,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "XAUUSD (Gold)",
+  "timeframe": "M5"
+ },
+ "xau-smart-trend-ea-x1": {
+  "deposit": "$1,000",
+  "deposit_label": "Minimum deposit",
+  "display": {
+   "deposit": {
+    "ar": "$1,000",
+    "en": "$1,000"
+   },
+   "symbols": {
+    "ar": "XAUUSD",
+    "en": "XAUUSD"
+   },
+   "timeframe": {
+    "ar": "M5",
+    "en": "M5"
+   }
+  },
+  "inputs": true,
+  "platform": "MT4",
+  "setup_block": true,
+  "symbols": "XAUUSD (Gold)",
+  "timeframe": "M5"
  }
 }

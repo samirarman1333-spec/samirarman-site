@@ -138,8 +138,8 @@
    "ar": "أبني مستشارات ميتاتريدر، وأصلحها، وأُتمّها."
   },
   "lede": {
-   "en": "I am Samir Arman. 35+ expert advisors published on the MQL5 Market, and more than ten years writing MetaTrader code. If your EA is broken, half-finished, or you want a new one built from your own specification, send it to me. I work from your source file, the .mq4 or .mq5, rather than a compiled EX4 or EX5. The finished file goes back to you, and I do not publish or share it.",
-   "ar": "أنا سمير أرمان. أكثر من 35 مستشارًا خبيرًا منشورًا على سوق MQL5، وأكثر من عشر سنوات في كتابة كود ميتاتريدر. إن كان مستشارك معطّلًا أو ناقصًا، أو أردت واحدًا جديدًا من مواصفاتك، فأرسله إليّ. أعمل على ملفك المصدري بصيغة mq4 أو mq5، لا على ملف مُجمَّع بصيغة EX4 أو EX5. والملف النهائي يعود إليك، ولا أنشره ولا أشاركه."
+   "en": "I am Samir Arman. 35 expert advisors published on the MQL5 Market, and more than ten years writing MetaTrader code. If your EA is broken, half-finished, or you want a new one built from your own specification, send it to me. I work from your source file, the .mq4 or .mq5, rather than a compiled EX4 or EX5. The finished file goes back to you, and I do not publish or share it.",
+   "ar": "أنا سمير أرمان. 35 مستشارًا خبيرًا منشورًا على سوق MQL5، وأكثر من عشر سنوات في كتابة كود ميتاتريدر. إن كان مستشارك معطّلًا أو ناقصًا، أو أردت واحدًا جديدًا من مواصفاتك، فأرسله إليّ. أعمل على ملفك المصدري بصيغة mq4 أو mq5، لا على ملف مُجمَّع بصيغة EX4 أو EX5. والملف النهائي يعود إليك، ولا أنشره ولا أشاركه."
   },
   "facts": [
    {
@@ -162,8 +162,8 @@
    "ar": "الكتالوج"
   },
   "title": {
-   "en": "35+ expert advisors, one catalogue.",
-   "ar": "أكثر من 35 مستشارًا خبيرًا في كتالوج واحد."
+   "en": "35 expert advisors, one catalogue.",
+   "ar": "35 مستشارًا خبيرًا في كتالوج واحد."
   },
   "lede": {
    "en": "Every one is published on the MQL5 Market, where the licence, the activation limit and the reviews are handled by MQL5.",
@@ -631,8 +631,8 @@
    "ar": "من تتعامل معه"
   },
   "body": {
-   "en": "I am Samir Arman, an MQL4 and MQL5 developer in Egypt. I have published 35+ expert advisors on the MQL5 Market, and I have been writing MetaTrader code for more than ten years. I work in Arabic and English, and I answer my own messages.",
-   "ar": "أنا سمير أرمان، مطوّر MQL4 و MQL5 في مصر. نشرت أكثر من 35 مستشارًا خبيرًا على سوق MQL5، وأكتب كود ميتاتريدر منذ أكثر من عشر سنوات. أعمل بالعربية والإنجليزية، وأجيب على رسائلي بنفسي."
+   "en": "I am Samir Arman, an MQL4 and MQL5 developer in Egypt. I have published 35 expert advisors on the MQL5 Market, and I have been writing MetaTrader code for more than ten years. I work in Arabic and English, and I answer my own messages.",
+   "ar": "أنا سمير أرمان، مطوّر MQL4 و MQL5 في مصر. نشرت 35 مستشارًا خبيرًا على سوق MQL5، وأكتب كود ميتاتريدر منذ أكثر من عشر سنوات. أعمل بالعربية والإنجليزية، وأجيب على رسائلي بنفسي."
   }
  },
  "footer": {
