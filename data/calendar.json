@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-25T05:37:14Z",
- "fetched_label": "5:37 GMT, 25 December 2026",
+ "fetched_at": "2026-12-25T06:37:44Z",
+ "fetched_label": "6:37 GMT, 25 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,54 +12,6 @@
  "shown": 37,
  "released": 2,
  "events": [
-  {
-   "utc": "2026-12-24T06:00:00Z",
-   "cur": "SAR",
-   "name": "Imports",
-   "imp": "low",
-   "actual": "$78.8B",
-   "forecast": "$80.0B",
-   "previous": "$74.8B",
-   "revised": "$74.1B",
-   "a": 78.8,
-   "f": 80.0,
-   "p": 74.8,
-   "released": true,
-   "source": "",
-   "id": "b:sa:imports"
-  },
-  {
-   "utc": "2026-12-24T06:00:00Z",
-   "cur": "SAR",
-   "name": "Balance of Trade",
-   "imp": "low",
-   "actual": "$55.5B",
-   "forecast": "$30.0B",
-   "previous": "$41.3B",
-   "revised": "$41.4B",
-   "a": 55.5,
-   "f": 30.0,
-   "p": 41.3,
-   "released": true,
-   "source": "",
-   "id": "b:sa:balance-of-trade"
-  },
-  {
-   "utc": "2026-12-24T06:00:00Z",
-   "cur": "SAR",
-   "name": "Exports",
-   "imp": "low",
-   "actual": "$134.3B",
-   "forecast": "$110.0B",
-   "previous": "$116.1B",
-   "revised": "$115.5B",
-   "a": 134.3,
-   "f": 110.0,
-   "p": 116.1,
-   "released": true,
-   "source": "",
-   "id": "b:sa:exports"
-  },
   {
    "utc": "2026-12-24T09:30:00Z",
    "cur": "EUR",
@@ -2731,6 +2683,54 @@
    "released": false,
    "source": "",
    "id": "b:gr:producer-prices-change"
+  },
+  {
+   "utc": "2026-12-30T10:00:00Z",
+   "cur": "EUR",
+   "name": "Retail Sales YoY",
+   "imp": "low",
+   "actual": null,
+   "forecast": "2.3%",
+   "previous": "2.1%",
+   "revised": null,
+   "a": null,
+   "f": 2.3,
+   "p": 2.1,
+   "released": false,
+   "source": "",
+   "id": "b:hr:retail-sales-yoy"
+  },
+  {
+   "utc": "2026-12-30T10:30:00Z",
+   "cur": "RUB",
+   "name": "Summary of the Key Rate Discussion",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": null,
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": null,
+   "released": false,
+   "source": "",
+   "id": "b:ru:interest-rate"
+  },
+  {
+   "utc": "2026-12-30T10:30:00Z",
+   "cur": "HUF",
+   "name": "12-Month DTB Auction",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "4.67%",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": 4.67,
+   "released": false,
+   "source": "",
+   "id": "b:hu:calendar"
   }
  ]
 }
