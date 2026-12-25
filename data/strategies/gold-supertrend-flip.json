@@ -98,10 +98,6 @@
     "en": "The method",
     "ar": "الطريقة"
    },
-   "no": {
-    "en": "Section one",
-    "ar": "القسم الأول"
-   },
    "blocks": [
     {
      "type": "p",
@@ -111,7 +107,7 @@
      },
      "text": {
       "en": "A change of direction in the SuperTrend. The indicator is built from the middle of each candle, (High + Low) / 2, moved up and down by 2.0 times ATR(14). The EA reads the direction on closed candles only, so a flip that appears and disappears inside an open candle is not a signal.",
-      "ar": "تغيّراً في اتجاه مؤشر السوبر ترند. المؤشر مبني على منتصف الشمعة، أي (أعلى + أدنى) ÷ 2، يتحرك أعلى وأسفل بمقدار 2.0 مضروباً في متوسط المدى الحقيقي لـ 14 فترة. يقرأ الإكسبيرت الاتجاه على الأعمدة المغلقة فقط، فالانقلاب الذي يظهر ويختفي داخل عمود مفتوح ليس إشارة."
+      "ar": "تغيّرٌ في اتجاه مؤشر السوبر ترند. المؤشر مبني على منتصف الشمعة، أي (أعلى + أدنى) ÷ 2، يتحرك أعلى وأسفل بمقدار 2.0 مضروباً في متوسط المدى الحقيقي لـ 14 فترة. يقرأ الإكسبيرت الاتجاه على الأعمدة المغلقة فقط، فالانقلاب الذي يظهر ويختفي داخل عمود مفتوح ليس إشارة."
      }
     },
     {
@@ -356,10 +352,6 @@
     "en": "When it works, and when it breaks",
     "ar": "متى تنجح ومتى تنكسر"
    },
-   "no": {
-    "en": "Section two",
-    "ar": "القسم الثاني"
-   },
    "blocks": [
     {
      "type": "p",
@@ -423,8 +415,8 @@
       "ar": "ويحتفظ بالصفقة رغم الإشارة المعاكسة."
      },
      "text": {
-      "en": "By default `Close_At_Next` is off, so a long stays open when the SuperTrend flips down; only the stop or the target closes it. That is a decision the user makes, and the page should say which way the default points.",
-      "ar": "خيار الإغلاق عند الإشارة المعاكسة متوقف افتراضياً، فالشراء يبقى مفتوحاً عندما ينقلب السوبر ترند للأسفل؛ ولا يغلقه إلا الستوب أو الهدف. هذا قرار يتخذه المستخدم، والصفحة يجب أن تقول في أي اتجاه يشير الافتراضي."
+      "en": "By default `Close_At_Next` is off, so a long stays open when the SuperTrend flips down; only the stop or the target closes it.",
+      "ar": "خيار الإغلاق عند الإشارة المعاكسة متوقف افتراضياً، فالشراء يبقى مفتوحاً عندما ينقلب السوبر ترند للأسفل؛ ولا يغلقه إلا الستوب أو الهدف."
      }
     },
     {

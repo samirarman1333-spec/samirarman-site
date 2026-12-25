@@ -4021,9 +4021,12 @@ def build_strategies_v2(lang, depth):
                          ('%d min' % _rm(st, lang)) if lang == 'en' else ('%d دقائق' % _rm(st, lang)),
                          esc(t(st.get('line') or st['summary'], lang))))
         if strats:
+            # Every advisor in the family, not only the ones attached to a
+            # written strategy: a family page lists its own advisors, and a
+            # family with twelve must not read as if it had four.
             inner += '<p class="tree-eas">%s %s</p>' % (
-                {'en': 'The advisors that trade it:', 'ar': 'المستشارات التي تتداولها:'}[lang],
-                ea_links([sl for st in strats for sl in (st.get('eas') or [])]))
+                {'en': 'The advisors in this family:', 'ar': 'المستشارات في هذه العائلة:'}[lang],
+                ea_links([e['slug'] for e in fam_eas]))
         else:
             inner += '<p class="tree-eas">%s %s</p>' % (
                 {'en': 'No strategy page is written for this family yet. The advisors are:',
