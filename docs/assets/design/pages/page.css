@@ -464,19 +464,6 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
 .reco-warn .reco-warn-link { margin: 14px 0 0; font-size: var(--t-14); }
 .reco-warn .reco-warn-link a { color: var(--ink); text-decoration: none;
   border-bottom: 1px solid var(--brass); padding-bottom: 2px; }
-.reco-form { margin: 26px 0 0; max-width: 560px; }
-.reco-label { display: block; font-size: var(--t-13); letter-spacing: .08em;
-  text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
-[dir="rtl"] .reco-label { letter-spacing: 0; }
-.reco-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.reco-row input { flex: 1 1 260px; min-width: 0; padding: 13px 14px; font: inherit;
-  font-size: var(--t-15); color: var(--ink); background: #fff;
-  border: 1px solid var(--rule); border-radius: var(--r-md); }
-.reco-row input:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
-.reco-status { margin: 16px 0 0; font-size: var(--t-15); line-height: 1.55; color: var(--ink); }
-@media (max-width: 560px) {
-  .reco-row .btn { width: 100%; justify-content: center; }
-}
 /* "Recommendations" is one long word: at 390 the site's 44px H1 runs past the
    right edge. This page sets its own size rather than shrinking every H1. */
 @media (max-width: 560px) {

@@ -2533,25 +2533,16 @@ WORK_CTA = {'en': 'Send what you have', 'ar': 'أرسل ما لديك'}
 
 # ---------------------------------------------------------------- main
 # ---------------------------------------------------------------- recommendations
-# The Google Form behind his contact form on the old site. Its answers land in
-# the Sheet he already reads, so the signup below writes to the same place. The
-# form requires four answers before Google will accept a row, so the signup
-# fills them with fixed values that label the row as a list signup and say in
-# his own words that it is not a work request.
-RECO_FORM = ('https://docs.google.com/forms/d/e/'
-             '1FAIpQLSex-rHz9wVIpvZYLrfoKtQmqa8aR81amd-yMmXAmvuY5u8dWQ/formResponse')
-
-
 def build_recommendations(lang, depth):
-    """The recommendations section, not open yet. His order, and it is
-    deliberate: the risk warning comes first, before the announcement and
-    before the field. Then the announcement, then one field. Nothing else: no
-    sample call, no instrument, no schedule, no countdown, no broker."""
+    """The recommendations section, not open yet. Two things and nothing else,
+    in his order: the risk warning first, then the announcement. No field, no
+    countdown, no sample call, no instrument, no date, no frequency, and no
+    broker of any kind."""
     _wire_tpl()
     lab = nav_labels(lang)
     title = {'en': 'Recommendations', 'ar': 'التوصيات'}[lang]
-    lede = {'en': 'The recommendations section opens soon, and it is free.',
-            'ar': 'قسم التوصيات يفتح قريبًا، ومجانًا.'}[lang]
+    lede = {'en': 'The recommendations section opens soon. It is free, and it stays free.',
+            'ar': 'قسم التوصيات يفتح قريبًا. مجاني، وسيظل مجانيًا.'}[lang]
     warn_h = {'en': 'Before anything else', 'ar': 'قبل أي شيء'}[lang]
     warn = {'en': 'This is general market commentary, not investment advice. '
                   'Trading forex, gold and crypto carries a real risk of losing money, '
@@ -2565,36 +2556,7 @@ def build_recommendations(lang, depth):
                   'بمال لا تستطيع خسارته. وإذا تصرفت بناءً على أي شيء أنشره فالقرار '
                   'قرارك، وأنا غير مسؤول عنه.'}[lang]
     warn_link = {'en': 'The full risk page', 'ar': 'صفحة المخاطر كاملة'}[lang]
-    label = {'en': 'Your email', 'ar': 'بريدك'}[lang]
-    button = {'en': 'Tell me when it opens', 'ar': 'أبلغني عند الافتتاح'}[lang]
-    done = {'en': 'Your email arrived. Nothing else happens until the section opens.',
-            'ar': 'وصل بريدك، ولا شيء آخر يحدث حتى يفتح القسم.'}[lang]
-    bad = {'en': 'That email address does not look complete.',
-           'ar': 'هذا البريد لا يبدو كاملًا.'}[lang]
-    hidden = {'name': {'en': 'Recommendations list', 'ar': 'قائمة التوصيات'}[lang],
-              'details': {'en': 'Wants the recommendations section when it opens. '
-                                'Automatic entry from the site, not a work request.',
-                          'ar': 'يريد قسم التوصيات عندما يفتح. إدخال آلي من الموقع، '
-                                'وليس طلب عمل.'}[lang]}
     page = 'recommendations/index.html'
-    form = ('<form class="reco-form" id="reco-form" method="post" action="%s" '
-            'target="reco-sink" novalidate data-done="%s" data-invalid="%s">'
-            '<label class="reco-label" for="reco-email">%s</label>'
-            '<div class="reco-row">'
-            '<input id="reco-email" name="entry.1531766053" type="email" '
-            'autocomplete="email" inputmode="email" placeholder="you@example.com" required>'
-            '<button class="btn" type="submit">%s</button></div>'
-            '<input type="hidden" name="entry.412540154" value="%s">'
-            '<input type="hidden" name="entry.337904225" value="Something else">'
-            '<input type="hidden" name="entry.366163719" value="Not sure">'
-            '<input type="hidden" name="entry.908647749" value="%s">'
-            '<input type="hidden" name="entry.86047938" value="%s">'
-            '<p class="reco-status" id="reco-status" role="status" aria-live="polite" hidden></p>'
-            '</form>'
-            '<iframe id="reco-sink" name="reco-sink" title="%s" hidden></iframe>'
-            % (RECO_FORM, esc(done), esc(bad), esc(label), esc(button),
-               esc(hidden['name']), esc(hidden['details']), lang,
-               esc({'en': 'The signup answer', 'ar': 'جواب التسجيل'}[lang])))
     return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede,
                  'page-reco', 'index', path=prefix(lang) + page,
                  ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))), (title, None)]))
@@ -2605,14 +2567,436 @@ def build_recommendations(lang, depth):
             + '<p>' + esc(warn) + '</p>'
             + '<p class="reco-warn-link"><a href="' + href(lang, 'risk/', depth) + '">'
             + esc(warn_link) + ' ' + {'en': '→', 'ar': '←'}[lang] + '</a></p></section>'
-            + tpl.article_head(lang, depth, [(title, None)], title, lede,
-                               tpl.meta_item(SITE['brand']['name'], '', last=True))
-            + '<section class="section">' + form + '</section>'
+            + '<div class="article-head">'
+            + '<h1 class="h1">' + esc(title) + '</h1>'
+            + '<p class="standfirst">' + esc(lede) + '</p>'
+            + '</div>'
             + '</div></main>'
-            + tpl.footer(lang, depth, lab)
-            + script(lang, depth, 'reco.js'))
+            + tpl.footer(lang, depth, lab))
 
 
+# ---------------------------------------------------------------- main
+WORK_PAGES = {
+    'new-ea': {
+        'title': {'en': 'A new expert advisor, indicator or script',
+                  'ar': 'مستشار أو مؤشر أو سكربت جديد'},
+        'eyebrow': {'en': 'The work', 'ar': 'العمل'},
+        'lede': {
+            'en': 'Written in MQL4 or MQL5 from your specification, and delivered as full source that stays yours. An EA that trades, an indicator that plots, or a script that does one thing on the chart.',
+            'ar': 'مكتوب بـ MQL4 أو MQL5 من مواصفاتك، ويُسلَّم كودًا كاملًا يبقى لك. مستشار يتداول، أو مؤشر يرسم، أو سكربت يفعل شيئًا واحدًا على الرسم.'},
+        'what_h': {'en': 'What the work is', 'ar': 'ما هو العمل'},
+        'what': {
+            'en': 'The file is written for you, not adapted from something I sell. You describe what it should do; I write it in MQL4 or MQL5 and hand you the source. The source is yours, so the file is yours to keep and to change later.',
+            'ar': 'الملف يُكتب لك، ولا يُقتبس من شيء أبيعه. تصف ما يجب أن يفعله، وأكتبه بـ MQL4 أو MQL5 وأسلّمك الكود المصدري. والكود لك، فتحتفظ بالملف وتغيّره لاحقًا كما تريد.'},
+        'need_h': {'en': 'What I need from you to start', 'ar': 'ما أحتاجه منك للبدء'},
+        'need': [
+            {'en': 'The specification: what it should do, in your own words. One sentence is enough to start.',
+             'ar': 'المواصفات: ما يجب أن يفعله، بكلماتك. جملة واحدة تكفي للبدء.'},
+            {'en': 'The platform: MT4 or MT5.', 'ar': 'المنصة: MT4 أو MT5.'},
+            {'en': 'The symbol or symbols, and the timeframe it should run on.',
+             'ar': 'الرمز أو الرموز، والإطار الزمني الذي سيعمل عليه.'},
+            {'en': 'When you would like it.', 'ar': 'الموعد الذي تريده.'},
+        ],
+        'get_h': {'en': 'What you receive', 'ar': 'ما تستلمه'},
+        'get': [
+            {'en': 'The source file and the compiled file.', 'ar': 'الملف المصدري والملف المُجمَّع.'},
+            {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
+            {'en': 'New features and unrelated problems are quoted separately.',
+             'ar': 'الميزات الجديدة والمشاكل غير المتصلة تُسعَّر منفصلة.'},
+        ],
+        'time_h': {'en': 'How long it takes', 'ar': 'كم يستغرق'},
+        'time': {
+            'en': 'I answer within one working day with the scope, the price and the delivery date, and nothing starts before you agree to both. The date is set for each job once I have read the specification: this site does not promise a fixed number of days for a build.',
+            'ar': 'أجيب خلال يوم عمل واحد بالنطاق والسعر وموعد التسليم، ولا شيء يبدأ قبل أن توافق على الاثنين. والموعد يُحدَّد لكل عمل حين أقرأ المواصفات: وهذا الموقع لا يعد بعدد أيام ثابت للبناء.'},
+        'not_h': {'en': 'What I will not do', 'ar': 'ما لن أفعله'},
+        'not': [
+            {'en': 'Promise that it will make money. I write the code; what the market does afterwards is not mine to promise.',
+             'ar': 'أن أعدك بأنه سيربح. أنا أكتب الكود، وما يفعله السوق بعدها ليس شيئًا أعد به.'},
+            {'en': 'Start before you have agreed to the price and the date.',
+             'ar': 'أن أبدأ قبل أن توافق على السعر والموعد.'},
+            {'en': 'Add features after the quote without telling you the new price first.',
+             'ar': 'أن أضيف ميزات بعد الاتفاق دون أن أخبرك بالسعر الجديد أولًا.'},
+        ],
+        'ex_h': {'en': 'What a job of this kind looks like', 'ar': 'كيف يبدو عمل من هذا النوع'},
+        'ex_note': {
+            'en': 'Three shapes of work, written to show the scope. They are not case studies: no client work is published on this site.',
+            'ar': 'ثلاث صور للعمل، مكتوبة لبيان النطاق. وليست حالات عملاء: لا يُنشر على هذا الموقع أي عمل لعميل.'},
+        'ex': [
+            {'t': {'en': 'A session-breakout EA', 'ar': 'مستشار اختراق جلسة'},
+             'b': {'en': 'Trades the break of a session range once a day, with a stop and a target in points, and closes whatever is still open when the session ends.',
+                   'ar': 'يتداول اختراق نطاق الجلسة مرة واحدة في اليوم، بوقف وهدف بالنقاط، ويغلق ما بقي مفتوحًا في نهاية الجلسة.'}},
+            {'t': {'en': 'An indicator on a higher timeframe', 'ar': 'مؤشر على إطار أعلى'},
+             'b': {'en': 'Reads one timeframe and plots its signal on the chart you are looking at, so the two can be seen together.',
+                   'ar': 'يقرأ إطارًا زمنيًا ويعرض إشارته على الرسم الذي تنظر إليه، لترى الاثنين معًا.'}},
+            {'t': {'en': 'A script that closes everything', 'ar': 'سكربت يغلق كل شيء'},
+             'b': {'en': 'One command that closes every open position on the account at a set time, for the days you cannot watch the screen.',
+                   'ar': 'أمر واحد يغلق كل صفقة مفتوحة على الحساب في وقت محدد، للأيام التي لا تستطيع متابعة الشاشة فيها.'}},
+        ],
+    },
+    'fix': {
+        'title': {'en': 'A change, a fix or an addition to an existing file',
+                  'ar': 'تعديل أو إصلاح أو إضافة على ملف موجود'},
+        'eyebrow': {'en': 'The work', 'ar': 'العمل'},
+        'lede': {
+            'en': 'Something in your file does not work, or you want a break-even, a trailing stop, a time filter, lot size rules or an extra entry condition. I work on your source file.',
+            'ar': 'شيء في ملفك لا يعمل، أو تريد إضافة نقطة التعادل أو التريلينغ ستوب أو فلتر وقت أو قواعد لحجم اللوت أو شرط دخول إضافي. أعمل على ملفك المصدري.'},
+        'what_h': {'en': 'What the work is', 'ar': 'ما هو العمل'},
+        'what': {
+            'en': 'I work on the file you own: I open the .mq4 or the .mq5, find where the behaviour comes from, and change that place. The file stays yours, and the change is written inside your own code.',
+            'ar': 'أعمل على الملف الذي تملكه: أفتح ملف mq4 أو mq5، وأجد من أين يأتي السلوك، وأغيّر ذلك الموضع. والملف يبقى لك، والتعديل يُكتب داخل كودك نفسه.'},
+        'need_h': {'en': 'What I need from you to start', 'ar': 'ما أحتاجه منك للبدء'},
+        'need': [
+            {'en': 'The source file: the .mq4 or .mq5, not a compiled EX4 or EX5. A compiled file cannot be edited.',
+             'ar': 'الملف المصدري: mq4 أو mq5، لا ملف مُجمَّع بصيغة EX4 أو EX5. فالملف المُجمَّع لا يمكن تعديله.'},
+            {'en': 'What it does now.', 'ar': 'ما يفعله الآن.'},
+            {'en': 'What it should do instead.', 'ar': 'وما يجب أن يفعله بدلًا من ذلك.'},
+            {'en': 'One sentence each is enough.', 'ar': 'جملة واحدة لكل منهما تكفي.'},
+        ],
+        'get_h': {'en': 'What you receive', 'ar': 'ما تستلمه'},
+        'get': [
+            {'en': 'The source file and the compiled file.', 'ar': 'الملف المصدري والملف المُجمَّع.'},
+            {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
+            {'en': 'If I cannot fix the fault we agreed on, you pay nothing for that job: it is not delivered and it is not charged.',
+             'ar': 'وإن لم أستطع إصلاح العطل الذي اتفقنا عليه، فلا تدفع شيئًا عن ذلك العمل: لم يُسلَّم ولم يُحتسب.'},
+        ],
+        'time_h': {'en': 'How long it takes', 'ar': 'كم يستغرق'},
+        'time': {
+            'en': 'I answer within one working day with the scope, the price and the delivery date, and nothing starts before you agree to both. The date is set for each job once I have read the file: this site does not promise a fixed number of days for a change.',
+            'ar': 'أجيب خلال يوم عمل واحد بالنطاق والسعر وموعد التسليم، ولا شيء يبدأ قبل أن توافق على الاثنين. والموعد يُحدَّد لكل عمل حين أقرأ الملف: وهذا الموقع لا يعد بعدد أيام ثابت للتعديل.'},
+        'not_h': {'en': 'What I will not do', 'ar': 'ما لن أفعله'},
+        'not': [
+            {'en': 'Work from a compiled EX4 or EX5 on its own. The source is what I edit.',
+             'ar': 'أن أعمل على ملف مُجمَّع بصيغة EX4 أو EX5 وحده. الكود المصدري هو ما أعدّله.'},
+            {'en': 'Charge for a fault I could not fix.', 'ar': 'أن أتقاضى عن عطل لم أستطع إصلاحه.'},
+            {'en': 'Treat a new feature as part of the fix without quoting it separately.',
+             'ar': 'أن أعدّ ميزة جديدة جزءًا من الإصلاح دون تسعيرها منفصلة.'},
+        ],
+        'ex_h': {'en': 'What a job of this kind looks like', 'ar': 'كيف يبدو عمل من هذا النوع'},
+        'ex_note': {
+            'en': 'Three shapes of work, written to show the scope. They are not case studies: no client work is published on this site.',
+            'ar': 'ثلاث صور للعمل، مكتوبة لبيان النطاق. وليست حالات عملاء: لا يُنشر على هذا الموقع أي عمل لعميل.'},
+        'ex': [
+            {'t': {'en': 'Two positions where there should be one', 'ar': 'صفقتان حيث يجب أن تكون واحدة'},
+             'b': {'en': 'The entry condition is checked before the order is sent and not again at the moment it goes, so a spread that widens at the open lets a second one through.',
+                   'ar': 'شرط الدخول يُفحص قبل إرسال الأمر ولا يُفحص مرة أخرى لحظة إرساله، فيمرّ أمر ثانٍ حين يتسع السبريد عند الافتتاح.'}},
+            {'t': {'en': 'A break-even that never moves the stop', 'ar': 'نقطة تعادل لا تحرّك الوقف'},
+             'b': {'en': 'It measures points against the current price instead of against the entry, so the condition is never true.',
+                   'ar': 'تقيس النقاط على السعر الحالي بدل قياسها على سعر الدخول، فلا يتحقق الشرط أبدًا.'}},
+            {'t': {'en': 'Positions held over the weekend', 'ar': 'صفقات تبقى فوق عطلة الأسبوع'},
+             'b': {'en': 'A time filter that closes them on Friday evening, instead of a stop that the gap on Sunday opens straight through.',
+                   'ar': 'فلتر وقت يغلقها مساء الجمعة، بدل وقف تفتحه فجوة الأحد مباشرة.'}},
+        ],
+    },
+    'conversion': {
+        'title': {'en': 'MQL4 to MQL5, or MQL5 to MQL4', 'ar': 'تحويل بين MQL4 و MQL5'},
+        'eyebrow': {'en': 'The work', 'ar': 'العمل'},
+        'lede': {
+            'en': 'A conversion in either direction, from your source file: full source in, full source out.',
+            'ar': 'تحويل في أي اتجاه، من ملفك المصدري: الكود كاملًا دخولًا وخروجًا.'},
+        'what_h': {'en': 'What the work is', 'ar': 'ما هو العمل'},
+        'what': {
+            'en': 'MT4 and MT5 do not use the same calls. Orders are handled differently, indicators are read differently, and some functions have no equivalent at all. A conversion is going through the file and replacing those parts so it runs on the other platform, inside your own source.',
+            'ar': 'لا تستخدم MT4 وMT5 الأوامر نفسها. فالأوامر تُدار بطرق مختلفة، والمؤشرات تُقرأ بطرق مختلفة، وبعض الدوال لا مقابل لها أصلًا. والتحويل هو المرور على الملف واستبدال هذه المواضع ليعمل على المنصة الأخرى، داخل كودك أنت.'},
+        'need_h': {'en': 'What I need from you to start', 'ar': 'ما أحتاجه منك للبدء'},
+        'need': [
+            {'en': 'The source file, for the platform it runs on now.',
+             'ar': 'الملف المصدري، للمنصة التي يعمل عليها الآن.'},
+            {'en': 'The direction: MQL4 to MQL5, or MQL5 to MQL4.',
+             'ar': 'الاتجاه: من MQL4 إلى MQL5، أو من MQL5 إلى MQL4.'},
+            {'en': 'What the file does, so the converted version can be checked against it.',
+             'ar': 'وما يفعله الملف، لتُراجَع النسخة المحوَّلة عليه.'},
+        ],
+        'get_h': {'en': 'What you receive', 'ar': 'ما تستلمه'},
+        'get': [
+            {'en': 'The source file and the compiled file, for the platform you are moving to.',
+             'ar': 'الملف المصدري والملف المُجمَّع، للمنصة التي تنتقل إليها.'},
+            {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
+            {'en': 'New features and unrelated problems are quoted separately.',
+             'ar': 'الميزات الجديدة والمشاكل غير المتصلة تُسعَّر منفصلة.'},
+        ],
+        'time_h': {'en': 'How long it takes', 'ar': 'كم يستغرق'},
+        'time': {
+            'en': 'I answer within one working day with the scope, the price and the delivery date, and nothing starts before you agree to both. The date is set for each job once I have read the file: this site does not promise a fixed number of days for a conversion.',
+            'ar': 'أجيب خلال يوم عمل واحد بالنطاق والسعر وموعد التسليم، ولا شيء يبدأ قبل أن توافق على الاثنين. والموعد يُحدَّد لكل عمل حين أقرأ الملف: وهذا الموقع لا يعد بعدد أيام ثابت للتحويل.'},
+        'not_h': {'en': 'What I will not do', 'ar': 'ما لن أفعله'},
+        'not': [
+            {'en': 'Convert from a compiled file. Source in, source out.',
+             'ar': 'أن أحوّل من ملف مُجمَّع. الكود كاملًا دخولًا وخروجًا.'},
+            {'en': 'Promise that the result in the market stays the same.',
+             'ar': 'أن أعد بأن نتيجة السوق ستبقى كما هي.'},
+            {'en': 'Fold new features into the conversion without quoting them separately.',
+             'ar': 'أن أضمّ ميزات جديدة إلى التحويل دون تسعيرها منفصلة.'},
+        ],
+        'ex_h': {'en': 'What a job of this kind looks like', 'ar': 'كيف يبدو عمل من هذا النوع'},
+        'ex_note': {
+            'en': 'Three shapes of work, written to show the scope. They are not case studies: no client work is published on this site.',
+            'ar': 'ثلاث صور للعمل، مكتوبة لبيان النطاق. وليست حالات عملاء: لا يُنشر على هذا الموقع أي عمل لعميل.'},
+        'ex': [
+            {'t': {'en': 'An MT4 grid EA', 'ar': 'مستشار شبكة على MT4'},
+             'b': {'en': 'It sends and selects orders directly; on MT5 the same job is done through positions, and that is the part the conversion rewrites.',
+                   'ar': 'يرسل الأوامر ويختارها مباشرة؛ وعلى MT5 يُؤدّى العمل نفسه عبر الصفقات، وهذا هو الجزء الذي يعيد التحويل كتابته.'}},
+            {'t': {'en': 'An indicator that reads another indicator', 'ar': 'مؤشر يقرأ مؤشرًا آخر'},
+             'b': {'en': 'On MT4 it reads the other one through iCustom; on MT5 the same reading goes through an indicator handle.',
+                   'ar': 'على MT4 يقرأ الآخر عبر iCustom؛ وعلى MT5 يمرّ القراءة نفسها عبر مقبض مؤشر.'}},
+            {'t': {'en': 'A script that reads symbol settings', 'ar': 'سكربت يقرأ إعدادات الرمز'},
+             'b': {'en': 'On MT4 it asks MarketInfo for the digits, the spread and the lot step; on MT5 those answers come from the symbol functions that replaced it.',
+                   'ar': 'على MT4 يسأل MarketInfo عن الخانات والسبريد وخطوة اللوت؛ وعلى MT5 تأتي هذه الإجابات من دوال الرمز التي حلّت مكانها.'}},
+        ],
+    },
+}
+
+WORK_PRICE_NOTE = {
+    'h': {'en': 'The price', 'ar': 'السعر'},
+    'body': {
+        'en': 'The price is quoted after I have read what you send: it depends on what the file has to do. There is no price on this page, and nothing is charged before you agree to it.',
+        'ar': 'السعر يُعطى بعد أن أقرأ ما ترسله: فهو يعتمد على ما يجب أن يفعله الملف. ولا سعر على هذه الصفحة، ولا يُحتسب شيء قبل أن توافق عليه.'},
+}
+
+WORK_PRIVACY = {
+    'en': 'Your work stays private: it is never shared or resold, and a week after delivery, if there is no follow-up, everything is deleted.',
+    'ar': 'عملك يبقى خاصًا: لا يُشارك ولا يُباع، وبعد أسبوع من التسليم، إن لم تكن هناك متابعة، يُحذف كل شيء.',
+}
+
+WORK_CTA = {'en': 'Send what you have', 'ar': 'أرسل ما لديك'}
+
+
+def build_work_page(lang, depth, key):
+    """One page per kind of work. Nothing here is priced: the price comes in the
+    reply, after the file has been read."""
+    _wire_tpl()
+    lab = nav_labels(lang)
+    p = WORK_PAGES[key]
+    title = t(p['title'], lang)
+    path = prefix(lang) + 'work/%s/index.html' % key
+    lis = lambda rows: '<ul class="work-list">' + ''.join(
+        '<li>%s</li>' % esc(t(r, lang)) for r in rows) + '</ul>'
+    ex = ''.join('<div class="work-ex"><h3>%s</h3><p>%s</p></div>'
+                 % (esc(t(e['t'], lang)), esc(t(e['b'], lang))) for e in p['ex'])
+    body = ('<h2 class="h2">%s</h2><p>%s</p>' % (esc(t(p['what_h'], lang)), esc(t(p['what'], lang)))
+            + '<h2 class="h2">%s</h2>%s' % (esc(t(p['need_h'], lang)), lis(p['need']))
+            + '<h2 class="h2">%s</h2>%s' % (esc(t(p['get_h'], lang)), lis(p['get']))
+            + '<h2 class="h2">%s</h2><p>%s</p>' % (esc(t(p['time_h'], lang)), esc(t(p['time'], lang)))
+            + '<h2 class="h2">%s</h2>%s' % (esc(t(p['not_h'], lang)), lis(p['not']))
+            + '<h2 class="h2">%s</h2><p class="section-note">%s</p>%s'
+              % (esc(t(p['ex_h'], lang)), esc(t(p['ex_note'], lang)), ex)
+            + '<h2 class="h2">%s</h2><p>%s</p>' % (esc(t(WORK_PRICE_NOTE['h'], lang)),
+                                                    esc(t(WORK_PRICE_NOTE['body'], lang)))
+            + '<p class="section-note">%s</p>' % esc(t(WORK_PRIVACY, lang))
+            + '<p class="work-cta"><a class="btn" href="%s">%s</a></p>'
+              % (href(lang, 'request/', depth), esc(t(WORK_CTA, lang))))
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], t(p['lede'], lang), 'page-work',
+                 path=path,
+                 ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))),
+                              (t(p['eyebrow'], lang), None), (title, None)]))
+            + tpl.header(lang, depth, '', 'work/%s/index.html' % key, lab)
+            + '<main>' + SPRITE + '<div class="wrap"><div class="work-col">'
+            + tpl.article_head(lang, depth,
+                               [(t(p['eyebrow'], lang), None), (title, None)],
+                               title, t(p['lede'], lang), '').replace('<div class="meta-row"></div>', '')
+            + '<section class="section"><div class="work-body">' + body + '</div></section>'
+            + '</div></div></main>'
+            + tpl.footer(lang, depth, lab))
+
+
+# ---------------------------------------------------------------- main
+WORK_PAGES = {
+    'new-ea': {
+        'title': {'en': 'A new expert advisor, indicator or script',
+                  'ar': 'مستشار أو مؤشر أو سكربت جديد'},
+        'eyebrow': {'en': 'The work', 'ar': 'العمل'},
+        'lede': {
+            'en': 'Written in MQL4 or MQL5 from your specification, and delivered as full source that stays yours. An EA that trades, an indicator that plots, or a script that does one thing on the chart.',
+            'ar': 'مكتوب بـ MQL4 أو MQL5 من مواصفاتك، ويُسلَّم كودًا كاملًا يبقى لك. مستشار يتداول، أو مؤشر يرسم، أو سكربت يفعل شيئًا واحدًا على الرسم.'},
+        'what_h': {'en': 'What the work is', 'ar': 'ما هو العمل'},
+        'what': {
+            'en': 'The file is written for you, not adapted from something I sell. You describe what it should do; I write it in MQL4 or MQL5 and hand you the source. The source is yours, so the file is yours to keep and to change later.',
+            'ar': 'الملف يُكتب لك، ولا يُقتبس من شيء أبيعه. تصف ما يجب أن يفعله، وأكتبه بـ MQL4 أو MQL5 وأسلّمك الكود المصدري. والكود لك، فتحتفظ بالملف وتغيّره لاحقًا كما تريد.'},
+        'need_h': {'en': 'What I need from you to start', 'ar': 'ما أحتاجه منك للبدء'},
+        'need': [
+            {'en': 'The specification: what it should do, in your own words. One sentence is enough to start.',
+             'ar': 'المواصفات: ما يجب أن يفعله، بكلماتك. جملة واحدة تكفي للبدء.'},
+            {'en': 'The platform: MT4 or MT5.', 'ar': 'المنصة: MT4 أو MT5.'},
+            {'en': 'The symbol or symbols, and the timeframe it should run on.',
+             'ar': 'الرمز أو الرموز، والإطار الزمني الذي سيعمل عليه.'},
+            {'en': 'When you would like it.', 'ar': 'الموعد الذي تريده.'},
+        ],
+        'get_h': {'en': 'What you receive', 'ar': 'ما تستلمه'},
+        'get': [
+            {'en': 'The source file and the compiled file.', 'ar': 'الملف المصدري والملف المُجمَّع.'},
+            {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
+            {'en': 'New features and unrelated problems are quoted separately.',
+             'ar': 'الميزات الجديدة والمشاكل غير المتصلة تُسعَّر منفصلة.'},
+        ],
+        'time_h': {'en': 'How long it takes', 'ar': 'كم يستغرق'},
+        'time': {
+            'en': 'I answer within one working day with the scope, the price and the delivery date, and nothing starts before you agree to both. The date is set for each job once I have read the specification: this site does not promise a fixed number of days for a build.',
+            'ar': 'أجيب خلال يوم عمل واحد بالنطاق والسعر وموعد التسليم، ولا شيء يبدأ قبل أن توافق على الاثنين. والموعد يُحدَّد لكل عمل حين أقرأ المواصفات: وهذا الموقع لا يعد بعدد أيام ثابت للبناء.'},
+        'not_h': {'en': 'What I will not do', 'ar': 'ما لن أفعله'},
+        'not': [
+            {'en': 'Promise that it will make money. I write the code; what the market does afterwards is not mine to promise.',
+             'ar': 'أن أعدك بأنه سيربح. أنا أكتب الكود، وما يفعله السوق بعدها ليس شيئًا أعد به.'},
+            {'en': 'Start before you have agreed to the price and the date.',
+             'ar': 'أن أبدأ قبل أن توافق على السعر والموعد.'},
+            {'en': 'Add features after the quote without telling you the new price first.',
+             'ar': 'أن أضيف ميزات بعد الاتفاق دون أن أخبرك بالسعر الجديد أولًا.'},
+        ],
+        'ex_h': {'en': 'What a job of this kind looks like', 'ar': 'كيف يبدو عمل من هذا النوع'},
+        'ex_note': {
+            'en': 'Three shapes of work, written to show the scope. They are not case studies: no client work is published on this site.',
+            'ar': 'ثلاث صور للعمل، مكتوبة لبيان النطاق. وليست حالات عملاء: لا يُنشر على هذا الموقع أي عمل لعميل.'},
+        'ex': [
+            {'t': {'en': 'A session-breakout EA', 'ar': 'مستشار اختراق جلسة'},
+             'b': {'en': 'Trades the break of a session range once a day, with a stop and a target in points, and closes whatever is still open when the session ends.',
+                   'ar': 'يتداول اختراق نطاق الجلسة مرة واحدة في اليوم، بوقف وهدف بالنقاط، ويغلق ما بقي مفتوحًا في نهاية الجلسة.'}},
+            {'t': {'en': 'An indicator on a higher timeframe', 'ar': 'مؤشر على إطار أعلى'},
+             'b': {'en': 'Reads one timeframe and plots its signal on the chart you are looking at, so the two can be seen together.',
+                   'ar': 'يقرأ إطارًا زمنيًا ويعرض إشارته على الرسم الذي تنظر إليه، لترى الاثنين معًا.'}},
+            {'t': {'en': 'A script that closes everything', 'ar': 'سكربت يغلق كل شيء'},
+             'b': {'en': 'One command that closes every open position on the account at a set time, for the days you cannot watch the screen.',
+                   'ar': 'أمر واحد يغلق كل صفقة مفتوحة على الحساب في وقت محدد، للأيام التي لا تستطيع متابعة الشاشة فيها.'}},
+        ],
+    },
+    'fix': {
+        'title': {'en': 'A change, a fix or an addition to an existing file',
+                  'ar': 'تعديل أو إصلاح أو إضافة على ملف موجود'},
+        'eyebrow': {'en': 'The work', 'ar': 'العمل'},
+        'lede': {
+            'en': 'Something in your file does not work, or you want a break-even, a trailing stop, a time filter, lot size rules or an extra entry condition. I work on your source file.',
+            'ar': 'شيء في ملفك لا يعمل، أو تريد إضافة نقطة التعادل أو التريلينغ ستوب أو فلتر وقت أو قواعد لحجم اللوت أو شرط دخول إضافي. أعمل على ملفك المصدري.'},
+        'what_h': {'en': 'What the work is', 'ar': 'ما هو العمل'},
+        'what': {
+            'en': 'I work on the file you own: I open the .mq4 or the .mq5, find where the behaviour comes from, and change that place. The file stays yours, and the change is written inside your own code.',
+            'ar': 'أعمل على الملف الذي تملكه: أفتح ملف mq4 أو mq5، وأجد من أين يأتي السلوك، وأغيّر ذلك الموضع. والملف يبقى لك، والتعديل يُكتب داخل كودك نفسه.'},
+        'need_h': {'en': 'What I need from you to start', 'ar': 'ما أحتاجه منك للبدء'},
+        'need': [
+            {'en': 'The source file: the .mq4 or .mq5, not a compiled EX4 or EX5. A compiled file cannot be edited.',
+             'ar': 'الملف المصدري: mq4 أو mq5، لا ملف مُجمَّع بصيغة EX4 أو EX5. فالملف المُجمَّع لا يمكن تعديله.'},
+            {'en': 'What it does now.', 'ar': 'ما يفعله الآن.'},
+            {'en': 'What it should do instead.', 'ar': 'وما يجب أن يفعله بدلًا من ذلك.'},
+            {'en': 'One sentence each is enough.', 'ar': 'جملة واحدة لكل منهما تكفي.'},
+        ],
+        'get_h': {'en': 'What you receive', 'ar': 'ما تستلمه'},
+        'get': [
+            {'en': 'The source file and the compiled file.', 'ar': 'الملف المصدري والملف المُجمَّع.'},
+            {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
+            {'en': 'If I cannot fix the fault we agreed on, you pay nothing for that job: it is not delivered and it is not charged.',
+             'ar': 'وإن لم أستطع إصلاح العطل الذي اتفقنا عليه، فلا تدفع شيئًا عن ذلك العمل: لم يُسلَّم ولم يُحتسب.'},
+        ],
+        'time_h': {'en': 'How long it takes', 'ar': 'كم يستغرق'},
+        'time': {
+            'en': 'I answer within one working day with the scope, the price and the delivery date, and nothing starts before you agree to both. The date is set for each job once I have read the file: this site does not promise a fixed number of days for a change.',
+            'ar': 'أجيب خلال يوم عمل واحد بالنطاق والسعر وموعد التسليم، ولا شيء يبدأ قبل أن توافق على الاثنين. والموعد يُحدَّد لكل عمل حين أقرأ الملف: وهذا الموقع لا يعد بعدد أيام ثابت للتعديل.'},
+        'not_h': {'en': 'What I will not do', 'ar': 'ما لن أفعله'},
+        'not': [
+            {'en': 'Work from a compiled EX4 or EX5 on its own. The source is what I edit.',
+             'ar': 'أن أعمل على ملف مُجمَّع بصيغة EX4 أو EX5 وحده. الكود المصدري هو ما أعدّله.'},
+            {'en': 'Charge for a fault I could not fix.', 'ar': 'أن أتقاضى عن عطل لم أستطع إصلاحه.'},
+            {'en': 'Treat a new feature as part of the fix without quoting it separately.',
+             'ar': 'أن أعدّ ميزة جديدة جزءًا من الإصلاح دون تسعيرها منفصلة.'},
+        ],
+        'ex_h': {'en': 'What a job of this kind looks like', 'ar': 'كيف يبدو عمل من هذا النوع'},
+        'ex_note': {
+            'en': 'Three shapes of work, written to show the scope. They are not case studies: no client work is published on this site.',
+            'ar': 'ثلاث صور للعمل، مكتوبة لبيان النطاق. وليست حالات عملاء: لا يُنشر على هذا الموقع أي عمل لعميل.'},
+        'ex': [
+            {'t': {'en': 'Two positions where there should be one', 'ar': 'صفقتان حيث يجب أن تكون واحدة'},
+             'b': {'en': 'The entry condition is checked before the order is sent and not again at the moment it goes, so a spread that widens at the open lets a second one through.',
+                   'ar': 'شرط الدخول يُفحص قبل إرسال الأمر ولا يُفحص مرة أخرى لحظة إرساله، فيمرّ أمر ثانٍ حين يتسع السبريد عند الافتتاح.'}},
+            {'t': {'en': 'A break-even that never moves the stop', 'ar': 'نقطة تعادل لا تحرّك الوقف'},
+             'b': {'en': 'It measures points against the current price instead of against the entry, so the condition is never true.',
+                   'ar': 'تقيس النقاط على السعر الحالي بدل قياسها على سعر الدخول، فلا يتحقق الشرط أبدًا.'}},
+            {'t': {'en': 'Positions held over the weekend', 'ar': 'صفقات تبقى فوق عطلة الأسبوع'},
+             'b': {'en': 'A time filter that closes them on Friday evening, instead of a stop that the gap on Sunday opens straight through.',
+                   'ar': 'فلتر وقت يغلقها مساء الجمعة، بدل وقف تفتحه فجوة الأحد مباشرة.'}},
+        ],
+    },
+    'conversion': {
+        'title': {'en': 'MQL4 to MQL5, or MQL5 to MQL4', 'ar': 'تحويل بين MQL4 و MQL5'},
+        'eyebrow': {'en': 'The work', 'ar': 'العمل'},
+        'lede': {
+            'en': 'A conversion in either direction, from your source file: full source in, full source out.',
+            'ar': 'تحويل في أي اتجاه، من ملفك المصدري: الكود كاملًا دخولًا وخروجًا.'},
+        'what_h': {'en': 'What the work is', 'ar': 'ما هو العمل'},
+        'what': {
+            'en': 'MT4 and MT5 do not use the same calls. Orders are handled differently, indicators are read differently, and some functions have no equivalent at all. A conversion is going through the file and replacing those parts so it runs on the other platform, inside your own source.',
+            'ar': 'لا تستخدم MT4 وMT5 الأوامر نفسها. فالأوامر تُدار بطرق مختلفة، والمؤشرات تُقرأ بطرق مختلفة، وبعض الدوال لا مقابل لها أصلًا. والتحويل هو المرور على الملف واستبدال هذه المواضع ليعمل على المنصة الأخرى، داخل كودك أنت.'},
+        'need_h': {'en': 'What I need from you to start', 'ar': 'ما أحتاجه منك للبدء'},
+        'need': [
+            {'en': 'The source file, for the platform it runs on now.',
+             'ar': 'الملف المصدري، للمنصة التي يعمل عليها الآن.'},
+            {'en': 'The direction: MQL4 to MQL5, or MQL5 to MQL4.',
+             'ar': 'الاتجاه: من MQL4 إلى MQL5، أو من MQL5 إلى MQL4.'},
+            {'en': 'What the file does, so the converted version can be checked against it.',
+             'ar': 'وما يفعله الملف، لتُراجَع النسخة المحوَّلة عليه.'},
+        ],
+        'get_h': {'en': 'What you receive', 'ar': 'ما تستلمه'},
+        'get': [
+            {'en': 'The source file and the compiled file, for the platform you are moving to.',
+             'ar': 'الملف المصدري والملف المُجمَّع، للمنصة التي تنتقل إليها.'},
+            {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
+            {'en': 'New features and unrelated problems are quoted separately.',
+             'ar': 'الميزات الجديدة والمشاكل غير المتصلة تُسعَّر منفصلة.'},
+        ],
+        'time_h': {'en': 'How long it takes', 'ar': 'كم يستغرق'},
+        'time': {
+            'en': 'I answer within one working day with the scope, the price and the delivery date, and nothing starts before you agree to both. The date is set for each job once I have read the file: this site does not promise a fixed number of days for a conversion.',
+            'ar': 'أجيب خلال يوم عمل واحد بالنطاق والسعر وموعد التسليم، ولا شيء يبدأ قبل أن توافق على الاثنين. والموعد يُحدَّد لكل عمل حين أقرأ الملف: وهذا الموقع لا يعد بعدد أيام ثابت للتحويل.'},
+        'not_h': {'en': 'What I will not do', 'ar': 'ما لن أفعله'},
+        'not': [
+            {'en': 'Convert from a compiled file. Source in, source out.',
+             'ar': 'أن أحوّل من ملف مُجمَّع. الكود كاملًا دخولًا وخروجًا.'},
+            {'en': 'Promise that the result in the market stays the same.',
+             'ar': 'أن أعد بأن نتيجة السوق ستبقى كما هي.'},
+            {'en': 'Fold new features into the conversion without quoting them separately.',
+             'ar': 'أن أضمّ ميزات جديدة إلى التحويل دون تسعيرها منفصلة.'},
+        ],
+        'ex_h': {'en': 'What a job of this kind looks like', 'ar': 'كيف يبدو عمل من هذا النوع'},
+        'ex_note': {
+            'en': 'Three shapes of work, written to show the scope. They are not case studies: no client work is published on this site.',
+            'ar': 'ثلاث صور للعمل، مكتوبة لبيان النطاق. وليست حالات عملاء: لا يُنشر على هذا الموقع أي عمل لعميل.'},
+        'ex': [
+            {'t': {'en': 'An MT4 grid EA', 'ar': 'مستشار شبكة على MT4'},
+             'b': {'en': 'It sends and selects orders directly; on MT5 the same job is done through positions, and that is the part the conversion rewrites.',
+                   'ar': 'يرسل الأوامر ويختارها مباشرة؛ وعلى MT5 يُؤدّى العمل نفسه عبر الصفقات، وهذا هو الجزء الذي يعيد التحويل كتابته.'}},
+            {'t': {'en': 'An indicator that reads another indicator', 'ar': 'مؤشر يقرأ مؤشرًا آخر'},
+             'b': {'en': 'On MT4 it reads the other one through iCustom; on MT5 the same reading goes through an indicator handle.',
+                   'ar': 'على MT4 يقرأ الآخر عبر iCustom؛ وعلى MT5 يمرّ القراءة نفسها عبر مقبض مؤشر.'}},
+            {'t': {'en': 'A script that reads symbol settings', 'ar': 'سكربت يقرأ إعدادات الرمز'},
+             'b': {'en': 'On MT4 it asks MarketInfo for the digits, the spread and the lot step; on MT5 those answers come from the symbol functions that replaced it.',
+                   'ar': 'على MT4 يسأل MarketInfo عن الخانات والسبريد وخطوة اللوت؛ وعلى MT5 تأتي هذه الإجابات من دوال الرمز التي حلّت مكانها.'}},
+        ],
+    },
+}
+
+WORK_PRICE_NOTE = {
+    'h': {'en': 'The price', 'ar': 'السعر'},
+    'body': {
+        'en': 'The price is quoted after I have read what you send: it depends on what the file has to do. There is no price on this page, and nothing is charged before you agree to it.',
+        'ar': 'السعر يُعطى بعد أن أقرأ ما ترسله: فهو يعتمد على ما يجب أن يفعله الملف. ولا سعر على هذه الصفحة، ولا يُحتسب شيء قبل أن توافق عليه.'},
+}
+
+WORK_PRIVACY = {
+    'en': 'Your work stays private: it is never shared or resold, and a week after delivery, if there is no follow-up, everything is deleted.',
+    'ar': 'عملك يبقى خاصًا: لا يُشارك ولا يُباع، وبعد أسبوع من التسليم، إن لم تكن هناك متابعة، يُحذف كل شيء.',
+}
+
+WORK_CTA = {'en': 'Send what you have', 'ar': 'أرسل ما لديك'}
+
+
+# ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- recommendations
 def main():
     argv = sys.argv[1:]
     only = argv[argv.index('--only') + 1] if '--only' in argv else None
