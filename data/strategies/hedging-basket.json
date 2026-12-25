@@ -13,15 +13,15 @@
  },
  "summary": {
   "en": "Open both sides of the same symbol, then close the pair as one position when the market gives back what it took. Twelve of my expert advisors are built on this idea, and it is the one I am asked about most.",
-  "ar": "افتح الجهتين على الرمز نفسه، ثم أغلق المجموع كمركز واحد حين يعيد السوق ما أخذه. اثنا عشر من مستشاراتي مبنية على هذه الفكرة، وهي أكثر ما يُسألني عنه."
+  "ar": "افتح الجهتين على الرمز نفسه، ثم أغلق المجموع كمركز واحد حين يعيد السوق ما أخذه. اثنتا عشرة من مستشاراتي مبنية على هذه الفكرة، وهي أكثر ما يُسألني عنه."
  },
  "line": {
   "en": "Open both sides of the same symbol, then close the pair as one position.",
   "ar": "افتح الجهتين على الرمز نفسه، ثم أغلق المجموع كمركز واحد."
  },
  "read_minutes": {
-  "en": 6,
-  "ar": 5
+  "en": 4,
+  "ar": 3
  },
  "updated": "2026-12-23",
  "video": {
@@ -33,7 +33,7 @@
   },
   "caption": {
    "en": "My own walkthrough of the method, in English. YouTube is not contacted until you press play.",
-   "ar": "شرحي أنا لهذه الطريقة، بالإنجليزية. ولا يُتصل بيوتيوب قبل أن تضغط زر التشغيل."
+   "ar": "شرحي أنا لهذه الطريقة، بالإنجليزية. ولا يُحمَّل من يوتيوب شيء قبل أن تضغط زر التشغيل."
   }
  },
  "sections": [
@@ -229,8 +229,8 @@
   },
   {
    "heading": {
-    "en": "Where it breaks",
-    "ar": "أين تنكسر"
+    "en": "When it works, and when it breaks",
+    "ar": "متى تنجح ومتى تنكسر"
    },
    "blocks": [
     {
@@ -385,8 +385,8 @@
    "ar": "أي رمز على حساب يسمح بالهيدج"
   },
   "products": {
-   "en": "12 expert advisors",
-   "ar": "12 مستشارًا خبيرًا"
+   "en": "4 of 12 expert advisors",
+   "ar": "4 من 12 مستشارًا"
   }
  }
 }
