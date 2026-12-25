@@ -395,7 +395,7 @@
  },
  "hedging-forex-ea1": {
   "deposit": "$5,000 for the 0.02 initial-lot configuration",
-  "deposit_label": "Starting capital",
+  "deposit_label": "Suggested starting capital",
   "display": {
    "deposit": {
     "ar": "$5,000",
@@ -425,8 +425,8 @@
     "en": "$5,000"
    },
    "symbols": {
-    "ar": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD",
-    "en": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD"
+    "ar": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD",
+    "en": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD"
    },
    "timeframe": {
     "ar": "M5",
@@ -514,7 +514,7 @@
  },
  "recovery-zone-ea5": {
   "deposit": "5,000 USD",
-  "deposit_label": "Minimum capital",
+  "deposit_label": "Suggested minimum capital",
   "display": {
    "deposit": {
     "ar": "$5,000",
