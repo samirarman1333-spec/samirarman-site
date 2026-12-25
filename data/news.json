@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-25T10:26:05Z",
+ "fetched_at": "2026-12-25T10:39:05Z",
  "sources": {
   "fed": {
    "ok": true,
@@ -12,9 +12,9 @@
    "error": null
   },
   "gv": {
-   "ok": false,
-   "items": 0,
-   "error": "<urlopen error timed out>"
+   "ok": true,
+   "items": 10,
+   "error": null
   }
  },
  "bls": {
@@ -55,7 +55,7 @@
  "counts": {
   "fed": 5,
   "ecb": 6,
-  "gv": 0
+  "gv": 10
  },
  "items": [
   {
@@ -90,6 +90,50 @@
    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
    "published_at": "2026-12-21T11:00:00Z",
    "lang": "en"
+  },
+  {
+   "id": "35f3dda950bea4cf",
+   "source": "gv",
+   "headline": "يصوتون شبابًا ويحكمون شيوخًا، شباب غرب إفريقيا على أبواب السلطة",
+   "publisher": "Global Voices",
+   "author": "نصيرة بلامين",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/20/100267/",
+   "published_at": "2026-12-20T03:04:46Z",
+   "lang": "ar"
+  },
+  {
+   "id": "7377bbaa67d3cab7",
+   "source": "gv",
+   "headline": "كيف يجعل الناس في الجبل الأسود بلدهم أنظف",
+   "publisher": "Global Voices",
+   "author": "عمرو علي",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/19/101119/",
+   "published_at": "2026-12-19T10:53:05Z",
+   "lang": "ar"
+  },
+  {
+   "id": "25a7ec7b6010637c",
+   "source": "gv",
+   "headline": "ماما أليتا الإندونيسية: لا تنتظروا إذنًا لحماية أمنا الطبيعة",
+   "publisher": "Global Voices",
+   "author": "غيث محفوض",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/19/100895/",
+   "published_at": "2026-12-19T03:38:49Z",
+   "lang": "ar"
+  },
+  {
+   "id": "c98d49cdf8202060",
+   "source": "gv",
+   "headline": "هل أمريكا اللاتينية مستعدة لشيخوختها؟",
+   "publisher": "Global Voices",
+   "author": "إبراهيم رجب",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/18/101217/",
+   "published_at": "2026-12-18T14:18:13Z",
+   "lang": "ar"
   },
   {
    "id": "f181092cdbafae73",
@@ -147,6 +191,50 @@
    "lang": "en"
   },
   {
+   "id": "3f8d0e68442a5472",
+   "source": "gv",
+   "headline": "هل يمكن لسياسة سلام وطنية جديدة أن تعالج المشكلات الأمنية في نيجيريا؟",
+   "publisher": "Global Voices",
+   "author": "Wessam Osama",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/17/99293/",
+   "published_at": "2026-12-17T01:40:03Z",
+   "lang": "ar"
+  },
+  {
+   "id": "378da4bdedd928de",
+   "source": "gv",
+   "headline": "ما ثمن إعادة الشبكات الاجتماعية في الغابون؟",
+   "publisher": "Global Voices",
+   "author": "نصيرة بلامين",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/16/100467/",
+   "published_at": "2026-12-16T21:32:02Z",
+   "lang": "ar"
+  },
+  {
+   "id": "b756cd9bf8bfc13e",
+   "source": "gv",
+   "headline": "استمرار معاناة اللاجئين السوريين في لبنان بعد عام من فقدانهم للخدمات الطبية",
+   "publisher": "Global Voices",
+   "author": "Zahraa Haj Najeeb",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/16/100927/",
+   "published_at": "2026-12-16T01:30:46Z",
+   "lang": "ar"
+  },
+  {
+   "id": "ea0dc28bc7e0ee4f",
+   "source": "gv",
+   "headline": "صوت المقاومة",
+   "publisher": "Global Voices",
+   "author": "آية وصال دغموس",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/15/99707/",
+   "published_at": "2026-12-15T01:03:27Z",
+   "lang": "ar"
+  },
+  {
    "id": "7b96042fdb8c2b83",
    "source": "ecb",
    "headline": "ECB selects design for new euro banknotes",
@@ -167,6 +255,28 @@
    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
    "published_at": "2026-12-14T15:00:00Z",
    "lang": "en"
+  },
+  {
+   "id": "d9fc2069bf1818ad",
+   "source": "gv",
+   "headline": "يمكن لروبوت الدردشة العامل بالذكاء الاصطناعي شرح حقوقك. لكن هل يحقق العدالة؟",
+   "publisher": "Global Voices",
+   "author": "Hawraa Mohammed",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/14/100876/",
+   "published_at": "2026-12-14T03:03:10Z",
+   "lang": "ar"
+  },
+  {
+   "id": "4d4b672f335e56b5",
+   "source": "gv",
+   "headline": "ما تتركه شركات الاتصالات وراءها عندما تغادر البلاد",
+   "publisher": "Global Voices",
+   "author": "نصيرة بلامين",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/13/100689/",
+   "published_at": "2026-12-13T00:35:41Z",
+   "lang": "ar"
   },
   {
    "id": "d0d0930caf4f908a",
