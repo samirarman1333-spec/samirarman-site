@@ -1,33 +1,17 @@
 {
- "fetched_at": "2026-12-25T15:26:28Z",
- "fetched_label": "15:26 GMT, 25 December 2026",
+ "fetched_at": "2026-12-25T15:41:01Z",
+ "fetched_label": "15:41 GMT, 25 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
-  "high": 2,
+  "high": 3,
   "medium": 33,
-  "low": 135,
+  "low": 134,
   "none": 0
  },
- "shown": 35,
+ "shown": 36,
  "released": 2,
  "events": [
-  {
-   "utc": "2026-12-24T15:30:00Z",
-   "cur": "USD",
-   "name": "EIA Natural Gas Storage Change",
-   "imp": "low",
-   "actual": "-101B cf",
-   "forecast": "-109B cf",
-   "previous": "-55B cf",
-   "revised": null,
-   "a": -101,
-   "f": -109,
-   "p": -55,
-   "released": true,
-   "source": "https://www.eia.gov/",
-   "id": "a:840200009"
-  },
   {
    "utc": "2026-12-24T16:00:00Z",
    "cur": "CAD",
@@ -2731,6 +2715,22 @@
    "released": false,
    "source": "https://www.bcb.gov.br/en",
    "id": "a:76020012"
+  },
+  {
+   "utc": "2026-12-30T14:45:00Z",
+   "cur": "USD",
+   "name": "MNI Chicago Business Barometer",
+   "imp": "high",
+   "actual": null,
+   "forecast": "59.4",
+   "previous": "57.4",
+   "revised": null,
+   "a": null,
+   "f": 59.4,
+   "p": 57.4,
+   "released": false,
+   "source": "https://marketnews.com/",
+   "id": "a:840510001"
   }
  ]
 }
