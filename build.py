@@ -177,7 +177,56 @@ def ld_crumb(items):
                                               ('@type', 'BreadcrumbList'), ('itemListElement', out)]))
 
 
-def head(lang, depth, title, description, page_class='', sheet='design', path='index.html', ld=''):
+def fit_title(title, limit=60):
+    """A title that fits the line a search result shows. The brand sits on one
+    side of an em dash and the page's own words on the other; when the whole
+    string is too long the descriptive half is kept and the brand is dropped,
+    because the address already carries the name."""
+    t = ' '.join(str(title).split())
+    if len(t) <= limit:
+        return t
+    left, sep, right = t.rpartition(' — ')
+    if sep and 25 <= len(left) <= limit:
+        return left
+    if sep and 25 <= len(right) <= limit:
+        return right
+    return t
+
+
+def fit_desc(text, limit=160):
+    """A description that fits, cut on a sentence and never mid-word. Whole
+    sentences are kept while they fit; when the first sentence alone is too
+    long the cut falls on a clause, and only then on a space."""
+    t = ' '.join(str(text).split())
+    if len(t) <= limit:
+        return t
+    out = ''
+    for part in re.split(r'(?<=[.!?؟])\s+', t):
+        cand = (out + ' ' + part).strip()
+        if len(cand) > limit:
+            break
+        out = cand
+    if len(out) >= 60:
+        return out
+    # one long sentence: fall back to the last clause that ends before the limit
+    cut = t[:limit - 1]
+    for sep in ('، ', ', ', '؛ ', '; ', ' — '):
+        i = cut.rfind(sep)
+        if i >= 60:
+            return cut[:i].rstrip(' ،,؛;—') + '…'
+    # nothing but spaces: never leave a half phrase hanging on a function word
+    stop = {'a', 'an', 'the', 'of', 'to', 'and', 'or', 'with', 'that', 'is', 'are',
+            'in', 'on', 'for', 'its', 'their', 'as', 'by', 'at', 'from', 'it'}
+    words = cut.split()
+    while words and words[-1].lower().strip('.,;:') in stop:
+        words.pop()
+    return ' '.join(words).rstrip(' ،,؛;:') + '…'
+
+
+def head(lang, depth, title, description, page_class='', sheet='design', path='index.html', ld='', base=''):
+    title = fit_title(title)
+    description = fit_desc(description)
+    base_tag = ('<base href="%s">' % base) if base else ''
     sheet_file = {'design': 'assets/design/pages/page.css',
                   'index': 'assets/design/pages/index.css',
                   'catalogue': 'assets/css/site.css'}[sheet]
@@ -193,6 +242,7 @@ def head(lang, depth, title, description, page_class='', sheet='design', path='i
 <html lang="{HTML_LANG[lang]}" dir="{DIR[lang]}">
 <head>
 <meta charset="utf-8">
+{base_tag}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
@@ -2089,6 +2139,55 @@ def build_week_page(lang, depth):
     return out
 
 
+def _git_lastmod():
+    """The date each page's HTML last changed in the repository, newest first.
+    The sitemap is written before the commit that contains the build, so each
+    date is that page's previous change, which is what lastmod should mean. A
+    page that has never been committed has no date and gets no lastmod."""
+    try:
+        out = subprocess.run(['git', '-C', ROOT, 'log', '--format=@%cI', '--name-only', '--', 'docs'],
+                             capture_output=True, text=True, timeout=120).stdout
+    except Exception:
+        return {}
+    found, cur = {}, None
+    for line in out.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if line.startswith('@'):
+            cur = line[1:]
+        elif cur and line.startswith('docs/'):
+            found.setdefault(line, cur)
+    return found
+
+
+def build_404():
+    """One page for every address that does not exist, in both languages. GitHub
+    Pages serves this file at whatever missing path was asked for, so every link
+    and every stylesheet goes through a <base> tag pointing at the site root: a
+    relative link would otherwise resolve against the address the visitor typed."""
+    en = {'h': 'This page does not exist',
+          'p': 'The address you followed is not on this site. Every expert advisor is in the catalogue, with the filters and the search.',
+          'c': 'The catalogue', 'home': 'The home page'}
+    ar = {'h': 'هذه الصفحة غير موجودة',
+          'p': 'العنوان الذي فتحته غير موجود على هذا الموقع. كل المستشارات في الكتالوج، مع الفلاتر والبحث.',
+          'c': 'الكتالوج', 'home': 'الصفحة الرئيسية'}
+    return (head('en', 0, en['h'] + ' — ' + SITE['brand']['name'], en['p'], 'page-legal', 'design',
+                 path='404.html', ld='<meta name="robots" content="noindex">', base=SITE_URL + '/')
+            + header('en', 0)  # header() opens <main id="main">
+            + '<div class="wrap">'
+            + '<div class="article-head"><h1 class="h1">' + esc(en['h']) + '</h1>'
+            + '<p class="standfirst">' + esc(en['p']) + '</p></div>'
+            + '<section class="section" style="padding-top:0"><div class="legal">'
+            + '<p><a href="ea/">' + esc(en['c']) + '</a> &middot; <a href="./">' + esc(en['home']) + '</a></p>'
+            + '<div lang="ar" dir="rtl" style="margin-top:34px">'
+            + '<h2>' + esc(ar['h']) + '</h2>'
+            + '<p>' + esc(ar['p']) + '</p>'
+            + '<p><a href="ar/ea/">' + esc(ar['c']) + '</a> &middot; <a href="ar/">' + esc(ar['home']) + '</a></p>'
+            + '</div></div></section></div></main>'
+            + tpl.footer('en', 0, {}))
+
+
 def build_sitemap():
 
     cal = load_calendar()
@@ -2106,16 +2205,19 @@ def build_sitemap():
             ['%s/' % d for d in LEGAL_DOCS] + \
             ['strategies/%s/' % st['slug'] for st in STRATS] + \
             ['ea/%s/' % e['slug'] for e in EAS if ea_available('en', e) and ea_available('ar', e)]
+    lastmod = _git_lastmod()
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for pg in pages:
         for lang, alt in (('en', 'ar'), ('ar', 'en')):
             loc = '%s/%s%s' % (SITE_URL, prefix(lang), pg)
             other = '%s/%s%s' % (SITE_URL, prefix(alt), pg)
-            out.append('  <url><loc>%s</loc>'
+            changed = lastmod.get('docs/%s%sindex.html' % (prefix(lang), pg))
+            mod = '<lastmod>%s</lastmod>' % changed[:10] if changed else ''
+            out.append('  <url><loc>%s</loc>%s'
                        '<xhtml:link rel="alternate" hreflang="%s" href="%s"/>'
                        '<xhtml:link rel="alternate" hreflang="%s" href="%s"/></url>'
-                       % (loc, lang, loc, alt, other))
+                       % (loc, mod, lang, loc, alt, other))
     out.append('</urlset>')
     return '\n'.join(out) + '\n'
 
@@ -3096,6 +3198,7 @@ def main():
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'make_redirects.py'),
                     SITE_URL, DIST], check=False)
     write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE_URL)
+    written.append(write('404.html', build_404()))
     write('sitemap.xml', build_sitemap())
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
     for w in written:
