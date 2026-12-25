@@ -2335,6 +2335,8 @@ WORK_PAGES = {
         'get': [
             {'en': 'The source file and the compiled file.', 'ar': 'الملف المصدري والملف المُجمَّع.'},
             {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
             {'en': 'New features and unrelated problems are quoted separately.',
              'ar': 'الميزات الجديدة والمشاكل غير المتصلة تُسعَّر منفصلة.'},
         ],
@@ -2390,6 +2392,8 @@ WORK_PAGES = {
         'get': [
             {'en': 'The source file and the compiled file.', 'ar': 'الملف المصدري والملف المُجمَّع.'},
             {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
             {'en': 'If I cannot fix the fault we agreed on, you pay nothing for that job: it is not delivered and it is not charged.',
              'ar': 'وإن لم أستطع إصلاح العطل الذي اتفقنا عليه، فلا تدفع شيئًا عن ذلك العمل: لم يُسلَّم ولم يُحتسب.'},
         ],
@@ -2445,6 +2449,8 @@ WORK_PAGES = {
             {'en': 'The source file and the compiled file, for the platform you are moving to.',
              'ar': 'الملف المصدري والملف المُجمَّع، للمنصة التي تنتقل إليها.'},
             {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
             {'en': 'New features and unrelated problems are quoted separately.',
              'ar': 'الميزات الجديدة والمشاكل غير المتصلة تُسعَّر منفصلة.'},
         ],
@@ -2558,6 +2564,8 @@ WORK_PAGES = {
         'get': [
             {'en': 'The source file and the compiled file.', 'ar': 'الملف المصدري والملف المُجمَّع.'},
             {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
             {'en': 'New features and unrelated problems are quoted separately.',
              'ar': 'الميزات الجديدة والمشاكل غير المتصلة تُسعَّر منفصلة.'},
         ],
@@ -2613,6 +2621,8 @@ WORK_PAGES = {
         'get': [
             {'en': 'The source file and the compiled file.', 'ar': 'الملف المصدري والملف المُجمَّع.'},
             {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
             {'en': 'If I cannot fix the fault we agreed on, you pay nothing for that job: it is not delivered and it is not charged.',
              'ar': 'وإن لم أستطع إصلاح العطل الذي اتفقنا عليه، فلا تدفع شيئًا عن ذلك العمل: لم يُسلَّم ولم يُحتسب.'},
         ],
@@ -2668,6 +2678,8 @@ WORK_PAGES = {
             {'en': 'The source file and the compiled file, for the platform you are moving to.',
              'ar': 'الملف المصدري والملف المُجمَّع، للمنصة التي تنتقل إليها.'},
             {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
             {'en': 'New features and unrelated problems are quoted separately.',
              'ar': 'الميزات الجديدة والمشاكل غير المتصلة تُسعَّر منفصلة.'},
         ],
@@ -2792,6 +2804,8 @@ WORK_PAGES = {
         'get': [
             {'en': 'The source file and the compiled file.', 'ar': 'الملف المصدري والملف المُجمَّع.'},
             {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
             {'en': 'New features and unrelated problems are quoted separately.',
              'ar': 'الميزات الجديدة والمشاكل غير المتصلة تُسعَّر منفصلة.'},
         ],
@@ -2847,6 +2861,8 @@ WORK_PAGES = {
         'get': [
             {'en': 'The source file and the compiled file.', 'ar': 'الملف المصدري والملف المُجمَّع.'},
             {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
             {'en': 'If I cannot fix the fault we agreed on, you pay nothing for that job: it is not delivered and it is not charged.',
              'ar': 'وإن لم أستطع إصلاح العطل الذي اتفقنا عليه، فلا تدفع شيئًا عن ذلك العمل: لم يُسلَّم ولم يُحتسب.'},
         ],
@@ -2902,6 +2918,8 @@ WORK_PAGES = {
             {'en': 'The source file and the compiled file, for the platform you are moving to.',
              'ar': 'الملف المصدري والملف المُجمَّع، للمنصة التي تنتقل إليها.'},
             {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
             {'en': 'New features and unrelated problems are quoted separately.',
              'ar': 'الميزات الجديدة والمشاكل غير المتصلة تُسعَّر منفصلة.'},
         ],
@@ -3015,6 +3033,8 @@ WORK_PAGES = {
         'get': [
             {'en': 'The source file and the compiled file.', 'ar': 'الملف المصدري والملف المُجمَّع.'},
             {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
             {'en': 'New features and unrelated problems are quoted separately.',
              'ar': 'الميزات الجديدة والمشاكل غير المتصلة تُسعَّر منفصلة.'},
         ],
@@ -3070,6 +3090,8 @@ WORK_PAGES = {
         'get': [
             {'en': 'The source file and the compiled file.', 'ar': 'الملف المصدري والملف المُجمَّع.'},
             {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
             {'en': 'If I cannot fix the fault we agreed on, you pay nothing for that job: it is not delivered and it is not charged.',
              'ar': 'وإن لم أستطع إصلاح العطل الذي اتفقنا عليه، فلا تدفع شيئًا عن ذلك العمل: لم يُسلَّم ولم يُحتسب.'},
         ],
@@ -3125,6 +3147,8 @@ WORK_PAGES = {
             {'en': 'The source file and the compiled file, for the platform you are moving to.',
              'ar': 'الملف المصدري والملف المُجمَّع، للمنصة التي تنتقل إليها.'},
             {'en': 'A short note of what changed.', 'ar': 'ملاحظة قصيرة بما تغيّر.'},
+            {'en': 'Seven days of free fixes for any fault in the work I delivered.',
+             'ar': 'سبعة أيام إصلاحات مجانية لأي خطأ في العمل الذي سلّمته.'},
             {'en': 'New features and unrelated problems are quoted separately.',
              'ar': 'الميزات الجديدة والمشاكل غير المتصلة تُسعَّر منفصلة.'},
         ],
@@ -4085,9 +4109,12 @@ def build_strategies_v2(lang, depth):
                          ('%d min' % _rm(st, lang)) if lang == 'en' else ('%d دقائق' % _rm(st, lang)),
                          esc(t(st.get('line') or st['summary'], lang))))
         if strats:
+            # Every advisor in the family, not only the ones attached to a
+            # written strategy: a family page lists its own advisors, and a
+            # family with twelve must not read as if it had four.
             inner += '<p class="tree-eas">%s %s</p>' % (
-                {'en': 'The advisors that trade it:', 'ar': 'المستشارات التي تتداولها:'}[lang],
-                ea_links([sl for st in strats for sl in (st.get('eas') or [])]))
+                {'en': 'The advisors in this family:', 'ar': 'المستشارات في هذه العائلة:'}[lang],
+                ea_links([e['slug'] for e in fam_eas]))
         else:
             inner += '<p class="tree-eas">%s %s</p>' % (
                 {'en': 'No strategy page is written for this family yet. The advisors are:',
