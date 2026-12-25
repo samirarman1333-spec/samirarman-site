@@ -573,7 +573,7 @@
   "timeframe": "M5"
  },
  "smart-hedging-armor-mt5": {
-  "deposit": "5,000 USD, or a cent account, which the author recommends for smaller capital",
+  "deposit": "5,000 USD, or a cent account, which I recommend for smaller capital",
   "deposit_label": "Minimum balance",
   "display": {
    "deposit": {

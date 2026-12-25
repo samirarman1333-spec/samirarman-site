@@ -471,6 +471,8 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
 }
 .ea-owner { margin: 14px 0 0; font-size: var(--t-14); line-height: 1.55;
   color: var(--ink-3); max-width: 48ch; }
+.ea-spec-note { margin: 18px 0 0; font-size: var(--t-14); line-height: 1.55;
+  color: var(--ink-3); max-width: 52ch; }
 .ea-video-none { margin: 30px 0 0; padding: 18px 20px; border: 1px solid var(--rule);
   border-radius: var(--r-md); font-size: var(--t-14); line-height: 1.55; color: var(--ink-2); }
 .ea-desc { font-family: var(--serif); font-size: var(--t-17); line-height: 1.68;

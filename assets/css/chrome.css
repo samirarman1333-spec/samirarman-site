@@ -17,10 +17,11 @@
 }
 .site-head .head-in {
   display: flex; align-items: center; gap: 22px; min-height: 66px;
-  max-width: 1180px; margin-inline: auto; padding-inline: 24px;
+  max-width: 1260px; margin-inline: auto; padding-inline: 24px;
 }
 .site-head .brand {
   display: flex; flex-direction: column; gap: 1px; margin-inline-end: auto;
+  flex: 0 0 auto; white-space: nowrap;
   text-decoration: none; color: #14161a;
 }
 .site-head .brand-name {
@@ -62,16 +63,16 @@
 .site-head .btn.btn-sm:hover { background: #0a4f41; color: #fff; }
 .site-head .nav-mobile { display: none; }
 
-/* Six items plus the brand and the button need about 1200px before the row
+/* Seven items plus the brand and the button need about 1240px before the row
    starts squeezing, so below that the wrapped row under the brand takes over.
    It wraps rather than scrolls: every item stays visible and the page never
    scrolls sideways. */
-@media (max-width: 1200px) {
+@media (max-width: 1260px) {
   .site-head .nav { display: none; }
   .site-head .nav-mobile {
     display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 18px 10px;
     border-top: 1px solid #efeae0;
-    max-width: 1180px; margin-inline: auto;
+    max-width: 1260px; margin-inline: auto;
   }
   .site-head .nav-mobile a {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -96,7 +97,7 @@
 }
 .site-foot .foot-in {
   display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px;
-  max-width: 1180px; margin-inline: auto; padding-inline: 24px;
+  max-width: 1260px; margin-inline: auto; padding-inline: 24px;
 }
 .site-foot .foot-name {
   font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -113,7 +114,7 @@
 .site-foot ul a:hover { color: #14161a; }
 .site-foot .foot-base {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px;
-  max-width: 1180px; margin: 34px auto 0; padding: 18px 24px 0;
+  max-width: 1260px; margin: 34px auto 0; padding: 18px 24px 0;
   border-top: 1px solid #efeae0; font-size: 12.5px; color: #787d87;
 }
 .site-foot .foot-base a { color: #787d87; text-decoration: none; }

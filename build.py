@@ -3468,8 +3468,8 @@ def build_ea_v2(lang, depth, ea):
     if vid:
         vst = {'video': {'id': vid, 'poster': 'assets/img/ea-video/%s.webp' % ea['slug'],
                          'title': {'en': name, 'ar': name},
-                         'caption': {'en': 'His own walkthrough of this expert advisor.',
-                                     'ar': 'شرحه هو لهذا المستشار.'}}}
+                         'caption': {'en': 'My own walkthrough of this expert advisor.',
+                                     'ar': 'شرحي أنا لهذا المستشار.'}}}
         video = ('<section class="section"><div class="section-head"><span class="section-no">%s</span>'
                  '<h2 class="h2">%s</h2></div>%s</section>'
                  % ({'en': 'Watch', 'ar': 'شاهد'}[lang], {'en': 'The video', 'ar': 'الفيديو'}[lang],
@@ -3623,10 +3623,13 @@ def ea_facts_html(lang, depth, ea, platform_row=True):
             # as 000,1
             v = re.sub(r'(\$?\d[\d,.]*)', r'<bdi dir="ltr">\1</bdi>', v)
         cells.append((label, v))
-    # a fact with no value gets no row, and a product with no facts gets no
-    # row at all: the page never ships an empty label strip
+    # a fact with no value gets no row, and a product with no facts at all says
+    # so in one line instead of going silent: an absent row reads as an
+    # oversight, a sentence reads as a decision
     if not rows:
-        return ''
+        return ('<p class="ea-spec-note">%s</p>'
+                % esc({'en': 'My MQL5 listing gives no symbol, timeframe or minimum deposit for this one, so there is no row to show here.',
+                       'ar': 'لا يذكر وصفي على MQL5 رمزًا ولا إطارًا زمنيًا ولا حدًا أدنى للإيداع لهذا المستشار، فلا يوجد صف أعرضه هنا.'}[lang]))
     out = '<dl class="ea-spec">' + ''.join(
         '<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), v) for k, v in cells) + '</dl>'
     twin = NEAR_TWINS.get(ea['slug'])
@@ -3648,8 +3651,8 @@ def ea_settings_html(lang, ea):
     got = SETTINGS.get(ea['slug'])
     if not got:
         return ('<p class="ea-settings-note">%s</p>'
-                % esc({'en': 'His MQL5 listing publishes no list of inputs for this expert, so there is no table here to copy. The description above is his own account of what the settings do.',
-                       'ar': 'لا ينشر وصفه على MQL5 قائمة بمدخلات هذا المستشار، فلا يوجد جدول هنا. الشرح أعلاه كلامه هو عن عمل الإعدادات.'}[lang]))
+                % esc({'en': 'My MQL5 listing publishes no list of inputs for this expert, so there is no table here to copy. The description above is my own account of what the settings do.',
+                       'ar': 'لا ينشر وصفي على MQL5 قائمة بمدخلات هذا المستشار، فلا يوجد جدول هنا. الشرح أعلاه كلامي أنا عن عمل الإعدادات.'}[lang]))
     if got.get('kind') == 'recommended':
         return ea_recommended_html(lang, got)
     head = {'en': 'Settings', 'ar': 'الإعدادات'}[lang]

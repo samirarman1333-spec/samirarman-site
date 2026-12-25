@@ -935,7 +935,7 @@
     "name": "Lot1"
    },
    {
-    "desc": "Optional automatic lot sizing based on the account balance. Fixed lot trading is also supported, and the author recommends it for stable risk control.",
+    "desc": "Optional automatic lot sizing based on the account balance. Fixed lot trading is also supported, and I recommend it for stable risk control.",
     "group": "",
     "name": "Auto lot"
    },
@@ -974,7 +974,7 @@
  "hedge-gold-smart-arman": {
   "kind": "controls",
   "lead": {
-   "ar": "الإعدادات التي يصفها وصفي على MQL5، بكلامي. ولا أنشر أسماء المدخلات ولا قيمها الافتراضية، فلا شيء منها معروض هنا.",
+   "ar": "هذه الإعدادات كما أوصفها في وصفي على MQL5. ولا أنشر أسماء المدخلات ولا قيمها الافتراضية، فلا شيء منها معروض هنا.",
    "en": "The controls my listing describes, in my own words. I publish no input names or default values for them, so none are shown here."
   },
   "rows": [
