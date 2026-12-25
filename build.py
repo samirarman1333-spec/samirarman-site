@@ -4420,7 +4420,9 @@ def build_home_v2(lang, depth):
             + script(lang, depth, 'video.js')
             + '<section class="section" id="work">' + tpl.head_block(t(SITE['work']['eyebrow'], lang), t(SITE['work']['title'], lang), t(SITE['work']['lede'], lang)) + work + '</section>'
             + '<section class="section" id="prices">' + tpl.head_block(t(SITE['prices']['title'], lang), t(SITE['prices']['title'], lang), t(SITE['prices']['lede'], lang)) + table
-            + '<div class="prose"><p>' + esc(t(SITE['prices']['tiers'], lang)) + '</p><p>' + esc(t(SITE['prices']['terms'], lang)) + '</p></div></section>'
+            # the quote line sits directly under the table: the figures are a
+            # starting point, and this is the one sentence that says so
+            + '<div class="prose"><p>' + esc(t(SITE['prices']['quote'], lang)) + '</p><p>' + esc(t(SITE['prices']['tiers'], lang)) + '</p><p>' + esc(t(SITE['prices']['terms'], lang)) + '</p></div></section>'
             + '<section class="section" id="eas">' + tpl.head_block(t(picks_head, lang), t(picks_head, lang), t(picks_lede, lang)) + picks_grid + '</section>'
             + '<section class="section" id="more">' + tpl.head_block(t(rest_head, lang), t(rest_head, lang), t(rest_lede, lang)) + rest_list + '</section>'
             + '<section class="section" id="broker">' + broker_block(lang, depth) + '</section>'

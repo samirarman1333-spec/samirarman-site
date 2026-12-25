@@ -38,7 +38,7 @@ One thing worth saying: the Telegram channel and the public chat are public. Wri
 
 ## Your source file
 
-You send it for one reason: so I can do the job. I work on it, I send it back, and I keep a copy while the job and its seven days of fixes are open.
+You send it for one reason: so I can do the job. I work on it, I send it back, and I keep a copy while the job is open.
 
 I don't publish it, I don't share it with anyone else, and I don't resell it. A week after delivery, if there is no follow-up from you, I delete everything I hold: your file, the compiled build and the files of our conversation.
 
@@ -71,7 +71,7 @@ Write to me at samirarman1333@gmail.com, or on Telegram at @SamirArman, and tell
 - a correction,
 - deletion of everything.
 
-I answer within one working day, the same as any other message, and I do what you ask unless the law requires me to keep a record.
+I answer as soon as possible, the same as any other message, and I do what you ask unless the law requires me to keep a record.
 
 ## If this page changes
 

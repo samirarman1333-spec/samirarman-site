@@ -2,7 +2,7 @@
 page: /terms/
 lang: en
 title: Terms of service
-description: What a job is, how a quote is made, when a price can change, what delivery means, the one revision round, the seven days of free fixes, and what counts as a new feature.
+description: What a job is, how a quote is made, when a price can change, what delivery means, the one revision round, and what counts as a new feature.
 pair: /ar/terms/
 note: prices are referenced from the home page table, not repeated here, so there is one place to update them.
 -->
@@ -17,7 +17,7 @@ These are the terms for work I do on your own MetaTrader file. They are short on
 
 - Nothing starts before you agree to the price and the date.
 - The price covers the job as quoted. If it turns out bigger, I tell you the new price before I continue, and you can stop there.
-- Every job includes one round of changes and seven days of free fixes for any fault in the work I delivered.
+- Every job includes one round of changes.
 - If I cannot fix the fault we agreed on, you pay nothing for that job.
 - I don't promise profit, and nobody honestly can.
 
@@ -30,7 +30,7 @@ They don't cover the EAs I publish. Those are bought on the MQL5 Market, and the
 ## A job, start to finish
 
 1. You send the request on Telegram: the file, what it should do, and what it does instead. One sentence each is enough.
-2. I answer within one working day with the scope, the price, the delivery date and what I need from you.
+2. I answer as soon as possible with the scope, the price, the delivery date and what I need from you.
 3. Nothing starts before you agree to that. If you agree, you pay the up-front part.
 4. I do the work, and send you the source, the compiled file and a short note of what changed.
 
@@ -65,19 +65,12 @@ Send only files you own or have the right to have changed.
 - The source file, changed or built.
 - The compiled file.
 - A short note of what changed.
-- Seven days of free fixes for any fault in the work I delivered.
 
 ## One round of changes
 
 Every job includes one round of changes: you read what I sent, you send me one list of the changes you want, and I make them.
 
 A second list is a new job, quoted separately. So is a new feature.
-
-## Seven days of free fixes
-
-The seven days start when I send you the files. Inside them, a fault in the work I delivered is fixed free: something that does not do what we agreed, or that breaks because of how I wrote it. Send it back with what happened, and I fix it.
-
-After the seven days, a fix is a new job.
 
 ## A fault, or a new feature
 
@@ -119,6 +112,6 @@ Before that, write to me. Most things are settled in one message.
 
 ## Contact
 
-samirarman1333@gmail.com, or Telegram @SamirArman. I answer within one working day.
+samirarman1333@gmail.com, or Telegram @SamirArman. I answer as soon as possible.
 
 Samir Arman, MQL4 and MQL5 developer, Egypt.

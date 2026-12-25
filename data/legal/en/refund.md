@@ -32,7 +32,7 @@ I return it by the method you paid with: Skrill to Skrill, USDT to USDT, and so 
 
 I charge when the work is delivered and does what we agreed.
 
-From there you have one round of changes, and seven days of free fixes for any fault in the work I delivered.
+From there you have one round of changes.
 
 If the work does what we agreed and you change your mind about what you want, that is new work, quoted separately. It is not a refund.
 
@@ -62,4 +62,4 @@ If it cannot be, the [terms of service](../terms/) say which law and which court
 
 ## Contact
 
-samirarman1333@gmail.com, or Telegram @SamirArman. I answer within one working day.
+samirarman1333@gmail.com, or Telegram @SamirArman. I answer as soon as possible.
