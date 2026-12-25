@@ -186,6 +186,8 @@
    100vw is about 7.5px wider than the viewport on each side. Clipping at the
    page edge keeps the bleed and stops the browser drawing a horizontal
    scrollbar. clip rather than hidden: it creates no scroll container, so
-   position:sticky keeps working and nothing can be scrolled sideways.
+   position:sticky keeps working and nothing can be scrolled sideways. On the
+   root element, not body: Chrome does not propagate clip from body to the
+   viewport, and the scrollbar is still drawn.
    ========================================================================== */
-body { overflow-x: clip; }
+html { overflow-x: clip; }
