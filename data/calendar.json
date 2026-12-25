@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-25T09:38:42Z",
- "fetched_label": "9:38 GMT, 25 December 2026",
+ "fetched_at": "2026-12-25T10:39:09Z",
+ "fetched_label": "10:39 GMT, 25 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -317,22 +317,6 @@
    "id": "a:392050002"
   },
   {
-   "utc": "2026-12-25T01:00:00Z",
-   "cur": "CNY",
-   "name": "Foreign Direct Investment YTD y/y",
-   "imp": "low",
-   "actual": null,
-   "forecast": null,
-   "previous": null,
-   "revised": null,
-   "a": null,
-   "f": null,
-   "p": null,
-   "released": false,
-   "source": "http://english.mofcom.gov.cn/",
-   "id": "a:156050001"
-  },
-  {
    "utc": "2026-12-25T04:20:00Z",
    "cur": "THB",
    "name": "Imports YoY",
@@ -443,6 +427,22 @@
    "released": true,
    "source": "",
    "id": "b:tr:tourist-arrivals"
+  },
+  {
+   "utc": "2026-12-25T09:38:00Z",
+   "cur": "CNY",
+   "name": "Foreign Direct Investment YTD y/y",
+   "imp": "low",
+   "actual": "-4.6%",
+   "forecast": null,
+   "previous": null,
+   "revised": null,
+   "a": -4.6,
+   "f": null,
+   "p": null,
+   "released": true,
+   "source": "http://english.mofcom.gov.cn/",
+   "id": "a:156050001"
   },
   {
    "utc": "2026-12-25T11:30:00Z",
