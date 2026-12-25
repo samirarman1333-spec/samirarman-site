@@ -3143,14 +3143,18 @@ NEAR_TWINS = {
 }
 
 
-def ea_facts_html(lang, depth, ea):
+def ea_facts_html(lang, depth, ea, platform_row=True):
     """A fact row holds a value, never a sentence, and it is written in the
     page's language. The short forms live in data/ea-facts.json under "display",
-    one per language; a fact with no short form gets no row at all."""
+    one per language; a fact with no short form gets no row at all. The platform
+    row is dropped where the page already shows the platform as a tag above the
+    name: the same word twice on one screen is one word too many."""
     f = EA_FACTS.get(ea['slug']) or {}
     disp = f.get('display') or {}
-    rows = [(('Platform', 'المنصة')[0 if lang == 'en' else 1],
-             f.get('platform') or ea['platform'])]
+    rows = []
+    if platform_row:
+        rows.append((('Platform', 'المنصة')[0 if lang == 'en' else 1],
+                     f.get('platform') or ea['platform']))
     if disp.get('symbols'):
         rows.append((('Symbols', 'الرموز')[0 if lang == 'en' else 1], disp['symbols'][lang]))
     if disp.get('timeframe'):
@@ -3256,6 +3260,29 @@ def ea_recommended_html(lang, got):
             % (esc(head), esc(lead), esc(col_k), esc(col_v), ''.join(rows)))
 
 
+def ea_cta_html(lang, url):
+    """How to buy it, on the first screen: one button and one line that says
+    where the money, the licence and the reviews actually live. No price here:
+    the price is on MQL5 and changes there."""
+    label = {'en': 'Buy on MQL5', 'ar': 'اشتري من MQL5'}[lang]
+    note = {'en': 'Sold on the MQL5 Market. The price, the licence and the reviews are on that page.',
+            'ar': 'البيع على سوق MQL5: السعر والرخصة والتقييمات كلها في تلك الصفحة.'}[lang]
+    return ('<p class="ea-cta"><a class="btn" href="%s" target="_blank" rel="noopener noreferrer">'
+            '%s <span class="arw" aria-hidden="true">→</span></a></p><p class="ea-cta-note">%s</p>'
+            % (url, esc(label), esc(note)))
+
+
+def ea_buy_panel_html(lang, url):
+    """The same way to buy, repeated at the foot of the page for the reader who
+    scrolled the whole thing and is now ready."""
+    label = {'en': 'Buy on MQL5', 'ar': 'اشتري من MQL5'}[lang]
+    line = {'en': 'One product, one page: the sale, the licence and the reviews are handled there.',
+            'ar': 'منتج واحد وصفحة واحدة: البيع والرخصة والتقييمات كلها هناك.'}[lang]
+    return ('<div class="ea-buy"><p>%s</p><a class="btn" href="%s" target="_blank" '
+            'rel="noopener noreferrer">%s <span class="arw" aria-hidden="true">→</span></a></div>'
+            % (esc(line), url, esc(label)))
+
+
 def build_ea_v4(lang, depth, ea):
     """Four things and nothing else: cover, short description, the MQL5 link, the video."""
     _wire_tpl()
@@ -3263,7 +3290,10 @@ def build_ea_v4(lang, depth, ea):
     slug = ea['slug']
     name = ea['name']
     url = esc(ea['url'])
-    text = EAS_SHORT.get(slug, {}).get(lang) or t({'en': ea['blurb_en'], 'ar': ea['blurb_ar']}, lang)
+    # the one-line answer a stranger needs, then the paragraph that explains it
+    blurb = t({'en': ea['blurb_en'], 'ar': ea['blurb_ar']}, lang)
+    detail = EAS_SHORT.get(slug, {}).get(lang) or blurb
+    text = detail
     page_title = name + ' — ' + SITE['brand']['name']
     if lang == 'ar':
         page_title = name + ' — مستشار ميتاتريدر من ' + SITE['brand']['name']
@@ -3326,16 +3356,25 @@ def build_ea_v4(lang, depth, ea):
             + tpl.header(lang, depth, 'eas', 'ea/%s/index.html' % slug, lab)
             + '<main>' + SPRITE + '<div class="wrap ea-one">'
             + tpl.crumb(lang, depth, [(lab['eas'], href(lang, 'ea/', depth)), (name, None)])
-            + cover_html
+            # The first screen answers three questions before the picture is
+            # allowed to take it: what this does (one line), what it trades and
+            # on what timeframe (the fact row), and how to buy it (the button).
+            + '<div class="ea-hero">'
+            + '<div class="ea-hero-body">'
             + tag_html
             + '<h1 class="ea-h1">' + esc(name) + '</h1>'
-            + '<p class="ea-lede">' + esc(text) + '</p>'
-            + ea_facts_html(lang, depth, ea)
-            + ea_settings_html(lang, ea)
-            + '<p class="ea-mql5"><a href="' + url + '" target="_blank" rel="noopener noreferrer">'
-            + {'en': 'See it on MQL5', 'ar': 'شاهده على MQL5'}[lang] + ' →</a></p>'
-            + review_proof(lang, slug)
+            + '<p class="ea-lede">' + esc(blurb) + '</p>'
+            + ea_facts_html(lang, depth, ea, platform_row=not tag_html)
+            + ea_cta_html(lang, url)
+            + '</div>'
+            + '<div class="ea-hero-art">' + cover_html + '</div>'
+            + '</div>'
+            + ('' if detail == blurb else '<p class="ea-desc">' + esc(detail) + '</p>')
+            # the video comes before the input reference: a stranger should meet
+            # the recording, not fourteen parameter rows
             + video_html
+            + ea_settings_html(lang, ea)
+            + ea_buy_panel_html(lang, url)
             + '</div></main>'
             + script(lang, depth, 'video.js')
             + tpl.footer(lang, depth, lab))

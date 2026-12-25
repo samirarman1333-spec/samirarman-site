@@ -394,7 +394,7 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
 [dir="rtl"] .h1, [dir="rtl"] .h2, [dir="rtl"] .standfirst, [dir="rtl"] .lede,
 [dir="rtl"] .brand-name, [dir="rtl"] .step-h, [dir="rtl"] .wb-block h3,
 [dir="rtl"] .vp-title, [dir="rtl"] .cta h2, [dir="rtl"] .next-nav a,
-[dir="rtl"] .ea-h1, [dir="rtl"] .ea-lede, [dir="rtl"] .legal h2,
+[dir="rtl"] .ea-h1, [dir="rtl"] .ea-lede, [dir="rtl"] .ea-desc, [dir="rtl"] .legal h2,
 [dir="rtl"] .row-name, [dir="rtl"] .ea-name,
 [dir="rtl"] .page-home table.spec td.val {
   font-family: var(--arabic);
@@ -407,7 +407,7 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
 }
 [dir="rtl"] .h1, [dir="rtl"] .ea-h1 { line-height: 1.16; }
 [dir="rtl"] .h2, [dir="rtl"] .vp-title, [dir="rtl"] .cta h2 { line-height: 1.24; }
-[dir="rtl"] .standfirst, [dir="rtl"] .ea-lede { line-height: 1.72; }
+[dir="rtl"] .standfirst, [dir="rtl"] .ea-lede, [dir="rtl"] .ea-desc { line-height: 1.72; }
 [dir="rtl"] table.spec td, [dir="rtl"] .legal p, [dir="rtl"] .legal li { line-height: 1.85; }
 /* The product facts under the short description: a list, not a table, and only
    the rows the MQL5 page actually states. */
@@ -433,6 +433,39 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
   .ea-spec { grid-template-columns: 1fr; gap: 0; }
 }
 .ea-twin + .ea-mql5 { margin-top: 20px; }
+
+/* --- the hero: the three answers before the picture ---------------------
+   A stranger on a phone must be able to read what this does, what it trades
+   and on what timeframe, and how to buy it, without scrolling past an
+   800-pixel cover. So the cover moves into a column of its own on a wide
+   screen and below the answers on a narrow one. No price anywhere: the price
+   lives on MQL5 and is read there. */
+.ea-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: 40px; align-items: start; }
+.ea-hero-body { min-width: 0; }
+.ea-hero-art { min-width: 0; }
+.ea-hero .ea-plat { justify-content: flex-start; margin: 0 0 12px; }
+.ea-hero .ea-cover { margin: 0; }
+.ea-hero .ea-cover img { max-width: 100%; }
+.ea-cta { margin: 24px 0 0; }
+/* an arrow points the way the line reads */
+[dir="rtl"] .btn .arw { display: inline-block; transform: scaleX(-1); }
+.ea-cta-note { margin: 12px 0 0; font-size: var(--t-13); line-height: 1.55;
+  color: var(--ink-3); max-width: 44ch; }
+.ea-desc { font-family: var(--serif); font-size: var(--t-17); line-height: 1.68;
+  color: var(--ink-2); margin: 34px 0 0; max-width: 64ch; }
+.ea-buy { margin: 44px 0 0; padding: 22px 24px; border: 1px solid var(--rule);
+  border-radius: var(--r-md); display: flex; align-items: center;
+  justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.ea-buy p { margin: 0; font-size: var(--t-15); line-height: 1.55; color: var(--ink-2);
+  max-width: 46ch; }
+@media (max-width: 860px) {
+  .ea-hero { grid-template-columns: 1fr; gap: 22px; }
+  .ea-hero-art .ea-cover img { max-width: min(100%, 420px); }
+  .ea-desc { font-size: var(--t-15); margin-top: 26px; }
+  .ea-buy { padding: 18px; }
+  .ea-buy .btn { width: 100%; justify-content: center; }
+}
 
 /* Arabic labels are not set in the mono face: wide tracking breaks the joins. */
 [dir="rtl"] .ea-spec dt {
