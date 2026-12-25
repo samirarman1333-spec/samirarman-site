@@ -73,6 +73,20 @@
     line-height: 1.2; letter-spacing: -.014em; color: var(--ink); white-space: normal; text-align: start; }
 }
 
+/* --- tablet band: the same table between 761 and 1299 -------------------
+   Above the phone breakpoint the table goes back to columns inside a 605px
+   .table-wrap, but its widest lines (the price column and the coverage line)
+   do not wrap, so it stayed 944px wide and pushed the page sideways: 9px of
+   overflow at 1280, 137px at 1024, 269px just above 761. Letting those two
+   cells wrap in this band only keeps the table inside its column. Above
+   1300 there is room for the unwrapped table; below 761 the stacked layout
+   above takes over. */
+@media (min-width: 761px) and (max-width: 1299px) {
+  .page-home table.spec td.val { white-space: normal; }
+  .page-home table.spec td .code { white-space: normal; }
+  .page-home table.spec td, .page-home table.spec th { overflow-wrap: anywhere; }
+}
+
 
 /* --- the MQL5 link in the top third -------------------------------------
    The home page FAQ says the MQL5 button takes you there, and there was no such
