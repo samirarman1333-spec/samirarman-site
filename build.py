@@ -2212,8 +2212,9 @@ def build_sitemap():
                                       encoding='utf-8')).get('items'))
     except (FileNotFoundError, ValueError):
         news_ok = False
+    # The recommendations page is not listed: it is a promise with nothing
+    # behind it yet, so it is out of the sitemap until the section opens.
     pages = ['', 'ea/', 'strategies/', 'request/', 'work/', 'how/', 'questions/',
-             'recommendations/',
              'work/new-ea/', 'work/fix/', 'work/conversion/'] + \
             (['calendar/', 'week/'] if cal and cal.get('events') else []) + \
             (['news/'] if news_ok else []) + \
@@ -2668,8 +2669,10 @@ def build_recommendations(lang, depth):
     _wire_tpl()
     lab = nav_labels(lang)
     title = {'en': 'Recommendations', 'ar': 'التوصيات'}[lang]
-    lede = {'en': 'The recommendations section opens soon. It is free, and it stays free.',
-            'ar': 'قسم التوصيات يفتح قريبًا. مجاني، وسيظل مجانيًا.'}[lang]
+    # The standfirst does not open on the heading's own word, and the Arabic is
+    # his own sentence: a section does not open itself, its opening does.
+    lede = {'en': 'Opening soon. Free, and it stays free.',
+            'ar': 'قريبًا افتتاح قسم التوصيات، ويبقى مجانيًا.'}[lang]
     warn_h = {'en': 'Before anything else', 'ar': 'قبل أي شيء'}[lang]
     warn = {'en': 'This is general market commentary, not investment advice. '
                   'Trading forex, gold and crypto carries a real risk of losing money, '
@@ -2678,15 +2681,18 @@ def build_recommendations(lang, depth):
                   'afford to lose. If you act on anything I publish, that decision is '
                   'yours and I am not liable for it.',
             'ar': 'هذا تعليق عام على السوق وليس نصيحة استثمارية. التداول في العملات '
-                  'والذهب والعملات المشفرة فيه خطر حقيقي بخسارة المال، والنتائج السابقة '
+                  'والذهب والعملات المشفرة يعرّضك لخسارة حقيقية لمالك، والنتائج السابقة '
                   'لا تدل على ما سيأتي. ولا شيء هنا وعد أو ضمان لأي نتيجة. لا تتداول '
                   'بمال لا تستطيع خسارته. وإذا تصرفت بناءً على أي شيء أنشره فالقرار '
                   'قرارك، وأنا غير مسؤول عنه.'}[lang]
     warn_link = {'en': 'The full risk page', 'ar': 'صفحة المخاطر كاملة'}[lang]
     page = 'recommendations/index.html'
+    # The page is not advertised: out of the nav, out of the sitemap, and told to
+    # keep out of the index until the section opens.
     return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede,
                  'page-reco', 'index', path=prefix(lang) + page,
-                 ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))), (title, None)]))
+                 ld='<meta name="robots" content="noindex">\n'
+                    + ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))), (title, None)]))
             + tpl.header(lang, depth, 'recommendations', page, lab)
             + '<main>' + SPRITE + '<div class="wrap">'
             + '<section class="reco-warn" aria-labelledby="reco-warn-h">'

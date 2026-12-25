@@ -50,8 +50,10 @@ def header(lang, depth, current, page, labels):
     PATH = {'strategies': 'strategies/', 'eas': 'ea/', 'work': 'work/',
             'recommendations': 'recommendations/',
             'how': 'how/', 'calendar': 'calendar/', 'questions': 'questions/'}
+    # Recommendations is not in the nav: the section has not opened, so no page
+    # advertises it. Its own page still exists at its own address.
     nav_items = [(k, L[k][lang], href(lang, PATH[k], depth)) for k in
-                 ('strategies', 'eas', 'recommendations', 'work', 'how', 'calendar', 'questions')]
+                 ('strategies', 'eas', 'work', 'how', 'calendar', 'questions')]
     def links(extra=''):
         return ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == current else '', esc(l))
                        for k, l, u in nav_items)
@@ -78,7 +80,6 @@ def footer(lang, depth, labels=None):
     L = {'en': 'English', 'ar': 'العربية'}
     site = [('strategies/', {'en': 'Strategies', 'ar': 'الاستراتيجيات'}),
             ('ea/', {'en': 'Expert advisors', 'ar': 'المستشارات'}),
-            ('recommendations/', {'en': 'Recommendations', 'ar': 'التوصيات'}),
             ('work/', {'en': 'Work', 'ar': 'العمل'}),
             ('how/', {'en': 'How it works', 'ar': 'كيف يعمل'}),
             ('calendar/', {'en': 'Economic calendar', 'ar': 'التقويم الاقتصادي'}),

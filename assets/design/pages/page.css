@@ -469,6 +469,23 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
 @media (max-width: 560px) {
   .page-reco .h1 { font-size: clamp(28px, 8.4vw, 40px); letter-spacing: -.02em; }
 }
+/* Two things on the page and no third: the card, then the heading and its one
+   line. Both sit in the reading column, so the page is one column instead of a
+   full-width card with half the screen empty beside it; the heading takes the
+   middle of what is left between the card and the foot, so the page ends
+   because it has finished rather than because it failed to load. */
+.page-reco main { display: flex; padding-bottom: 64px; }
+.page-reco main > .wrap { display: flex; flex-direction: column; width: 100%; }
+.page-reco .reco-warn { max-width: var(--measure); margin-inline: auto; }
+.page-reco .reco-warn p { max-width: none; }
+.page-reco .article-head { width: 100%; max-width: var(--measure);
+  margin-inline: auto; margin-block: auto; padding-top: 0; }
+.page-reco .site-foot { margin-top: 0; }
+@media (min-width: 761px) {
+  /* One screen holds both things on this page: the card at the top, the
+     heading in the middle of what is left, the foot just below the fold. */
+  .page-reco main { min-height: calc(100vh - 66px); min-height: calc(100svh - 66px); }
+}
 .ea-owner { margin: 14px 0 0; font-size: var(--t-14); line-height: 1.55;
   color: var(--ink-3); max-width: 48ch; }
 .ea-spec-note { margin: 18px 0 0; font-size: var(--t-14); line-height: 1.55;
