@@ -279,8 +279,10 @@
   transition: transform .22s ease;
 }
 .tour-video .video-play::before {
-  content: ""; width: 0; height: 0; margin-inline-start: 5px;
-  border-inline-start: 19px solid #14161a;
+  /* physical, not logical: a play triangle points right in both languages,
+     and border-inline-start would flip it in Arabic */
+  content: ""; width: 0; height: 0; margin-left: 5px;
+  border-left: 19px solid #14161a;
   border-top: 12px solid transparent; border-bottom: 12px solid transparent;
 }
 .tour-video .video-facade:hover .video-play { transform: translateY(-50%) scale(1.06); }
@@ -292,7 +294,7 @@
 .tour-video .video-frame { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #050505; }
 @media (max-width: 760px) {
   .tour-video .video-play { width: 56px; height: 56px; right: 18px; }
-  .tour-video .video-play::before { border-inline-start-width: 15px; border-top-width: 9px; border-bottom-width: 9px; }
+  .tour-video .video-play::before { border-left-width: 15px; border-top-width: 9px; border-bottom-width: 9px; }
   /* the poster's own title runs along the bottom left at this size, so the
      label would land on top of it. The play button says what it does. */
   .tour-video .video-label { display: none; }
