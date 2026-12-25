@@ -223,6 +223,16 @@ def fit_desc(text, limit=160):
     return ' '.join(words).rstrip(' ،,؛;:') + '…'
 
 
+def preload_hero(depth):
+    """The mask is a background image, so the browser does not ask for it until
+    it has the stylesheet, and the hero sits black until it arrives. Preloaded
+    per size: a phone fetches the 800 file and never the 2000 one."""
+    return ('<link rel="preload" as="image" href="%s" type="image/webp" media="(min-width: 761px)" fetchpriority="high">'
+            '<link rel="preload" as="image" href="%s" type="image/webp" media="(max-width: 760px)" fetchpriority="high">'
+            % (asset('assets/img/brand/mask-hero-2000.webp', depth),
+               asset('assets/img/brand/mask-hero-800.webp', depth)))
+
+
 def head(lang, depth, title, description, page_class='', sheet='design', path='index.html', ld='', base=''):
     title = fit_title(title)
     description = fit_desc(description)
@@ -307,6 +317,12 @@ def card(lang, depth, ea, pick=False, grid_pick=False):
     tag_cls = 'tag' + (' tag-mt5' if plat == 'MT5' else '')
     go = ('<span class="card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></span>')
     cls = 'card pick' if pick else ('card grid-pick' if grid_pick else 'card')
+    # A featured product also sits in its family grid. The script hides it there
+    # while the strip is showing, but between first paint and the script running
+    # it was on screen twice, which a slow connection turns into a second or two
+    # of a heading claiming six above twelve cards. Hidden in the markup instead,
+    # and the script still owns it from there.
+    hide = ' style="display:none"' if grid_pick else ''
     flag = f'<span class="pick-flag">{"Pick" if lang == "en" else "اختيار"}</span>' if pick else ''
     if cover:
         art_html = ('<div class="plate plate-cover%s">%s<img src="%s" alt="" width="800" height="800" '
@@ -319,7 +335,7 @@ def card(lang, depth, ea, pick=False, grid_pick=False):
                 if (not cover or ea['slug'] not in TAGLESS) else '')
     # No price on a card, ever: the price lives on the MQL5 product page and
     # changes there. A number here would be a number someone has to remember.
-    return f'''<a class="{cls}" href="{esc(url)}"{ext}
+    return f'''<a class="{cls}" href="{esc(url)}"{ext}{hide}
    data-platform="{plat}" data-family="{ea['family']}" data-markets="{' '.join(ea['markets'])}"
    data-tags="{' '.join(EA_TAGS.get(ea['slug'], [plat.lower()]))}"
    data-name="{esc(name.lower())}">
@@ -4268,7 +4284,7 @@ def build_home_v2(lang, depth):
                         {'en': 'No form, no upload, and nothing is sent until you send it.',
                          'ar': 'لا نموذج ولا رفع ملفات، ولا يُرسل شيء حتى ترسله أنت.'}[lang])
     return (head(lang, depth, SITE['brand']['name'] + ' — ' + t(h['title'], lang), t(h['lede'], lang), 'page-home', 'index',
-                 path=prefix(lang) + 'index.html', ld=ld_home(lang))
+                 path=prefix(lang) + 'index.html', ld=preload_hero(depth) + ld_home(lang))
             + tpl.header(lang, depth, 'home', 'index.html', lab)
             + '<main>' + SPRITE
             # the hero is its own full-width band, outside the text column, so its
