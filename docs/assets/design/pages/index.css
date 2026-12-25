@@ -134,9 +134,14 @@
    so every glyph sits on solid colour. Both files are separate: a phone never
    downloads the 2000px one.
    ========================================================================== */
-.hero-dark { position: relative; padding-block: 66px 44px; }
+.hero-dark { position: relative; padding-block: 66px 44px; overflow-x: clip; }
 .hero-dark::before, .hero-dark::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw;
+  /* 100%, never 100vw. A window that reserves layout space for a vertical
+     scrollbar makes 100vw 15px wider than the layout box, and centred with
+     translateX(-50%) that bleeds ~7.5px past each edge and draws a horizontal
+     scrollbar across the bottom of the page. Headless browsers use overlay
+     scrollbars that take no width, so this cannot be caught there. */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100%;
   transform: translateX(-50%); pointer-events: none; z-index: 0;
 }
 .hero-dark::before {
