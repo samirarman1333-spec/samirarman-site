@@ -13,11 +13,11 @@
  },
  "summary": {
   "en": "Gold does not open where it closed. A weekend, a session break, a news release, and the next bar starts at a different price from the one before it. This method takes that hole in the chart as a level, waits for price to come back to it, and then trades with the larger trend.",
-  "ar": "الذهب لا يفتح من حيث أغلق. الأسبوع الجديد، أو انقطاع الجلسة، أو خبر كبير، ويبدأ العمود التالي من سعر مختلف. هذه الطريقة تأخذ هذه الفجوة كمستوى، تنتظر عودة السعر إليه، ثم تتداول مع الاتجاه الأكبر."
+  "ar": "الذهب لا يفتح من حيث أغلق. الأسبوع الجديد، أو انقطاع الجلسة، أو خبر كبير، ويبدأ العمود التالي من سعر مختلف. هذه الطريقة تأخذ الفجوة كمستوى، تنتظر عودة السعر إليه، ثم تتداول مع الاتجاه الأكبر."
  },
  "line": {
   "en": "This method takes the gap as a level, waits for price to come back to it, and then trades with the larger trend.",
-  "ar": "هذه الطريقة تأخذ هذه الفجوة كمستوى، تنتظر عودة السعر إليه، ثم تتداول مع الاتجاه الأكبر."
+  "ar": "هذه الطريقة تأخذ الفجوة كمستوى، تنتظر عودة السعر إليه، ثم تتداول مع الاتجاه الأكبر."
  },
  "read_minutes": {
   "en": 6,
@@ -101,10 +101,6 @@
    "heading": {
     "en": "The method",
     "ar": "الطريقة"
-   },
-   "no": {
-    "en": "Section one",
-    "ar": "القسم الأول"
    },
    "blocks": [
     {
@@ -348,10 +344,6 @@
    "heading": {
     "en": "When it works, and when it breaks",
     "ar": "متى تنجح ومتى تنكسر"
-   },
-   "no": {
-    "en": "Section two",
-    "ar": "القسم الثاني"
    },
    "blocks": [
     {
