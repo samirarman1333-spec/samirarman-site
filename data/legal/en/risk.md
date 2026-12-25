@@ -8,7 +8,7 @@ pair: /ar/risk/
 
 # Trading risk
 
-Last updated 23 December 2026.
+Last updated 25 December 2026.
 
 The shortest page on the site, and the most important one.
 
@@ -42,6 +42,12 @@ I write and fix code. I am a developer, not a financial adviser, and nothing I w
 ## The EAs I publish
 
 They are sold on the MQL5 Market. The numbers on their pages are past results, not promises.
+
+## If I publish commentary or recommendations
+
+Anything I publish about a market, a symbol or a direction is general commentary. It is not investment advice, it is not a recommendation to trade with a particular broker or in a particular account, and it is not a signal to follow without thinking.
+
+It can be wrong, and some of it will be. Nothing I publish is a promise or a guarantee of any result, and I am not liable for a decision you take after reading it.
 
 ## Contact
 

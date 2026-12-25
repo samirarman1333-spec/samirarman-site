@@ -545,6 +545,13 @@ def bdi_isolate(page):
 def write(path, content):
     if path.endswith('.html') and path.startswith('ar/'):
         content = bdi_isolate(content)
+    if path.endswith('.html'):
+        # Every document closes its body and its html. Pages that end at the
+        # footer tag are invalid, and a parser that is strict drops the footer.
+        if '</body>' not in content:
+            content = content.rstrip('\n') + '\n</body>\n'
+        if '</html>' not in content:
+            content = content.rstrip('\n') + '\n</html>\n'
     full = os.path.join(DIST, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, 'w', encoding='utf-8') as fh:
@@ -2082,6 +2089,7 @@ def build_sitemap():
     except (FileNotFoundError, ValueError):
         news_ok = False
     pages = ['', 'ea/', 'strategies/', 'request/', 'work/', 'how/', 'questions/',
+             'recommendations/',
              'work/new-ea/', 'work/fix/', 'work/conversion/'] + \
             (['calendar/', 'week/'] if cal and cal.get('events') else []) + \
             (['news/'] if news_ok else []) + \
@@ -2524,6 +2532,87 @@ WORK_CTA = {'en': 'Send what you have', 'ar': 'أرسل ما لديك'}
 
 
 # ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- recommendations
+# The Google Form behind his contact form on the old site. Its answers land in
+# the Sheet he already reads, so the signup below writes to the same place. The
+# form requires four answers before Google will accept a row, so the signup
+# fills them with fixed values that label the row as a list signup and say in
+# his own words that it is not a work request.
+RECO_FORM = ('https://docs.google.com/forms/d/e/'
+             '1FAIpQLSex-rHz9wVIpvZYLrfoKtQmqa8aR81amd-yMmXAmvuY5u8dWQ/formResponse')
+
+
+def build_recommendations(lang, depth):
+    """The recommendations section, not open yet. His order, and it is
+    deliberate: the risk warning comes first, before the announcement and
+    before the field. Then the announcement, then one field. Nothing else: no
+    sample call, no instrument, no schedule, no countdown, no broker."""
+    _wire_tpl()
+    lab = nav_labels(lang)
+    title = {'en': 'Recommendations', 'ar': 'التوصيات'}[lang]
+    lede = {'en': 'The recommendations section opens soon, and it is free.',
+            'ar': 'قسم التوصيات يفتح قريبًا، ومجانًا.'}[lang]
+    warn_h = {'en': 'Before anything else', 'ar': 'قبل أي شيء'}[lang]
+    warn = {'en': 'This is general market commentary, not investment advice. '
+                  'Trading forex, gold and crypto carries a real risk of losing money, '
+                  'and past results do not indicate what comes next. Nothing here is a '
+                  'promise or a guarantee of any result. Do not trade money you cannot '
+                  'afford to lose. If you act on anything I publish, that decision is '
+                  'yours and I am not liable for it.',
+            'ar': 'هذا تعليق عام على السوق وليس نصيحة استثمارية. التداول في العملات '
+                  'والذهب والعملات المشفرة فيه خطر حقيقي بخسارة المال، والنتائج السابقة '
+                  'لا تدل على ما سيأتي. ولا شيء هنا وعد أو ضمان لأي نتيجة. لا تتداول '
+                  'بمال لا تستطيع خسارته. وإذا تصرفت بناءً على أي شيء أنشره فالقرار '
+                  'قرارك، وأنا غير مسؤول عنه.'}[lang]
+    warn_link = {'en': 'The full risk page', 'ar': 'صفحة المخاطر كاملة'}[lang]
+    label = {'en': 'Your email', 'ar': 'بريدك'}[lang]
+    button = {'en': 'Tell me when it opens', 'ar': 'أبلغني عند الافتتاح'}[lang]
+    done = {'en': 'Your email arrived. Nothing else happens until the section opens.',
+            'ar': 'وصل بريدك، ولا شيء آخر يحدث حتى يفتح القسم.'}[lang]
+    bad = {'en': 'That email address does not look complete.',
+           'ar': 'هذا البريد لا يبدو كاملًا.'}[lang]
+    hidden = {'name': {'en': 'Recommendations list', 'ar': 'قائمة التوصيات'}[lang],
+              'details': {'en': 'Wants the recommendations section when it opens. '
+                                'Automatic entry from the site, not a work request.',
+                          'ar': 'يريد قسم التوصيات عندما يفتح. إدخال آلي من الموقع، '
+                                'وليس طلب عمل.'}[lang]}
+    page = 'recommendations/index.html'
+    form = ('<form class="reco-form" id="reco-form" method="post" action="%s" '
+            'target="reco-sink" novalidate data-done="%s" data-invalid="%s">'
+            '<label class="reco-label" for="reco-email">%s</label>'
+            '<div class="reco-row">'
+            '<input id="reco-email" name="entry.1531766053" type="email" '
+            'autocomplete="email" inputmode="email" placeholder="you@example.com" required>'
+            '<button class="btn" type="submit">%s</button></div>'
+            '<input type="hidden" name="entry.412540154" value="%s">'
+            '<input type="hidden" name="entry.337904225" value="Something else">'
+            '<input type="hidden" name="entry.366163719" value="Not sure">'
+            '<input type="hidden" name="entry.908647749" value="%s">'
+            '<input type="hidden" name="entry.86047938" value="%s">'
+            '<p class="reco-status" id="reco-status" role="status" aria-live="polite" hidden></p>'
+            '</form>'
+            '<iframe id="reco-sink" name="reco-sink" title="%s" hidden></iframe>'
+            % (RECO_FORM, esc(done), esc(bad), esc(label), esc(button),
+               esc(hidden['name']), esc(hidden['details']), lang,
+               esc({'en': 'The signup answer', 'ar': 'جواب التسجيل'}[lang])))
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede,
+                 'page-reco', 'index', path=prefix(lang) + page,
+                 ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))), (title, None)]))
+            + tpl.header(lang, depth, 'recommendations', page, lab)
+            + '<main>' + SPRITE + '<div class="wrap">'
+            + '<section class="reco-warn" aria-labelledby="reco-warn-h">'
+            + '<h2 id="reco-warn-h">' + esc(warn_h) + '</h2>'
+            + '<p>' + esc(warn) + '</p>'
+            + '<p class="reco-warn-link"><a href="' + href(lang, 'risk/', depth) + '">'
+            + esc(warn_link) + ' ' + {'en': '→', 'ar': '←'}[lang] + '</a></p></section>'
+            + tpl.article_head(lang, depth, [(title, None)], title, lede,
+                               tpl.meta_item(SITE['brand']['name'], '', last=True))
+            + '<section class="section">' + form + '</section>'
+            + '</div></main>'
+            + tpl.footer(lang, depth, lab)
+            + script(lang, depth, 'reco.js'))
+
+
 def main():
     argv = sys.argv[1:]
     only = argv[argv.index('--only') + 1] if '--only' in argv else None
@@ -2571,6 +2660,7 @@ def main():
             ('work/index.html', build_work_index),
             ('how/index.html', lambda l, d: build_section_page(l, d, 'how')),
             ('questions/index.html', lambda l, d: build_section_page(l, d, 'questions')),
+            ('recommendations/index.html', build_recommendations),
             ('work/new-ea/index.html', lambda l, d: build_work_page(l, d, 'new-ea')),
             ('work/fix/index.html', lambda l, d: build_work_page(l, d, 'fix')),
             ('work/conversion/index.html', lambda l, d: build_work_page(l, d, 'conversion')),
@@ -3195,6 +3285,9 @@ def ea_settings_html(lang, ea):
             text = '<span dir="ltr">%s</span>' % text
         rows.append('<tr><td class="k">%s</td><td>%s</td></tr>' % (name, text))
     note = ''
+    lead = got.get('lead')
+    if lead:
+        note = '<p class="ea-settings-note">%s</p>' % esc(t(lead, lang))
     return ('<section class="ea-settings">'
             '<h2 class="ea-settings-h">%s</h2>%s'
             '<div class="ea-settings-scroll"><table class="ea-settings-t"%s>'
@@ -3210,8 +3303,8 @@ def ea_recommended_html(lang, got):
     no unit is converted and no missing value is filled in - under a heading that
     says what it is, so nobody reads it as a full input reference."""
     head = {'en': 'Recommended settings', 'ar': 'الإعدادات الموصى بها'}[lang]
-    lead = {'en': 'The values he recommends for a first test, exactly as published on MQL5. A starting configuration, not a full list of the EA inputs.',
-            'ar': 'القيم التي يوصي بها لأول اختبار، كما هي منشورة على MQL5. إعدادات بداية، وليست قائمة كاملة بمدخلات المستشار.'}[lang]
+    lead = {'en': 'The values I recommend for a first test, exactly as published on MQL5. A starting configuration, not a full list of the EA inputs.',
+            'ar': 'القيم التي أوصي بها لأول اختبار، كما هي منشورة على MQL5. إعدادات بداية، وليست قائمة كاملة بمدخلات المستشار.'}[lang]
     col_k = {'en': 'Setting', 'ar': 'الإعداد'}[lang]
     col_v = {'en': 'Recommended value', 'ar': 'القيمة الموصى بها'}[lang]
     rows = []
@@ -3307,8 +3400,8 @@ def build_ea_v4(lang, depth, ea):
                         'decoding="async" onerror="this.onerror=null;this.src=\'%s\'">\n'
                         % (poster, poster_fallback))
         credit = ('<p class="ea-video-credit">%s</p>\n'
-                  % esc({'en': "Samir's own recording of this expert.",
-                         'ar': 'تسجيل سامر نفسه لهذا المستشار.'}[lang]))
+                  % esc({'en': 'My own recording of this expert.',
+                         'ar': 'تسجيلي أنا لهذا المستشار.'}[lang]))
         video_html = ('<div class="ea-video">\n  <button class="video-facade" type="button" '
                       'data-video="%s" aria-label="%s: %s">\n'
                       '%s'

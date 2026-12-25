@@ -971,6 +971,39 @@
    }
   ]
  },
+ "hedge-gold-smart-arman": {
+  "kind": "controls",
+  "lead": {
+   "ar": "الإعدادات التي يصفها وصفي على MQL5، بكلامي. ولا أنشر أسماء المدخلات ولا قيمها الافتراضية، فلا شيء منها معروض هنا.",
+   "en": "The controls my listing describes, in my own words. I publish no input names or default values for them, so none are shown here."
+  },
+  "rows": [
+   {
+    "desc": "Choose a fixed initial lot size or enable the automatic lot-sizing calculation.",
+    "name": "Lot sizing"
+   },
+   {
+    "desc": "Set a spread threshold for new entries. The EA can continue managing existing positions when the spread exceeds the threshold.",
+    "name": "Maximum spread"
+   },
+   {
+    "desc": "Configure the permitted trading start and end times.",
+    "name": "Trading schedule"
+   },
+   {
+    "desc": "Set a limit for the number of positions managed by the EA.",
+    "name": "Maximum open positions"
+   },
+   {
+    "desc": "Configure a maximum lot threshold for the strategy position sizing.",
+    "name": "Maximum lot size"
+   },
+   {
+    "desc": "Identify the EA trades separately from other trading activity.",
+    "name": "Magic Number"
+   }
+  ]
+ },
  "hedging-forex-ea1": {
   "heading": "Parameters and Settings Explanation",
   "rows": [
