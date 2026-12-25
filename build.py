@@ -4167,12 +4167,15 @@ def build_home_v2(lang, depth):
     return (head(lang, depth, SITE['brand']['name'] + ' — ' + t(h['title'], lang), t(h['lede'], lang), 'page-home', 'index',
                  path=prefix(lang) + 'index.html', ld=ld_home(lang))
             + tpl.header(lang, depth, 'home', 'index.html', lab)
-            + '<main>' + SPRITE + '<div class="wrap">'
-            + '<div class="hero-dark">'
+            + '<main>' + SPRITE
+            # the hero is its own full-width band, outside the text column, so its
+            # mask can reach the window edge with width:100% and never 100vw
+            + '<div class="hero-dark"><div class="wrap">'
             + tpl.article_head(lang, depth, [(SITE['brand']['name'], None)], t(h['title'], lang), t(h['lede'], lang), facts)
             + '<p class="mql5-link"><a href="' + MQL5_SELLER + '" rel="noopener" target="_blank">'
             + {'en': 'See the products on MQL5', 'ar': 'اطّلع على المستشارات على MQL5'}[lang] + ' →</a></p>'
-            + '</div>'
+            + '</div></div>'
+            + '<div class="wrap">'
             + '<section class="section" id="work">' + tpl.head_block(t(SITE['work']['eyebrow'], lang), t(SITE['work']['title'], lang), t(SITE['work']['lede'], lang)) + work + '</section>'
             + '<section class="section" id="prices">' + tpl.head_block(t(SITE['prices']['title'], lang), t(SITE['prices']['title'], lang), t(SITE['prices']['lede'], lang)) + table
             + '<div class="prose"><p>' + esc(t(SITE['prices']['tiers'], lang)) + '</p><p>' + esc(t(SITE['prices']['terms'], lang)) + '</p></div></section>'

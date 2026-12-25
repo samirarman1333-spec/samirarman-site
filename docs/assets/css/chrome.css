@@ -178,16 +178,3 @@
 }
 .site-foot .foot-credit a { color: #6d727b; text-decoration: underline; text-underline-offset: 2px; }
 .site-foot .foot-credit a:hover { color: #14161a; }
-
-/* ==========================================================================
-   No page may scroll sideways
-   A full-bleed layer inside the text column has to be 100vw wide to reach the
-   window edge, and in a window that reserves space for a vertical scrollbar
-   100vw is about 7.5px wider than the viewport on each side. Clipping at the
-   page edge keeps the bleed and stops the browser drawing a horizontal
-   scrollbar. clip rather than hidden: it creates no scroll container, so
-   position:sticky keeps working and nothing can be scrolled sideways. On the
-   root element, not body: Chrome does not propagate clip from body to the
-   viewport, and the scrollbar is still drawn.
-   ========================================================================== */
-html { overflow-x: clip; }

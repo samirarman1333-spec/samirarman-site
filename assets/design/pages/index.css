@@ -136,13 +136,13 @@
    ========================================================================== */
 .hero-dark { position: relative; padding-block: 66px 44px; }
 .hero-dark::before, .hero-dark::after {
-  /* 100vw is deliberate: the layer has to reach the window edge, not the edge
-     of the text column it sits in. In a window that reserves space for a
-     vertical scrollbar 100vw is ~7.5px wider than the viewport on each side,
-     so the bleed is clipped at the page edge by body{overflow-x:clip} in
-     chrome.css rather than by the hero, which would cut the mask off at the
-     column. Do not put overflow-x on .hero-dark. */
-  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw;
+  /* 100%, never 100vw. The hero is its own full-width band outside .wrap, so
+     100% is the viewport's content width and the mask still reaches the window
+     edge. 100vw counts the vertical scrollbar, which in a window that reserves
+     space for one is ~15px wider than the layout box: centred, it bled ~7.5px
+     past each edge and drew a horizontal scrollbar across the whole page.
+     Headless browsers use overlay scrollbars, so no automated render catches it. */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100%;
   transform: translateX(-50%); pointer-events: none; z-index: 0;
 }
 .hero-dark::before {
