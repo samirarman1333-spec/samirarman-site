@@ -45,11 +45,25 @@
     chips.forEach(function (chip) {
       var n = chip.querySelector('.n');
       if (!n) return;
-      var v = countFor(chip);
-      // the Arabic page isolates the digits in a bdi; keep that wrapper
-      var bdi = n.querySelector('bdi');
-      if (bdi) bdi.textContent = v; else n.textContent = v;
+      setNum(n, countFor(chip));
     });
+    // a family heading counts the cards on screen beneath it, so a search that
+    // thins a family out does not leave the heading claiming the full total
+    families.forEach(function (group) {
+      var n = group.querySelector('.fam-count');
+      if (!n) return;
+      var shown = 0;
+      Array.prototype.forEach.call(group.querySelectorAll('.card'), function (card) {
+        if (card.style.display !== 'none') shown++;
+      });
+      setNum(n, shown);
+    });
+  }
+
+  // the Arabic page isolates the digits in a bdi; keep that wrapper
+  function setNum(el, v) {
+    var bdi = el.querySelector('bdi');
+    if (bdi) bdi.textContent = v; else el.textContent = v;
   }
 
   function apply() {
