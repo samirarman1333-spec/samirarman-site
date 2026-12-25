@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-25T11:39:27Z",
- "fetched_label": "11:39 GMT, 25 December 2026",
+ "fetched_at": "2026-12-25T12:39:42Z",
+ "fetched_label": "12:39 GMT, 25 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,54 +12,6 @@
  "shown": 37,
  "released": 2,
  "events": [
-  {
-   "utc": "2026-12-24T11:40:00Z",
-   "cur": "INR",
-   "name": "RBI M3 Money Supply y/y",
-   "imp": "low",
-   "actual": "15.6%",
-   "forecast": "16.9%",
-   "previous": "16.4%",
-   "revised": null,
-   "a": 15.6,
-   "f": 16.9,
-   "p": 16.4,
-   "released": true,
-   "source": "https://www.rbi.org.in/",
-   "id": "a:356060004"
-  },
-  {
-   "utc": "2026-12-24T12:00:00Z",
-   "cur": "MXN",
-   "name": "Unemployment Rate",
-   "imp": "low",
-   "actual": null,
-   "forecast": null,
-   "previous": null,
-   "revised": null,
-   "a": null,
-   "f": null,
-   "p": null,
-   "released": false,
-   "source": "https://en.www.inegi.org.mx/default.html",
-   "id": "a:484020010"
-  },
-  {
-   "utc": "2026-12-24T12:00:00Z",
-   "cur": "MXN",
-   "name": "Unemployment Rate n.s.a.",
-   "imp": "low",
-   "actual": null,
-   "forecast": null,
-   "previous": null,
-   "revised": null,
-   "a": null,
-   "f": null,
-   "p": null,
-   "released": false,
-   "source": "https://en.www.inegi.org.mx/default.html",
-   "id": "a:484020011"
-  },
   {
    "utc": "2026-12-24T13:30:00Z",
    "cur": "USD",
@@ -2731,6 +2683,54 @@
    "released": false,
    "source": "",
    "id": "b:lv:retail-sales-mom"
+  },
+  {
+   "utc": "2026-12-30T11:00:00Z",
+   "cur": "EUR",
+   "name": "Inflation Rate YoY Prel",
+   "imp": "low",
+   "actual": null,
+   "forecast": "3.4%",
+   "previous": "3.4%",
+   "revised": null,
+   "a": null,
+   "f": 3.4,
+   "p": 3.4,
+   "released": false,
+   "source": "",
+   "id": "b:pt:inflation-rate"
+  },
+  {
+   "utc": "2026-12-30T11:00:00Z",
+   "cur": "EUR",
+   "name": "Total Credit YoY",
+   "imp": "low",
+   "actual": null,
+   "forecast": "2.8%",
+   "previous": "2.9%",
+   "revised": null,
+   "a": null,
+   "f": 2.8,
+   "p": 2.9,
+   "released": false,
+   "source": "",
+   "id": "b:gr:loan-growth"
+  },
+  {
+   "utc": "2026-12-30T11:00:00Z",
+   "cur": "BRL",
+   "name": "BNDES Long Term Interest Rate TJLP",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "9.29%",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": 9.29,
+   "released": false,
+   "source": "https://www.bndes.gov.br/SiteBNDES/bndes/bndes_en",
+   "id": "a:76080001"
   }
  ]
 }
