@@ -50,7 +50,7 @@ SPRITE = '<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n  <symb
 TELEGRAM = SITE['links']['telegram_personal']
 # One constant to change when the site moves to the old address.
 SITE_URL = (os.environ.get('SITE_URL')
-            or 'https://samirarman1333-spec.github.io/samirarman-site-2')
+            or 'https://samirarman1333-spec.github.io/samirarman-site')
 _PAGE = None
 # No price of any kind for an expert advisor appears on this site, and nothing
 # here points at a price, a rental or a trial. Each card links to the MQL5 product page.
