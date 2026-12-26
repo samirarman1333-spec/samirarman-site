@@ -3920,11 +3920,16 @@ def ea_cta_html(lang, url):
     where the money, the licence and the reviews actually live. No price here:
     the price is on MQL5 and changes there."""
     label = {'en': 'Buy on MQL5', 'ar': 'اشتري من MQL5'}[lang]
+    # his own words, approved 26 December: ten days to try it, and the sale itself
+    # is on the product's MQL5 page
+    trial = {'en': "Try 10 days before you buy. Purchase or rent from the product's MQL5 page.",
+             'ar': 'جرّب ١٠ أيام قبل ما تشتري. الشراء أو الإيجار من صفحة الإكسبيرت على MQL5.'}[lang]
     note = {'en': 'Opens my product page on the MQL5 Market, where you pay, the licence is issued and the reviews are.',
             'ar': 'يفتح صفحة المنتج الخاصة بي على سوق MQL5: الدفع هناك، والرخصة تُصدر هناك، والتقييمات هناك.'}[lang]
     return ('<p class="ea-cta"><a class="btn" href="%s" target="_blank" rel="noopener noreferrer">'
             '%s <span class="arw" aria-hidden="true">→</span></a></p><p class="ea-cta-note">%s</p>'
-            % (url, esc(label), esc(note)))
+            '<p class="ea-cta-note">%s</p>'
+            % (url, esc(label), esc(trial), esc(note)))
 
 
 def ea_buy_panel_html(lang, url):
@@ -4085,12 +4090,9 @@ def build_strategies_v2(lang, depth):
                          ('%d min' % _rm(st, lang)) if lang == 'en' else ('%d دقائق' % _rm(st, lang)),
                          esc(t(st.get('line') or st['summary'], lang))))
         if strats:
-            # Every advisor in the family, not only the ones attached to a
-            # written strategy: a family page lists its own advisors, and a
-            # family with twelve must not read as if it had four.
             inner += '<p class="tree-eas">%s %s</p>' % (
-                {'en': 'The advisors in this family:', 'ar': 'المستشارات في هذه العائلة:'}[lang],
-                ea_links([e['slug'] for e in fam_eas]))
+                {'en': 'The advisors that trade it:', 'ar': 'المستشارات التي تتداولها:'}[lang],
+                ea_links([sl for st in strats for sl in (st.get('eas') or [])]))
         else:
             inner += '<p class="tree-eas">%s %s</p>' % (
                 {'en': 'No strategy page is written for this family yet. The advisors are:',
