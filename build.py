@@ -29,7 +29,41 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 # at. Both can be overridden for a deploy build, so the move to another
 # address is one run and never an edit to this file.
 DIST = os.environ.get('DIST_DIR') or os.path.join(ROOT, 'docs')
-SITE = json.load(open(os.path.join(ROOT, 'data/site.json'), encoding='utf-8'))
+# The FAQ answer about trials names a count, so the count is written from the
+# data instead of being typed: it reads the same "trial": true flag in
+# data/ea-facts.json that the trial line beside the buy button reads, and it
+# follows that flag when a sixteenth product becomes buildable. English pages
+# take Western digits, Arabic pages Arabic-Indic digits.
+_AR_DIGITS = str.maketrans('0123456789', '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669')
+
+
+def _trial_numbers():
+    facts = json.load(open(os.path.join(ROOT, 'data/ea-facts.json'), encoding='utf-8'))
+    total = len(facts)
+    n = sum(1 for f in facts.values() if isinstance(f, dict) and f.get('trial'))
+    return n, total
+
+
+def _localize(obj, lang='en'):
+    """Fill {trial_n} and {trial_total} in a loaded JSON tree, per language."""
+    n, total = _trial_numbers()
+
+    def digits(x, lg):
+        return str(x).translate(_AR_DIGITS) if lg == 'ar' else str(x)
+
+    def walk(o, cur):
+        if isinstance(o, dict):
+            return {k: walk(v, k if k in ('en', 'ar') else cur) for k, v in o.items()}
+        if isinstance(o, list):
+            return [walk(v, cur) for v in o]
+        if isinstance(o, str) and ('{trial_n}' in o or '{trial_total}' in o):
+            return o.replace('{trial_n}', digits(n, cur)).replace('{trial_total}', digits(total, cur))
+        return o
+
+    return walk(obj, lang)
+
+
+SITE = _localize(json.load(open(os.path.join(ROOT, 'data/site.json'), encoding='utf-8')))
 EAS = json.load(open(os.path.join(ROOT, 'data/eas.json'), encoding='utf-8'))
 # The old site's own tags per product ("mt4 gold hedging trend"): the filter
 # chips match any tag, so a product can sit in Gold and Hedging at once.
@@ -4155,7 +4189,7 @@ def build_request_v2(lang, depth):
 # say exactly what the home page says. Written once, in the home page, and read
 # here instead of being typed a second time.
 try:
-    PAGE_SECTIONS = json.load(open(os.path.join(ROOT, 'data/page-sections.json'), encoding='utf-8'))
+    PAGE_SECTIONS = _localize(json.load(open(os.path.join(ROOT, 'data/page-sections.json'), encoding='utf-8')))
 except FileNotFoundError:
     PAGE_SECTIONS = {}
 

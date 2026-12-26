@@ -554,8 +554,8 @@
      "ar": "هل أستطيع تجربة المستشار قبل الشراء؟"
     },
     "a": {
-     "en": "Yes. Most of my expert advisors can be tried for 10 days before you buy. Message me on Telegram and I will prepare it. Buying or renting is from the product's MQL5 page.",
-     "ar": "أيوه. أغلب مستشاريّ ممكن تجربهم ١٠ أيام قبل الشراء — كلمني على التليجرام وأنا أجهزه لك. والشراء أو الإيجار من صفحة الإكسبيرت على MQL5."
+     "en": "Yes. {trial_n} of my {trial_total} expert advisors can be tried for 10 days before you buy. Message me on Telegram and I will prepare it. Buying or renting is from the product's MQL5 page.",
+     "ar": "أيوه. {trial_n} من {trial_total} مستشارًا ممكن تجربهم ١٠ أيام قبل الشراء — كلمني على التليجرام وأنا أجهزه لك. والشراء أو الإيجار من صفحة الإكسبيرت على MQL5."
     }
    },
    {
