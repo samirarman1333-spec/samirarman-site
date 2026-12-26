@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-26T00:44:01Z",
+ "fetched_at": "2026-12-26T01:44:26Z",
  "sources": {
   "fed": {
    "ok": true,
@@ -19,7 +19,7 @@
  },
  "bls": {
   "ok": true,
-  "fetched_at": "2026-12-25T19:42:16Z",
+  "fetched_at": "2026-12-26T01:44:33Z",
   "source": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
   "series": [
    {
@@ -51,7 +51,7 @@
    }
   ]
  },
- "bls_state": "reused",
+ "bls_state": "fetched",
  "counts": {
   "fed": 4,
   "ecb": 6,
