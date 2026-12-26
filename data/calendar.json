@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-26T07:46:34Z",
- "fetched_label": "7:46 GMT, 26 December 2026",
+ "fetched_at": "2026-12-26T08:46:53Z",
+ "fetched_label": "8:46 GMT, 26 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 40,
  "released": 0,
  "events": [
-  {
-   "utc": "2026-12-25T08:00:00Z",
-   "cur": "TRY",
-   "name": "Tourist Arrivals YoY",
-   "imp": "low",
-   "actual": "-3.52%",
-   "forecast": "-4.00%",
-   "previous": "-5.23%",
-   "revised": null,
-   "a": -3.52,
-   "f": -4.0,
-   "p": -5.23,
-   "released": true,
-   "source": "",
-   "id": "b:tr:tourist-arrivals"
-  },
   {
    "utc": "2026-12-25T09:38:00Z",
    "cur": "CNY",
@@ -3019,6 +3003,22 @@
    "released": false,
    "source": "https://kostat.go.kr/portal/eng/index.action",
    "id": "a:410020001"
+  },
+  {
+   "utc": "2026-12-30T23:00:00Z",
+   "cur": "KRW",
+   "name": "CPI y/y",
+   "imp": "low",
+   "actual": null,
+   "forecast": "2.8%",
+   "previous": "2.7%",
+   "revised": null,
+   "a": null,
+   "f": 2.8,
+   "p": 2.7,
+   "released": false,
+   "source": "https://kostat.go.kr/portal/eng/index.action",
+   "id": "a:410020002"
   }
  ]
 }
