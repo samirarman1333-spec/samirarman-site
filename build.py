@@ -211,6 +211,34 @@ def ld_crumb(items):
                                               ('@type', 'BreadcrumbList'), ('itemListElement', out)]))
 
 
+def ld_crumb_with_faq(crumb_items, lang):
+    """A breadcrumb, plus the page's own questions marked up as a FAQ.
+
+    The questions are read from SITE['questions']['items'], the same list the
+    page prints, so the markup cannot drift away from the visible text. No
+    wording is added here: the names and answers are the ones already on the
+    page."""
+    out = []
+    for i, (name, url) in enumerate(crumb_items):
+        e = collections.OrderedDict([('@type', 'ListItem'), ('position', i + 1), ('name', name)])
+        if url:
+            e['item'] = url
+        out.append(e)
+    faq = collections.OrderedDict([
+        ('@type', 'FAQPage'),
+        ('mainEntity', [collections.OrderedDict([
+            ('@type', 'Question'), ('name', t(q['q'], lang)),
+            ('acceptedAnswer', collections.OrderedDict([('@type', 'Answer'), ('text', t(q['a'], lang))]))])
+            for q in SITE['questions']['items']]),
+    ])
+    return ld_script(collections.OrderedDict([
+        ('@context', 'https://schema.org'),
+        ('@graph', [
+            collections.OrderedDict([('@type', 'BreadcrumbList'), ('itemListElement', out)]),
+            faq,
+        ])]))
+
+
 def fit_title(title, limit=60):
     """A title that fits the line a search result shows. The brand sits on one
     side of an em dash and the page's own words on the other; when the whole
@@ -4282,9 +4310,11 @@ def build_section_page(lang, depth, key):
     title = titles[key][lang]
     lede = ledes[key][lang]
     page = '%s/index.html' % key
+    crumb = [(SITE['brand']['name'], page_url(prefix(lang))), (title, None)]
+    ld = ld_crumb_with_faq(crumb, lang) if key == 'questions' else ld_crumb(crumb)
     return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-' + key, 'index',
                  path=prefix(lang) + page,
-                 ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))), (title, None)]))
+                 ld=ld)
             + tpl.header(lang, depth, key, page, lab)
             + '<main>' + SPRITE + '<div class="wrap">'
             + tpl.article_head(lang, depth, [(title, None)], title, lede,
