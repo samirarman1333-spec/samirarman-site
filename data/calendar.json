@@ -1,33 +1,17 @@
 {
- "fetched_at": "2026-12-26T08:46:53Z",
- "fetched_label": "8:46 GMT, 26 December 2026",
+ "fetched_at": "2026-12-26T09:47:31Z",
+ "fetched_label": "9:47 GMT, 26 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
   "high": 3,
   "medium": 37,
-  "low": 148,
+  "low": 147,
   "none": 0
  },
  "shown": 40,
  "released": 0,
  "events": [
-  {
-   "utc": "2026-12-25T09:38:00Z",
-   "cur": "CNY",
-   "name": "Foreign Direct Investment YTD y/y",
-   "imp": "low",
-   "actual": "-4.6%",
-   "forecast": null,
-   "previous": null,
-   "revised": null,
-   "a": -4.6,
-   "f": null,
-   "p": null,
-   "released": true,
-   "source": "http://english.mofcom.gov.cn/",
-   "id": "a:156050001"
-  },
   {
    "utc": "2026-12-25T11:30:00Z",
    "cur": "INR",
