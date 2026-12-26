@@ -85,7 +85,8 @@
   "platform": "MT4",
   "setup_block": true,
   "symbols": "XAUUSD",
-  "timeframe": "M5"
+  "timeframe": "M5",
+  "trial": true
  },
  "arman-gold-sniper-mt5": {
   "deposit": "100 USD may be possible under suitable conditions, but that amount is not guaranteed to be enough for every broker or configuration Starting capital The right starting balance depends on the lot size, the stop loss distance, the broker's margin requirements, the contract specification and volatility",
@@ -104,7 +105,8 @@
   "platform": "MT5",
   "setup_block": true,
   "symbols": "XAUUSD, using the exact symbol name on your broker",
-  "timeframe": "M5"
+  "timeframe": "M5",
+  "trial": true
  },
  "btc-usd-smart-ea-x1": {
   "deposit": "$100",
@@ -128,7 +130,8 @@
   "platform": "MT4",
   "setup_block": true,
   "symbols": "BTCUSD",
-  "timeframe": "M5"
+  "timeframe": "M5",
+  "trial": true
  },
  "currency-strength-master-ea": {
   "deposit": "1,000 USD minimum",
@@ -170,7 +173,8 @@
   "platform": "MT4",
   "setup_block": false,
   "symbols": "Gold (XAUUSD) and major forex pairs",
-  "timeframe": "M30"
+  "timeframe": "M30",
+  "trial": true
  },
  "forex-safety": {
   "deposit": "500 USD, or the equivalent in your account currency",
@@ -262,7 +266,8 @@
   "platform": "MT4",
   "setup_block": true,
   "symbols": "XAUUSD (Gold)",
-  "timeframe": "M5"
+  "timeframe": "M5",
+  "trial": true
  },
  "gold-martingale-smart-ea": {
   "deposit": "$1,000 per trading pair, to keep safe margin levels",
@@ -285,7 +290,8 @@
   "platform": "MT4",
   "setup_block": true,
   "symbols": null,
-  "timeframe": "M5"
+  "timeframe": "M5",
+  "trial": true
  },
  "gold-smart-ea-x2": {
   "deposit": "1,000 USD or more",
@@ -308,7 +314,8 @@
   "platform": "MT4",
   "setup_block": true,
   "symbols": "XAUUSD",
-  "timeframe": "M5"
+  "timeframe": "M5",
+  "trial": true
  },
  "gold-synergy-pro": {
   "deposit": "100 USD",
@@ -354,7 +361,8 @@
   "platform": "MT5",
   "setup_block": true,
   "symbols": "XAUUSD (Gold)",
-  "timeframe": "M5, strictly recommended"
+  "timeframe": "M5, strictly recommended",
+  "trial": true
  },
  "golden-gap-zone-recovery": {
   "deposit": "1,000 USD",
@@ -391,7 +399,8 @@
   "platform": "MT4",
   "setup_block": true,
   "symbols": null,
-  "timeframe": null
+  "timeframe": null,
+  "trial": true
  },
  "hedging-forex-ea1": {
   "deposit": "$5,000 for the 0.02 initial-lot configuration",
@@ -414,7 +423,8 @@
   "platform": "MT4",
   "setup_block": true,
   "symbols": "GBPJPY EURJPY GBPUSD EURUSD AUDCAD USDCAD",
-  "timeframe": "this EA does not work from indicators, so the timeframe does not change its result"
+  "timeframe": "this EA does not work from indicators, so the timeframe does not change its result",
+  "trial": true
  },
  "hedging-forex-ea1-mt5-ar": {
   "deposit": "5,000 USD for the 0.02 configuration",
@@ -437,7 +447,8 @@
   "platform": "MT5",
   "setup_block": true,
   "symbols": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD",
-  "timeframe": "M5"
+  "timeframe": "M5",
+  "trial": true
  },
  "hedging-forex-ea4": {
   "deposit": "1,000 USD, or the equivalent in your account currency",
@@ -533,7 +544,8 @@
   "platform": "MT4",
   "setup_block": true,
   "symbols": "major forex pairs and Gold (XAUUSD)",
-  "timeframe": "M15"
+  "timeframe": "M15",
+  "trial": true
  },
  "smart-counter-grid-pro": {
   "deposit": "500 USD",
@@ -593,7 +605,8 @@
   "platform": "MT5",
   "setup_block": true,
   "symbols": "EURUSD, GBPUSD, GBPJPY, EURJPY, USDJPY, AUDUSD, USDCAD, and other actively traded pairs",
-  "timeframe": "M5"
+  "timeframe": "M5",
+  "trial": true
  },
  "smart-pending-breakout-ea": {
   "deposit": null,
@@ -680,7 +693,8 @@
   "platform": "MT5",
   "setup_block": true,
   "symbols": "EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, EURJPY, USDCAD, or any pair whose spread is below 8 pips",
-  "timeframe": "M5"
+  "timeframe": "M5",
+  "trial": true
  },
  "the-top-king-hedging-forex": {
   "deposit": "5,000 USD, or the equivalent in your account currency",
@@ -749,6 +763,7 @@
   "platform": "MT4",
   "setup_block": true,
   "symbols": "XAUUSD (Gold)",
-  "timeframe": "M5"
+  "timeframe": "M5",
+  "trial": true
  }
 }

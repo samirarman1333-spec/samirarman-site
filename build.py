@@ -3915,21 +3915,24 @@ def ea_recommended_html(lang, got):
             % (esc(head), esc(lead), esc(col_k), esc(col_v), ''.join(rows)))
 
 
-def ea_cta_html(lang, url):
+def ea_cta_html(lang, url, trial=False):
     """How to buy it, on the first screen: one button and one line that says
     where the money, the licence and the reviews actually live. No price here:
-    the price is on MQL5 and changes there."""
+    the price is on MQL5 and changes there.
+
+    The ten-day line is his own words, approved 26 December, and it is printed
+    only for the products that can actually be built for a trial. That is not a
+    judgement made here: it is "trial": true in data/ea-facts.json, so the next
+    product that becomes buildable is one value away."""
     label = {'en': 'Buy on MQL5', 'ar': 'اشتري من MQL5'}[lang]
-    # his own words, approved 26 December: ten days to try it, and the sale itself
-    # is on the product's MQL5 page
-    trial = {'en': "Try 10 days before you buy. Purchase or rent from the product's MQL5 page.",
-             'ar': 'جرّب ١٠ أيام قبل ما تشتري. الشراء أو الإيجار من صفحة الإكسبيرت على MQL5.'}[lang]
+    trial_line = {'en': "Try 10 days before you buy. Purchase or rent from the product's MQL5 page.",
+                  'ar': 'جرّب ١٠ أيام قبل ما تشتري. الشراء أو الإيجار من صفحة الإكسبيرت على MQL5.'}[lang]
     note = {'en': 'Opens my product page on the MQL5 Market, where you pay, the licence is issued and the reviews are.',
             'ar': 'يفتح صفحة المنتج الخاصة بي على سوق MQL5: الدفع هناك، والرخصة تُصدر هناك، والتقييمات هناك.'}[lang]
+    trial_html = ('<p class="ea-cta-note">%s</p>' % esc(trial_line)) if trial else ''
     return ('<p class="ea-cta"><a class="btn" href="%s" target="_blank" rel="noopener noreferrer">'
-            '%s <span class="arw" aria-hidden="true">→</span></a></p><p class="ea-cta-note">%s</p>'
-            '<p class="ea-cta-note">%s</p>'
-            % (url, esc(label), esc(trial), esc(note)))
+            '%s <span class="arw" aria-hidden="true">→</span></a></p>%s<p class="ea-cta-note">%s</p>'
+            % (url, esc(label), trial_html, esc(note)))
 
 
 def ea_buy_panel_html(lang, url):
@@ -4035,7 +4038,7 @@ def build_ea_v4(lang, depth, ea):
             + '<p class="ea-lede">' + esc(blurb) + '</p>'
             + '<p class="ea-owner">' + esc(owner) + '</p>'
             + ea_facts_html(lang, depth, ea, platform_row=not tag_html)
-            + ea_cta_html(lang, url)
+            + ea_cta_html(lang, url, bool((EA_FACTS.get(slug) or {}).get('trial')))
             + '</div>'
             + '<div class="ea-hero-art">' + cover_html + '</div>'
             + '</div>'
