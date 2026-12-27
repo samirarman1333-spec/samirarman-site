@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-27T10:56:12Z",
- "fetched_label": "10:56 GMT, 27 December 2026",
+ "fetched_at": "2026-12-27T11:56:32Z",
+ "fetched_label": "11:56 GMT, 27 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -33,14 +33,14 @@
    "cur": "ILS",
    "name": "Manufacturing Production MoM",
    "imp": "low",
-   "actual": null,
+   "actual": "1.5%",
    "forecast": "0.3%",
    "previous": "-2.6%",
    "revised": null,
-   "a": null,
+   "a": 1.5,
    "f": 0.3,
    "p": -2.6,
-   "released": false,
+   "released": true,
    "source": "",
    "id": "b:il:manufacturing-production-mom"
   },
