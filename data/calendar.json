@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-27T00:52:38Z",
- "fetched_label": "0:52 GMT, 27 December 2026",
+ "fetched_at": "2026-12-27T01:52:58Z",
+ "fetched_label": "1:52 GMT, 27 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -17,14 +17,14 @@
    "cur": "CNY",
    "name": "Industrial Profit YTD y/y",
    "imp": "low",
-   "actual": null,
+   "actual": "14.8%",
    "forecast": null,
    "previous": "16.0%",
    "revised": null,
-   "a": null,
+   "a": 14.8,
    "f": null,
    "p": 16,
-   "released": false,
+   "released": true,
    "source": "http://www.stats.gov.cn/english/",
    "id": "a:156010014"
   },
