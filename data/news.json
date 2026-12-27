@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-26T23:52:18Z",
+ "fetched_at": "2026-12-27T00:43:43Z",
  "sources": {
   "fed": {
    "ok": true,
@@ -13,7 +13,7 @@
   },
   "gv": {
    "ok": true,
-   "items": 10,
+   "items": 9,
    "error": null
   }
  },
@@ -55,7 +55,7 @@
  "counts": {
   "fed": 4,
   "ecb": 6,
-  "gv": 10
+  "gv": 9
  },
  "items": [
   {
@@ -265,17 +265,6 @@
    "domain": "",
    "url": "https://ar.globalvoices.org/2026/12/14/100876/",
    "published_at": "2026-12-14T03:03:10Z",
-   "lang": "ar"
-  },
-  {
-   "id": "4d4b672f335e56b5",
-   "source": "gv",
-   "headline": "ما تتركه شركات الاتصالات وراءها عندما تغادر البلاد",
-   "publisher": "Global Voices",
-   "author": "نصيرة بلامين",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/13/100689/",
-   "published_at": "2026-12-13T00:35:41Z",
    "lang": "ar"
   }
  ]
