@@ -1,10 +1,10 @@
 {
- "fetched_at": "2026-12-27T12:56:56Z",
+ "fetched_at": "2026-12-27T13:57:11Z",
  "sources": {
   "fed": {
-   "ok": true,
-   "items": 4,
-   "error": null
+   "ok": false,
+   "items": 0,
+   "error": "HTTP Error 406: Not Acceptable"
   },
   "ecb": {
    "ok": true,
@@ -19,7 +19,7 @@
  },
  "bls": {
   "ok": true,
-  "fetched_at": "2026-12-27T07:55:37Z",
+  "fetched_at": "2026-12-27T13:57:13Z",
   "source": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
   "series": [
    {
@@ -51,24 +51,13 @@
    }
   ]
  },
- "bls_state": "reused",
+ "bls_state": "fetched",
  "counts": {
-  "fed": 4,
+  "fed": 0,
   "ecb": 6,
   "gv": 9
  },
  "items": [
-  {
-   "id": "d531088ef6edefd4",
-   "source": "fed",
-   "headline": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
-   "publisher": "Federal Reserve Board",
-   "author": "",
-   "domain": "",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-   "published_at": "2026-12-21T21:00:00Z",
-   "lang": "en"
-  },
   {
    "id": "653662175e80b1c1",
    "source": "ecb",
@@ -144,39 +133,6 @@
    "domain": "",
    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
    "published_at": "2026-12-18T09:00:00Z",
-   "lang": "en"
-  },
-  {
-   "id": "b4314e635f408fe8",
-   "source": "fed",
-   "headline": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-   "publisher": "Federal Reserve Board",
-   "author": "",
-   "domain": "",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
-   "published_at": "2026-12-17T20:30:00Z",
-   "lang": "en"
-  },
-  {
-   "id": "657db3d308b5e142",
-   "source": "fed",
-   "headline": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-   "publisher": "Federal Reserve Board",
-   "author": "",
-   "domain": "",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
-   "published_at": "2026-12-17T16:00:00Z",
-   "lang": "en"
-  },
-  {
-   "id": "8bfcff3c68583960",
-   "source": "fed",
-   "headline": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-   "publisher": "Federal Reserve Board",
-   "author": "",
-   "domain": "",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
-   "published_at": "2026-12-17T16:00:00Z",
    "lang": "en"
   },
   {
