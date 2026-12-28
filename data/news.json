@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T16:06:44Z",
+ "fetched_at": "2026-12-28T17:07:27Z",
  "sources": {
   "fed": {
    "ok": true,
@@ -8,7 +8,7 @@
   },
   "ecb": {
    "ok": true,
-   "items": 5,
+   "items": 4,
    "error": null
   },
   "gv": {
@@ -54,7 +54,7 @@
  "bls_state": "reused",
  "counts": {
   "fed": 4,
-  "ecb": 5,
+  "ecb": 4,
   "gv": 10
  },
  "items": [
@@ -255,17 +255,6 @@
    "url": "https://ar.globalvoices.org/2026/12/16/100467/",
    "published_at": "2026-12-16T21:32:02Z",
    "lang": "ar"
-  },
-  {
-   "id": "7b96042fdb8c2b83",
-   "source": "ecb",
-   "headline": "ECB selects design for new euro banknotes",
-   "publisher": "European Central Bank",
-   "author": "",
-   "domain": "",
-   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
-   "published_at": "2026-12-14T16:40:00Z",
-   "lang": "en"
   }
  ]
 }
