@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-28T21:08:19Z",
- "fetched_label": "21:08 GMT, 28 December 2026",
+ "fetched_at": "2026-12-28T22:08:44Z",
+ "fetched_label": "22:08 GMT, 28 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -2029,6 +2029,22 @@
    "id": "a:724040001"
   },
   {
+   "utc": "2026-12-30T09:00:00Z",
+   "cur": "NOK",
+   "name": "Norges Bank Foreign Exchange Daily Purchase",
+   "imp": "low",
+   "actual": null,
+   "forecast": "$0.290B",
+   "previous": "$0.300B",
+   "revised": null,
+   "a": null,
+   "f": 0.289999,
+   "p": 0.3,
+   "released": false,
+   "source": "https://www.norges-bank.no/en/",
+   "id": "a:578030002"
+  },
+  {
    "utc": "2026-12-30T09:30:00Z",
    "cur": "EUR",
    "name": "Harmonised Inflation Rate YoY",
@@ -3115,22 +3131,6 @@
    "released": false,
    "source": "",
    "id": "b:pl:inflation-rate-mom"
-  },
-  {
-   "utc": "2026-12-31T08:30:00Z",
-   "cur": "HKD",
-   "name": "HKMA M3 Money Supply y/y",
-   "imp": "low",
-   "actual": null,
-   "forecast": "10.3%",
-   "previous": "7.4%",
-   "revised": null,
-   "a": null,
-   "f": 10.3,
-   "p": 7.4,
-   "released": false,
-   "source": "https://www.hkma.gov.hk/eng/",
-   "id": "a:344010002"
   }
  ]
 }
