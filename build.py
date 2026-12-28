@@ -285,6 +285,17 @@ def fit_desc(text, limit=160):
     return ' '.join(words).rstrip(' ،,؛;:') + '…'
 
 
+# Search-result wording for the pages rewritten as one set. It lives here, in
+# one table keyed by output path, so the same words are not rebuilt by hand in
+# a dozen templates and cannot drift apart between languages.
+META_OVERRIDES = {}
+try:
+    with open(os.path.join(ROOT, 'data', 'meta_overrides.json'), encoding='utf-8') as _f:
+        META_OVERRIDES = json.load(_f)
+except Exception:
+    META_OVERRIDES = {}
+
+
 def preload_hero(depth):
     """The mask is a background image, so the browser does not ask for it until
     it has the stylesheet, and the hero sits black until it arrives. Preloaded
@@ -304,6 +315,10 @@ GOOGLE_VERIFY = '<meta name="google-site-verification" content="D3jgV7nRM-tUC-nU
 
 
 def head(lang, depth, title, description, page_class='', sheet='design', path='index.html', ld='', base='', verify=''):
+    _ov = META_OVERRIDES.get(path)
+    if _ov:
+        title = _ov.get(lang + '_title', title)
+        description = _ov.get(lang + '_desc', description)
     title = fit_title(title)
     description = fit_desc(description)
     base_tag = ('<base href="%s">' % base) if base else ''

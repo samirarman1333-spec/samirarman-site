@@ -1,0 +1,346 @@
+{
+ "ar/calendar/index.html": {
+  "ar_desc": "كل بيان يستحق الانتباه في بقية هذا الأسبوع، مع الرقم الذي صدر فعلًا. الأوقات تتبع ساعة جهازك، لا ساعة الخادم.",
+  "ar_title": "التقويم الاقتصادي لهذا الأسبوع — الدولار والذهب"
+ },
+ "ar/ea/arman-flying-different/index.html": {
+  "ar_desc": "يعلّق Arman Flying Different أوامر تتحرك مع السعر بدل أن تبقى على مستوى ثابت، فينتظر الدخولُ السوقَ بدل أن يطارده.",
+  "ar_title": "Arman Flying Different — مستشار خبير MT4 | سمير أرمان"
+ },
+ "ar/ea/arman-flying-ea-x3/index.html": {
+  "ar_desc": "يعمل Arman Flying EA X3 بأوامر معلّقة تتحرك مع السعر حتى تُفعّل، فيبقى الدخول قريبًا من مكان السوق الفعلي.",
+  "ar_title": "Arman Flying EA X3 — مستشار خبير MT4 | سمير أرمان"
+ },
+ "ar/ea/arman-flying-martingale/index.html": {
+  "ar_desc": "لا يضيف Arman Flying Martingale إلى الصفقة إلا حين تتفق فلاتر الاتجاه، فتُتخذ خطوات الاسترداد في اتجاه يتحرك فيه السوق فعلًا لا على مسافة ثابتة من صفقة خاسرة.",
+  "ar_title": "Arman Flying Martingale — مستشار خبير MT4 | سمير أرمان"
+ },
+ "ar/ea/arman-gold-sniper-mt5/index.html": {
+  "ar_desc": "نسخة MetaTrader 5 من Arman Gold Sniper بالاستراتيجية نفسها: SuperTrend وATR للاتجاه، وفلتر ADX لرفض الإشارات الضعيفة، وBollinger Bands لشرط الدخول.",
+  "ar_title": "Arman Gold Sniper MT5 — مستشار MT5 للذهب | سمير أرمان"
+ },
+ "ar/ea/arman-gold-sniper/index.html": {
+  "ar_desc": "يتداول Arman Gold Sniper الذهب مقابل الدولار على MetaTrader 4.",
+  "ar_title": "Arman Gold Sniper — مستشار MT4 للذهب | سمير أرمان"
+ },
+ "ar/ea/btc-usd-smart-ea-x1/index.html": {
+  "ar_desc": "لا يشتري BTCUSD Smart EA X1 الاختراق. يرصد النطاق السابق، ويراقب السعر وهو يخرج منه، ثم ينتظر عودته إلى داخله قبل أن يأخذ الانعكاس.",
+  "ar_title": "BTCUSD Smart EA X1 — مستشار خبير MT4 | سمير أرمان"
+ },
+ "ar/ea/currency-strength-master-ea/index.html": {
+  "ar_desc": "يعمل Currency Strength Master EA من شارت واحد، ويقيس قوة العملات الثماني الرئيسية بعضها مقابل بعض على 28 زوجًا.",
+  "ar_title": "Currency Strength Master EA — مستشار خبير MT4 | سمير أرمان"
+ },
+ "ar/ea/forex-dream-x/index.html": {
+  "ar_desc": "يتبع Forex Dream X الاتجاه بالمتوسطات المتحركة، ويستبعد الفترات الهادئة قليلة التقلب.",
+  "ar_title": "Forex Dream X — مستشار خبير MT4 | سمير أرمان"
+ },
+ "ar/ea/forex-safety-ea2/index.html": {
+  "ar_desc": "لا يتداول Forex Safety EA2 إلا حين يقول ADX إن السوق في اتجاه حقيقي، ثم يضع أمر Buy Stop وأمر Sell Stop على طرفي السعر، فيأخذ الاتجاه الذي يخرج منه أولًا.",
+  "ar_title": "Forex Safety EA2 — مستشار خبير MT4 | سمير أرمان"
+ },
+ "ar/ea/forex-safety/index.html": {
+  "ar_desc": "يتداول Forex Safety الذهب على إطار M5، ومعه الأزواج الرئيسية.",
+  "ar_title": "Forex Safety — مستشار خبير MT4 | سمير أرمان"
+ },
+ "ar/ea/gold-gap-trading-ea/index.html": {
+  "ar_desc": "ينتظر Gold Gap Trading EA أن يُعاد اختبار الفجوة على الذهب بدل أن يتداولها لحظة انفتاحها.",
+  "ar_title": "Gold Gap Trading EA — مستشار MT5 للذهب | سمير أرمان"
+ },
+ "ar/ea/gold-hedging-ea/index.html": {
+  "ar_desc": "يتداول Gold Hedging EA الذهب على MetaTrader 4، ويمكنه حمل الاتجاهين معًا.",
+  "ar_title": "Gold Hedging EA — مستشار MT4 للهيدج | سمير أرمان"
+ },
+ "ar/ea/gold-martingale-smart-ea/index.html": {
+  "ar_desc": "لا يأخذ Gold Martingale Smart EA الصفقة الأولى إلا حين تتفق المتوسطات المتحركة وRSI وكسر حركة السعر على اتجاه واحد، فتبدأ الشبكة خلفه مع الاتجاه لا ضده.",
+  "ar_title": "Gold Martingale Smart EA — مستشار MT4 للذهب | سمير أرمان"
+ },
+ "ar/ea/gold-smart-ea-x2/index.html": {
+  "ar_desc": "يتداول Gold Smart EA X2 الذهب وحده، ولا يقرأ الذهب وحده. يراقب الدولار مقابل AUD وCAD وCHF، ويستنتج في أي اتجاه يدفع الدولار.",
+  "ar_title": "Gold Smart EA X2 — مستشار MT4 للذهب | سمير أرمان"
+ },
+ "ar/ea/gold-synergy-pro/index.html": {
+  "ar_desc": "لا يتداول Gold Synergy Pro الذهبَ بالذهب وحده. يبني مؤشرًا للدولار من سبعة أزواج رئيسية.",
+  "ar_title": "Gold Synergy Pro — مستشار MT4 للذهب | سمير أرمان"
+ },
+ "ar/ea/golden-gap-hunter/index.html": {
+  "ar_desc": "يعمل Golden Gap Hunter على الفجوات في الذهب على إطار M5، لكن مع الاتجاه الأكبر فقط، بعد التحقق منه على إطارات M1 وM15 وM30.",
+  "ar_title": "Golden Gap Hunter — مستشار MT5 للذهب | سمير أرمان"
+ },
+ "ar/ea/golden-gap-zone-recovery/index.html": {
+  "ar_desc": "يبحث Golden Gap Zone Recovery عن الفجوات في الذهب على إطار M5، ولا يتداول إلا الفجوة التي يعود السعر ليختبرها.",
+  "ar_title": "Golden Gap Zone Recovery — مستشار MT5 للذهب | سمير أرمان"
+ },
+ "ar/ea/hedge-gold-smart-arman/index.html": {
+  "ar_desc": "ينتظر Hedge Gold Smart Arman أن ينكمش التقلب قبل أن يفعل شيئًا.",
+  "ar_title": "Hedge Gold Smart Arman — مستشار MT4 للذهب | سمير أرمان"
+ },
+ "ar/ea/hedging-forex-ea1-mt5-ar/index.html": {
+  "ar_desc": "نسخة MetaTrader 5 من Hedging Forex EA1: صفقة أولى، ثم الجهة الأخرى وشبكة حين يتحرك السوق ضدها، وتُغلق السلة كلها على هدف ربح.",
+  "ar_title": "Hedging Forex EA1 MT5 AR — مستشار MT5 للهيدج | سمير أرمان"
+ },
+ "ar/ea/hedging-forex-ea1/index.html": {
+  "ar_desc": "يفتح Hedging Forex EA1 صفقة واحدة، وحين يتحرك السوق ضدها يضيف الجهة الأخرى ثم يستمر في الإضافة على مسافات محددة، فتصبح الصفقة سلة لا رهانًا واحدًا.",
+  "ar_title": "Hedging Forex EA1 — مستشار MT4 للهيدج | سمير أرمان"
+ },
+ "ar/ea/hedging-forex-ea4/index.html": {
+  "ar_desc": "يفتح Hedging Forex EA4 شراءً وبيعًا في الوقت نفسه. وحين يبلغ الزوجان عشرين نقطة ربحًا يفتح شراءً وبيعًا جديدين، وحين يلزم تبريد صفقة يفعله بمضاعفة التركيبة.",
+  "ar_title": "Hedging Forex EA4 — مستشار MT4 للهيدج | سمير أرمان"
+ },
+ "ar/ea/index.html": {
+  "ar_desc": "35 مستشارًا منشورًا على سوق MQL5: هيدج وشبكة وذهب وفجوات، مع الإعدادات التي يستخدمها كل واحد.",
+  "ar_title": "مستشارات MT4 وMT5 — هيدج وشبكة وذهب"
+ },
+ "ar/ea/market-pressure-sensor-pro/index.html": {
+  "ar_desc": "لا يتداول Market Pressure Sensor Pro قبل أن يتكوّن ضغط فعلي: يقرأ حركة السعر والتقلب ليحكم إن كانت هناك حركة قوية قادمة، ويبقى خارج السوق ما دام ضعيفًا.",
+  "ar_title": "Market Pressure Sensor Pro — مستشار خبير MT4 | سمير أرمان"
+ },
+ "ar/ea/mosalah-ea/index.html": {
+  "ar_desc": "يبني MoSalah EA مستوياته من شموع الأيام السابقة: خطوط فيبوناتشي ومتوسط يومي يُعاد حسابهما كل يوم.",
+  "ar_title": "MoSalah EA — مستشار خبير MT4 | سمير أرمان"
+ },
+ "ar/ea/ninja-forex-ea/index.html": {
+  "ar_desc": "يحمل Ninja Forex EA نظامين في واحد، وتختار بينهما من الإعدادات: وضع معاكس يتداول ضد الحركة، ووضع مع الاتجاه يسير معها.",
+  "ar_title": "Ninja Forex EA — مستشار خبير MT4 | سمير أرمان"
+ },
+ "ar/ea/recovery-zone-ea5/index.html": {
+  "ar_desc": "يدخل Recovery Zone EA5 حين تشير شمعتان مغلقتان متتاليتان في الاتجاه نفسه، ثم ينتقل إلى استرداد بالنطاق إن تحركت الصفقة ضده: أوامر معلّقة متبادلة.",
+  "ar_title": "Recovery Zone EA5 — مستشار خبير MT4 | سمير أرمان"
+ },
+ "ar/ea/smart-counter-grid-pro/index.html": {
+  "ar_desc": "يتداول Smart Counter Grid Pro ضد الحركة عن قصد، ويفعلها بشبكة منظمة: حجم اللوت نفسه في كل إضافة، ونقطة تعادل لكل صفقة حين تصبح رابحة، وهدف واحد للمجموعة كلها.",
+  "ar_title": "Smart Counter Grid Pro — مستشار MT4 للشبكة | سمير أرمان"
+ },
+ "ar/ea/smart-hedging-armor-mt5/index.html": {
+  "ar_desc": "نسخة MetaTrader 5 من Smart Hedging Armor: الجهتان على الرمز نفسه، وتُغلقان كسلة واحدة.",
+  "ar_title": "Smart Hedging Armor MT5 — مستشار MT5 للهيدج | سمير أرمان"
+ },
+ "ar/ea/smart-hedging-armor/index.html": {
+  "ar_desc": "يحمل Smart Hedging Armor الجهتين على الرمز نفسه، ويُغلق الصفقات كسلة واحدة.",
+  "ar_title": "Smart Hedging Armor — مستشار MT4 للهيدج | سمير أرمان"
+ },
+ "ar/ea/smart-pending-breakout-ea/index.html": {
+  "ar_desc": "يضع Smart Pending Breakout EA أمر Buy Stop وأمر Sell Stop على طرفي السعر، فيكون جاهزًا للكسر في أي اتجاه.",
+  "ar_title": "Smart Pending Breakout EA — مستشار خبير MT4 | سمير أرمان"
+ },
+ "ar/ea/the-king-hedging-forex-2r-mt5/index.html": {
+  "ar_desc": "The King Hedging Forex 2R على MetaTrader 5: شراء وبيع يُفتحان معًا، ولكل جهة هدفها عند عشرين نقطة وتوقفها الخاص، وهذا معنى 2R في الاسم.",
+  "ar_title": "The King Hedging Forex 2R MT5 — مستشار MT5 | سمير أرمان"
+ },
+ "ar/ea/the-king-hedging-forex-2r/index.html": {
+  "ar_desc": "يفتح The King Hedging Forex 2R شراءً وبيعًا معًا، ويعطي كل جهة الهدف نفسه: عشرين نقطة.",
+  "ar_title": "The King Hedging Forex 2R — مستشار MT4 للهيدج | سمير أرمان"
+ },
+ "ar/ea/the-king-hedging-forex/index.html": {
+  "ar_desc": "يفتح The King Hedging Forex شراءً وبيعًا، ثم يضيف إليهما على خطوة وتدرّج في اللوت تحددهما أنت، ويُغلق السلة كلها معًا حين تبلغ تعادلًا مرجّحًا.",
+  "ar_title": "The King Hedging Forex — مستشار MT4 للهيدج | سمير أرمان"
+ },
+ "ar/ea/the-top-king-hedging-forex/index.html": {
+  "ar_desc": "لا يتداول The Top King Hedging Forex عند وصوله. ينتظر حركة قوية على الشموع الأربع السابقة، ولا يتحرك إلا حين يستقر السوق في نطاق بعد تلك الحركة.",
+  "ar_title": "The Top King Hedging Forex — مستشار MT4 للهيدج | سمير أرمان"
+ },
+ "ar/ea/xau-smart-grid-pro/index.html": {
+  "ar_desc": "XAU Smart Grid Pro شبكة على الذهب لا تعمل إلا حين يوجد اتجاه تسير معه.",
+  "ar_title": "XAU Smart Grid Pro — مستشار MT4 للذهب | سمير أرمان"
+ },
+ "ar/ea/xau-smart-trend-ea-x1/index.html": {
+  "ar_desc": "يجد XAU Smart Trend EA X1 الحركات الكبيرة في الذهب بمؤشر ZigZag، ثم يقرأ حركة السعر عند تلك القمم والقيعان ليحكم إن كان أمام انعكاس أو استمرار.",
+  "ar_title": "XAU Smart Trend EA X1 — مستشار MT4 للذهب | سمير أرمان"
+ },
+ "ar/index.html": {
+  "ar_desc": "مطوّر MQL4 وMQL5. أبني المستشارات من مواصفاتك، وأصلح ملفك المصدري وأحوّله، و35 مستشارًا من إنتاجي على سوق MQL5.",
+  "ar_title": "مبرمج مستشارات MT4 وMT5 — سمير أرمان"
+ },
+ "ar/strategies/gold-gap-retest/index.html": {
+  "ar_desc": "الذهب لا يفتح حيث أغلق. كيف أتعامل مع إعادة اختبار فجوة نهاية الأسبوع أو الجلسة على XAUUSD، والمستشار المبني عليها.",
+  "ar_title": "استراتيجية إعادة اختبار فجوة الذهب XAUUSD"
+ },
+ "ar/strategies/gold-supertrend-flip/index.html": {
+  "ar_desc": "عكس ما تفعله الاستراتيجيتان السابقتان: لا شبكة ولا تعزيز ولا فرصة ثانية للفكرة نفسها. خط واحد ووقف واحد وهدف واحد على الذهب.",
+  "ar_title": "استراتيجية Supertrend على الذهب — وقف وهدف واحد"
+ },
+ "ar/strategies/hedging-basket/index.html": {
+  "ar_desc": "افتح الاتجاهين على الرمز نفسه، ثم أغلق الصفقتين كصفقة واحدة حين يعيد السوق ما أخذه. الاستراتيجية التي تقوم عليها مستشارات الهيدج.",
+  "ar_title": "استراتيجية سلة الهيدج MT4 وMT5 — إغلاق واحد"
+ },
+ "ar/strategies/index.html": {
+  "ar_desc": "العائلات التي تنقسم إليها مستشاراتي، والاستراتيجيات مكتوبة تحت كل عائلة، والمستشارات التي تتداولها.",
+  "ar_title": "استراتيجيات الهيدج والفجوات وSupertrend للذهب والفوركس"
+ },
+ "ar/work/index.html": {
+  "ar_desc": "عمل مخصص على ميتاتريدر: مستشار جديد من مواصفاتك، أو تعديلات على ملفك المصدري، أو تحويل بين MQL4 وMQL5. السعر والموعد قبل البدء.",
+  "ar_title": "برمجة المستشارات وتعديلها وتحويل MQL4 إلى MQL5"
+ },
+ "calendar/index.html": {
+  "en_desc": "Every release worth knowing about for the rest of this week, with the print that came in. Times follow your own device's clock, not the server's.",
+  "en_title": "Economic Calendar This Week — Forex, Gold and USD Events"
+ },
+ "ea/arman-flying-different/index.html": {
+  "en_desc": "Arman Flying Different hangs pending orders that follow the price instead of sitting at a fixed level, so the entry waits for the market to come to it.",
+  "en_title": "Arman Flying Different — MT4 expert advisor | Samir Arman"
+ },
+ "ea/arman-flying-ea-x3/index.html": {
+  "en_desc": "Arman Flying EA X3 works with pending orders that hang in the market and move with the price until they are triggered.",
+  "en_title": "Arman Flying EA X3 — MT4 expert advisor | Samir Arman"
+ },
+ "ea/arman-flying-martingale/index.html": {
+  "en_desc": "Arman Flying Martingale adds to a position only when the trend filters agree.",
+  "en_title": "Arman Flying Martingale — MT4 expert advisor | Samir Arman"
+ },
+ "ea/arman-gold-sniper-mt5/index.html": {
+  "en_desc": "The MetaTrader 5 build of Arman Gold Sniper, with the same strategy: SuperTrend and ATR for direction, an ADX filter to reject weak signals.",
+  "en_title": "Arman Gold Sniper MT5 — MT5 gold EA | Samir Arman"
+ },
+ "ea/arman-gold-sniper/index.html": {
+  "en_desc": "Arman Gold Sniper trades gold against the dollar on MetaTrader 4.",
+  "en_title": "Arman Gold Sniper — MT4 gold EA | Samir Arman"
+ },
+ "ea/btc-usd-smart-ea-x1/index.html": {
+  "en_desc": "BTCUSD Smart EA X1 does not buy a breakout. It maps the previous range, watches price leave that range.",
+  "en_title": "BTCUSD Smart EA X1 — MT4 expert advisor | Samir Arman"
+ },
+ "ea/currency-strength-master-ea/index.html": {
+  "en_desc": "Currency Strength Master EA runs from one chart and measures the eight major currencies against each other across 28 pairs.",
+  "en_title": "Currency Strength Master EA — MT4 EA | Samir Arman"
+ },
+ "ea/forex-dream-x/index.html": {
+  "en_desc": "Forex Dream X follows the trend with moving averages, filters out the flat and low-volatility stretches.",
+  "en_title": "Forex Dream X — MT4 expert advisor | Samir Arman"
+ },
+ "ea/forex-safety-ea2/index.html": {
+  "en_desc": "Forex Safety EA2 trades only when ADX says the market is really trending, and then it puts a Buy Stop and a Sell Stop on either side of the price.",
+  "en_title": "Forex Safety EA2 — MT4 expert advisor | Samir Arman"
+ },
+ "ea/forex-safety/index.html": {
+  "en_desc": "Forex Safety trades gold on the M5 timeframe, and the major pairs with it.",
+  "en_title": "Forex Safety — MT4 expert advisor | Samir Arman"
+ },
+ "ea/gold-gap-trading-ea/index.html": {
+  "en_desc": "Gold Gap Trading EA waits for a gap on gold to be retested instead of trading it the moment it opens.",
+  "en_title": "Gold Gap Trading EA — MT5 gold EA | Samir Arman"
+ },
+ "ea/gold-hedging-ea/index.html": {
+  "en_desc": "Gold Hedging EA trades gold on MetaTrader 4 and can hold it in both directions at once.",
+  "en_title": "Gold Hedging EA — MT4 hedging EA | Samir Arman"
+ },
+ "ea/gold-martingale-smart-ea/index.html": {
+  "en_desc": "Gold Martingale Smart EA takes the first trade only when the moving averages, RSI and a price action break all point the same way.",
+  "en_title": "Gold Martingale Smart EA — MT4 gold EA | Samir Arman"
+ },
+ "ea/gold-smart-ea-x2/index.html": {
+  "en_desc": "Gold Smart EA X2 trades gold only, and it does not read gold alone.",
+  "en_title": "Gold Smart EA X2 — MT4 gold EA | Samir Arman"
+ },
+ "ea/gold-synergy-pro/index.html": {
+  "en_desc": "Gold Synergy Pro does not trade gold on gold alone. It builds a dollar index from seven major pairs.",
+  "en_title": "Gold Synergy Pro — MT4 gold EA | Samir Arman"
+ },
+ "ea/golden-gap-hunter/index.html": {
+  "en_desc": "Golden Gap Hunter works the gaps on gold on the M5 timeframe, but only with the larger trend, checked on the M1, M15 and M30 timeframes.",
+  "en_title": "Golden Gap Hunter — MT5 gold EA | Samir Arman"
+ },
+ "ea/golden-gap-zone-recovery/index.html": {
+  "en_desc": "Golden Gap Zone Recovery hunts gaps on gold on the M5 timeframe and only trades one that price comes back to test.",
+  "en_title": "Golden Gap Zone Recovery — MT5 gold EA | Samir Arman"
+ },
+ "ea/hedge-gold-smart-arman/index.html": {
+  "en_desc": "Hedge Gold Smart Arman waits for volatility to contract before it does anything.",
+  "en_title": "Hedge Gold Smart Arman — MT4 gold EA | Samir Arman"
+ },
+ "ea/hedging-forex-ea1-mt5-ar/index.html": {
+  "en_desc": "The MetaTrader 5 build of Hedging Forex EA1: one entry, then the other side and a grid when the market moves against it.",
+  "en_title": "Hedging Forex EA1 MT5 AR — MT5 hedging EA | Samir Arman"
+ },
+ "ea/hedging-forex-ea1/index.html": {
+  "en_desc": "Hedging Forex EA1 opens one trade, and when the market goes against it, it adds the other side and then keeps adding at set intervals.",
+  "en_title": "Hedging Forex EA1 — MT4 hedging EA | Samir Arman"
+ },
+ "ea/hedging-forex-ea4/index.html": {
+  "en_desc": "Hedging Forex EA4 opens a buy and a sell at the same time. When the pair reaches twenty points of profit it opens another buy and sell.",
+  "en_title": "Hedging Forex EA4 — MT4 hedging EA | Samir Arman"
+ },
+ "ea/index.html": {
+  "en_desc": "35 expert advisors published on the MQL5 Market: hedging, grid, gold and gap systems, with the settings each one uses.",
+  "en_title": "Expert Advisors for MT4 & MT5 — Hedging, Grid and Gold"
+ },
+ "ea/market-pressure-sensor-pro/index.html": {
+  "en_desc": "Market Pressure Sensor Pro waits for pressure to build before it trades at all: it reads price action and volatility to judge whether a strong move is coming.",
+  "en_title": "Market Pressure Sensor Pro — MT4 EA | Samir Arman"
+ },
+ "ea/mosalah-ea/index.html": {
+  "en_desc": "MoSalah EA builds its levels from the previous daily candles: Fibonacci lines and a daily mean, recalculated every day.",
+  "en_title": "MoSalah EA — MT4 expert advisor | Samir Arman"
+ },
+ "ea/ninja-forex-ea/index.html": {
+  "en_desc": "Ninja Forex EA carries two systems in one, and you choose between them in the settings: a contrarian mode that trades against the move.",
+  "en_title": "Ninja Forex EA — MT4 expert advisor | Samir Arman"
+ },
+ "ea/recovery-zone-ea5/index.html": {
+  "en_desc": "Recovery Zone EA5 enters when two closed candles in a row point the same way.",
+  "en_title": "Recovery Zone EA5 — MT4 expert advisor | Samir Arman"
+ },
+ "ea/smart-counter-grid-pro/index.html": {
+  "en_desc": "Smart Counter Grid Pro trades against the move, on purpose, and it does it with a grid that is kept in order: same lot size on every add.",
+  "en_title": "Smart Counter Grid Pro — MT4 grid EA | Samir Arman"
+ },
+ "ea/smart-hedging-armor-mt5/index.html": {
+  "en_desc": "The MetaTrader 5 build of Smart Hedging Armor: both sides held on one symbol and closed as a basket.",
+  "en_title": "Smart Hedging Armor MT5 — MT5 hedging EA | Samir Arman"
+ },
+ "ea/smart-hedging-armor/index.html": {
+  "en_desc": "Smart Hedging Armor holds both sides of the market on one symbol and closes them as a basket.",
+  "en_title": "Smart Hedging Armor — MT4 hedging EA | Samir Arman"
+ },
+ "ea/smart-pending-breakout-ea/index.html": {
+  "en_desc": "Smart Pending Breakout EA sets a Buy Stop and a Sell Stop on either side of the price, so it is ready for a break in either direction.",
+  "en_title": "Smart Pending Breakout EA — MT4 expert advisor | Samir Arman"
+ },
+ "ea/the-king-hedging-forex-2r-mt5/index.html": {
+  "en_desc": "The King Hedging Forex 2R on MetaTrader 5: a buy and a sell opened together, each side with its own twenty-point target and its own pause.",
+  "en_title": "The King Hedging Forex 2R MT5 — MT5 hedging EA | Samir Arman"
+ },
+ "ea/the-king-hedging-forex-2r/index.html": {
+  "en_desc": "The King Hedging Forex 2R opens a buy and a sell together and gives each side the same target: twenty points.",
+  "en_title": "The King Hedging Forex 2R — MT4 hedging EA | Samir Arman"
+ },
+ "ea/the-king-hedging-forex/index.html": {
+  "en_desc": "The King Hedging Forex opens buy and sell, then adds to them on a step and a lot progression you set.",
+  "en_title": "The King Hedging Forex — MT4 hedging EA | Samir Arman"
+ },
+ "ea/the-top-king-hedging-forex/index.html": {
+  "en_desc": "The Top King Hedging Forex does not trade on arrival. It waits for a strong move across the previous four candles.",
+  "en_title": "The Top King Hedging Forex — MT4 hedging EA | Samir Arman"
+ },
+ "ea/xau-smart-grid-pro/index.html": {
+  "en_desc": "XAU Smart Grid Pro is a gold grid that only runs when there is a trend to run with.",
+  "en_title": "XAU Smart Grid Pro — MT4 gold EA | Samir Arman"
+ },
+ "ea/xau-smart-trend-ea-x1/index.html": {
+  "en_desc": "XAU Smart Trend EA X1 finds the swings in gold with ZigZag, then reads price action at those swing highs and lows to decide whether it is looking at a reversal.",
+  "en_title": "XAU Smart Trend EA X1 — MT4 gold EA | Samir Arman"
+ },
+ "index.html": {
+  "en_desc": "MQL4 and MQL5 developer. I build expert advisors from your specification, fix and convert your own source file, and 35 of my EAs are on the MQL5 Market.",
+  "en_title": "MT4 & MT5 Expert Advisor Developer — Samir Arman"
+ },
+ "strategies/gold-gap-retest/index.html": {
+  "en_desc": "Gold does not open where it closed. How I trade the retest of a weekend or session gap on XAUUSD, and the expert advisor built on it.",
+  "en_title": "Gold Gap Retest Strategy for XAUUSD"
+ },
+ "strategies/gold-supertrend-flip/index.html": {
+  "en_desc": "The opposite habit to the first two: no grid, no averaging, no second chance at the same idea. One line, one stop and one target, on gold.",
+  "en_title": "Supertrend Flip Strategy for Gold — One Stop, One Target"
+ },
+ "strategies/hedging-basket/index.html": {
+  "en_desc": "Open both sides of the same symbol, then close the pair as one position when the market gives back what it took. The strategy behind my hedging expert advisors.",
+  "en_title": "Hedging Basket Strategy for MT4 & MT5 — One Close"
+ },
+ "strategies/index.html": {
+  "en_desc": "The families my expert advisors fall into, the strategies written out under each, and the advisors that trade them.",
+  "en_title": "Hedging, Gap and Supertrend Strategies for Gold and Forex"
+ },
+ "work/index.html": {
+  "en_desc": "Custom MetaTrader work: a new EA from your specification, fixes to your own source file, or a conversion between MQL4 and MQL5. Price and date agreed first.",
+  "en_title": "EA Development, Fixes and MQL4 to MQL5 Conversion"
+ }
+}
