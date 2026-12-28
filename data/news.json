@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T19:07:36Z",
+ "fetched_at": "2026-12-28T20:08:21Z",
  "sources": {
   "fed": {
    "ok": true,
@@ -19,7 +19,7 @@
  },
  "bls": {
   "ok": true,
-  "fetched_at": "2026-12-28T14:05:54Z",
+  "fetched_at": "2026-12-28T20:08:43Z",
   "source": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
   "series": [
    {
@@ -51,13 +51,35 @@
    }
   ]
  },
- "bls_state": "reused",
+ "bls_state": "fetched",
  "counts": {
   "fed": 4,
   "ecb": 4,
   "gv": 10
  },
  "items": [
+  {
+   "id": "e34d63301c45b72f",
+   "source": "gv",
+   "headline": "تعرّفوا على منصورات أوري توكي ألابي، مترجمة اليوروبا لدى جلوبال فويسز",
+   "publisher": "Global Voices",
+   "author": "عمرو علي",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/28/101096/",
+   "published_at": "2026-12-28T19:16:04Z",
+   "lang": "ar"
+  },
+  {
+   "id": "a469d54c0b1db3c9",
+   "source": "gv",
+   "headline": "هايتي: مقاولة تحقق نجاحًا بفضل ترويج للمنتجات المحلية",
+   "publisher": "Global Voices",
+   "author": "نصيرة بلامين",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/27/100863/",
+   "published_at": "2026-12-27T18:59:52Z",
+   "lang": "ar"
+  },
   {
    "id": "eaf2484680515659",
    "source": "gv",
@@ -233,28 +255,6 @@
    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
    "published_at": "2026-12-17T13:15:00Z",
    "lang": "en"
-  },
-  {
-   "id": "3f8d0e68442a5472",
-   "source": "gv",
-   "headline": "هل يمكن لسياسة سلام وطنية جديدة أن تعالج المشكلات الأمنية في نيجيريا؟",
-   "publisher": "Global Voices",
-   "author": "Wessam Osama",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/17/99293/",
-   "published_at": "2026-12-17T01:40:03Z",
-   "lang": "ar"
-  },
-  {
-   "id": "378da4bdedd928de",
-   "source": "gv",
-   "headline": "ما ثمن إعادة الشبكات الاجتماعية في الغابون؟",
-   "publisher": "Global Voices",
-   "author": "نصيرة بلامين",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/16/100467/",
-   "published_at": "2026-12-16T21:32:02Z",
-   "lang": "ar"
   }
  ]
 }
