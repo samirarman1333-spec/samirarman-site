@@ -295,7 +295,15 @@ def preload_hero(depth):
                asset('assets/img/brand/mask-hero-800.webp', depth)))
 
 
-def head(lang, depth, title, description, page_class='', sheet='design', path='index.html', ld='', base=''):
+# Search Console holds the property at the registered prefix
+# https://samirarman1333-spec.github.io/samirarman-site/ by HTML tag. Until this
+# went in, the only copy of the token was on the old build, outside that prefix,
+# where Google cannot re-check it. It belongs on the home page of the property
+# itself, in both languages.
+GOOGLE_VERIFY = '<meta name="google-site-verification" content="D3jgV7nRM-tUC-nUllYDeuW8qCGRdo4D3bODeNNdElc">'
+
+
+def head(lang, depth, title, description, page_class='', sheet='design', path='index.html', ld='', base='', verify=''):
     title = fit_title(title)
     description = fit_desc(description)
     base_tag = ('<base href="%s">' % base) if base else ''
@@ -319,7 +327,7 @@ def head(lang, depth, title, description, page_class='', sheet='design', path='i
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="theme-color" content="#14161a">
-<link rel="canonical" href="{canon}">
+{verify}<link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="en" href="{en_url}">
 <link rel="alternate" hreflang="ar" href="{ar_url}">
 <link rel="alternate" hreflang="x-default" href="{en_url}">
@@ -4437,7 +4445,8 @@ def build_home_v2(lang, depth):
     tour_aria = {'en': 'Play the seven-minute tour of the site',
                  'ar': 'شغّل جولة الموقع، سبع دقائق'}
     return (head(lang, depth, SITE['brand']['name'] + ' — ' + t(h['title'], lang), t(h['lede'], lang), 'page-home', 'index',
-                 path=prefix(lang) + 'index.html', ld=preload_hero(depth) + ld_home(lang))
+                 path=prefix(lang) + 'index.html', ld=preload_hero(depth) + ld_home(lang),
+                 verify=GOOGLE_VERIFY)
             + tpl.header(lang, depth, 'home', 'index.html', lab)
             + '<main>' + SPRITE
             # the hero is its own full-width band, outside the text column, so its
