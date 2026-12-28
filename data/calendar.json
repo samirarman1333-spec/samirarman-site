@@ -1,33 +1,17 @@
 {
- "fetched_at": "2026-12-28T01:01:21Z",
- "fetched_label": "1:01 GMT, 28 December 2026",
+ "fetched_at": "2026-12-28T02:01:41Z",
+ "fetched_label": "2:01 GMT, 28 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
   "high": 4,
-  "medium": 39,
-  "low": 152,
+  "medium": 40,
+  "low": 151,
   "none": 0
  },
- "shown": 43,
+ "shown": 44,
  "released": 3,
  "events": [
-  {
-   "utc": "2026-12-27T01:30:00Z",
-   "cur": "CNY",
-   "name": "Industrial Profit YTD y/y",
-   "imp": "low",
-   "actual": "14.8%",
-   "forecast": null,
-   "previous": "16.0%",
-   "revised": null,
-   "a": 14.8,
-   "f": null,
-   "p": 16,
-   "released": true,
-   "source": "http://www.stats.gov.cn/english/",
-   "id": "a:156010014"
-  },
   {
    "utc": "2026-12-27T11:00:00Z",
    "cur": "ILS",
@@ -3131,6 +3115,22 @@
    "released": false,
    "source": "",
    "id": "b:tr:imports"
+  },
+  {
+   "utc": "2026-12-31T07:00:00Z",
+   "cur": "TRY",
+   "name": "Balance of Trade Final",
+   "imp": "medium",
+   "actual": null,
+   "forecast": "$-10.4B",
+   "previous": "$-6.7B",
+   "revised": null,
+   "a": null,
+   "f": -10.4,
+   "p": -6.71,
+   "released": false,
+   "source": "",
+   "id": "b:tr:balance-of-trade"
   }
  ]
 }
