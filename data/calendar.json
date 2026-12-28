@@ -1,15 +1,15 @@
 {
- "fetched_at": "2026-12-28T16:06:55Z",
- "fetched_label": "16:06 GMT, 28 December 2026",
+ "fetched_at": "2026-12-28T17:07:27Z",
+ "fetched_label": "17:07 GMT, 28 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
   "high": 4,
-  "medium": 41,
-  "low": 150,
+  "medium": 39,
+  "low": 152,
   "none": 0
  },
- "shown": 45,
+ "shown": 43,
  "released": 6,
  "events": [
   {
@@ -1355,38 +1355,6 @@
    "released": false,
    "source": "https://www.dallasfed.org",
    "id": "a:840060004"
-  },
-  {
-   "utc": "2026-12-29T16:00:00Z",
-   "cur": "RUB",
-   "name": "Inflation Rate YoY",
-   "imp": "medium",
-   "actual": null,
-   "forecast": "7.5%",
-   "previous": "7.3%",
-   "revised": null,
-   "a": null,
-   "f": 7.5,
-   "p": 7.3,
-   "released": false,
-   "source": "",
-   "id": "b:ru:inflation-rate"
-  },
-  {
-   "utc": "2026-12-29T16:00:00Z",
-   "cur": "RUB",
-   "name": "Inflation Rate MoM",
-   "imp": "medium",
-   "actual": null,
-   "forecast": "0.4%",
-   "previous": "0.8%",
-   "revised": null,
-   "a": null,
-   "f": 0.4,
-   "p": 0.8,
-   "released": false,
-   "source": "",
-   "id": "b:ru:inflation-rate-mom"
   },
   {
    "utc": "2026-12-29T18:00:00Z",
@@ -3131,6 +3099,38 @@
    "released": false,
    "source": "",
    "id": "b:pl:inflation-rate"
+  },
+  {
+   "utc": "2026-12-31T08:30:00Z",
+   "cur": "PLN",
+   "name": "Inflation Rate MoM Prel",
+   "imp": "low",
+   "actual": null,
+   "forecast": "0.0%",
+   "previous": "-0.2%",
+   "revised": null,
+   "a": null,
+   "f": 0.0,
+   "p": -0.2,
+   "released": false,
+   "source": "",
+   "id": "b:pl:inflation-rate-mom"
+  },
+  {
+   "utc": "2026-12-31T08:30:00Z",
+   "cur": "HKD",
+   "name": "HKMA M3 Money Supply y/y",
+   "imp": "low",
+   "actual": null,
+   "forecast": "10.3%",
+   "previous": "7.4%",
+   "revised": null,
+   "a": null,
+   "f": 10.3,
+   "p": 7.4,
+   "released": false,
+   "source": "https://www.hkma.gov.hk/eng/",
+   "id": "a:344010002"
   }
  ]
 }
