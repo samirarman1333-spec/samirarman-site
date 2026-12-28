@@ -204,8 +204,15 @@ def refresh_history(events_path, out_path, base, now, max_age_hours, per_series=
             rows = [row(e) for e in rows if isinstance(e, dict) and e.get('time')]
             # The first scheduled print ahead is worth keeping: for a monthly
             # series it is the only place the next date exists outside the
-            # seven day window of the snapshot.
-            ahead = sorted((r for r in rows if not r['released']), key=lambda r: r['utc'])
+            # seven day window of the snapshot. "No actual" is not the same as
+            # "still ahead": the feed also returns past prints it never filled
+            # in, and the earliest of those would win the sort, then be dropped
+            # by the expiry sweep below, leaving the page with no next date at
+            # all while a real one sat further down the list.
+            ahead = sorted((r for r in rows
+                            if not r['released']
+                            and dt.datetime.fromisoformat(r['utc'].replace('Z', '+00:00')) > now),
+                           key=lambda r: r['utc'])
             if ahead:
                 nxt[eid] = {'utc': ahead[0]['utc'], 'forecast': ahead[0]['forecast']}
             rows = [r for r in rows if r['released']]
