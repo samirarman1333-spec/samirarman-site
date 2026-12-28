@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T14:05:53Z",
+ "fetched_at": "2026-12-28T15:06:18Z",
  "sources": {
   "fed": {
    "ok": true,
@@ -8,12 +8,12 @@
   },
   "ecb": {
    "ok": true,
-   "items": 6,
+   "items": 5,
    "error": null
   },
   "gv": {
    "ok": true,
-   "items": 8,
+   "items": 9,
    "error": null
   }
  },
@@ -51,13 +51,24 @@
    }
   ]
  },
- "bls_state": "fetched",
+ "bls_state": "reused",
  "counts": {
   "fed": 4,
-  "ecb": 6,
-  "gv": 8
+  "ecb": 5,
+  "gv": 9
  },
  "items": [
+  {
+   "id": "f7510b64ecb184e4",
+   "source": "gv",
+   "headline": "مصمم للعيش على متن قارب والانجراف على الأرض: معاناة مجتمع بيدي في بنغلاديش من نظام الإسكان",
+   "publisher": "Global Voices",
+   "author": "نصيرة بلامين",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/24/100615/",
+   "published_at": "2026-12-24T22:36:50Z",
+   "lang": "ar"
+  },
   {
    "id": "d531088ef6edefd4",
    "source": "fed",
@@ -243,17 +254,6 @@
    "domain": "",
    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
    "published_at": "2026-12-14T16:40:00Z",
-   "lang": "en"
-  },
-  {
-   "id": "8205b0ecc9dc940e",
-   "source": "ecb",
-   "headline": "ECB adopts opinions on appointment of its future President and two Executive Board members",
-   "publisher": "European Central Bank",
-   "author": "",
-   "domain": "",
-   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
-   "published_at": "2026-12-14T15:00:00Z",
    "lang": "en"
   }
  ]
