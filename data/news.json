@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T15:06:18Z",
+ "fetched_at": "2026-12-28T16:06:44Z",
  "sources": {
   "fed": {
    "ok": true,
@@ -13,7 +13,7 @@
   },
   "gv": {
    "ok": true,
-   "items": 9,
+   "items": 10,
    "error": null
   }
  },
@@ -55,9 +55,31 @@
  "counts": {
   "fed": 4,
   "ecb": 5,
-  "gv": 9
+  "gv": 10
  },
  "items": [
+  {
+   "id": "eaf2484680515659",
+   "source": "gv",
+   "headline": "فضاء إيجابي ودعم للمهنيين المستقلين: حوار مع مؤسسات تيم ترانسلاتور",
+   "publisher": "Global Voices",
+   "author": "نصيرة بلامين",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/27/100491/",
+   "published_at": "2026-12-27T15:40:03Z",
+   "lang": "ar"
+  },
+  {
+   "id": "af6416c96877d029",
+   "source": "gv",
+   "headline": "المؤتمر الدولي للصحة العامة في أفريقيا 2026: حسم السيادة الصحية في الموازنات",
+   "publisher": "Global Voices",
+   "author": "إبراهيم رجب",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/25/101196/",
+   "published_at": "2026-12-25T15:01:26Z",
+   "lang": "ar"
+  },
   {
    "id": "f7510b64ecb184e4",
    "source": "gv",
@@ -67,6 +89,17 @@
    "domain": "",
    "url": "https://ar.globalvoices.org/2026/12/24/100615/",
    "published_at": "2026-12-24T22:36:50Z",
+   "lang": "ar"
+  },
+  {
+   "id": "456bf24dfb773af0",
+   "source": "gv",
+   "headline": "المحو الرقمي: كيف اسكتت منصات التواصل الاجتماعي الفلسطينيين في عام 2024",
+   "publisher": "Global Voices",
+   "author": "Malaak Zaro",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/23/101117/",
+   "published_at": "2026-12-23T15:07:43Z",
    "lang": "ar"
   },
   {
@@ -221,28 +254,6 @@
    "domain": "",
    "url": "https://ar.globalvoices.org/2026/12/16/100467/",
    "published_at": "2026-12-16T21:32:02Z",
-   "lang": "ar"
-  },
-  {
-   "id": "b756cd9bf8bfc13e",
-   "source": "gv",
-   "headline": "استمرار معاناة اللاجئين السوريين في لبنان بعد عام من فقدانهم للخدمات الطبية",
-   "publisher": "Global Voices",
-   "author": "Zahraa Haj Najeeb",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/16/100927/",
-   "published_at": "2026-12-16T01:30:46Z",
-   "lang": "ar"
-  },
-  {
-   "id": "ea0dc28bc7e0ee4f",
-   "source": "gv",
-   "headline": "صوت المقاومة",
-   "publisher": "Global Voices",
-   "author": "آية وصال دغموس",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/15/99707/",
-   "published_at": "2026-12-15T01:03:27Z",
    "lang": "ar"
   },
   {
