@@ -1245,6 +1245,15 @@ CAL_MONTHS = {
     'ar': ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
            'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
 }
+CAL_DAYS_SHORT = {
+    'en': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    'ar': ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'],
+}
+CAL_MONTHS_SHORT = {
+    'en': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+           'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    'ar': CAL_MONTHS['ar'],
+}
 CAL_DAYS = {
     'en': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     'ar': ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'],
@@ -1271,6 +1280,15 @@ def load_calendar():
 
 def cal_dt(s):
     return dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
+
+
+def cal_day_time(utc, lang):
+    """The day and the time on the "next high impact" card. Without the day a
+    Wednesday release reads as today's. Rendered in UTC; the page script
+    rewrites it in the reader's own zone."""
+    d = cal_dt(utc)
+    return '%s %d %s %s' % (CAL_DAYS_SHORT[lang][d.weekday()], d.day,
+                            CAL_MONTHS_SHORT[lang][d.month - 1], d.strftime('%H:%M'))
 
 
 def cal_range(first, last, lang):
@@ -1313,6 +1331,7 @@ CAL_T = {
         h1='The economic week, in your own time.',
         lede='Every release worth knowing about for the rest of this week, with the print that came in. The times follow your device’s clock, so the page reads the same in Cairo, London or New York.',
         next_k='Next high impact',
+        series_h='Every release with a page of its own',
         chip_all='Everything on the page', chip_high='High impact only', cur_all='Any currency',
         th=('Time', 'Cur', 'Event', 'Impact', 'Actual', 'Forecast', 'Previous'),
         today='Today', releases='releases',
@@ -1336,6 +1355,7 @@ CAL_T = {
         h1='الأسبوع الاقتصادي، بتوقيتك أنت.',
         lede='كل بيان يستحق الانتباه في بقية هذا الأسبوع، مع الرقم الذي صدر فعلًا. الأوقات تتبع ساعة جهازك، فتقرأ الصفحة نفسها في القاهرة ولندن ونيويورك.',
         next_k='التالي عالي التأثير',
+        series_h='كل بيان له صفحة خاصة',
         chip_all='كل ما على الصفحة', chip_high='عالي التأثير فقط', cur_all='كل العملات',
         th=('الوقت', 'العملة', 'الحدث', 'التأثير', 'الفعلي', 'المتوقع', 'السابق'),
         today='اليوم', releases='بيانًا',
@@ -1404,6 +1424,12 @@ CAL_JS = """
   var fDay = fmt({weekday: 'long', day: 'numeric', month: 'long'});
   var fKey = new Intl.DateTimeFormat('en-CA', {year: 'numeric', month: '2-digit', day: '2-digit', timeZone: tz});
   var todayKey = fKey.format(new Date());
+  var fDayShort = fmt({weekday: 'short', day: 'numeric', month: 'short'});
+  function dayTime(d) {
+    var day = fDayShort ? fDayShort.format(d) : '';
+    var t = fTime ? fTime.format(d) : '';
+    return day ? day + ' ' + t : t;
+  }
 
   var tbody = document.querySelector('.cal tbody');
   if (!tbody) return;
@@ -1412,8 +1438,45 @@ CAL_JS = """
   Array.prototype.forEach.call(document.querySelectorAll('time[data-utc]'), function (t) {
     if (!fTime) return;
     var d = new Date(t.getAttribute('data-utc'));
-    if (!isNaN(d)) t.textContent = fTime.format(d);
+    if (isNaN(d)) return;
+    // The table's cells sit under a day heading, so the clock is enough there.
+    // The card stands on its own and needs the day with it.
+    t.textContent = t.hasAttribute('data-day') ? dayTime(d) : fTime.format(d);
   });
+
+  // The card says "next high impact". The server picks it from the snapshot's
+  // own timestamp, which is the wrong clock once the snapshot is a few hours
+  // old, so the card is re-picked here from the rows on the page: the first
+  // high impact release still ahead of the reader. When the window holds none,
+  // the card is not shown at all rather than naming a release that has gone.
+  var card = document.getElementById('nextup');
+  if (card) {
+    var pick = null;
+    rows.forEach(function (r) {
+      if (r.getAttribute('data-imp') !== 'high') return;
+      var d = new Date(r.getAttribute('data-utc'));
+      if (isNaN(d) || d.getTime() <= Date.now()) return;
+      if (!pick || d < pick.d) pick = {d: d, iso: r.getAttribute('data-utc'), row: r};
+    });
+    if (!pick) {
+      card.style.display = 'none';
+    } else {
+      var when = card.querySelector('.when');
+      var what = card.querySelector('.what');
+      var cd = card.querySelector('.cd');
+      var nameCell = pick.row.querySelector('td.name');
+      if (when) {
+        while (when.firstChild) when.removeChild(when.firstChild);
+        var stamp = document.createElement('time');
+        stamp.setAttribute('data-utc', pick.iso);
+        stamp.textContent = dayTime(pick.d);
+        when.appendChild(stamp);
+        when.appendChild(document.createTextNode(' \u00b7 ' + pick.row.getAttribute('data-cur')));
+      }
+      if (what && nameCell) what.innerHTML = nameCell.innerHTML;
+      if (cd) cd.setAttribute('data-count', pick.iso);
+    }
+  }
 
   // The counts and the week range above the table are written by the server
   // from the whole snapshot, in UTC. The reader's own day decides which rows
@@ -1617,9 +1680,10 @@ def build_calendar_page(lang, depth):
     high = [r for r in shown if r['imp'] == 'high']
     curs = collections.Counter(r['cur'] for r in shown)
     major = [c for c in CAL_MAJOR if c in curs]
-    today_utc = cal_dt(model['fetched_at']).date()
-    forward = [r for r in shown if cal_dt(r['utc']).date() >= today_utc] or shown
-    first, last = cal_dt(forward[0]['utc']), cal_dt(shown[-1]['utc'])
+    # The label has to describe the table under it. The server renders every row
+    # in the snapshot, so the range spans every row here; the page script
+    # rewrites it to the rows the reader's own day keeps.
+    first, last = cal_dt(shown[0]['utc']), cal_dt(shown[-1]['utc'])
     released = sum(1 for r in shown if r['released'])
     nxt = next((r for r in high if cal_dt(r['utc']) > cal_dt(model['fetched_at'])), None)
 
@@ -1648,12 +1712,29 @@ def build_calendar_page(lang, depth):
     if nxt:
         d = cal_dt(nxt['utc'])
         next_html = (
-            '<div class="nextup">'
-            '<div><div class="who">%s</div><div class="when"><time data-utc="%s">%s</time> · %s</div></div>'
+            '<div class="nextup" id="nextup">'
+            '<div><div class="who">%s</div><div class="when">'
+            '<time data-utc="%s" data-day>%s</time> · %s</div></div>'
             '<div class="what">%s</div>'
             '<div class="cd" data-count="%s" data-long></div>'
-            '</div>') % (esc(T['next_k']), nxt['utc'], d.strftime('%H:%M'), esc(nxt['cur']),
+            '</div>') % (esc(T['next_k']), nxt['utc'], esc(cal_day_time(nxt['utc'], lang)),
+                         esc(nxt['cur']),
                          cal_name_html(lang, nxt, cal_by_id().get(nxt.get('id') or '')), nxt['utc'])
+
+    # The hub has to link the twenty detail pages or they are orphans: a row
+    # only carries its link when that release happens to fall inside the
+    # snapshot's seven days, which most of them do not. This is the standing
+    # route into them, in the page's own language.
+    series = cal_curated()
+    series_html = ''
+    if series:
+        links = ''.join(
+            '<li><a href="%s/">%s</a></li>'
+            % (esc(e['slug']), esc((e.get(lang) or {}).get('name') or e['en']['name']))
+            for e in series)
+        series_html = ('<nav class="cal-series" aria-label="%s">'
+                       '<p class="muted">%s</p><ul class="pairs">%s</ul></nav>'
+                       % (esc(T['series_h']), esc(T['series_h']), links))
 
     notes = ''.join('<p>%s</p>' % p for p in T['note'])
     stale_html = ('<p class="stale-note" id="stalewarn" data-fetched="%s" hidden>%s</p>'
@@ -1673,7 +1754,7 @@ def build_calendar_page(lang, depth):
         '<div class="filters"><div class="filter-in">'
         '<div class="chips">%s</div><div class="chips cal-cur">%s</div>'
         '<p class="muted cal-tz">%s</p></div></div>'
-        '%s<div class="empty" id="calempty"><p>%s</p></div>'
+        '%s%s<div class="empty" id="calempty"><p>%s</p></div>'
         '<noscript><p class="cal-noscript">%s</p></noscript>'
         '<div class="foot-note">%s</div>'
         '</div>') % (
@@ -1681,7 +1762,8 @@ def build_calendar_page(lang, depth):
             esc(T['eyebrow'] % cal_range(first, last, lang)),
             esc(T['h1']), esc(T['lede']), stats_html, stale_html, next_html,
             chips, cur_chips, T['tz'],
-            cal_table(lang, T, shown, model.get('fetched_at')), esc(T['nomatch']), esc(T['noscript']), notes)
+            cal_table(lang, T, shown, model.get('fetched_at')), series_html,
+            esc(T['nomatch']), esc(T['noscript']), notes)
 
     title = '%s — %s' % (T['h1'], 'Samir Arman' if lang == 'en' else 'سمير أرمان')
     desc = T['lede']
