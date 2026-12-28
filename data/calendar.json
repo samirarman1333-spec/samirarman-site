@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-28T07:03:36Z",
- "fetched_label": "7:03 GMT, 28 December 2026",
+ "fetched_at": "2026-12-28T07:41:36Z",
+ "fetched_label": "7:41 GMT, 28 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -257,14 +257,14 @@
    "cur": "TRY",
    "name": "Economic Confidence Index",
    "imp": "low",
-   "actual": null,
-   "forecast": "99",
-   "previous": "98",
+   "actual": "95.9",
+   "forecast": "99.0",
+   "previous": "98.4",
    "revised": null,
-   "a": null,
+   "a": 95.9,
    "f": 99,
    "p": 98.4,
-   "released": false,
+   "released": true,
    "source": "",
    "id": "b:tr:economic-optimism-index"
   },
