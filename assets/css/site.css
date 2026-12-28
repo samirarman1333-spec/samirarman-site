@@ -471,6 +471,20 @@ p { margin: 0 0 1em; }
   font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--ink);
   border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; background: #fff;
 }
+/* The release pages under the calendar table. These are links to other pages,
+   not filters, so they must not wear the filter chips' clothes: the page's own
+   filters sit above the table in that shape, and a visitor who taps one of
+   these expecting the table to narrow would be navigated away instead. A plain
+   list in as many columns as fit, quiet type, a hairline under each link. */
+.cal-series .pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 6px 26px; }
+.cal-series .pairs li { font-family: var(--sans); font-size: 14px; letter-spacing: 0;
+  border: 0; border-radius: 0; padding: 0; background: none; color: var(--ink-soft); }
+.cal-series .pairs a { color: var(--ink-soft); text-decoration: none;
+  border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+.cal-series .pairs a:hover, .cal-series .pairs a:focus-visible { color: var(--ink);
+  border-bottom-color: var(--ink); }
+
 .prints { width: 100%; border-collapse: collapse; margin-top: 4px; }
 .prints thead th {
   font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
