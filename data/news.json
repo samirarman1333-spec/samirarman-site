@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T03:02:04Z",
+ "fetched_at": "2026-12-28T04:02:23Z",
  "sources": {
   "fed": {
    "ok": true,
@@ -13,7 +13,7 @@
   },
   "gv": {
    "ok": true,
-   "items": 9,
+   "items": 8,
    "error": null
   }
  },
@@ -55,7 +55,7 @@
  "counts": {
   "fed": 4,
   "ecb": 6,
-  "gv": 9
+  "gv": 8
  },
  "items": [
   {
@@ -255,17 +255,6 @@
    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
    "published_at": "2026-12-14T15:00:00Z",
    "lang": "en"
-  },
-  {
-   "id": "d9fc2069bf1818ad",
-   "source": "gv",
-   "headline": "يمكن لروبوت الدردشة العامل بالذكاء الاصطناعي شرح حقوقك. لكن هل يحقق العدالة؟",
-   "publisher": "Global Voices",
-   "author": "Hawraa Mohammed",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/14/100876/",
-   "published_at": "2026-12-14T03:03:10Z",
-   "lang": "ar"
   }
  ]
 }
