@@ -7,7 +7,7 @@
    "dir": "up-good",
    "en": {
     "name": "Nonfarm Payrolls",
-    "measures": "The monthly change in the number of paid employees in the United States outside farming, from the establishment survey of businesses and government agencies. The Bureau of Labor Statistics publishes it on the first Friday of the month, in the same release as the unemployment rate and average hourly earnings.",
+    "measures": "The monthly change in the number of paid employees in the United States outside farming, from the establishment survey of businesses and government agencies. The Bureau of Labor Statistics publishes it on the first Friday of the month in most months, and on the second Friday when the survey week falls late or the first Friday is a public holiday, in the same release as the unemployment rate and average hourly earnings.",
     "why": "It is the fastest read on whether the American labour market is still adding jobs, and the Fed has an employment half to its mandate. A strong print pushes rate cuts further out, lifts the two year yield and the dollar, and gold usually pays for that with a lower price, because gold pays no yield and a stronger dollar makes it dearer outside America. A weak print does the reverse. The size of the move depends less on the number than on the distance between the number and the forecast.",
     "pairs": [
      "XAU/USD",
@@ -20,7 +20,7 @@
    },
    "ar": {
     "name": "التوظيف غير الزراعي",
-    "measures": "التغيّر الشهري في عدد العاملين بأجر في الولايات المتحدة خارج القطاع الزراعي، من مسح المنشآت الذي يغطي شركات وجهات حكومية. ينشره مكتب إحصاءات العمل في أول جمعة من الشهر، وفي البيان نفسه معدل البطالة ومتوسط الأجر في الساعة.",
+    "measures": "التغيّر الشهري في عدد العاملين بأجر في الولايات المتحدة خارج القطاع الزراعي، من مسح المنشآت الذي يغطي شركات وجهات حكومية. ينشره مكتب إحصاءات العمل في أول جمعة من الشهر في معظم الأشهر، ويصدر في الجمعة الثانية إذا جاء أسبوع المسح متأخرًا أو وقعت أول جمعة في عطلة رسمية، ومعه في البيان نفسه معدل البطالة ومتوسط الأجر في الساعة.",
     "why": "هو أسرع قراءة لما إذا كان سوق العمل الأمريكي ما زال يضيف وظائف، ولدى الفيدرالي نصف من تكليفه متعلق بالتوظيف. رقم قوي يؤجل خفض الفائدة، يرفع عائد السنتين والدولار، ويأخذ من الذهب عادةً ثمن ذلك، لأن الذهب لا يدفع عائدًا ولأن الدولار الأقوى يجعله أغلى خارج أمريكا. الرقم الضعيف يفعل العكس. وحجم الحركة لا يعتمد على الرقم نفسه بقدر ما يعتمد على المسافة بينه وبين المتوقع.",
     "pairs": [
      "XAU/USD",
