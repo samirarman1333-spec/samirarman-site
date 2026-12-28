@@ -29,38 +29,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 # at. Both can be overridden for a deploy build, so the move to another
 # address is one run and never an edit to this file.
 DIST = os.environ.get('DIST_DIR') or os.path.join(ROOT, 'docs')
-# The FAQ answer about trials names a count, so the count is written from the
-# data instead of being typed: it reads the same "trial": true flag in
-# data/ea-facts.json that the trial line beside the buy button reads, and it
-# follows that flag when a sixteenth product becomes buildable. English pages
-# take Western digits, Arabic pages Arabic-Indic digits.
-_AR_DIGITS = str.maketrans('0123456789', '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669')
-
-
-def _trial_numbers():
-    facts = json.load(open(os.path.join(ROOT, 'data/ea-facts.json'), encoding='utf-8'))
-    total = len(facts)
-    n = sum(1 for f in facts.values() if isinstance(f, dict) and f.get('trial'))
-    return n, total
-
-
 def _localize(obj, lang='en'):
-    """Fill {trial_n} and {trial_total} in a loaded JSON tree, per language."""
-    n, total = _trial_numbers()
-
-    def digits(x, lg):
-        return str(x).translate(_AR_DIGITS) if lg == 'ar' else str(x)
-
-    def walk(o, cur):
-        if isinstance(o, dict):
-            return {k: walk(v, k if k in ('en', 'ar') else cur) for k, v in o.items()}
-        if isinstance(o, list):
-            return [walk(v, cur) for v in o]
-        if isinstance(o, str) and ('{trial_n}' in o or '{trial_total}' in o):
-            return o.replace('{trial_n}', digits(n, cur)).replace('{trial_total}', digits(total, cur))
-        return o
-
-    return walk(obj, lang)
+    """Load a JSON tree as it stands. It used to fill the trial count the FAQ
+    named; the trial offer was withdrawn on 28 December and the count went with
+    it, so nothing is substituted any more."""
+    return obj
 
 
 SITE = _localize(json.load(open(os.path.join(ROOT, 'data/site.json'), encoding='utf-8')))
@@ -4082,24 +4055,18 @@ def ea_recommended_html(lang, got):
             % (esc(head), esc(lead), esc(col_k), esc(col_v), ''.join(rows)))
 
 
-def ea_cta_html(lang, url, trial=False):
+def ea_cta_html(lang, url):
     """How to buy it, on the first screen: one button and one line that says
     where the money, the licence and the reviews actually live. No price here:
-    the price is on MQL5 and changes there.
-
-    The ten-day line is his own words, approved 26 December, and it is printed
-    only for the products that can actually be built for a trial. That is not a
-    judgement made here: it is "trial": true in data/ea-facts.json, so the next
-    product that becomes buildable is one value away."""
+    the price is on MQL5 and changes there. Nothing is promised beside the
+    button: the trial offer was withdrawn on 28 December and its line is gone
+    from every page."""
     label = {'en': 'Buy on MQL5', 'ar': 'اشتري من MQL5'}[lang]
-    trial_line = {'en': "Try 10 days before you buy. Purchase or rent from the product's MQL5 page.",
-                  'ar': 'جرّب ١٠ أيام قبل ما تشتري. الشراء أو الإيجار من صفحة الإكسبيرت على MQL5.'}[lang]
     note = {'en': 'Opens my product page on the MQL5 Market, where you pay, the licence is issued and the reviews are.',
             'ar': 'يفتح صفحة المنتج الخاصة بي على سوق MQL5: الدفع هناك، والرخصة تُصدر هناك، والتقييمات هناك.'}[lang]
-    trial_html = ('<p class="ea-cta-note">%s</p>' % esc(trial_line)) if trial else ''
     return ('<p class="ea-cta"><a class="btn" href="%s" target="_blank" rel="noopener noreferrer">'
-            '%s <span class="arw" aria-hidden="true">→</span></a></p>%s<p class="ea-cta-note">%s</p>'
-            % (url, esc(label), trial_html, esc(note)))
+            '%s <span class="arw" aria-hidden="true">→</span></a></p><p class="ea-cta-note">%s</p>'
+            % (url, esc(label), esc(note)))
 
 
 def ea_buy_panel_html(lang, url):
@@ -4205,7 +4172,7 @@ def build_ea_v4(lang, depth, ea):
             + '<p class="ea-lede">' + esc(blurb) + '</p>'
             + '<p class="ea-owner">' + esc(owner) + '</p>'
             + ea_facts_html(lang, depth, ea, platform_row=not tag_html)
-            + ea_cta_html(lang, url, bool((EA_FACTS.get(slug) or {}).get('trial')))
+            + ea_cta_html(lang, url)
             + '</div>'
             + '<div class="ea-hero-art">' + cover_html + '</div>'
             + '</div>'
