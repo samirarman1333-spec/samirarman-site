@@ -1,49 +1,17 @@
 {
- "fetched_at": "2026-12-29T09:12:49Z",
- "fetched_label": "9:12 GMT, 29 December 2026",
+ "fetched_at": "2026-12-29T09:50:46Z",
+ "fetched_label": "9:50 GMT, 29 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
   "high": 4,
   "medium": 38,
-  "low": 155,
+  "low": 153,
   "none": 0
  },
  "shown": 42,
  "released": 12,
  "events": [
-  {
-   "utc": "2026-12-28T09:30:00Z",
-   "cur": "EUR",
-   "name": "Retail Sales MoM",
-   "imp": "low",
-   "actual": "0.5%",
-   "forecast": "0.6%",
-   "previous": "-1.0%",
-   "revised": "-1.4%",
-   "a": 0.5,
-   "f": 0.6,
-   "p": -1.0,
-   "released": true,
-   "source": "",
-   "id": "b:si:retail-sales-mom"
-  },
-  {
-   "utc": "2026-12-28T09:30:00Z",
-   "cur": "EUR",
-   "name": "Retail Sales YoY",
-   "imp": "low",
-   "actual": "4.4%",
-   "forecast": "3.0%",
-   "previous": "3.9%",
-   "revised": "3.3%",
-   "a": 4.4,
-   "f": 3.0,
-   "p": 3.9,
-   "released": true,
-   "source": "",
-   "id": "b:si:retail-sales-yoy"
-  },
   {
    "utc": "2026-12-28T10:30:00Z",
    "cur": "INR",
