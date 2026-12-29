@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29T10:12:55Z",
+ "fetched_at": "2026-12-29T11:13:16Z",
  "sources": {
   "fed": {
    "ok": true,
@@ -58,6 +58,17 @@
   "gv": 10
  },
  "items": [
+  {
+   "id": "f54e2e5f77125ec2",
+   "source": "gv",
+   "headline": "العمل الدؤوب لصون أنظمتنا العدلية",
+   "publisher": "Global Voices",
+   "author": "Malaak Zaro",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/29/101357/",
+   "published_at": "2026-12-29T10:21:36Z",
+   "lang": "ar"
+  },
   {
    "id": "7224a8b329c1c646",
    "source": "gv",
@@ -188,17 +199,6 @@
    "domain": "",
    "url": "https://ar.globalvoices.org/2026/12/19/101119/",
    "published_at": "2026-12-19T10:53:05Z",
-   "lang": "ar"
-  },
-  {
-   "id": "25a7ec7b6010637c",
-   "source": "gv",
-   "headline": "ماما أليتا الإندونيسية: لا تنتظروا إذنًا لحماية أمنا الطبيعة",
-   "publisher": "Global Voices",
-   "author": "غيث محفوض",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/19/100895/",
-   "published_at": "2026-12-19T03:38:49Z",
    "lang": "ar"
   },
   {
