@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-29T00:15:26Z",
- "fetched_label": "0:15 GMT, 29 December 2026",
+ "fetched_at": "2026-12-29T01:09:44Z",
+ "fetched_label": "1:09 GMT, 29 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -813,22 +813,6 @@
    "id": "a:410010008"
   },
   {
-   "utc": "2026-12-29T00:01:00Z",
-   "cur": "EUR",
-   "name": "Consumer Confidence",
-   "imp": "low",
-   "actual": null,
-   "forecast": "60",
-   "previous": "60",
-   "revised": null,
-   "a": null,
-   "f": 60,
-   "p": 59.7,
-   "released": false,
-   "source": "",
-   "id": "b:ie:consumer-confidence"
-  },
-  {
    "utc": "2026-12-29T01:00:00Z",
    "cur": "PHP",
    "name": "Exports YoY",
@@ -1323,6 +1307,22 @@
    "released": false,
    "source": "https://travail-emploi.gouv.fr/",
    "id": "a:250040001"
+  },
+  {
+   "utc": "2026-12-30T00:01:00Z",
+   "cur": "EUR",
+   "name": "Consumer Confidence",
+   "imp": "low",
+   "actual": null,
+   "forecast": "60",
+   "previous": "60",
+   "revised": null,
+   "a": null,
+   "f": 60,
+   "p": 59.7,
+   "released": false,
+   "source": "",
+   "id": "b:ie:consumer-confidence"
   },
   {
    "utc": "2026-12-30T06:00:00Z",
