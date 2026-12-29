@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-29T04:10:46Z",
- "fetched_label": "4:10 GMT, 29 December 2026",
+ "fetched_at": "2026-12-29T05:55:27Z",
+ "fetched_label": "5:55 GMT, 29 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,38 +12,6 @@
  "shown": 42,
  "released": 11,
  "events": [
-  {
-   "utc": "2026-12-28T05:00:00Z",
-   "cur": "SGD",
-   "name": "Industrial Production m/m",
-   "imp": "low",
-   "actual": "1.4%",
-   "forecast": "0.6%",
-   "previous": "7.1%",
-   "revised": "5.5%",
-   "a": 1.4,
-   "f": 0.6,
-   "p": 7.1,
-   "released": true,
-   "source": "https://www.singstat.gov.sg/",
-   "id": "a:702010006"
-  },
-  {
-   "utc": "2026-12-28T05:00:00Z",
-   "cur": "SGD",
-   "name": "Industrial Production y/y",
-   "imp": "low",
-   "actual": "10.8%",
-   "forecast": "5.1%",
-   "previous": "6.1%",
-   "revised": "6.2%",
-   "a": 10.8,
-   "f": 5.1,
-   "p": 6.1,
-   "released": true,
-   "source": "https://www.singstat.gov.sg/",
-   "id": "a:702010007"
-  },
   {
    "utc": "2026-12-28T06:00:00Z",
    "cur": "EUR",
@@ -3179,6 +3147,38 @@
    "released": false,
    "source": "https://www.dol.gov",
    "id": "a:840140003"
+  },
+  {
+   "utc": "2026-12-31T14:00:00Z",
+   "cur": "SAR",
+   "name": "Private Bank Lending YoY",
+   "imp": "low",
+   "actual": null,
+   "forecast": "6.0%",
+   "previous": "6.1%",
+   "revised": null,
+   "a": null,
+   "f": 6.0,
+   "p": 6.1,
+   "released": false,
+   "source": "",
+   "id": "b:sa:loan-growth"
+  },
+  {
+   "utc": "2026-12-31T14:00:00Z",
+   "cur": "SAR",
+   "name": "M3 Money Supply YoY",
+   "imp": "low",
+   "actual": null,
+   "forecast": "6.0%",
+   "previous": "6.5%",
+   "revised": null,
+   "a": null,
+   "f": 6.0,
+   "p": 6.5,
+   "released": false,
+   "source": "",
+   "id": "b:sa:money-supply-m3"
   }
  ]
 }
