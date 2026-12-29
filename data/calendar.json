@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-29T21:16:49Z",
- "fetched_label": "21:16 GMT, 29 December 2026",
+ "fetched_at": "2026-12-29T22:17:12Z",
+ "fetched_label": "22:17 GMT, 29 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -1099,22 +1099,6 @@
    "released": false,
    "source": "https://www.bde.es/bde/en/",
    "id": "a:724040001"
-  },
-  {
-   "utc": "2026-12-30T09:00:00Z",
-   "cur": "NOK",
-   "name": "Norges Bank Foreign Exchange Daily Purchase",
-   "imp": "low",
-   "actual": null,
-   "forecast": "$0.290B",
-   "previous": "$0.300B",
-   "revised": null,
-   "a": null,
-   "f": 0.289999,
-   "p": 0.3,
-   "released": false,
-   "source": "https://www.norges-bank.no/en/",
-   "id": "a:578030002"
   },
   {
    "utc": "2026-12-30T09:30:00Z",
@@ -2875,6 +2859,22 @@
    "released": false,
    "source": "https://www.markiteconomics.com",
    "id": "a:392500001"
+  },
+  {
+   "utc": "2027-01-04T00:30:00Z",
+   "cur": "KRW",
+   "name": "S&P Global Manufacturing PMI",
+   "imp": "low",
+   "actual": null,
+   "forecast": "51.2",
+   "previous": "52.4",
+   "revised": null,
+   "a": null,
+   "f": 51.2,
+   "p": 52.4,
+   "released": false,
+   "source": "https://www.markiteconomics.com",
+   "id": "a:410500001"
   }
  ]
 }
