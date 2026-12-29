@@ -1,49 +1,17 @@
 {
- "fetched_at": "2026-12-29T17:52:52Z",
- "fetched_label": "17:52 GMT, 29 December 2026",
+ "fetched_at": "2026-12-29T18:16:02Z",
+ "fetched_label": "18:16 GMT, 29 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
   "high": 4,
-  "medium": 34,
-  "low": 143,
+  "medium": 32,
+  "low": 145,
   "none": 0
  },
- "shown": 38,
+ "shown": 36,
  "released": 10,
  "events": [
-  {
-   "utc": "2026-12-28T18:00:00Z",
-   "cur": "USD",
-   "name": "2-Year Note Auction",
-   "imp": "medium",
-   "actual": null,
-   "forecast": null,
-   "previous": null,
-   "revised": null,
-   "a": null,
-   "f": null,
-   "p": null,
-   "released": false,
-   "source": "https://home.treasury.gov/",
-   "id": "a:840220010"
-  },
-  {
-   "utc": "2026-12-28T18:00:00Z",
-   "cur": "USD",
-   "name": "5-Year Note Auction",
-   "imp": "medium",
-   "actual": null,
-   "forecast": null,
-   "previous": null,
-   "revised": null,
-   "a": null,
-   "f": null,
-   "p": null,
-   "released": false,
-   "source": "https://home.treasury.gov/",
-   "id": "a:840220012"
-  },
   {
    "utc": "2026-12-28T20:30:00Z",
    "cur": "AUD",
@@ -2907,6 +2875,38 @@
    "released": false,
    "source": "https://www.customs.go.kr/english/main.do",
    "id": "a:410030001"
+  },
+  {
+   "utc": "2027-01-01T00:00:00Z",
+   "cur": "KRW",
+   "name": "Imports y/y",
+   "imp": "low",
+   "actual": null,
+   "forecast": "40.2%",
+   "previous": "42.4%",
+   "revised": null,
+   "a": null,
+   "f": 40.2,
+   "p": 42.4,
+   "released": false,
+   "source": "https://www.customs.go.kr/english/main.do",
+   "id": "a:410030002"
+  },
+  {
+   "utc": "2027-01-01T00:00:00Z",
+   "cur": "KRW",
+   "name": "Trade Balance",
+   "imp": "low",
+   "actual": null,
+   "forecast": "$41.058B",
+   "previous": "$48.650B",
+   "revised": null,
+   "a": null,
+   "f": 41.058,
+   "p": 48.65,
+   "released": false,
+   "source": "https://www.customs.go.kr/english/main.do",
+   "id": "a:410030003"
   }
  ]
 }
