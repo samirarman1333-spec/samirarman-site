@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T04:19:12Z",
+ "fetched_at": "2026-12-30T05:19:33Z",
  "sources": {
   "fed": {
    "ok": true,
@@ -58,6 +58,17 @@
   "gv": 10
  },
  "items": [
+  {
+   "id": "cb3ed121fec252d0",
+   "source": "gv",
+   "headline": "محكمة العدل الدولية تعلن عن ارتكاب ميانمار لإبادة جماعية بحق شعب الروهينغا",
+   "publisher": "Global Voices",
+   "author": "عمرو علي",
+   "domain": "",
+   "url": "https://ar.globalvoices.org/2026/12/30/101438/",
+   "published_at": "2026-12-30T04:21:39Z",
+   "lang": "ar"
+  },
   {
    "id": "e94e2af9cdba73f0",
    "source": "fed",
@@ -199,17 +210,6 @@
    "domain": "",
    "url": "https://ar.globalvoices.org/2026/12/20/100267/",
    "published_at": "2026-12-20T03:04:46Z",
-   "lang": "ar"
-  },
-  {
-   "id": "7377bbaa67d3cab7",
-   "source": "gv",
-   "headline": "كيف يجعل الناس في الجبل الأسود بلدهم أنظف",
-   "publisher": "Global Voices",
-   "author": "عمرو علي",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/19/101119/",
-   "published_at": "2026-12-19T10:53:05Z",
    "lang": "ar"
   },
   {
