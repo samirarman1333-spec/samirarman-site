@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-29T23:26:10Z",
- "fetched_label": "23:26 GMT, 29 December 2026",
+ "fetched_at": "2026-12-30T00:17:53Z",
+ "fetched_label": "0:17 GMT, 30 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -561,14 +561,14 @@
    "cur": "EUR",
    "name": "Consumer Confidence",
    "imp": "low",
-   "actual": null,
-   "forecast": "60",
-   "previous": "60",
+   "actual": "63.6",
+   "forecast": "60.0",
+   "previous": "59.7",
    "revised": null,
-   "a": null,
+   "a": 63.6,
    "f": 60,
    "p": 59.7,
-   "released": false,
+   "released": true,
    "source": "",
    "id": "b:ie:consumer-confidence"
   },
