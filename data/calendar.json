@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-30T21:25:22Z",
- "fetched_label": "21:25 GMT, 30 December 2026",
+ "fetched_at": "2026-12-30T22:25:46Z",
+ "fetched_label": "22:25 GMT, 30 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -875,22 +875,6 @@
    "released": true,
    "source": "",
    "id": "b:gr:loan-growth"
-  },
-  {
-   "utc": "2026-12-30T11:00:00Z",
-   "cur": "BRL",
-   "name": "BNDES Long Term Interest Rate TJLP",
-   "imp": "low",
-   "actual": null,
-   "forecast": null,
-   "previous": "9.29%",
-   "revised": null,
-   "a": null,
-   "f": null,
-   "p": 9.29,
-   "released": false,
-   "source": "https://www.bndes.gov.br/SiteBNDES/bndes/bndes_en",
-   "id": "a:76080001"
   },
   {
    "utc": "2026-12-30T11:30:00Z",
@@ -1835,6 +1819,22 @@
    "released": false,
    "source": "https://cga.nic.in/",
    "id": "a:356020001"
+  },
+  {
+   "utc": "2026-12-31T11:00:00Z",
+   "cur": "BRL",
+   "name": "BNDES Long Term Interest Rate TJLP",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "9.29%",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": 9.29,
+   "released": false,
+   "source": "https://www.bndes.gov.br/SiteBNDES/bndes/bndes_en",
+   "id": "a:76080001"
   },
   {
    "utc": "2026-12-31T11:30:00Z",
