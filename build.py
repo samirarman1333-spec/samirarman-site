@@ -287,13 +287,22 @@ def preload_hero(depth):
 GOOGLE_VERIFY = '<meta name="google-site-verification" content="D3jgV7nRM-tUC-nUllYDeuW8qCGRdo4D3bODeNNdElc">'
 
 
+def meta_description(lang, path, description):
+    """The description this page actually prints: the override when the page has
+    one, otherwise the words the template passed, fitted to the search-result
+    length either way. Structured data reads the same string, so the markup and
+    the meta tag cannot disagree."""
+    ov = META_OVERRIDES.get(path) or {}
+    return fit_desc(ov.get(lang + '_desc', description))
+
+
 def head(lang, depth, title, description, page_class='', sheet='design', path='index.html', ld='', base='', verify=''):
     _ov = META_OVERRIDES.get(path)
     if _ov:
         title = _ov.get(lang + '_title', title)
         description = _ov.get(lang + '_desc', description)
     title = fit_title(title)
-    description = fit_desc(description)
+    description = meta_description(lang, path, description)
     base_tag = ('<base href="%s">' % base) if base else ''
     sheet_file = {'design': 'assets/design/pages/page.css',
                   'index': 'assets/design/pages/index.css',
@@ -3835,7 +3844,8 @@ def build_ea_v2(lang, depth, ea):
     return (head(lang, depth, page_title, blurb, 'page-ea',
                  path=prefix(lang) + 'ea/%s/index.html' % ea['slug'],
                  ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))),
-                              (lab['eas'], page_url(prefix(lang) + 'ea/')), (name, None)]))
+                              (lab['eas'], page_url(prefix(lang) + 'ea/')), (name, None)])
+                    + ld_product(lang, ea, meta_description(lang, prefix(lang) + 'ea/%s/index.html' % slug, text)))
             + tpl.header(lang, depth, 'eas', 'ea/%s/index.html' % ea['slug'], lab)
             + '<main>' + SPRITE + '<div class="wrap">'
             + tpl.article_head(lang, depth, [(lab['eas'], href(lang, 'ea/', depth)), (name, None)],
@@ -3864,6 +3874,28 @@ TAGLESS = set()
 # Logos drawn on a white ground, which would read as a lighter rectangle on the
 # paper. Multiply lets the white take the paper's colour and leaves the artwork.
 WHITE_GROUND = set(json.load(open(os.path.join(ROOT, 'data/cover-white-ground.json'), encoding='utf-8')))
+
+
+def ld_product(lang, ea, description):
+    """The product this page is about, as structured data.
+
+    Nothing on the page is for sale, so the markup carries no offer, no price, no
+    availability and no rating: buying happens on MQL5 and the reviews live there.
+    A Product without offers is a plain entity to Google, not a rich result, and
+    that is what this page is. Every field repeats something the page already
+    shows - the name in the h1, the description in the meta description, the
+    cover in the hero - so the markup cannot claim more than the page does."""
+    cover = ea_cover(ea)
+    p = collections.OrderedDict([('@type', 'Product'), ('name', ea['name'])])
+    p['description'] = description
+    if cover:
+        p['image'] = SITE_URL + '/' + cover
+    p['url'] = page_url(prefix(lang) + 'ea/%s/' % ea['slug'])
+    p['brand'] = collections.OrderedDict([('@type', 'Brand'),
+                                          ('name', SITE['brand']['name'])])
+    p['sameAs'] = ea['url']
+    return ld_script(collections.OrderedDict([('@context', 'https://schema.org'),
+                                              ('@graph', [p])]))
 
 
 def ea_cover(ea):
@@ -4177,7 +4209,8 @@ def build_ea_v4(lang, depth, ea):
     return (head(lang, depth, page_title, text, 'page-ea-one',
                  path=prefix(lang) + 'ea/%s/index.html' % slug,
                  ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))),
-                              (lab['eas'], page_url(prefix(lang) + 'ea/')), (name, None)]))
+                              (lab['eas'], page_url(prefix(lang) + 'ea/')), (name, None)])
+                    + ld_product(lang, ea, meta_description(lang, prefix(lang) + 'ea/%s/index.html' % slug, text)))
             + tpl.header(lang, depth, 'eas', 'ea/%s/index.html' % slug, lab)
             + '<main>' + SPRITE + '<div class="wrap ea-one">'
             + tpl.crumb(lang, depth, [(lab['eas'], href(lang, 'ea/', depth)), (name, None)])
