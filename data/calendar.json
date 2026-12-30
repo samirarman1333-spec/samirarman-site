@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-30T11:45:15Z",
- "fetched_label": "11:45 GMT, 30 December 2026",
+ "fetched_at": "2026-12-30T12:22:14Z",
+ "fetched_label": "12:22 GMT, 30 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 29,
  "released": 7,
  "events": [
-  {
-   "utc": "2026-12-29T12:00:00Z",
-   "cur": "BRL",
-   "name": "Unemployment Rate 3-months",
-   "imp": "medium",
-   "actual": "5.0%",
-   "forecast": "4.9%",
-   "previous": "5.1%",
-   "revised": null,
-   "a": 5,
-   "f": 4.9,
-   "p": 5.1,
-   "released": true,
-   "source": "https://www.ibge.gov.br/en/home-eng.html",
-   "id": "a:76010009"
-  },
   {
    "utc": "2026-12-29T14:00:00Z",
    "cur": "USD",
@@ -241,14 +225,14 @@
    "cur": "EUR",
    "name": "Jobseekers Total",
    "imp": "medium",
-   "actual": null,
+   "actual": "3,175.9K",
    "forecast": "3,176.3K",
    "previous": "3,160.4K",
    "revised": null,
-   "a": null,
+   "a": 3175.9,
    "f": 3176.3,
    "p": 3160.4,
-   "released": false,
+   "released": true,
    "source": "https://travail-emploi.gouv.fr/",
    "id": "a:250040001"
   },
@@ -2843,6 +2827,22 @@
    "released": false,
    "source": "",
    "id": "b:tr:inflation-rate"
+  },
+  {
+   "utc": "2027-01-04T07:00:00Z",
+   "cur": "TRY",
+   "name": "Inflation Rate MoM",
+   "imp": "medium",
+   "actual": null,
+   "forecast": "0.7%",
+   "previous": "1.1%",
+   "revised": null,
+   "a": null,
+   "f": 0.7,
+   "p": 1.11,
+   "released": false,
+   "source": "",
+   "id": "b:tr:inflation-rate-mom"
   }
  ]
 }
