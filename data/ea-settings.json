@@ -1073,9 +1073,9 @@
     "name": "Loss_USD"
    },
    {
-    "desc": "Selects the recovery lot-sizing method, such as adding lots or multiplying the lot size, according to the available options.",
+    "desc": "How many steps the losing side can add, each step adding the fixed lot.",
     "group": "",
-    "name": "Multiplication_Mode"
+    "name": "Multiple_Total"
    },
    {
     "desc": "When enabled, the EA can search for new trading opportunities after a basket has been closed.",
