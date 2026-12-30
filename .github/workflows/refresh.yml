@@ -42,6 +42,13 @@ on:
 permissions:
   contents: write
 
+# Two triggers can fire in the same minute - the external dispatch and a cron
+# slot - and two runs writing the same generated pages is what produced the
+# rebase conflicts. Runs now queue behind each other instead of overlapping.
+concurrency:
+  group: site-refresh
+  cancel-in-progress: false
+
 jobs:
   calendar:
     # On a schedule: every cron slot except the news one. On a dispatch: unless
@@ -75,11 +82,24 @@ jobs:
             echo "no change"
             exit 0
           fi
-          git commit -m "calendar snapshot $(date -u +%FT%TZ)"
+          # Push without ever rebasing. The snapshot files are generated, so the
+          # newest build is the one that should win: fetch, drop our commit, let
+          # the index match current main, re-stage only the files this job owns
+          # and commit again. A rebase would stop on a content conflict in a
+          # generated page and leave the tree unmerged, which is exactly how this
+          # job used to fail three times in a row.
           for attempt in 1 2 3; do
-            git pull --rebase --autostash && git push && exit 0
+            git fetch -q origin main
+            git reset -q --mixed origin/main
+            git add data/calendar.json data/calendar_history.json docs/calendar docs/ar/calendar docs/week docs/ar/week
+            if git diff --cached --quiet; then
+              echo "no change after rebase onto current main"
+              exit 0
+            fi
+            git commit -q -m "calendar snapshot $(date -u +%FT%TZ)"
+            if git push -q origin HEAD:main; then exit 0; fi
             echo "push attempt $attempt lost a race, retrying"
-            sleep 10
+            sleep 5
           done
           echo "push failed three times" >&2
           exit 1
@@ -114,11 +134,21 @@ jobs:
             echo "no change"
             exit 0
           fi
-          git commit -m "news snapshot $(date -u +%FT%TZ)"
+          # Same shape as the calendar job: re-stage this job's own files onto
+          # current main and commit again, rather than rebasing a generated page
+          # and stopping on a conflict.
           for attempt in 1 2 3; do
-            git pull --rebase --autostash && git push && exit 0
+            git fetch -q origin main
+            git reset -q --mixed origin/main
+            git add data/news.json docs/news docs/ar/news
+            if git diff --cached --quiet; then
+              echo "no change after rebase onto current main"
+              exit 0
+            fi
+            git commit -q -m "news snapshot $(date -u +%FT%TZ)"
+            if git push -q origin HEAD:main; then exit 0; fi
             echo "push attempt $attempt lost a race, retrying"
-            sleep 10
+            sleep 5
           done
           echo "push failed three times" >&2
           exit 1
