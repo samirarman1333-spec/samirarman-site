@@ -1326,7 +1326,7 @@ CAL_T = {
         crumb=('Home', 'Economic calendar'),
         eyebrow='This week · %s',
         h1='The economic week, in your own time.',
-        lede='Every release worth knowing about for the rest of this week, with the print that came in. The times follow your device’s clock, so the page reads the same in Cairo, London or New York.',
+        lede='Every release worth knowing about for the rest of this week, with the print that came in. The times follow your device’s clock, so the page reads the same in Cairo, London or New York, and one press switches them to GMT.',
         next_k='Next high impact',
         series_h='Release pages',
         chip_all='Everything on the page', chip_high='High impact only', cur_all='Any currency',
@@ -1334,7 +1334,8 @@ CAL_T = {
         today='Today', releases='releases',
         lbl_act='Act', lbl_fc='Fc', lbl_prev='Prev', nofig='no figure',
         imp={'high': 'High', 'medium': 'Med'},
-        tz='Times in <b id="tzname">UTC</b>, your device’s zone, not the server’s.',
+        tz='Times are shown in <b id="tzname">UTC</b>. Your device’s zone by default; GMT to compare with a broker’s server time.',
+        tz_aria='Time basis', tz_local='Local time', tz_gmt='GMT',
         noscript='JavaScript is off, so the times below are in UTC and the days are grouped by UTC.',
         nomatch='No release matches that filter.',
         stale='This page has not been updated since %s. It is the last good copy, more than ninety minutes old, so a release below may already have printed and the countdowns are switched off.',
@@ -1350,7 +1351,7 @@ CAL_T = {
         crumb=('الرئيسية', 'التقويم الاقتصادي'),
         eyebrow='هذا الأسبوع · %s',
         h1='الأسبوع الاقتصادي، بتوقيتك أنت.',
-        lede='كل بيان يستحق الانتباه في بقية هذا الأسبوع، مع الرقم الذي صدر فعلًا. الأوقات تتبع ساعة جهازك، فتقرأ الصفحة نفسها في القاهرة ولندن ونيويورك.',
+        lede='كل بيان يستحق الانتباه في بقية هذا الأسبوع، مع الرقم الذي صدر فعلًا. الأوقات تتبع ساعة جهازك، فتقرأ الصفحة نفسها في القاهرة ولندن ونيويورك، وبضغطة واحدة تتحول إلى GMT.',
         next_k='التالي عالي التأثير',
         series_h='صفحات البيانات',
         chip_all='كل ما على الصفحة', chip_high='عالي التأثير فقط', cur_all='كل العملات',
@@ -1358,7 +1359,8 @@ CAL_T = {
         today='اليوم', releases='بيانًا',
         lbl_act='فعلي', lbl_fc='متوقع', lbl_prev='سابق', nofig='لم يصل الرقم',
         imp={'high': 'عالي', 'medium': 'متوسط'},
-        tz='الأوقات بتوقيت <b id="tzname">UTC</b>، توقيت جهازك، لا توقيت الخادم.',
+        tz='الأوقات معروضة بتوقيت <b id="tzname">UTC</b>. توقيت جهازك افتراضيًا، وGMT لمقارنتها بتوقيت خادم الوسيط.',
+        tz_aria='أساس التوقيت', tz_local='توقيتك المحلي', tz_gmt='GMT',
         noscript='جافاسكريبت متوقفة، فالأوقات أدناه بتوقيت UTC والأيام مجمَّعة به.',
         nomatch='لا يوجد بيان يطابق هذا الفلتر.',
         stale='لم تُحدَّث هذه الصفحة منذ %s. هذه آخر نسخة سليمة، وأقدم من تسعين دقيقة، فقد يكون بيان أدناه صدر فعلًا، والعدّادات موقوفة.',
@@ -1410,18 +1412,28 @@ CAL_JS = """
            range: %%RANGE%%};
   var loc = '%%LOCALE%%';
 %%COUNT%%
-  var tz = 'UTC';
-  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
-  var el = document.getElementById('tzname');
-  if (el) el.textContent = tz;
+  // Which clock the reader wants. Local is the default; GMT is one press away,
+  // because a trader compares the release against his broker's server time. The
+  // choice is kept in localStorage so it survives moving between pages, and the
+  // label under the filters always says which of the two is on screen.
+  var MODE = 'local';
+  try { if (localStorage.getItem('calTZ') === 'gmt') MODE = 'gmt'; } catch (e) {}
+  var DEVICE = 'UTC';
+  try { DEVICE = Intl.DateTimeFormat().resolvedOptions().timeZone || DEVICE; } catch (e) {}
+  var tz = MODE === 'gmt' ? 'UTC' : DEVICE;
   function fmt(o) {
     try { o.timeZone = tz; return new Intl.DateTimeFormat(loc, o); } catch (e) { return null; }
   }
-  var fTime = fmt({hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
-  var fDay = fmt({weekday: 'long', day: 'numeric', month: 'long'});
-  var fKey = new Intl.DateTimeFormat('en-CA', {year: 'numeric', month: '2-digit', day: '2-digit', timeZone: tz});
-  var todayKey = fKey.format(new Date());
-  var fDayShort = fmt({weekday: 'short', day: 'numeric', month: 'short'});
+  var fTime, fDay, fKey, fDayShort, todayKey;
+  function buildFormatters() {
+    tz = MODE === 'gmt' ? 'UTC' : DEVICE;
+    fTime = fmt({hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+    fDay = fmt({weekday: 'long', day: 'numeric', month: 'long'});
+    fKey = new Intl.DateTimeFormat('en-CA', {year: 'numeric', month: '2-digit', day: '2-digit', timeZone: tz});
+    todayKey = fKey.format(new Date());
+    fDayShort = fmt({weekday: 'short', day: 'numeric', month: 'short'});
+  }
+  buildFormatters();
   function dayTime(d) {
     var day = fDayShort ? fDayShort.format(d) : '';
     var t = fTime ? fTime.format(d) : '';
@@ -1432,13 +1444,38 @@ CAL_JS = """
   if (!tbody) return;
   var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr.ev'));
 
-  Array.prototype.forEach.call(document.querySelectorAll('time[data-utc]'), function (t) {
-    if (!fTime) return;
-    var d = new Date(t.getAttribute('data-utc'));
-    if (isNaN(d)) return;
-    // The table's cells sit under a day heading, so the clock is enough there.
-    // The card stands on its own and needs the day with it.
-    t.textContent = t.hasAttribute('data-day') ? dayTime(d) : fTime.format(d);
+  function paintTimes() {
+    Array.prototype.forEach.call(document.querySelectorAll('time[data-utc]'), function (t) {
+      if (!fTime) return;
+      var d = new Date(t.getAttribute('data-utc'));
+      if (isNaN(d)) return;
+      // The table's cells sit under a day heading, so the clock is enough there.
+      // The card stands on its own and needs the day with it.
+      t.textContent = t.hasAttribute('data-day') ? dayTime(d) : fTime.format(d);
+    });
+  }
+  paintTimes();
+
+  // The switch itself: two chips, the one in force pressed, and the label under
+  // them rewritten in the same breath so the reader never has to guess.
+  var tzLabel = document.getElementById('tzname');
+  function paintZone() {
+    if (tzLabel) tzLabel.textContent = MODE === 'gmt' ? 'GMT' : DEVICE;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tz]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-tz') === MODE ? 'true' : 'false');
+    });
+  }
+  paintZone();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tz]'), function (b) {
+    b.addEventListener('click', function () {
+      var want = b.getAttribute('data-tz') === 'gmt' ? 'gmt' : 'local';
+      if (want === MODE) return;
+      MODE = want;
+      try { localStorage.setItem('calTZ', MODE); } catch (e) {}
+      buildFormatters();
+      paintTimes();
+      paintZone();
+    });
   });
 
   // The card says "next high impact". The server picks it from the snapshot's
@@ -1705,6 +1742,14 @@ def build_calendar_page(lang, depth):
         ''.join('<button type="button" class="chip" data-f="cur" data-v="%s" aria-pressed="false">%s<span class="n">%d</span></button>'
                 % (c, c, curs[c]) for c in major)
 
+    # The clock the times are read in: the reader's own (the default) or GMT, for
+    # comparing against a broker's server time. Two chips, the same shape as the
+    # filters above them; the page script presses the right one and remembers it.
+    tz_chips = (
+        '<button type="button" class="chip" data-tz="local" aria-pressed="true">%s</button>'
+        '<button type="button" class="chip" data-tz="gmt" aria-pressed="false">%s</button>'
+        % (esc(T['tz_local']), esc(T['tz_gmt'])))
+
     next_html = ''
     if nxt:
         d = cal_dt(nxt['utc'])
@@ -1750,7 +1795,8 @@ def build_calendar_page(lang, depth):
         '<div class="wrap">%s%s'
         '<div class="filters"><div class="filter-in">'
         '<div class="chips">%s</div><div class="chips cal-cur">%s</div>'
-        '<p class="muted cal-tz">%s</p></div></div>'
+        '<div class="cal-clock"><div class="chips cal-tzpick" role="group" aria-label="%s">%s</div>'
+        '<p class="muted cal-tz">%s</p></div></div></div>'
         '%s%s<div class="empty" id="calempty"><p>%s</p></div>'
         '<noscript><p class="cal-noscript">%s</p></noscript>'
         '<div class="foot-note">%s</div>'
@@ -1758,7 +1804,7 @@ def build_calendar_page(lang, depth):
             href(lang, '', depth), esc(T['crumb'][0]), esc(T['crumb'][1]),
             esc(T['eyebrow'] % cal_range(first, last, lang)),
             esc(T['h1']), esc(T['lede']), stats_html, stale_html, next_html,
-            chips, cur_chips, T['tz'],
+            chips, cur_chips, esc(T['tz_aria']), tz_chips, T['tz'],
             cal_table(lang, T, shown, model.get('fetched_at')), series_html,
             esc(T['nomatch']), esc(T['noscript']), notes)
 

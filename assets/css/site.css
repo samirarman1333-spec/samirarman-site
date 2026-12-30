@@ -158,6 +158,12 @@ p { margin: 0 0 1em; }
 }
 .filter-in { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-inline-end: auto; }
+/* The clock switch on the calendar: the two chips and the sentence that names
+   the zone they are reading. It sits on its own line under the filters so it
+   never squeezes them on a phone, and it wraps before the sentence does. */
+.cal-clock { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.cal-clock .chips { margin-inline-end: 0; }
+.cal-clock .cal-tz { margin: 0; }
 .chip {
   font-family: var(--sans); font-size: 13.5px; font-weight: 500; line-height: 1;
   padding: 9px 13px; border-radius: 999px; border: 1px solid var(--line);
