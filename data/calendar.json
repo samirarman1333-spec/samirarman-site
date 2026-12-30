@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-30T16:23:39Z",
- "fetched_label": "16:23 GMT, 30 December 2026",
+ "fetched_at": "2026-12-30T17:24:01Z",
+ "fetched_label": "17:24 GMT, 30 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -10,7 +10,7 @@
   "none": 0
  },
  "shown": 27,
- "released": 9,
+ "released": 10,
  "events": [
   {
    "utc": "2026-12-29T18:00:00Z",
@@ -961,14 +961,14 @@
    "cur": "USD",
    "name": "MNI Chicago Business Barometer",
    "imp": "high",
-   "actual": null,
+   "actual": "53.9",
    "forecast": "59.4",
    "previous": "57.4",
    "revised": null,
-   "a": null,
+   "a": 53.9,
    "f": 59.4,
    "p": 57.4,
-   "released": false,
+   "released": true,
    "source": "https://marketnews.com/",
    "id": "a:840510001"
   },
