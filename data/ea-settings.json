@@ -1033,7 +1033,7 @@
     "name": "MaxRisk"
    },
    {
-    "desc": "The daily profit target in the account's deposit currency. When the configured target is reached, the EA is designed to close its trades and stop trading for the remainder of the day. Set to 0 to disable this feature.",
+    "desc": "A dollar profit target on the whole basket. When the basket's floating profit reaches it, the EA closes everything. Set to 0 to disable. With Open_ATR on, each ticket also carries its own ATR-based target.",
     "group": "",
     "name": "win_USD"
    },
