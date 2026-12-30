@@ -1,0 +1,12 @@
+{
+ "en": {
+  "text": "Trading leveraged instruments can lose money, and an account can lose more than you deposit. Some of these systems hold several positions at once. Test it in the strategy tester with your own broker's spread before you use real money, and read the {link}.",
+  "link_text": "full risk note",
+  "link_href": "risk/"
+ },
+ "ar": {
+  "text": "التداول برافعة مالية قد يخسر المال، وقد يخسر الحساب أكثر مما أودعته. وبعض هذه الأنظمة يحمل عدة صفقات في الوقت نفسه. جرّبه في Strategy Tester وبفروق وسيطك قبل أن تضع مالًا حقيقيًا، واقرأ {link}.",
+  "link_text": "ملاحظة المخاطر كاملة",
+  "link_href": "risk/"
+ }
+}

@@ -70,8 +70,7 @@
   "pay_methods": [
    "Skrill",
    "Binance",
-   "USDT (TRC20)",
-   "Mostaql"
+   "USDT (TRC20)"
   ]
  },
  "nav": [

@@ -3437,6 +3437,25 @@ try:
     EAS_AR = json.load(open(os.path.join(ROOT, 'data/eas-ar.json'), encoding='utf-8'))
 except FileNotFoundError:
     EAS_AR = {}
+# The one risk sentence under the buy panel. The words live in data/ea-risk.json
+# so they change without touching this file; {link} becomes a link to /risk/.
+EA_RISK = json.load(open(os.path.join(ROOT, 'data/ea-risk.json'), encoding='utf-8'))
+
+
+def ea_risk_html(lang, depth):
+    r = EA_RISK[lang]
+    link = '<a href="%s">%s</a>' % (href(lang, r['link_href'], depth), esc(r['link_text']))
+    return esc(r['text']).replace(esc('{link}'), link)
+
+
+def ar_heading(text, lang, fallback):
+    """A table group heading on an Arabic page. The words are his and live in
+    data/ea-settings-ar.json under "_headings", keyed by the English heading they
+    replace. Without an entry the page keeps the heading it prints today."""
+    if lang != 'ar':
+        return text
+    got = SETTINGS_AR.get('_headings') or {}
+    return got.get(text) or fallback
 
 ALLOWED = {'p', 'ul', 'ol', 'li', 'strong', 'em', 'br', 'h2'}
 
@@ -3997,7 +4016,7 @@ def ea_settings_html(lang, ea):
     for r in got['rows']:
         g = (r.get('group') or '').strip()
         if g and g != last_group:
-            rows.append('<tr class="grp"><th colspan="2">%s</th></tr>' % esc(g))
+            rows.append('<tr class="grp"><th colspan="2">%s</th></tr>' % esc(ar_heading(g, lang, g)))
             last_group = g
         elif not g:
             last_group = None
@@ -4182,6 +4201,7 @@ def build_ea_v4(lang, depth, ea):
             + video_html
             + ea_settings_html(lang, ea)
             + ea_buy_panel_html(lang, url)
+            + '<p class="ea-cta-note">' + ea_risk_html(lang, depth) + '</p>'
             + '</div></main>'
             + tpl.footer(lang, depth, lab)
             + script(lang, depth, 'video.js'))
@@ -4353,6 +4373,18 @@ def build_work_index(lang, depth):
             + '</div></main>' + tpl.footer(lang, depth, lab))
 
 
+# The closing block at the foot of the two section pages: one sentence and one
+# button, written 23 December in his own vocabulary, pointing at the request
+# page where the Telegram message is already drafted. Word for word as approved;
+# the audit's complaint was that both pages ended with no way to the door.
+CLOSING_BLOCK = {
+    'text': {
+        'en': 'Already have an EA that needs a fix, a change or an addition? Send me the source file with what you want different, and I will answer within one working day with a price and a date.',
+        'ar': 'عندك مستشار يحتاج إصلاحًا أو تعديلًا أو إضافة؟ أرسل لي الملف المصدري وما تريد تغييره، وأجيبك خلال يوم عمل واحد بالسعر والموعد.'},
+    'button': {'en': 'Send me the EA', 'ar': 'أرسل لي المستشار'},
+}
+
+
 def build_section_page(lang, depth, key):
     """A home-page section given a page of its own: How it works, and Questions.
     The text is the home page's own, lifted verbatim."""
@@ -4395,6 +4427,11 @@ def build_section_page(lang, depth, key):
             + tpl.article_head(lang, depth, [(title, None)], title, lede,
                                tpl.meta_item(SITE['brand']['name'], '', last=True))
             + '<section class="section">' + body + '</section>'
+            + ('<div class="cta"><p>%s</p><a class="btn" href="%s">%s '
+               '<span class="ar" aria-hidden="true"><svg width="16" height="16">'
+               '<use href="#i-arrow-right"/></svg></span></a></div>'
+               % (esc(CLOSING_BLOCK['text'][lang]), href(lang, 'request/', depth),
+                  esc(CLOSING_BLOCK['button'][lang])))
             + '</div></main>' + tpl.footer(lang, depth, lab))
 
 
