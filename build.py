@@ -314,6 +314,10 @@ def head(lang, depth, title, description, page_class='', sheet='design', path='i
     base_path = path[len('ar/'):] if path.startswith('ar/') else path
     en_url = page_url(base_path)
     ar_url = page_url('ar/' + base_path)
+    if path == '404.html':
+        # One 404 serves the whole site, so its Arabic alternate is the Arabic
+        # home page rather than an /ar/404.html that does not exist.
+        en_url, ar_url = page_url('404.html'), page_url('ar/')
     og_img = SITE_URL + '/assets/img/og.jpg'
     return f'''<!doctype html>
 <html lang="{HTML_LANG[lang]}" dir="{DIR[lang]}">
@@ -358,8 +362,13 @@ def header(lang, depth, current='', page=None):
     page of its own, so the calendar and week pages get the same six items as
     every other page instead of their own copy of the navigation."""
     _wire_tpl()
+    # The language switch on the 404 page has no counterpart to point at: GitHub
+    # Pages serves one 404 for the whole site, so /ar/404.html does not exist and
+    # a switch to it lands the reader back on this same English page. It goes to
+    # the Arabic home page instead, which is what someone at a dead end wants.
+    switch_page = '' if page == '404.html' else (page or 'index.html')
     return (f'<a class="skip" href="#main">{"Skip to content" if lang == "en" else "تخطَّ إلى المحتوى"}</a>\n'
-            + tpl.header(lang, depth, current, page or 'index.html', {})
+            + tpl.header(lang, depth, current, switch_page, {})
             + '<main id="main">\n')
 
 
@@ -2455,7 +2464,7 @@ def build_404():
           'c': 'الكتالوج', 'home': 'الصفحة الرئيسية'}
     return (head('en', 0, en['h'] + ' — ' + SITE['brand']['name'], en['p'], 'page-legal', 'design',
                  path='404.html', ld='<meta name="robots" content="noindex">', base=SITE_URL + '/')
-            + header('en', 0)  # header() opens <main id="main">
+            + header('en', 0, page='404.html')  # header() opens <main id="main">
             + '<div class="wrap">'
             + '<div class="article-head"><h1 class="h1">' + esc(en['h']) + '</h1>'
             + '<p class="standfirst">' + esc(en['p']) + '</p></div>'
