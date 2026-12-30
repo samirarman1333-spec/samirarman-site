@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-30T20:25:05Z",
- "fetched_label": "20:25 GMT, 30 December 2026",
+ "fetched_at": "2026-12-30T21:25:22Z",
+ "fetched_label": "21:25 GMT, 30 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -1421,18 +1421,18 @@
    "id": "a:840050004"
   },
   {
-   "utc": "2026-12-30T20:30:00Z",
+   "utc": "2026-12-30T21:20:00Z",
    "cur": "MXN",
    "name": "Fiscal Balance",
    "imp": "low",
-   "actual": null,
+   "actual": "$-195.011B",
    "forecast": "$-0.900B",
    "previous": "$29.675B",
-   "revised": null,
-   "a": null,
+   "revised": "$29.402B",
+   "a": -195.011,
    "f": -0.9,
    "p": 29.675,
-   "released": false,
+   "released": true,
    "source": "https://www.gob.mx/hacienda",
    "id": "a:484010001"
   },
