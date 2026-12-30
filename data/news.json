@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-12-30T18:24:20Z",
+ "fetched_at": "2026-12-30T19:24:42Z",
  "sources": {
   "fed": {
    "ok": true,
-   "items": 5,
+   "items": 6,
    "error": null
   },
   "ecb": {
@@ -53,11 +53,22 @@
  },
  "bls_state": "reused",
  "counts": {
-  "fed": 5,
+  "fed": 6,
   "ecb": 4,
   "gv": 10
  },
  "items": [
+  {
+   "id": "8655541140e0dc0e",
+   "source": "fed",
+   "headline": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+   "publisher": "Federal Reserve Board",
+   "author": "",
+   "domain": "",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+   "published_at": "2026-12-30T19:00:00Z",
+   "lang": "en"
+  },
   {
    "id": "cb3ed121fec252d0",
    "source": "gv",
