@@ -411,8 +411,8 @@
     "en": "$5,000"
    },
    "symbols": {
-    "ar": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD",
-    "en": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD"
+    "ar": "XAUUSD, GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD",
+    "en": "XAUUSD, GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD"
    },
    "timeframe": {
     "ar": "M15",
@@ -422,7 +422,7 @@
   "inputs": true,
   "platform": "MT4",
   "setup_block": true,
-  "symbols": "GBPJPY EURJPY GBPUSD EURUSD AUDCAD USDCAD",
+  "symbols": "XAUUSD GBPJPY EURJPY GBPUSD EURUSD AUDCAD USDCAD",
   "timeframe": "this EA does not work from indicators, so the timeframe does not change its result",
   "trial": true
  },
@@ -435,8 +435,8 @@
     "en": "$5,000"
    },
    "symbols": {
-    "ar": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD",
-    "en": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD"
+    "ar": "XAUUSD, GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD",
+    "en": "XAUUSD, GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD"
    },
    "timeframe": {
     "ar": "M5",
@@ -446,7 +446,7 @@
   "inputs": false,
   "platform": "MT5",
   "setup_block": true,
-  "symbols": "GBPJPY, EURJPY, GBPUSD, EURUSD, AUDCAD, USDCAD",
+  "symbols": "XAUUSD GBPJPY EURJPY GBPUSD EURUSD AUDCAD USDCAD",
   "timeframe": "M5",
   "trial": true
  },

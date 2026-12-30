@@ -452,6 +452,11 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
 [dir="rtl"] .btn .arw { display: inline-block; transform: scaleX(-1); }
 .ea-cta-note { margin: 12px 0 0; font-size: var(--t-13); line-height: 1.55;
   color: var(--ink-3); max-width: 44ch; }
+/* A risk he states himself, set where the buy button is, not in the footer:
+   the card reads as a warning without shouting. */
+.ea-note { margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--rule);
+  border-inline-start: 3px solid var(--brass); border-radius: var(--r-md);
+  font-size: var(--t-14); line-height: 1.6; color: var(--ink-2); max-width: 58ch; }
 /* The recommendations page: the warning card is the first thing on it, then
    the announcement, then one field. */
 .reco-warn { margin: 10px 0 38px; padding: 20px 22px; border: 1px solid var(--rule);

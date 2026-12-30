@@ -1,0 +1,10 @@
+{
+ "hedging-forex-ea1": {
+  "en": "This EA trades currency pairs and gold. On gold it is very profitable in ranging markets and very dangerous in a strong trend: a few minutes of a strong directional move can lose the whole account. Risk is part of the method - the higher the chance of profit, the higher the chance of loss.",
+  "ar": "الاكسبيرت بيشتغل على أزواج العملات والذهب. على الذهب بيكون مربحًا جدًا في التذبذب، وخطرًا جدًا في الاتجاه القوي، وممكن في دقائق من حركة اتجاه قوية يخسر الحساب كله. المخاطرة جزء من الطريقة: كل ما تزيد فرص الربح تزيد معها فرص الخسارة."
+ },
+ "hedging-forex-ea1-mt5-ar": {
+  "en": "This EA trades currency pairs and gold. On gold it is very profitable in ranging markets and very dangerous in a strong trend: a few minutes of a strong directional move can lose the whole account. Risk is part of the method - the higher the chance of profit, the higher the chance of loss.",
+  "ar": "الاكسبيرت بيشتغل على أزواج العملات والذهب. على الذهب بيكون مربحًا جدًا في التذبذب، وخطرًا جدًا في الاتجاه القوي، وممكن في دقائق من حركة اتجاه قوية يخسر الحساب كله. المخاطرة جزء من الطريقة: كل ما تزيد فرص الربح تزيد معها فرص الخسارة."
+ }
+}

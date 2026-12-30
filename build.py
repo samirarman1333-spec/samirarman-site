@@ -3938,6 +3938,13 @@ def review_proof(lang, slug):
 # inputs. A fact the page does not state is not rendered at all: no row, no
 # guess, no filler.
 EA_FACTS = json.load(open(os.path.join(ROOT, 'data/ea-facts.json'), encoding='utf-8'))
+# A warning in his own words for a product whose risk he wants stated before
+# anyone decides. Keyed by slug, one entry per language; nothing is printed for
+# a product that has no entry.
+try:
+    EA_NOTES = json.load(open(os.path.join(ROOT, 'data/ea-notes.json'), encoding='utf-8'))
+except Exception:
+    EA_NOTES = {}
 
 # One label set for every product page. The same fact was being called five
 # different things across the 35 pages, which reads as five different facts.
@@ -4106,6 +4113,16 @@ def ea_recommended_html(lang, got):
             % (esc(head), esc(lead), esc(col_k), esc(col_v), ''.join(rows)))
 
 
+def ea_note_html(lang, slug):
+    """His own warning, where the decision is made: directly under the buy
+    button, before the video and the settings. The words are his, kept exactly;
+    this function only places them."""
+    note = (EA_NOTES.get(slug) or {}).get(lang)
+    if not note:
+        return ''
+    return '<p class="ea-note">%s</p>' % esc(note)
+
+
 def ea_cta_html(lang, url):
     """How to buy it, on the first screen: one button and one line that says
     where the money, the licence and the reviews actually live. No price here:
@@ -4225,6 +4242,7 @@ def build_ea_v4(lang, depth, ea):
             + '<p class="ea-owner">' + esc(owner) + '</p>'
             + ea_facts_html(lang, depth, ea, platform_row=not tag_html)
             + ea_cta_html(lang, url)
+            + ea_note_html(lang, slug)
             + '</div>'
             + '<div class="ea-hero-art">' + cover_html + '</div>'
             + '</div>'
