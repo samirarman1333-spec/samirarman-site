@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-12-31T15:31:25Z",
+ "fetched_at": "2026-12-31T16:31:52Z",
  "sources": {
   "fed": {
    "ok": true,
-   "items": 6,
+   "items": 4,
    "error": null
   },
   "ecb": {
@@ -53,7 +53,7 @@
  },
  "bls_state": "reused",
  "counts": {
-  "fed": 6,
+  "fed": 4,
   "ecb": 3,
   "gv": 10
  },
@@ -243,28 +243,6 @@
    "domain": "",
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
    "published_at": "2026-12-17T20:30:00Z",
-   "lang": "en"
-  },
-  {
-   "id": "657db3d308b5e142",
-   "source": "fed",
-   "headline": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-   "publisher": "Federal Reserve Board",
-   "author": "",
-   "domain": "",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
-   "published_at": "2026-12-17T16:00:00Z",
-   "lang": "en"
-  },
-  {
-   "id": "8bfcff3c68583960",
-   "source": "fed",
-   "headline": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-   "publisher": "Federal Reserve Board",
-   "author": "",
-   "domain": "",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
-   "published_at": "2026-12-17T16:00:00Z",
    "lang": "en"
   }
  ]
