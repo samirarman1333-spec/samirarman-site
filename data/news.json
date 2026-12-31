@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T02:27:08Z",
+ "fetched_at": "2026-12-31T02:39:29Z",
  "sources": {
   "fed": {
    "ok": true,
@@ -12,9 +12,9 @@
    "error": null
   },
   "gv": {
-   "ok": true,
-   "items": 10,
-   "error": null
+   "ok": false,
+   "items": 0,
+   "error": "<urlopen error timed out>"
   }
  },
  "bls": {
@@ -51,11 +51,11 @@
    }
   ]
  },
- "bls_state": "fetched",
+ "bls_state": "reused",
  "counts": {
   "fed": 6,
   "ecb": 4,
-  "gv": 10
+  "gv": 0
  },
  "items": [
   {
@@ -70,17 +70,6 @@
    "lang": "en"
   },
   {
-   "id": "cb3ed121fec252d0",
-   "source": "gv",
-   "headline": "محكمة العدل الدولية تعلن عن ارتكاب ميانمار لإبادة جماعية بحق شعب الروهينغا",
-   "publisher": "Global Voices",
-   "author": "عمرو علي",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/30/101438/",
-   "published_at": "2026-12-30T04:21:39Z",
-   "lang": "ar"
-  },
-  {
    "id": "e94e2af9cdba73f0",
    "source": "fed",
    "headline": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
@@ -90,94 +79,6 @@
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
    "published_at": "2026-12-29T19:00:00Z",
    "lang": "en"
-  },
-  {
-   "id": "f54e2e5f77125ec2",
-   "source": "gv",
-   "headline": "العمل الدؤوب لصون أنظمتنا العدلية",
-   "publisher": "Global Voices",
-   "author": "Malaak Zaro",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/29/101357/",
-   "published_at": "2026-12-29T10:21:36Z",
-   "lang": "ar"
-  },
-  {
-   "id": "7224a8b329c1c646",
-   "source": "gv",
-   "headline": "رسالة من سجين سياسي أذربيجاني تكشف العواقب المميتة للصمت",
-   "publisher": "Global Voices",
-   "author": "عمرو علي",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/29/101289/",
-   "published_at": "2026-12-29T04:10:07Z",
-   "lang": "ar"
-  },
-  {
-   "id": "e34d63301c45b72f",
-   "source": "gv",
-   "headline": "تعرّفوا على منصورات أوري توكي ألابي، مترجمة اليوروبا لدى جلوبال فويسز",
-   "publisher": "Global Voices",
-   "author": "عمرو علي",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/28/101096/",
-   "published_at": "2026-12-28T19:16:04Z",
-   "lang": "ar"
-  },
-  {
-   "id": "a469d54c0b1db3c9",
-   "source": "gv",
-   "headline": "هايتي: مقاولة تحقق نجاحًا بفضل ترويج للمنتجات المحلية",
-   "publisher": "Global Voices",
-   "author": "نصيرة بلامين",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/27/100863/",
-   "published_at": "2026-12-27T18:59:52Z",
-   "lang": "ar"
-  },
-  {
-   "id": "eaf2484680515659",
-   "source": "gv",
-   "headline": "فضاء إيجابي ودعم للمهنيين المستقلين: حوار مع مؤسسات تيم ترانسلاتور",
-   "publisher": "Global Voices",
-   "author": "نصيرة بلامين",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/27/100491/",
-   "published_at": "2026-12-27T15:40:03Z",
-   "lang": "ar"
-  },
-  {
-   "id": "af6416c96877d029",
-   "source": "gv",
-   "headline": "المؤتمر الدولي للصحة العامة في أفريقيا 2026: حسم السيادة الصحية في الموازنات",
-   "publisher": "Global Voices",
-   "author": "إبراهيم رجب",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/25/101196/",
-   "published_at": "2026-12-25T15:01:26Z",
-   "lang": "ar"
-  },
-  {
-   "id": "f7510b64ecb184e4",
-   "source": "gv",
-   "headline": "مصمم للعيش على متن قارب والانجراف على الأرض: معاناة مجتمع بيدي في بنغلاديش من نظام الإسكان",
-   "publisher": "Global Voices",
-   "author": "نصيرة بلامين",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/24/100615/",
-   "published_at": "2026-12-24T22:36:50Z",
-   "lang": "ar"
-  },
-  {
-   "id": "456bf24dfb773af0",
-   "source": "gv",
-   "headline": "المحو الرقمي: كيف اسكتت منصات التواصل الاجتماعي الفلسطينيين في عام 2024",
-   "publisher": "Global Voices",
-   "author": "Malaak Zaro",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/23/101117/",
-   "published_at": "2026-12-23T15:07:43Z",
-   "lang": "ar"
   },
   {
    "id": "d531088ef6edefd4",
@@ -211,17 +112,6 @@
    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
    "published_at": "2026-12-21T11:00:00Z",
    "lang": "en"
-  },
-  {
-   "id": "35f3dda950bea4cf",
-   "source": "gv",
-   "headline": "يصوتون شبابًا ويحكمون شيوخًا، شباب غرب إفريقيا على أبواب السلطة",
-   "publisher": "Global Voices",
-   "author": "نصيرة بلامين",
-   "domain": "",
-   "url": "https://ar.globalvoices.org/2026/12/20/100267/",
-   "published_at": "2026-12-20T03:04:46Z",
-   "lang": "ar"
   },
   {
    "id": "f181092cdbafae73",
