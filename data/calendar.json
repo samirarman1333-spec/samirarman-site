@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-31T02:27:08Z",
- "fetched_label": "2:27 GMT, 31 December 2026",
+ "fetched_at": "2026-12-31T03:27:30Z",
+ "fetched_label": "3:27 GMT, 31 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -1009,14 +1009,14 @@
    "cur": "SGD",
    "name": "Bank Loans",
    "imp": "low",
-   "actual": null,
+   "actual": "$993.375B",
    "forecast": "$1,004.326B",
    "previous": "$985.643B",
    "revised": null,
-   "a": null,
+   "a": 993.375,
    "f": 1004.326,
    "p": 985.643,
-   "released": false,
+   "released": true,
    "source": "https://www.mas.gov.sg/",
    "id": "a:702020001"
   },
