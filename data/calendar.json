@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-31T16:31:48Z",
- "fetched_label": "16:31 GMT, 31 December 2026",
+ "fetched_at": "2026-12-31T17:32:02Z",
+ "fetched_label": "17:32 GMT, 31 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 35,
  "released": 9,
  "events": [
-  {
-   "utc": "2026-12-30T17:30:00Z",
-   "cur": "BRL",
-   "name": "Foreign Exchange Flows",
-   "imp": "low",
-   "actual": "$-2.180B",
-   "forecast": "$0.083B",
-   "previous": "$-2.842B",
-   "revised": null,
-   "a": -2.18,
-   "f": 0.083,
-   "p": -2.842,
-   "released": true,
-   "source": "https://www.bcb.gov.br/en",
-   "id": "a:76020013"
-  },
   {
    "utc": "2026-12-30T18:00:00Z",
    "cur": "USD",
@@ -637,38 +621,6 @@
    "id": "a:840140003"
   },
   {
-   "utc": "2026-12-31T14:00:00Z",
-   "cur": "SAR",
-   "name": "Private Bank Lending YoY",
-   "imp": "low",
-   "actual": null,
-   "forecast": "6.0%",
-   "previous": "6.1%",
-   "revised": null,
-   "a": null,
-   "f": 6.0,
-   "p": 6.1,
-   "released": false,
-   "source": "",
-   "id": "b:sa:loan-growth"
-  },
-  {
-   "utc": "2026-12-31T14:00:00Z",
-   "cur": "SAR",
-   "name": "M3 Money Supply YoY",
-   "imp": "low",
-   "actual": null,
-   "forecast": "6.0%",
-   "previous": "6.5%",
-   "revised": null,
-   "a": null,
-   "f": 6.0,
-   "p": 6.5,
-   "released": false,
-   "source": "",
-   "id": "b:sa:money-supply-m3"
-  },
-  {
    "utc": "2026-12-31T14:30:00Z",
    "cur": "EUR",
    "name": "Current Account",
@@ -731,6 +683,38 @@
    "released": false,
    "source": "https://home.treasury.gov/",
    "id": "a:840220008"
+  },
+  {
+   "utc": "2026-12-31T16:45:00Z",
+   "cur": "SAR",
+   "name": "Private Bank Lending YoY",
+   "imp": "low",
+   "actual": "6.8%",
+   "forecast": "6.0%",
+   "previous": "6.1%",
+   "revised": null,
+   "a": 6.8,
+   "f": 6.0,
+   "p": 6.1,
+   "released": true,
+   "source": "",
+   "id": "b:sa:loan-growth"
+  },
+  {
+   "utc": "2026-12-31T16:45:00Z",
+   "cur": "SAR",
+   "name": "M3 Money Supply YoY",
+   "imp": "low",
+   "actual": "7.4%",
+   "forecast": "6.0%",
+   "previous": "6.5%",
+   "revised": null,
+   "a": 7.4,
+   "f": 6.0,
+   "p": 6.5,
+   "released": true,
+   "source": "",
+   "id": "b:sa:money-supply-m3"
   },
   {
    "utc": "2027-01-01T00:00:00Z",
@@ -2843,6 +2827,22 @@
    "released": false,
    "source": "",
    "id": "b:gr:3-month-bill-yield"
+  },
+  {
+   "utc": "2027-01-05T10:30:00Z",
+   "cur": "HUF",
+   "name": "3-Month DTB Auction",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "4.45%",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": 4.45,
+   "released": false,
+   "source": "",
+   "id": "b:hu:calendar"
   }
  ]
 }
