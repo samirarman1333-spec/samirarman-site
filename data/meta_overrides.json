@@ -224,7 +224,7 @@
   "en_title": "Arman Gold Sniper MT5 — MT5 gold EA | Samir Arman"
  },
  "ea/arman-gold-sniper/index.html": {
-  "en_desc": "Arman Gold Sniper trades gold on MetaTrader 4: SuperTrend and ATR read the direction, an ADX filter rejects weak signals, and Bollinger Bands time the entry.",
+  "en_desc": "Arman Gold Sniper trades gold on MetaTrader 4, combining SuperTrend and ATR with an ADX trend-strength filter and Bollinger Bands conditions to find entries.",
   "en_title": "Arman Gold Sniper — MT4 gold EA | Samir Arman"
  },
  "ea/btc-usd-smart-ea-x1/index.html": {
@@ -260,7 +260,7 @@
   "en_title": "Gold Martingale Smart EA — MT4 gold EA | Samir Arman"
  },
  "ea/gold-smart-ea-x2/index.html": {
-  "en_desc": "Gold Smart EA X2 trades gold only, and it does not read gold alone: it watches the dollar against AUD, CAD and CHF, then waits for confirmation on gold.",
+  "en_desc": "Gold Smart EA X2 reads gold against AUDUSD, USDCAD and USDCHF to judge which way gold may move, then applies its own confirmation filters on the chart.",
   "en_title": "Gold Smart EA X2 — MT4 gold EA | Samir Arman"
  },
  "ea/gold-synergy-pro/index.html": {
