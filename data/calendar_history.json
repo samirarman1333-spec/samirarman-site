@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T07:28:57Z",
+ "fetched_at": "2026-12-31T13:30:56Z",
  "source": "https://biquote.io/api/calendar/%7BeventId%7D/history",
  "series": {
   "a:840030016": [
@@ -674,6 +674,19 @@
   ],
   "a:840140001": [
    {
+    "utc": "2026-12-31T13:30:00Z",
+    "id": "a:840140001",
+    "actual": "188K",
+    "forecast": null,
+    "previous": null,
+    "revised": "182K",
+    "a": 188,
+    "f": null,
+    "p": null,
+    "released": true,
+    "source": "https://www.dol.gov"
+   },
+   {
     "utc": "2026-12-17T13:30:00Z",
     "id": "a:840140001",
     "actual": "181K",
@@ -893,8 +906,8 @@
    "forecast": null
   },
   "a:840140001": {
-   "utc": "2026-12-31T13:30:00Z",
-   "forecast": null
+   "utc": "2027-01-07T13:30:00Z",
+   "forecast": "195K"
   }
  }
 }
