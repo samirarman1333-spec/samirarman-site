@@ -1,15 +1,15 @@
 {
- "fetched_at": "2026-12-31T21:42:11Z",
- "fetched_label": "21:42 GMT, 31 December 2026",
+ "fetched_at": "2026-12-31T22:07:03Z",
+ "fetched_label": "22:07 GMT, 31 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
   "high": 3,
-  "medium": 29,
-  "low": 145,
+  "medium": 31,
+  "low": 143,
   "none": 0
  },
- "shown": 32,
+ "shown": 34,
  "released": 7,
  "events": [
   {
@@ -1805,6 +1805,22 @@
    "id": "a:76500001"
   },
   {
+   "utc": "2027-01-04T13:00:00Z",
+   "cur": "USD",
+   "name": "Fed Vice Chair for Supervision Barr Speech",
+   "imp": "medium",
+   "actual": null,
+   "forecast": null,
+   "previous": null,
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": null,
+   "released": false,
+   "source": "https://www.federalreserve.gov",
+   "id": "a:840050032"
+  },
+  {
    "utc": "2027-01-04T13:50:00Z",
    "cur": "EUR",
    "name": "3-Month BTF Auction",
@@ -1995,6 +2011,22 @@
    "released": false,
    "source": "https://www.anfia.it/en/",
    "id": "a:380040002"
+  },
+  {
+   "utc": "2027-01-04T19:30:00Z",
+   "cur": "USD",
+   "name": "Fed Governor Cook Speech",
+   "imp": "medium",
+   "actual": null,
+   "forecast": null,
+   "previous": null,
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": null,
+   "released": false,
+   "source": "https://www.federalreserve.gov",
+   "id": "a:840050029"
   },
   {
    "utc": "2027-01-04T23:50:00Z",
@@ -2811,38 +2843,6 @@
    "released": false,
    "source": "",
    "id": "b:ie:harmonised-inflation-rate-mom"
-  },
-  {
-   "utc": "2027-01-05T11:00:00Z",
-   "cur": "EUR",
-   "name": "Short TC Auction",
-   "imp": "low",
-   "actual": null,
-   "forecast": null,
-   "previous": "2.814%",
-   "revised": null,
-   "a": null,
-   "f": null,
-   "p": 2.814,
-   "released": false,
-   "source": "",
-   "id": "b:be:3-month-bill-yield"
-  },
-  {
-   "utc": "2027-01-05T11:00:00Z",
-   "cur": "EUR",
-   "name": "Medium TC Auction",
-   "imp": "low",
-   "actual": null,
-   "forecast": null,
-   "previous": "2.988%",
-   "revised": null,
-   "a": null,
-   "f": null,
-   "p": 2.988,
-   "released": false,
-   "source": "",
-   "id": "b:be:6-month-bill-yield"
   }
  ]
 }
