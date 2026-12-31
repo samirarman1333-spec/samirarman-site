@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-31T15:35:21Z",
- "fetched_label": "15:35 GMT, 31 December 2026",
+ "fetched_at": "2026-12-31T16:17:47Z",
+ "fetched_label": "16:17 GMT, 31 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 35,
  "released": 9,
  "events": [
-  {
-   "utc": "2026-12-30T16:00:00Z",
-   "cur": "SGD",
-   "name": "Bank Loans",
-   "imp": "low",
-   "actual": "$993.375B",
-   "forecast": "$1,004.326B",
-   "previous": "$985.643B",
-   "revised": null,
-   "a": 993.375,
-   "f": 1004.326,
-   "p": 985.643,
-   "released": true,
-   "source": "https://www.mas.gov.sg/",
-   "id": "a:702020001"
-  },
   {
    "utc": "2026-12-30T17:30:00Z",
    "cur": "BRL",
@@ -2843,6 +2827,22 @@
    "released": false,
    "source": "",
    "id": "b:at:government-bond-10y"
+  },
+  {
+   "utc": "2027-01-05T10:15:00Z",
+   "cur": "EUR",
+   "name": "13-Week Bill Auction",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "2.44%",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": 2.44,
+   "released": false,
+   "source": "",
+   "id": "b:gr:3-month-bill-yield"
   }
  ]
 }
