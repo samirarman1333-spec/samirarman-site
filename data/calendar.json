@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-31T20:42:31Z",
- "fetched_label": "20:42 GMT, 31 December 2026",
+ "fetched_at": "2026-12-31T21:33:49Z",
+ "fetched_label": "21:33 GMT, 31 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 32,
  "released": 7,
  "events": [
-  {
-   "utc": "2026-12-30T21:20:00Z",
-   "cur": "MXN",
-   "name": "Fiscal Balance",
-   "imp": "low",
-   "actual": "$-195.011B",
-   "forecast": "$-0.900B",
-   "previous": "$29.675B",
-   "revised": "$29.402B",
-   "a": -195.011,
-   "f": -0.9,
-   "p": 29.675,
-   "released": true,
-   "source": "https://www.gob.mx/hacienda",
-   "id": "a:484010001"
-  },
   {
    "utc": "2026-12-30T23:00:00Z",
    "cur": "KRW",
@@ -2843,6 +2827,22 @@
    "released": false,
    "source": "",
    "id": "b:be:3-month-bill-yield"
+  },
+  {
+   "utc": "2027-01-05T11:00:00Z",
+   "cur": "EUR",
+   "name": "Medium TC Auction",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "2.988%",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": 2.988,
+   "released": false,
+   "source": "",
+   "id": "b:be:6-month-bill-yield"
   }
  ]
 }
