@@ -1,33 +1,17 @@
 {
- "fetched_at": "2026-12-31T18:32:31Z",
- "fetched_label": "18:32 GMT, 31 December 2026",
+ "fetched_at": "2026-12-31T19:32:47Z",
+ "fetched_label": "19:32 GMT, 31 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
   "high": 3,
-  "medium": 30,
-  "low": 144,
+  "medium": 29,
+  "low": 145,
   "none": 0
  },
- "shown": 33,
+ "shown": 32,
  "released": 7,
  "events": [
-  {
-   "utc": "2026-12-30T19:00:00Z",
-   "cur": "USD",
-   "name": "FOMC Minutes",
-   "imp": "medium",
-   "actual": null,
-   "forecast": null,
-   "previous": null,
-   "revised": null,
-   "a": null,
-   "f": null,
-   "p": null,
-   "released": false,
-   "source": "https://www.federalreserve.gov",
-   "id": "a:840050004"
-  },
   {
    "utc": "2026-12-30T21:20:00Z",
    "cur": "MXN",
@@ -2843,6 +2827,22 @@
    "released": false,
    "source": "",
    "id": "b:ie:harmonised-inflation-rate-mom"
+  },
+  {
+   "utc": "2027-01-05T11:00:00Z",
+   "cur": "EUR",
+   "name": "Short TC Auction",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "2.814%",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": 2.814,
+   "released": false,
+   "source": "",
+   "id": "b:be:3-month-bill-yield"
   }
  ]
 }
