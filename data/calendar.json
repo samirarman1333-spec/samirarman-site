@@ -1,49 +1,17 @@
 {
- "fetched_at": "2026-12-31T17:32:02Z",
- "fetched_label": "17:32 GMT, 31 December 2026",
+ "fetched_at": "2026-12-31T18:32:31Z",
+ "fetched_label": "18:32 GMT, 31 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
   "high": 3,
-  "medium": 32,
-  "low": 142,
+  "medium": 30,
+  "low": 144,
   "none": 0
  },
- "shown": 35,
- "released": 9,
+ "shown": 33,
+ "released": 7,
  "events": [
-  {
-   "utc": "2026-12-30T18:00:00Z",
-   "cur": "USD",
-   "name": "Baker Hughes US Oil Rig Count",
-   "imp": "medium",
-   "actual": "477",
-   "forecast": null,
-   "previous": "477",
-   "revised": null,
-   "a": 477,
-   "f": null,
-   "p": 477,
-   "released": true,
-   "source": "https://www.bakerhughes.com",
-   "id": "a:840100001"
-  },
-  {
-   "utc": "2026-12-30T18:00:00Z",
-   "cur": "USD",
-   "name": "Baker Hughes US Total Rig Count",
-   "imp": "medium",
-   "actual": "614",
-   "forecast": null,
-   "previous": "614",
-   "revised": null,
-   "a": 614,
-   "f": null,
-   "p": 614,
-   "released": true,
-   "source": "https://www.bakerhughes.com",
-   "id": "a:840100002"
-  },
   {
    "utc": "2026-12-30T19:00:00Z",
    "cur": "USD",
@@ -2843,6 +2811,38 @@
    "released": false,
    "source": "",
    "id": "b:hu:calendar"
+  },
+  {
+   "utc": "2027-01-05T11:00:00Z",
+   "cur": "EUR",
+   "name": "Harmonised Inflation Rate YoY Prel",
+   "imp": "low",
+   "actual": null,
+   "forecast": "3.9%",
+   "previous": "4.1%",
+   "revised": null,
+   "a": null,
+   "f": 3.9,
+   "p": 4.1,
+   "released": false,
+   "source": "",
+   "id": "b:ie:harmonised-inflation-rate-yoy"
+  },
+  {
+   "utc": "2027-01-05T11:00:00Z",
+   "cur": "EUR",
+   "name": "Harmonised Inflation Rate MoM Prel",
+   "imp": "low",
+   "actual": null,
+   "forecast": "0.4%",
+   "previous": "-0.3%",
+   "revised": null,
+   "a": null,
+   "f": 0.4,
+   "p": -0.3,
+   "released": false,
+   "source": "",
+   "id": "b:ie:harmonised-inflation-rate-mom"
   }
  ]
 }
