@@ -147,9 +147,26 @@
   "ar_desc": "يجد XAU Smart Trend EA X1 الحركات الكبيرة في الذهب بمؤشر ZigZag، ثم يقرأ حركة السعر عند تلك القمم والقيعان ليحكم إن كان أمام انعكاس أو استمرار.",
   "ar_title": "XAU Smart Trend EA X1 — مستشار MT4 للذهب | سمير أرمان"
  },
+ "ar/how/index.html": {
+  "ar_title": "كيف يعمل العمل معي — من ملفك إلى التسليم | سمير أرمان"
+ },
  "ar/index.html": {
   "ar_desc": "مطوّر MQL4 وMQL5. أبني المستشارات من مواصفاتك، وأصلح ملفك المصدري وأحوّله، و35 مستشارًا من إنتاجي على سوق MQL5.",
   "ar_title": "مبرمج مستشارات MT4 وMT5 — سمير أرمان"
+ },
+ "ar/news/index.html": {
+  "ar_title": "الأخبار — الفيدرالي وأرقام أمريكا | سمير أرمان"
+ },
+ "ar/questions/index.html": {
+  "ar_desc": "أسئلة قبل أن ترسل مستشارًا: أين تُباع المستشارات، وما أحتاجه للبدء، وكيف يُسلَّم العمل، وماذا يحدث إن لم يمكن إصلاح المهمة.",
+  "ar_title": "أسئلة قبل إرسال مستشارك — السعر والتسليم والكود | سمير أرمان"
+ },
+ "ar/recommendations/index.html": {
+  "ar_desc": "قسم التوصيات يفتح قريبًا. هذه الصفحة تقول ما سيحتويه وكيف سيعمل، وأنه يبقى مجانيًا.",
+  "ar_title": "التوصيات — قسم قادم يبقى مجانيًا | سمير أرمان"
+ },
+ "ar/risk/index.html": {
+  "ar_title": "المخاطر — ما لا أضمنه وما يجب أن تعرفه | سمير أرمان"
  },
  "ar/strategies/gold-gap-retest/index.html": {
   "ar_desc": "الذهب لا يفتح حيث أغلق. كيف أتعامل مع إعادة اختبار فجوة نهاية الأسبوع أو الجلسة على XAUUSD، والمستشار المبني عليها.",
@@ -167,13 +184,28 @@
   "ar_desc": "العائلات التي تنقسم إليها مستشاراتي، والاستراتيجيات مكتوبة تحت كل عائلة، والمستشارات التي تتداولها.",
   "ar_title": "استراتيجيات الهيدج والفجوات وSupertrend للذهب والفوركس"
  },
+ "ar/work/conversion/index.html": {
+  "ar_desc": "تحويل في أي اتجاه، من ملفك المصدري: الكود كاملًا دخولًا وخروجًا، مع ملاحظة قصيرة بما تغيّر."
+ },
  "ar/work/index.html": {
   "ar_desc": "عمل مخصص على ميتاتريدر: مستشار جديد من مواصفاتك، أو تعديلات على ملفك المصدري، أو تحويل بين MQL4 وMQL5. السعر والموعد قبل البدء.",
   "ar_title": "برمجة المستشارات وتعديلها وتحويل MQL4 إلى MQL5"
  },
+ "calendar/cpi-mom/index.html": {
+  "en_title": "CPI m/m — US inflation release, dates and history"
+ },
+ "calendar/cpi-yoy/index.html": {
+  "en_title": "CPI y/y — US inflation rate, dates and history"
+ },
+ "calendar/gdp-qq/index.html": {
+  "en_title": "GDP q/q — US growth release, dates and history"
+ },
  "calendar/index.html": {
   "en_desc": "Every release worth knowing about for the rest of this week, with the print that came in. Times follow your own device's clock, not the server's.",
   "en_title": "Economic Calendar This Week — Forex, Gold and USD Events"
+ },
+ "calendar/ppi-mom/index.html": {
+  "en_title": "PPI m/m — US producer prices, dates and history"
  },
  "ea/arman-flying-different/index.html": {
   "en_desc": "Arman Flying Different hangs pending orders that follow the price instead of sitting at a fixed level, so the entry waits for the market to come to it.",
@@ -192,7 +224,7 @@
   "en_title": "Arman Gold Sniper MT5 — MT5 gold EA | Samir Arman"
  },
  "ea/arman-gold-sniper/index.html": {
-  "en_desc": "Arman Gold Sniper trades gold against the dollar on MetaTrader 4.",
+  "en_desc": "Arman Gold Sniper trades gold on MetaTrader 4: SuperTrend and ATR read the direction, an ADX filter rejects weak signals, and Bollinger Bands time the entry.",
   "en_title": "Arman Gold Sniper — MT4 gold EA | Samir Arman"
  },
  "ea/btc-usd-smart-ea-x1/index.html": {
@@ -228,7 +260,7 @@
   "en_title": "Gold Martingale Smart EA — MT4 gold EA | Samir Arman"
  },
  "ea/gold-smart-ea-x2/index.html": {
-  "en_desc": "Gold Smart EA X2 trades gold only, and it does not read gold alone.",
+  "en_desc": "Gold Smart EA X2 trades gold only, and it does not read gold alone: it watches the dollar against AUD, CAD and CHF, then waits for confirmation on gold.",
   "en_title": "Gold Smart EA X2 — MT4 gold EA | Samir Arman"
  },
  "ea/gold-synergy-pro/index.html": {
@@ -319,10 +351,24 @@
   "en_desc": "XAU Smart Trend EA X1 finds the swings in gold with ZigZag, then reads price action at those swing highs and lows to decide whether it is looking at a reversal.",
   "en_title": "XAU Smart Trend EA X1 — MT4 gold EA | Samir Arman"
  },
+ "how/index.html": {},
  "index.html": {
   "en_desc": "MQL4 and MQL5 developer. I build expert advisors from your specification, fix and convert your own source file, and 35 of my EAs are on the MQL5 Market.",
   "en_title": "MT4 & MT5 Expert Advisor Developer — Samir Arman"
  },
+ "news/index.html": {
+  "en_desc": "Federal Reserve and ECB releases, the latest US numbers and headlines from the world press, each with the body that issued it and a link to the original.",
+  "en_title": "News — Fed, ECB and US releases, as published | Samir Arman"
+ },
+ "questions/index.html": {
+  "en_desc": "Questions before you send an EA: where the EAs are sold, what I need to start, how delivery works, and what happens if a job cannot be fixed.",
+  "en_title": "Questions before you send an EA — price, delivery, code"
+ },
+ "recommendations/index.html": {
+  "en_desc": "The recommendations section opens soon. This page says what it will hold and how it will work, and that it stays free.",
+  "en_title": "Recommendations — opening soon and free | Samir Arman"
+ },
+ "risk/index.html": {},
  "strategies/gold-gap-retest/index.html": {
   "en_desc": "Gold does not open where it closed. How I trade the retest of a weekend or session gap on XAUUSD, and the expert advisor built on it.",
   "en_title": "Gold Gap Retest Strategy for XAUUSD"
@@ -339,6 +385,7 @@
   "en_desc": "The families my expert advisors fall into, the strategies written out under each, and the advisors that trade them.",
   "en_title": "Hedging, Gap and Supertrend Strategies for Gold and Forex"
  },
+ "work/conversion/index.html": {},
  "work/index.html": {
   "en_desc": "Custom MetaTrader work: a new EA from your specification, fixes to your own source file, or a conversion between MQL4 and MQL5. Price and date agreed first.",
   "en_title": "EA Development, Fixes and MQL4 to MQL5 Conversion"
