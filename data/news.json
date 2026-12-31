@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-12-31T19:32:50Z",
+ "fetched_at": "2026-12-31T20:33:25Z",
  "sources": {
   "fed": {
    "ok": true,
-   "items": 4,
+   "items": 3,
    "error": null
   },
   "ecb": {
@@ -19,7 +19,7 @@
  },
  "bls": {
   "ok": true,
-  "fetched_at": "2026-12-31T14:31:12Z",
+  "fetched_at": "2026-12-31T20:33:27Z",
   "source": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
   "series": [
    {
@@ -51,9 +51,9 @@
    }
   ]
  },
- "bls_state": "reused",
+ "bls_state": "fetched",
  "counts": {
-  "fed": 4,
+  "fed": 3,
   "ecb": 3,
   "gv": 10
  },
@@ -232,17 +232,6 @@
    "domain": "",
    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
    "published_at": "2026-12-18T09:00:00Z",
-   "lang": "en"
-  },
-  {
-   "id": "b4314e635f408fe8",
-   "source": "fed",
-   "headline": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-   "publisher": "Federal Reserve Board",
-   "author": "",
-   "domain": "",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
-   "published_at": "2026-12-17T20:30:00Z",
    "lang": "en"
   }
  ]
