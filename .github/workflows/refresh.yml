@@ -8,17 +8,25 @@ name: site refresh
 # as a bonus for the day GitHub's scheduler starts working; the dispatch is what
 # actually runs.
 #
-# One run, two jobs, two commits. The jobs do not depend on each other on
-# purpose: a broken news fetch must not stop the calendar, and a failed calendar
-# fetch must not stop the news. Each writes only its own files, so the commits
-# stay separate and a reviewer can revert one without the other.
+# One run, one job, one commit. It used to be two jobs pushing two commits a few
+# seconds apart, and that raced GitHub Pages: Pages builds one push at a time, so
+# the earlier push had its build marked "Page build failed" almost every hour
+# (13 of 16 hours on 31 December). The later build carried both snapshots, so the
+# site ended up correct, but the failed records and the stale window were real.
+# One commit per run means one Pages build per run.
+#
+# The two fetches stay independent inside the job: a broken news fetch must not
+# stop the calendar from publishing, and a failed calendar fetch must not stop
+# the news. Each writes only its own files. A fetch that fails leaves its own
+# snapshot untouched, so its part of the commit simply does not change, and the
+# run still ends red so the failure is visible.
 #
 #   calendar  biquote.io's free economic calendar, then the four pages built
 #             from it. A fetch failure leaves the last good snapshot in place,
 #             so the page keeps showing the last good week and its stamp stops.
 #   news      one pass over the five permitted sources, then the two news pages.
 #             If one source fails the others still publish; if every source
-#             fails the job fails and the last committed snapshot stays.
+#             fails the last committed snapshot stays.
 #
 # Dispatch inputs let a single run refresh only one side when that is all that
 # is wanted: all (default), calendar, news.
@@ -50,16 +58,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  calendar:
-    # On a schedule: every cron slot except the news one. On a dispatch: unless
-    # the caller asked for news only.
-    if: >-
-      (github.event_name == 'schedule' && github.event.schedule != '17 * * * *')
-      || (github.event_name == 'workflow_dispatch' && inputs.target != 'news')
+  refresh:
     runs-on: ubuntu-latest
-    concurrency:
-      group: calendar-snapshot
-      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
 
@@ -67,17 +67,68 @@ jobs:
         with:
           python-version: '3.12'
 
+      # What this run refreshes. A dispatch says so itself; a cron slot keeps
+      # its old meaning, the news slot refreshes the news and every other slot
+      # the calendar.
+      - name: Work out the target
+        env:
+          DISPATCH_TARGET: ${{ inputs.target }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ -n "$DISPATCH_TARGET" ]; then
+            target="$DISPATCH_TARGET"
+          elif [ "$SCHEDULE" = "17 * * * *" ]; then
+            target="news"
+          else
+            target="calendar"
+          fi
+          echo "target=$target" >> "$GITHUB_ENV"
+          echo "refreshing: $target"
+
+      # Each fetch records its own result instead of failing the step, so the
+      # other source still publishes. A failed fetch must not leave a half
+      # written snapshot behind either: the file is copied first and put back if
+      # the fetch exits non-zero.
       - name: Fetch the calendar
-        run: python tools/fetch_calendar.py --out data/calendar.json
+        if: env.target != 'news'
+        run: |
+          cp data/calendar.json "$RUNNER_TEMP/calendar.json.bak"
+          if python tools/fetch_calendar.py --out data/calendar.json; then
+            echo "calendar_ok=1" >> "$GITHUB_ENV"
+          else
+            cp "$RUNNER_TEMP/calendar.json.bak" data/calendar.json
+            echo "calendar_failed=1" >> "$GITHUB_ENV"
+            echo "calendar fetch failed; the last good snapshot stays" >&2
+          fi
+
+      - name: Fetch the sources
+        if: env.target != 'calendar'
+        run: |
+          cp data/news.json "$RUNNER_TEMP/news.json.bak"
+          if python tools/fetch_news.py --out data/news.json; then
+            echo "news_ok=1" >> "$GITHUB_ENV"
+          else
+            cp "$RUNNER_TEMP/news.json.bak" data/news.json
+            echo "news_failed=1" >> "$GITHUB_ENV"
+            echo "news fetch failed; the last good snapshot stays" >&2
+          fi
 
       - name: Rebuild the pages built from the snapshot
+        if: env.calendar_ok == '1'
         run: python build.py --only calendar
+
+      - name: Rebuild the two news pages
+        if: env.news_ok == '1'
+        run: python build.py --only news
 
       - name: Commit if it changed
         run: |
-          git config user.name  "calendar snapshot"
+          git config user.name  "site refresh"
           git config user.email "actions@users.noreply.github.com"
-          git add data/calendar.json data/calendar_history.json docs/calendar docs/ar/calendar docs/week docs/ar/week
+          stage() {
+            git add data/calendar.json data/calendar_history.json docs/calendar docs/ar/calendar docs/week docs/ar/week data/news.json docs/news docs/ar/news
+          }
+          stage
           if git diff --cached --quiet; then
             echo "no change"
             exit 0
@@ -91,12 +142,12 @@ jobs:
           for attempt in 1 2 3; do
             git fetch -q origin main
             git reset -q --mixed origin/main
-            git add data/calendar.json data/calendar_history.json docs/calendar docs/ar/calendar docs/week docs/ar/week
+            stage
             if git diff --cached --quiet; then
               echo "no change after rebase onto current main"
               exit 0
             fi
-            git commit -q -m "calendar snapshot $(date -u +%FT%TZ)"
+            git commit -q -m "site refresh $(date -u +%FT%TZ)"
             if git push -q origin HEAD:main; then exit 0; fi
             echo "push attempt $attempt lost a race, retrying"
             sleep 5
@@ -104,51 +155,10 @@ jobs:
           echo "push failed three times" >&2
           exit 1
 
-  news:
-    if: >-
-      (github.event_name == 'schedule' && github.event.schedule == '17 * * * *')
-      || (github.event_name == 'workflow_dispatch' && inputs.target != 'calendar')
-    runs-on: ubuntu-latest
-    concurrency:
-      group: news-snapshot
-      cancel-in-progress: false
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Fetch the sources
-        run: python tools/fetch_news.py --out data/news.json
-
-      - name: Rebuild the two news pages
-        run: python build.py --only news
-
-      - name: Commit if it changed
+      # The commit above publishes whatever did fetch. This step is what makes a
+      # failed fetch show up as a red run instead of passing quietly.
+      - name: Fail the run if a fetch failed
+        if: env.calendar_failed == '1' || env.news_failed == '1'
         run: |
-          git config user.name  "news snapshot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/news.json docs/news docs/ar/news
-          if git diff --cached --quiet; then
-            echo "no change"
-            exit 0
-          fi
-          # Same shape as the calendar job: re-stage this job's own files onto
-          # current main and commit again, rather than rebasing a generated page
-          # and stopping on a conflict.
-          for attempt in 1 2 3; do
-            git fetch -q origin main
-            git reset -q --mixed origin/main
-            git add data/news.json docs/news docs/ar/news
-            if git diff --cached --quiet; then
-              echo "no change after rebase onto current main"
-              exit 0
-            fi
-            git commit -q -m "news snapshot $(date -u +%FT%TZ)"
-            if git push -q origin HEAD:main; then exit 0; fi
-            echo "push attempt $attempt lost a race, retrying"
-            sleep 5
-          done
-          echo "push failed three times" >&2
+          echo "a snapshot fetch failed this run; its last good copy is still on the site" >&2
           exit 1

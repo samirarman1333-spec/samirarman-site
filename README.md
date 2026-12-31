@@ -44,7 +44,7 @@ scraped from its MQL5 page.
     data/calendar.json               the snapshot the page renders, in UTC
     tools/fetch_calendar.py          pulls biquote.io's free feed, writes that file
     build.py --only calendar         writes docs/calendar/ and docs/ar/calendar/
-    .github/workflows/refresh.yml    the calendar job, commits only if it changed
+    .github/workflows/refresh.yml    the refresh job, one commit only if something changed
 
 The snapshot is baked into the markup, so a visitor never requests the JSON and
 never calls a third party: one local stylesheet, one inline script, nothing
