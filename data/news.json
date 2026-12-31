@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T20:33:25Z",
+ "fetched_at": "2026-12-31T20:42:32Z",
  "sources": {
   "fed": {
    "ok": true,
@@ -51,7 +51,7 @@
    }
   ]
  },
- "bls_state": "fetched",
+ "bls_state": "reused",
  "counts": {
   "fed": 3,
   "ecb": 3,
