@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-31T03:27:30Z",
- "fetched_label": "3:27 GMT, 31 December 2026",
+ "fetched_at": "2026-12-31T04:27:47Z",
+ "fetched_label": "4:27 GMT, 31 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 31,
  "released": 14,
  "events": [
-  {
-   "utc": "2026-12-30T04:10:00Z",
-   "cur": "VND",
-   "name": "Foreign Direct Investment",
-   "imp": "low",
-   "actual": "$32.5B",
-   "forecast": "$29.5B",
-   "previous": "$26.8B",
-   "revised": null,
-   "a": 32.5,
-   "f": 29.5,
-   "p": 26.8,
-   "released": true,
-   "source": "",
-   "id": "b:vn:foreign-direct-investment"
-  },
   {
    "utc": "2026-12-30T06:00:00Z",
    "cur": "EUR",
@@ -2843,6 +2827,22 @@
    "released": false,
    "source": "https://naamsa.net/",
    "id": "a:710040001"
+  },
+  {
+   "utc": "2027-01-04T12:00:00Z",
+   "cur": "ZAR",
+   "name": "Total New Vehicle Sales m/m",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "-6.8%",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": -6.8,
+   "released": false,
+   "source": "https://naamsa.net/",
+   "id": "a:710040002"
   }
  ]
 }
