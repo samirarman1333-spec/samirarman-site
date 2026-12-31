@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-30T23:26:16Z",
- "fetched_label": "23:26 GMT, 30 December 2026",
+ "fetched_at": "2026-12-31T00:23:58Z",
+ "fetched_label": "0:23 GMT, 31 December 2026",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 31,
  "released": 11,
  "events": [
-  {
-   "utc": "2026-12-30T00:01:00Z",
-   "cur": "EUR",
-   "name": "Consumer Confidence",
-   "imp": "low",
-   "actual": "63.6",
-   "forecast": "60.0",
-   "previous": "59.7",
-   "revised": null,
-   "a": 63.6,
-   "f": 60,
-   "p": 59.7,
-   "released": true,
-   "source": "",
-   "id": "b:ie:consumer-confidence"
-  },
   {
    "utc": "2026-12-30T04:10:00Z",
    "cur": "VND",
@@ -2843,6 +2827,22 @@
    "released": false,
    "source": "https://www.bcb.gov.br/en",
    "id": "a:76020001"
+  },
+  {
+   "utc": "2027-01-04T12:00:00Z",
+   "cur": "ZAR",
+   "name": "Total New Vehicle Sales",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "57.659K",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": 57.659,
+   "released": false,
+   "source": "https://naamsa.net/",
+   "id": "a:710040001"
   }
  ]
 }
