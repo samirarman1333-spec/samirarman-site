@@ -1,0 +1,83 @@
+{
+ "call": {
+  "based_on": "2026-12-31",
+  "entry": 1.05855,
+  "levels": {
+   "P": 1.05855,
+   "R1": 1.06199,
+   "R2": 1.06427,
+   "R3": 1.06771,
+   "S1": 1.05627,
+   "S2": 1.05283,
+   "S3": 1.05055
+  },
+  "order_type": "pending",
+  "pair": "EURUSD",
+  "rr": 1.66,
+  "side": "SELL",
+  "stop": 1.06199,
+  "strong": "USD",
+  "strong_pct": 0.66,
+  "target": 1.05283,
+  "target_name": "S2",
+  "weak": "EUR",
+  "weak_pct": -0.47
+ },
+ "data_through": "2026-12-31",
+ "generated_at": "2027-01-01T16:40:21",
+ "history": [
+  {
+   "date": "2026-12-31",
+   "entry": 1.05855,
+   "pair": "EURUSD",
+   "r": null,
+   "result": "open",
+   "side": "SELL",
+   "stop": 1.06199,
+   "target": 1.05283
+  }
+ ],
+ "lookback_days": 5,
+ "record": {
+  "losses": 0,
+  "played": 0,
+  "total_r": 0.0,
+  "void": 0,
+  "win_rate": null,
+  "wins": 0
+ },
+ "strength": [
+  {
+   "code": "USD",
+   "pct": 0.66
+  },
+  {
+   "code": "CHF",
+   "pct": 0.11
+  },
+  {
+   "code": "JPY",
+   "pct": 0.07
+  },
+  {
+   "code": "AUD",
+   "pct": 0.07
+  },
+  {
+   "code": "CAD",
+   "pct": 0.01
+  },
+  {
+   "code": "GBP",
+   "pct": -0.2
+  },
+  {
+   "code": "NZD",
+   "pct": -0.25
+  },
+  {
+   "code": "EUR",
+   "pct": -0.47
+  }
+ ]
+}

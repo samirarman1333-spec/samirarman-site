@@ -2927,7 +2927,306 @@ WORK_CTA = {'en': 'Send what you have', 'ar': 'أرسل ما لديك'}
 
 # ---------------------------------------------------------------- main
 # ---------------------------------------------------------------- recommendations
+RECO_CACHE = {}
+
+
+def load_reco():
+    """The daily reading as the generator wrote it. A missing or unreadable file
+    leaves the section on its opening note rather than printing a page with
+    holes in it."""
+    if 'd' in RECO_CACHE:
+        return RECO_CACHE['d']
+    d = {}
+    try:
+        with open(os.path.join(ROOT, 'data/reco.json'), encoding='utf-8') as f:
+            cand = json.load(f)
+        if cand.get('strength') and cand.get('call'):
+            d = cand
+    except Exception:
+        d = {}
+    RECO_CACHE['d'] = d
+    return d
+
+
+def _ltr(x, lang):
+    """A Latin run: pair codes, prices and figures get their own direction so
+    they read the same inside an Arabic sentence."""
+    return '<bdi dir="ltr">%s</bdi>' % x if lang == 'ar' else str(x)
+
+
+def _pct(v, lang):
+    return _ltr(('%+.2f%%' % v), lang)
+
+
+def _px(v, lang):
+    return _ltr('%.5f' % v, lang)
+
+
 def build_recommendations(lang, depth):
+    """The recommendations page: the risk warning first, exactly as it stands,
+    then the five blocks in his order - strength, the call, the record, the
+    method, the data note. Every figure comes from data/reco.json."""
+    _wire_tpl()
+    d = load_reco()
+    if not d:
+        return build_reco_placeholder(lang, depth)
+
+    lab = nav_labels(lang)
+    page = 'recommendations/index.html'
+    title = {'en': 'Recommendations', 'ar': 'التوصيات'}[lang]
+    lede = {
+        'en': 'One call a session, from a rule written out in full below, with every call that follows it listed underneath: the wins, the losses, and the ones that never filled.',
+        'ar': 'توصية واحدة في كل جلسة، بقاعدة مكتوبة كاملة أدناه، وكل توصية تليها مسجّلة تحتها: الرابحة والخاسرة والتي لم تُنفَّذ.',
+    }[lang]
+    warn_h = {'en': 'Before anything else', 'ar': 'قبل أي شيء'}[lang]
+    warn = {'en': 'This is general market commentary, not investment advice. '
+                  'Trading forex, gold and crypto carries a real risk of losing money, '
+                  'and past results do not indicate what comes next. Nothing here is a '
+                  'promise or a guarantee of any result. Do not trade money you cannot '
+                  'afford to lose. If you act on anything I publish, that decision is '
+                  'yours and I am not liable for it.',
+            'ar': 'هذا تعليق عام على السوق وليس نصيحة استثمارية. التداول في العملات '
+                  'والذهب والعملات المشفرة يعرّضك لخسارة حقيقية لمالك، والنتائج السابقة '
+                  'لا تدل على ما سيأتي. ولا شيء هنا وعد أو ضمان لأي نتيجة. لا تتداول '
+                  'بمال لا تستطيع خسارته. وإذا تصرفت بناءً على أي شيء أنشره فالقرار '
+                  'قرارك، وأنا غير مسؤول عنه.'}[lang]
+    warn_link = {'en': 'The full risk page', 'ar': 'صفحة المخاطر كاملة'}[lang]
+    arrow = {'en': '→', 'ar': '←'}[lang]
+
+    call = d['call']
+    rec = d.get('record') or {}
+    hist = d.get('history') or []
+    gen = (d.get('generated_at') or '').replace('T', ' ')
+    through = d.get('data_through') or ''
+
+    def blk(eyebrow, h2, note=''):
+        return ('<div class="head"><p class="eyebrow">' + esc(eyebrow) + '</p>'
+                '<h2 class="h2">' + h2 + '</h2>'
+                + ('<div class="head-row"><p class="lede">' + note + '</p></div>' if note else '')
+                + '</div>')
+
+    # ---------------------------------------------------------- 1. strength
+    rows = []
+    for i, s in enumerate(d['strength'], 1):
+        rows.append('<tr><td class="rank">%s</td><td class="cur">%s</td><td class="num">%s</td></tr>'
+                    % (i, _ltr(s['code'], lang), _pct(s['pct'], lang)))
+    strength = (
+        blk({'en': 'Today', 'ar': 'اليوم'}[lang],
+             {'en': 'Currency strength', 'ar': 'قوة العملات'}[lang],
+             {'en': 'The eight majors, strongest to weakest. The number is the average change of '
+                    'each currency against the other seven over the last five days, in percent: '
+                    'positive is a gain on average, negative a loss.',
+              'ar': 'العملات الثماني الرئيسية من الأقوى إلى الأضعف. والرقم هو متوسط تغيّر كل عملة '
+                    'مقابل السبع الأخرى خلال خمسة أيام، بالنسبة المئوية: الموجب ربح في المتوسط، '
+                    'والسالب خسارة.'}[lang])
+        + '<div class="table-wrap"><table class="reco-table strength">'
+        + '<thead><tr><th scope="col">' + {'en': 'Rank', 'ar': 'الترتيب'}[lang] + '</th>'
+        + '<th scope="col">' + {'en': 'Currency', 'ar': 'العملة'}[lang] + '</th>'
+        + '<th scope="col" class="num">' + {'en': 'Change over five days', 'ar': 'التغيّر في خمسة أيام'}[lang] + '</th>'
+        + '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
+        + '<p class="reco-note">' + {
+            'en': 'Reading taken ' + _ltr(gen, lang) + ', on data through ' + _ltr(through, lang) + '.',
+            'ar': 'القراءة مأخوذة في ' + _ltr(gen, lang) + '، على بيانات حتى ' + _ltr(through, lang) + '.',
+        }[lang] + '</p>')
+
+    # ---------------------------------------------------------- 2. the call
+    side_word = {'SELL': {'en': 'Sell', 'ar': 'بيع'}, 'BUY': {'en': 'Buy', 'ar': 'شراء'}}[call['side']][lang]
+    h2_call = (side_word + ' ' + _ltr(call['pair'], lang))
+    sentence = ({
+        'en': 'Sell if price falls to ' + _ltr('%.5f' % call['entry'], lang) + '.',
+        'ar': 'بِع إذا هبط السعر إلى ' + _ltr('%.5f' % call['entry'], lang) + '.',
+    } if call['side'] == 'SELL' else {
+        'en': 'Buy if price rises to ' + _ltr('%.5f' % call['entry'], lang) + '.',
+        'ar': 'اشترِ إذا صعد السعر إلى ' + _ltr('%.5f' % call['entry'], lang) + '.',
+    })[lang]
+    pending_note = {
+        'en': 'That is a pending order at the daily pivot, not a price you get now. Nothing is open '
+              'until price reaches the level, and the call is finished at the stop or at the close '
+              'of the next session.',
+        'ar': 'هذا أمر معلّق عند مستوى البيفوت اليومي، وليس سعرًا تحصل عليه الآن. لا شيء مفتوح حتى '
+              'يصل السعر إلى المستوى، وتنتهي التوصية عند الوقف أو عند إغلاق الجلسة التالية.',
+    }[lang]
+    lv = call['levels']
+    facts = [
+        ({'en': 'Pair', 'ar': 'الزوج'}[lang], _ltr(call['pair'], lang)),
+        ({'en': 'Side', 'ar': 'الاتجاه'}[lang], side_word),
+        ({'en': 'Entry', 'ar': 'الدخول'}[lang], _px(call['entry'], lang) + ' <span class="muted">(P, ' + {'en': 'pending', 'ar': 'معلّق'}[lang] + ')</span>'),
+        ({'en': 'Stop', 'ar': 'الوقف'}[lang], _px(call['stop'], lang) + ' <span class="muted">(R1)</span>'),
+        ({'en': 'Target', 'ar': 'الهدف'}[lang], _px(call['target'], lang) + ' <span class="muted">(' + call.get('target_name', '') + ')</span>'),
+        ({'en': 'Reward to risk', 'ar': 'العائد إلى المخاطرة'}[lang], _ltr('%.2f' % call['rr'], lang)),
+    ]
+    facts_html = ''.join('<div class="reco-fact"><dt>%s</dt><dd>%s</dd></div>' % (esc(k), v) for k, v in facts)
+    roles = {'P': {'en': 'Entry', 'ar': 'الدخول'}, 'R1': {'en': 'Stop', 'ar': 'الوقف'},
+             call.get('target_name', 'S2'): {'en': 'Target', 'ar': 'الهدف'}}
+    pivot_rows = []
+    for name in ('R3', 'R2', 'R1', 'P', 'S1', 'S2', 'S3'):
+        if name not in lv:
+            continue
+        role = roles.get(name)
+        cls = ' class="is-' + ('entry' if name == 'P' else ('stop' if name == 'R1' else 'target')) + '"' if role else ''
+        pivot_rows.append('<tr%s><td class="lvl">%s</td><td class="num">%s</td><td>%s</td></tr>'
+                          % (cls, _ltr(name, lang), _px(lv[name], lang),
+                             esc(role[lang]) if role else '<span class="muted">—</span>'))
+    caption = {
+        'en': 'EURUSD daily candles to 31 December 2026, with the entry, the stop and the target drawn on the chart.',
+        'ar': 'شموع EURUSD اليومية حتى 31 ديسمبر 2026، وعليها الدخول والوقف والهدف.',
+    }[lang]
+    # The chart follows the page language: the Arabic page carries the chart
+    # drawn right to left with Arabic labels, the English page the English one.
+    # Same candles, same levels, same style.
+    chart = 'call-%s' % ('ar' if lang == 'ar' else 'en')
+    chart_alt = {
+        'en': 'EURUSD daily candles to ' + through + ', with the entry at ' + ('%.5f' % call['entry'])
+              + ', the stop at ' + ('%.5f' % call['stop']) + ' and the target at '
+              + ('%.5f' % call['target']) + ' drawn on the chart.',
+        'ar': 'شموع EURUSD اليومية حتى ' + through + '، وعليها الدخول عند ' + ('%.5f' % call['entry'])
+              + ' والوقف عند ' + ('%.5f' % call['stop']) + ' والهدف عند '
+              + ('%.5f' % call['target']) + '.',
+    }[lang]
+    call_block = (
+        blk({'en': 'The call', 'ar': 'التوصية'}[lang], h2_call, '')
+        + '<figure class="reco-figure"><img src="' + asset('assets/img/reco/' + chart + '-1200.webp', depth) + '" '
+        + 'srcset="' + asset('assets/img/reco/' + chart + '-800.webp', depth) + ' 800w, '
+        + asset('assets/img/reco/' + chart + '-1200.webp', depth) + ' 1200w" '
+        + 'sizes="(max-width: 760px) 92vw, 900px" width="1200" height="672" loading="lazy" decoding="async" '
+        + 'alt="' + esc(chart_alt) + '">'
+        + '<figcaption>' + esc(caption) + '</figcaption></figure>'
+        + '<p class="reco-call-line">' + sentence + '</p>'
+        + '<p class="reco-call-note">' + esc(pending_note) + '</p>'
+        + '<dl class="reco-facts">' + facts_html + '</dl>'
+        + '<div class="table-wrap"><table class="reco-table pivots">'
+        + '<thead><tr><th scope="col">' + {'en': 'Level', 'ar': 'المستوى'}[lang] + '</th>'
+        + '<th scope="col" class="num">' + {'en': 'Price', 'ar': 'السعر'}[lang] + '</th>'
+        + '<th scope="col">' + {'en': 'In this call', 'ar': 'في هذه التوصية'}[lang] + '</th></tr></thead>'
+        + '<tbody>' + ''.join(pivot_rows) + '</tbody></table></div>')
+
+    # ---------------------------------------------------------- 3. the record
+    played = rec.get('played', 0)
+    wins = rec.get('wins', 0)
+    losses = rec.get('losses', 0)
+    void = rec.get('void', 0)
+    wr = rec.get('win_rate')
+    total_r = rec.get('total_r', 0.0)
+    stats = [
+        ({'en': 'Played', 'ar': 'نُفِّذت'}[lang], _ltr(played, lang)),
+        ({'en': 'Wins', 'ar': 'رابحة'}[lang], _ltr(wins, lang)),
+        ({'en': 'Losses', 'ar': 'خاسرة'}[lang], _ltr(losses, lang)),
+        ({'en': 'Win rate', 'ar': 'نسبة النجاح'}[lang], _ltr('%.0f%%' % (wr * 100), lang) if wr is not None else '<span class="muted">—</span>'),
+        ({'en': 'Total', 'ar': 'المجموع'}[lang], _ltr(('%.1f' % total_r) + 'R', lang)),
+        ({'en': 'Void', 'ar': 'ملغاة'}[lang], _ltr(void, lang)),
+    ]
+    stats_html = ''.join('<li><span class="n">%s</span>%s</li>' % (v, esc(k)) for k, v in stats)
+    hrows = []
+    for h in hist:
+        res = h.get('result', '')
+        res_txt = {'open': {'en': 'open', 'ar': 'مفتوحة'},
+                   'win': {'en': 'win', 'ar': 'رابحة'},
+                   'loss': {'en': 'loss', 'ar': 'خاسرة'},
+                   'void': {'en': 'void', 'ar': 'ملغاة'}}.get(res, {}).get(lang, res)
+        r_val = h.get('r')
+        hrows.append('<tr><td>%s</td><td>%s</td><td>%s</td><td class="num">%s</td>'
+                     '<td class="num">%s</td><td class="num">%s</td><td>%s</td><td class="num">%s</td></tr>'
+                     % (_ltr(h.get('date', ''), lang), _ltr(h.get('pair', ''), lang),
+                        esc({'SELL': {'en': 'Sell', 'ar': 'بيع'}, 'BUY': {'en': 'Buy', 'ar': 'شراء'}}.get(h.get('side'), {}).get(lang, h.get('side', ''))),
+                        _px(h['entry'], lang) if h.get('entry') is not None else '—',
+                        _px(h['stop'], lang) if h.get('stop') is not None else '—',
+                        _px(h['target'], lang) if h.get('target') is not None else '—',
+                        esc(res_txt),
+                        _ltr('%+.1f' % r_val, lang) if r_val is not None else '<span class="muted">—</span>'))
+    record_block = (
+        blk({'en': 'The record', 'ar': 'السجل'}[lang],
+             {'en': 'Every call, played or not', 'ar': 'كل توصية، نُفِّذت أو لا'}[lang],
+             {'en': 'Wins and losses both stay on this page, and so do the calls where price never '
+                    'reached the entry. That is the point of this section.',
+              'ar': 'الرابحة والخاسرة تبقى على هذه الصفحة، وكذلك التوصيات التي لم يصل فيها السعر إلى '
+                    'الدخول. وهذا هو معنى هذا القسم.'}[lang])
+        + '<ul class="reco-stats">' + stats_html + '</ul>'
+        + '<p class="reco-note">' + {
+            'en': 'A void is a call where price never reached the entry, so nothing was opened and '
+                  'nothing was won or lost.',
+            'ar': 'الملغاة هي التوصية التي لم يصل فيها السعر إلى الدخول، فلم يُفتح شيء ولم يُربح أو '
+                  'يُخسر شيء.'}[lang] + '</p>'
+        + '<div class="table-wrap"><table class="reco-table history">'
+        + '<thead><tr>' + ''.join('<th scope="col"%s>%s</th>' % (' class="num"' if k in ('entry', 'stop', 'target', 'r') else '', esc(v))
+                                  for k, v in [( 'date', {'en': 'Date', 'ar': 'التاريخ'}[lang]),
+                                               ('pair', {'en': 'Pair', 'ar': 'الزوج'}[lang]),
+                                               ('side', {'en': 'Side', 'ar': 'الاتجاه'}[lang]),
+                                               ('entry', {'en': 'Entry', 'ar': 'الدخول'}[lang]),
+                                               ('stop', {'en': 'Stop', 'ar': 'الوقف'}[lang]),
+                                               ('target', {'en': 'Target', 'ar': 'الهدف'}[lang]),
+                                               ('result', {'en': 'Result', 'ar': 'النتيجة'}[lang]),
+                                               ('r', 'R')])
+        + '</tr></thead><tbody>' + ''.join(hrows) + '</tbody></table></div>'
+        + '<p class="reco-honest">' + (
+            esc({'en': 'No call has finished yet. The one above is the first, and it is still waiting for its entry.',
+                 'ar': 'لم تنتهِ أي توصية بعد. والتوصية أعلاه هي الأولى، وما زالت تنتظر وصول السعر إلى الدخول.'}[lang])
+            if played == 0 and not any(h.get('result') in ('win', 'loss') for h in hist) else '') + '</p>')
+
+    # ---------------------------------------------------------- 4. the method
+    steps = {
+        'en': [
+            'The eight majors are ranked against each other over the last five days.',
+            'The strongest against the weakest gives the pair, and the trade goes with the strong side: here the dollar is the strongest and the euro the weakest, so the call is a sell on EURUSD.',
+            'The entry is the daily pivot level, P.',
+            'The stop is the next pivot beyond the entry: R1 for a sell.',
+            'The target is the first pivot that gives at least one and a half times the risk. Here that is S2, at 1.66 times the risk.',
+            'One call at a time. It is finished at the stop, or at the close of the next session.',
+        ],
+        'ar': [
+            'تُرتَّب العملات الثماني الرئيسية بعضها مقابل بعض خلال خمسة أيام.',
+            'الأقوى مقابل الأضعف يعطي الزوج، والتداول يميل مع الجانب القوي: هنا الدولار هو الأقوى واليورو هو الأضعف، فالتوصية بيع على EURUSD.',
+            'الدخول هو مستوى البيفوت اليومي، P.',
+            'الوقف هو البيفوت التالي بعد الدخول: R1 في حالة البيع.',
+            'الهدف هو أول بيفوت يعطي مثل ونصف مثل المخاطرة على الأقل. وهنا هو S2، عند 1.66 من المخاطرة.',
+            'توصية واحدة في كل مرة. وتنتهي عند الوقف، أو عند إغلاق الجلسة التالية.',
+        ],
+    }[lang]
+    method_block = (
+        blk({'en': 'The method', 'ar': 'الطريقة'}[lang],
+             {'en': 'How the call is made', 'ar': 'كيف تُصنع التوصية'}[lang], '')
+        + '<ol class="reco-steps">' + ''.join('<li>' + esc(s) + '</li>' for s in steps) + '</ol>'
+        + '<p class="reco-honest">' + esc({
+            'en': 'This is a rule applied to price, not a prediction. It is not a guarantee, and the record above is published in full so you can judge it for yourself.',
+            'ar': 'هذه قاعدة مطبَّقة على السعر، وليست تنبؤًا. وليست ضمانًا، والسجل أعلاه منشور كاملًا لتحكم بنفسك.'}[lang]) + '</p>')
+
+    # ---------------------------------------------------------- 5. the data
+    data_block = (
+        blk({'en': 'The data', 'ar': 'البيانات'}[lang],
+             {'en': 'Where these numbers come from', 'ar': 'من أين تأتي هذه الأرقام'}[lang], '')
+        + '<p class="reco-data">' + {
+            'en': 'Prices are daily candles. The reading above was taken at ' + _ltr(gen, lang)
+                  + ' on data through ' + _ltr(through, lang)
+                  + ', and the call is recomputed on fresh data before each session.',
+            'ar': 'الأسعار شموع يومية. والقراءة أعلاه مأخوذة في ' + _ltr(gen, lang)
+                  + ' على بيانات حتى ' + _ltr(through, lang)
+                  + '، والتوصية تُحسب من جديد على بيانات حديثة قبل كل جلسة.',
+        }[lang] + '</p>')
+
+    # The page is still unlisted: out of the nav and out of the sitemap, and told
+    # to keep out of the index until he says otherwise.
+    return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede,
+                      'page-reco', 'index', path=prefix(lang) + page,
+                      ld='<meta name="robots" content="noindex">\n'
+                         + ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))), (title, None)]))
+            + tpl.header(lang, depth, 'recommendations', page, lab)
+            + '<main>' + SPRITE + '<div class="wrap">'
+            + '<section class="reco-warn" aria-labelledby="reco-warn-h">'
+            + '<h2 id="reco-warn-h">' + esc(warn_h) + '</h2>'
+            + '<p>' + esc(warn) + '</p>'
+            + '<p class="reco-warn-link"><a href="' + href(lang, 'risk/', depth) + '">'
+            + esc(warn_link) + ' ' + arrow + '</a></p></section>'
+            + '<div class="article-head"><h1 class="h1">' + esc(title) + '</h1>'
+            + '<p class="standfirst">' + esc(lede) + '</p></div>'
+            + '<section class="section reco-block" id="strength">' + strength + '</section>'
+            + '<section class="section reco-block" id="call">' + call_block + '</section>'
+            + '<section class="section reco-block" id="record">' + record_block + '</section>'
+            + '<section class="section reco-block" id="method">' + method_block + '</section>'
+            + '<section class="section reco-block" id="data">' + data_block + '</section>'
+            + '</div></main>'
+            + tpl.footer(lang, depth, lab))
+
+
+def build_reco_placeholder(lang, depth):
     """The recommendations section, not open yet. Two things and nothing else,
     in his order: the risk warning first, then the announcement. No field, no
     countdown, no sample call, no instrument, no date, no frequency, and no
