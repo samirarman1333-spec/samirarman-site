@@ -44,7 +44,7 @@ I don't publish it, I don't share it with anyone else, and I don't resell it. A 
 
 ## Payment
 
-I don't take card payments on this site and I don't hold card numbers. Payment comes by Skrill, Binance, USDT (TRC20) or Mostaql. What I see is what those services show me: the amount, the date and the name on the sending account.
+I don't take card payments on this site and I don't hold card numbers. Payment comes by Skrill, Binance or USDT (TRC20). What I see is what those services show me: the amount, the date and the name on the sending account.
 
 ## The Exness link
 

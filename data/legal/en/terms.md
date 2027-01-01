@@ -46,7 +46,7 @@ The prices are the ones in the table on the home page, in US dollars.
 
 Payment is up front. Under US$100 you pay the full amount before I start. From US$100 you pay half up front and half on delivery.
 
-I accept Skrill, Binance, USDT (TRC20) and Mostaql. The transfer details come privately, after we agree the work.
+I accept Skrill, Binance and USDT (TRC20). The transfer details come privately, after we agree the work.
 
 The work starts when the first payment arrives.
 
