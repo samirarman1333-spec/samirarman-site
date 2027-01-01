@@ -521,6 +521,7 @@ def build_catalogue(lang, depth):
   </div>
 </div>
 '''
+            + '</main>'
             + footer(lang, depth)
             + script(lang, depth, 'catalogue.js'))
 
@@ -1824,6 +1825,7 @@ def build_calendar_page(lang, depth):
                     path=path)
     html_out += header(lang, depth, current='calendar', page='calendar/index.html')
     html_out += body
+    html_out += '</main>'
     html_out += footer(lang, depth)
     html_out += '<script>%s</script>\n</body>\n</html>\n' % js
     return html_out
@@ -2125,6 +2127,7 @@ def build_event_page(lang, depth, ev):
                sheet='catalogue', path=path)
     out += header(lang, depth, current='calendar', page='calendar/%s/index.html' % ev['slug'])
     out += body
+    out += '</main>'
     out += footer(lang, depth)
     out += '<script>%s</script>\n</body>\n</html>\n' % js
     return out
@@ -2421,6 +2424,7 @@ def build_week_page(lang, depth):
     out = head(lang, depth, title, T['lede'], page_class='page-week', sheet='catalogue', path=path)
     out += header(lang, depth, current='', page='week/index.html')
     out += body
+    out += '</main>'
     out += footer(lang, depth)
     js = (WEEK_JS.replace('%%COUNT%%', COUNT_JS)
           .replace('%%STALE_MS%%', str(WEEK_STALE_MS))

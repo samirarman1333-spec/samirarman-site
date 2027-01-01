@@ -283,6 +283,7 @@ def build_news_page(lang, depth):
             section(t['nums_k'], t['nums_h'], t['nums_n'], nums),
             section(t['world_k'], t['world_h'], t['world_n'], '<div class="news-list">%s</div>' % world_html),
             notes)
+    out += '</main>'
     out += B.footer(lang, depth)
     out += '<script>%s</script>\n</body>\n</html>\n' % js
     return out

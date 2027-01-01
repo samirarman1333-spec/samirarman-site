@@ -115,7 +115,9 @@ a { color: var(--green); }
 .plat { color: var(--brass); }
 .mkt { color: var(--ink-3); }
 .mkt::before { content: "·"; margin-right: 10px; color: var(--rule-strong); }
-main { padding-bottom: 96px; }
+/* No bottom padding on main: the footer's own top margin is the whole gap
+   between the last block and the footer. This used to add 96px on top of it,
+   which made a 160px band of nothing on every page. */
 
 @media (max-width: 620px) {
   :root { --gutter: 20px; }
