@@ -1,6 +1,6 @@
 {
- "fetched_at": "2027-01-01T21:11:06Z",
- "fetched_label": "21:11 GMT, 1 January 2027",
+ "fetched_at": "2027-01-01T22:11:21Z",
+ "fetched_label": "22:11 GMT, 1 January 2027",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -1714,11 +1714,11 @@
    "name": "Balance of Trade",
    "imp": "low",
    "actual": null,
-   "forecast": "$-320.0M",
+   "forecast": "$-215.1M",
    "previous": "$-215.0M",
    "revised": null,
    "a": null,
-   "f": -320.0,
+   "f": -215.1,
    "p": -215,
    "released": false,
    "source": "",
