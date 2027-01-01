@@ -1,0 +1,79 @@
+name: recommendations refresh
+
+# The daily reading for /recommendations/ and /ar/recommendations/.
+#
+# Separate from site-refresh on purpose. That workflow runs hourly, and a call
+# that is rebuilt twelve times a day is not a call: it is a page that changes
+# under the reader. This one runs once a day, after the daily close, so the new
+# candle is final and the call sits on the page before the next session opens.
+#
+# What it touches, and nothing else: data/reco.json, the two recommendations
+# pages, and the four chart files. `build.py --only reco` refuses to write
+# anything outside those six paths.
+#
+# If the fetch fails, the last good data/reco.json stays, the page keeps the
+# previous call with its own reading stamp, and the run goes red. If settling
+# the previous call fails, the call stays open and the run goes red: a record
+# is never advanced on a guess.
+
+on:
+  schedule:
+    - cron: '15 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reco-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the chart libraries
+        run: pip install --quiet matplotlib arabic-reshaper python-bidi pillow
+
+      - name: Fetch the candles, settle the last call, draw the charts
+        run: python tools/fetch_reco.py
+
+      - name: Rebuild the two pages
+        run: python build.py --only reco
+
+      - name: Commit if it changed
+        run: |
+          git config user.name  "recommendations snapshot"
+          git config user.email "actions@users.noreply.github.com"
+          stage() {
+            git add data/reco.json docs/recommendations docs/ar/recommendations docs/assets/img/reco
+          }
+          stage
+          if git diff --cached --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          # Same shape as the hourly refresh: fetch, drop our commit, let the
+          # index match current main, re-stage only this job's files and commit
+          # again. A rebase would stop on a conflict in a generated page.
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --mixed origin/main
+            stage
+            if git diff --cached --quiet; then
+              echo "no change after rebase onto current main"
+              exit 0
+            fi
+            git commit -q -m "recommendations snapshot $(date -u +%FT%TZ)"
+            if git push -q origin HEAD:main; then exit 0; fi
+            echo "push attempt $attempt lost a race, retrying"
+            sleep 5
+          done
+          echo "push failed three times" >&2
+          exit 1

@@ -3702,6 +3702,22 @@ def main():
                 full = prefix(lang) + 'calendar/%s/index.html' % ev['slug']
                 print('wrote', os.path.relpath(write(full, build_event_page(lang, full.count('/'), ev)), DIST))
         return
+    if only == 'reco':
+        # The daily recommendations Action runs only this: it must not touch a
+        # single file outside the two recommendations pages and the four charts
+        # they show. Everything else on the site is left exactly as it is.
+        for lang in LANGS:
+            full = prefix(lang) + 'recommendations/index.html'
+            print('wrote', os.path.relpath(write(full, build_recommendations(lang, full.count('/'))), DIST))
+        src = os.path.join(ROOT, 'assets/img/reco')
+        dst = os.path.join(DIST, 'assets/img/reco')
+        if os.path.isdir(src):
+            os.makedirs(dst, exist_ok=True)
+            for fn in sorted(os.listdir(src)):
+                if fn.endswith('.webp'):
+                    shutil.copy2(os.path.join(src, fn), os.path.join(dst, fn))
+                    print('copied assets/img/reco/' + fn)
+        return
     if only == 'news':
         # The hourly news Action runs only this: it must not touch a single
         # file outside the two news pages.
