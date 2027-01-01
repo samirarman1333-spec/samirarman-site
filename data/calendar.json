@@ -1,65 +1,17 @@
 {
- "fetched_at": "2027-01-01T07:36:45Z",
- "fetched_label": "7:36 GMT, 1 January 2027",
+ "fetched_at": "2027-01-01T08:37:12Z",
+ "fetched_label": "8:37 GMT, 1 January 2027",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
   "high": 3,
   "medium": 32,
-  "low": 143,
+  "low": 142,
   "none": 0
  },
  "shown": 35,
- "released": 3,
+ "released": 2,
  "events": [
-  {
-   "utc": "2026-12-31T08:30:00Z",
-   "cur": "PLN",
-   "name": "Inflation Rate YoY Prel",
-   "imp": "medium",
-   "actual": "3.2%",
-   "forecast": "3.1%",
-   "previous": "3.1%",
-   "revised": null,
-   "a": 3.2,
-   "f": 3.1,
-   "p": 3.1,
-   "released": true,
-   "source": "",
-   "id": "b:pl:inflation-rate"
-  },
-  {
-   "utc": "2026-12-31T08:30:00Z",
-   "cur": "PLN",
-   "name": "Inflation Rate MoM Prel",
-   "imp": "low",
-   "actual": "0.1%",
-   "forecast": "0.0%",
-   "previous": "-0.2%",
-   "revised": null,
-   "a": 0.1,
-   "f": 0.0,
-   "p": -0.2,
-   "released": true,
-   "source": "",
-   "id": "b:pl:inflation-rate-mom"
-  },
-  {
-   "utc": "2026-12-31T08:30:00Z",
-   "cur": "HKD",
-   "name": "HKMA M3 Money Supply y/y",
-   "imp": "low",
-   "actual": "7.0%",
-   "forecast": "10.3%",
-   "previous": "7.4%",
-   "revised": null,
-   "a": 7,
-   "f": 10.3,
-   "p": 7.4,
-   "released": true,
-   "source": "https://www.hkma.gov.hk/eng/",
-   "id": "a:344010002"
-  },
   {
    "utc": "2026-12-31T09:00:00Z",
    "cur": "CZK",
@@ -2859,6 +2811,38 @@
    "released": false,
    "source": "https://www.markiteconomics.com",
    "id": "a:36500003"
+  },
+  {
+   "utc": "2027-01-06T00:30:00Z",
+   "cur": "HKD",
+   "name": "S&P Global PMI",
+   "imp": "low",
+   "actual": null,
+   "forecast": "47.3",
+   "previous": "49.2",
+   "revised": null,
+   "a": null,
+   "f": 47.3,
+   "p": 49.2,
+   "released": false,
+   "source": "https://www.markiteconomics.com",
+   "id": "a:344500001"
+  },
+  {
+   "utc": "2027-01-06T00:30:00Z",
+   "cur": "JPY",
+   "name": "au Jibun Bank Services PMI",
+   "imp": "medium",
+   "actual": null,
+   "forecast": "52.7",
+   "previous": "52.7",
+   "revised": null,
+   "a": null,
+   "f": 52.7,
+   "p": 52.7,
+   "released": false,
+   "source": "https://www.markiteconomics.com",
+   "id": "a:392500002"
   }
  ]
 }
