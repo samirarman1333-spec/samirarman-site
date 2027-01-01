@@ -182,12 +182,25 @@ def make_call(strength, daily_by_pair):
 def settle(call, bars15):
     """One finished call, from the 15-minute bars of the session after it.
 
+    A session only counts when it actually traded: a closed market still comes
+    back from the feed as a handful of flat bars, and scoring a call against
+    those would mark a live call void on a Saturday. Flat bars are dropped, a
+    session needs a real number of them, and the session must be over.
+
     Returns (result, r, note). result is win, loss, void or open."""
     after = [b for b in bars15 if b['date'] > call['based_on']]
     if not after:
         return 'open', None, 'no session after the call yet'
     session_day = after[0]['date']
-    session = [b for b in after if b['date'] == session_day]
+    session_all = [b for b in after if b['date'] == session_day]
+    if len(session_all) < 20:
+        return 'open', None, 'the session after the call has barely traded'
+    now = datetime.datetime.now(datetime.timezone.utc)
+    if session_day == now.date().isoformat() and now.hour < 22:
+        return 'open', None, 'the session after the call is still running'
+    session = [b for b in session_all if b['h'] > b['l']]
+    if not session:
+        return 'open', None, 'no traded bars in the session after the call'
     sell = call['side'] == 'SELL'
     entry, stop, target, rr = call['entry'], call['stop'], call['target'], call['rr']
     filled = False
