@@ -1,33 +1,17 @@
 {
- "fetched_at": "2027-01-01T10:54:45Z",
- "fetched_label": "10:54 GMT, 1 January 2027",
+ "fetched_at": "2027-01-01T11:08:16Z",
+ "fetched_label": "11:08 GMT, 1 January 2027",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
   "high": 3,
-  "medium": 33,
-  "low": 141,
+  "medium": 34,
+  "low": 140,
   "none": 0
  },
- "shown": 36,
+ "shown": 37,
  "released": 2,
  "events": [
-  {
-   "utc": "2026-12-31T11:00:00Z",
-   "cur": "BRL",
-   "name": "BNDES Long Term Interest Rate TJLP",
-   "imp": "low",
-   "actual": "8.94%",
-   "forecast": null,
-   "previous": "9.29%",
-   "revised": null,
-   "a": 8.94,
-   "f": null,
-   "p": 9.29,
-   "released": true,
-   "source": "https://www.bndes.gov.br/SiteBNDES/bndes/bndes_en",
-   "id": "a:76080001"
-  },
   {
    "utc": "2026-12-31T11:30:00Z",
    "cur": "TRY",
@@ -2843,6 +2827,22 @@
    "released": false,
    "source": "",
    "id": "b:ie:services-pmi"
+  },
+  {
+   "utc": "2027-01-06T01:45:00Z",
+   "cur": "CNY",
+   "name": "Caixin Services PMI",
+   "imp": "medium",
+   "actual": null,
+   "forecast": "51.9",
+   "previous": "51.4",
+   "revised": null,
+   "a": null,
+   "f": 51.9,
+   "p": 51.4,
+   "released": false,
+   "source": "https://www.markiteconomics.com",
+   "id": "a:156500002"
   }
  ]
 }
