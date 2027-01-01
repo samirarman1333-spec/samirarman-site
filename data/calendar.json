@@ -1,6 +1,6 @@
 {
- "fetched_at": "2027-01-01T10:08:02Z",
- "fetched_label": "10:08 GMT, 1 January 2027",
+ "fetched_at": "2027-01-01T10:54:45Z",
+ "fetched_label": "10:54 GMT, 1 January 2027",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 36,
  "released": 2,
  "events": [
-  {
-   "utc": "2026-12-31T10:33:00Z",
-   "cur": "INR",
-   "name": "Fiscal Balance",
-   "imp": "low",
-   "actual": "$-10.714",
-   "forecast": null,
-   "previous": "$-9.544",
-   "revised": null,
-   "a": -10.714,
-   "f": null,
-   "p": -9.544,
-   "released": true,
-   "source": "https://cga.nic.in/",
-   "id": "a:356020001"
-  },
   {
    "utc": "2026-12-31T11:00:00Z",
    "cur": "BRL",
@@ -2843,6 +2827,22 @@
    "released": false,
    "source": "",
    "id": "b:ph:unemployment-rate"
+  },
+  {
+   "utc": "2027-01-06T01:01:00Z",
+   "cur": "EUR",
+   "name": "AIB Services PMI",
+   "imp": "low",
+   "actual": null,
+   "forecast": "54.6",
+   "previous": "54.5",
+   "revised": null,
+   "a": null,
+   "f": 54.6,
+   "p": 54.5,
+   "released": false,
+   "source": "",
+   "id": "b:ie:services-pmi"
   }
  ]
 }
