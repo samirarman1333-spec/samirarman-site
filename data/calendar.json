@@ -1,6 +1,6 @@
 {
- "fetched_at": "2027-01-01T08:37:12Z",
- "fetched_label": "8:37 GMT, 1 January 2027",
+ "fetched_at": "2027-01-01T09:20:07Z",
+ "fetched_label": "9:20 GMT, 1 January 2027",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 35,
  "released": 2,
  "events": [
-  {
-   "utc": "2026-12-31T09:00:00Z",
-   "cur": "CZK",
-   "name": "M3 Money Supply YoY",
-   "imp": "low",
-   "actual": "3.7%",
-   "forecast": "4.0%",
-   "previous": "4.4%",
-   "revised": null,
-   "a": 3.7,
-   "f": 4.0,
-   "p": 4.4,
-   "released": true,
-   "source": "",
-   "id": "b:cz:money-supply-m3"
-  },
   {
    "utc": "2026-12-31T10:00:00Z",
    "cur": "EUR",
@@ -2843,6 +2827,22 @@
    "released": false,
    "source": "https://www.markiteconomics.com",
    "id": "a:392500002"
+  },
+  {
+   "utc": "2027-01-06T00:30:00Z",
+   "cur": "JPY",
+   "name": "au Jibun Bank Composite PMI",
+   "imp": "low",
+   "actual": null,
+   "forecast": null,
+   "previous": "53.0",
+   "revised": null,
+   "a": null,
+   "f": null,
+   "p": 53,
+   "released": false,
+   "source": "https://www.markiteconomics.com",
+   "id": "a:392500003"
   }
  ]
 }

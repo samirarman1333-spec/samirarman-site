@@ -1,5 +1,5 @@
 {
- "fetched_at": "2027-01-01T08:37:13Z",
+ "fetched_at": "2027-01-01T09:20:08Z",
  "sources": {
   "fed": {
    "ok": true,
@@ -8,7 +8,7 @@
   },
   "ecb": {
    "ok": true,
-   "items": 3,
+   "items": 2,
    "error": null
   },
   "gv": {
@@ -51,10 +51,10 @@
    }
   ]
  },
- "bls_state": "fetched",
+ "bls_state": "reused",
  "counts": {
   "fed": 3,
-  "ecb": 3,
+  "ecb": 2,
   "gv": 0
  },
  "items": [
@@ -111,17 +111,6 @@
    "domain": "",
    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
    "published_at": "2026-12-21T11:00:00Z",
-   "lang": "en"
-  },
-  {
-   "id": "f181092cdbafae73",
-   "source": "ecb",
-   "headline": "ECB wage tracker at 2.7% in 2027",
-   "publisher": "European Central Bank",
-   "author": "",
-   "domain": "",
-   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
-   "published_at": "2026-12-18T09:00:00Z",
    "lang": "en"
   }
  ]
