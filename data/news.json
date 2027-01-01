@@ -1,10 +1,10 @@
 {
- "fetched_at": "2027-01-01T14:09:49Z",
+ "fetched_at": "2027-01-01T15:09:23Z",
  "sources": {
   "fed": {
-   "ok": false,
-   "items": 0,
-   "error": "HTTP Error 404: Not Found"
+   "ok": true,
+   "items": 3,
+   "error": null
   },
   "ecb": {
    "ok": true,
@@ -19,7 +19,7 @@
  },
  "bls": {
   "ok": true,
-  "fetched_at": "2027-01-01T08:37:44Z",
+  "fetched_at": "2027-01-01T15:09:26Z",
   "source": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
   "series": [
    {
@@ -51,13 +51,24 @@
    }
   ]
  },
- "bls_state": "reused",
+ "bls_state": "fetched",
  "counts": {
-  "fed": 0,
+  "fed": 3,
   "ecb": 2,
   "gv": 10
  },
  "items": [
+  {
+   "id": "8655541140e0dc0e",
+   "source": "fed",
+   "headline": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+   "publisher": "Federal Reserve Board",
+   "author": "",
+   "domain": "",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+   "published_at": "2026-12-30T19:00:00Z",
+   "lang": "en"
+  },
   {
    "id": "cb3ed121fec252d0",
    "source": "gv",
@@ -68,6 +79,17 @@
    "url": "https://ar.globalvoices.org/2026/12/30/101438/",
    "published_at": "2026-12-30T04:21:39Z",
    "lang": "ar"
+  },
+  {
+   "id": "e94e2af9cdba73f0",
+   "source": "fed",
+   "headline": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+   "publisher": "Federal Reserve Board",
+   "author": "",
+   "domain": "",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+   "published_at": "2026-12-29T19:00:00Z",
+   "lang": "en"
   },
   {
    "id": "f54e2e5f77125ec2",
@@ -156,6 +178,17 @@
    "url": "https://ar.globalvoices.org/2026/12/23/101117/",
    "published_at": "2026-12-23T15:07:43Z",
    "lang": "ar"
+  },
+  {
+   "id": "d531088ef6edefd4",
+   "source": "fed",
+   "headline": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+   "publisher": "Federal Reserve Board",
+   "author": "",
+   "domain": "",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+   "published_at": "2026-12-21T21:00:00Z",
+   "lang": "en"
   },
   {
    "id": "653662175e80b1c1",

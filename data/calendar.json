@@ -1,6 +1,6 @@
 {
- "fetched_at": "2027-01-01T14:09:37Z",
- "fetched_label": "14:09 GMT, 1 January 2027",
+ "fetched_at": "2027-01-01T15:09:22Z",
+ "fetched_label": "15:09 GMT, 1 January 2027",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
@@ -12,22 +12,6 @@
  "shown": 37,
  "released": 0,
  "events": [
-  {
-   "utc": "2026-12-31T14:30:00Z",
-   "cur": "EUR",
-   "name": "Current Account",
-   "imp": "low",
-   "actual": "$-2,813M",
-   "forecast": "$1,950M",
-   "previous": "$-1,364M",
-   "revised": "$1,674M",
-   "a": -2813,
-   "f": 1950.0,
-   "p": -1364,
-   "released": true,
-   "source": "",
-   "id": "b:be:current-account"
-  },
   {
    "utc": "2026-12-31T15:30:00Z",
    "cur": "USD",
@@ -2843,6 +2827,22 @@
    "released": false,
    "source": "https://www.markiteconomics.com",
    "id": "a:710500001"
+  },
+  {
+   "utc": "2027-01-06T07:30:00Z",
+   "cur": "HUF",
+   "name": "PPI YoY",
+   "imp": "low",
+   "actual": null,
+   "forecast": "7.5%",
+   "previous": "7.8%",
+   "revised": null,
+   "a": null,
+   "f": 7.5,
+   "p": 7.8,
+   "released": false,
+   "source": "",
+   "id": "b:hu:producer-prices-change"
   }
  ]
 }
