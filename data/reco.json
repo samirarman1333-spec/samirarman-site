@@ -21,10 +21,10 @@
   "target": 1.05283,
   "target_name": "S2",
   "weak": "EUR",
-  "weak_pct": -0.47
+  "weak_pct": -0.48
  },
  "data_through": "2026-12-31",
- "generated_at": "2027-01-01T16:40:21",
+ "generated_at": "2027-01-02T04:43:20",
  "history": [
   {
    "date": "2026-12-31",
@@ -53,23 +53,23 @@
   },
   {
    "code": "CHF",
-   "pct": 0.11
+   "pct": 0.12
   },
   {
    "code": "JPY",
-   "pct": 0.07
+   "pct": 0.08
   },
   {
    "code": "AUD",
-   "pct": 0.07
+   "pct": 0.06
   },
   {
    "code": "CAD",
-   "pct": 0.01
+   "pct": 0.02
   },
   {
    "code": "GBP",
-   "pct": -0.2
+   "pct": -0.21
   },
   {
    "code": "NZD",
@@ -77,7 +77,7 @@
   },
   {
    "code": "EUR",
-   "pct": -0.47
+   "pct": -0.48
   }
  ]
 }
