@@ -45,6 +45,9 @@ LOOKBACK = 5
 MIN_RR = 1.5
 UA = 'Mozilla/5.0 (compatible; samirarman-site reco/1.0)'
 CAIRO = ZoneInfo('Africa/Cairo')
+NEW_YORK = ZoneInfo('America/New_York')
+SESSION_CLOSE_HOUR = 17      # 17:00 in New York ends the trading day
+SESSION_CLOSE_MARGIN = datetime.timedelta(minutes=5)   # let the feed catch up
 
 
 # ------------------------------------------------------------------ fetching
@@ -69,8 +72,9 @@ def _get(symbol, interval, rng, tries=4):
                 o, h, l, c = q['open'][i], q['high'][i], q['low'][i], q['close'][i]
                 if None in (o, h, l, c):
                     continue
-                day = datetime.datetime.utcfromtimestamp(ts).date().isoformat()
-                bars.append({'date': day, 'o': o, 'h': h, 'l': l, 'c': c})
+                when = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc)
+                bars.append({'date': when.date().isoformat(), 'o': o, 'h': h,
+                             'l': l, 'c': c, 'when': when})
             if not bars:
                 raise ValueError('no complete bars')
             return bars
@@ -81,15 +85,39 @@ def _get(symbol, interval, rng, tries=4):
     raise RuntimeError('%s %s: %s' % (symbol, interval, last))
 
 
+def session_close(day):
+    """The moment a trading day ends, in UTC: the 17:00 New York close."""
+    close = datetime.datetime.combine(day, datetime.time(SESSION_CLOSE_HOUR, 0),
+                                      tzinfo=NEW_YORK)
+    return close.astimezone(datetime.timezone.utc)
+
+
+def session_closed(day, now):
+    """True once that trading day has ended and the feed has had a moment to
+    print its last bar."""
+    return now >= session_close(day) + SESSION_CLOSE_MARGIN
+
+
 def daily(symbol):
-    """Daily bars, with any bar that is still forming dropped."""
+    """Daily bars, with any bar that is still forming dropped.
+
+    The job runs after the New York close, so the day's own bar is final by the
+    time it starts and is the bar the call is built on. Dropping it published
+    the call a session late: the page kept yesterday's call on the one run that
+    mattered, and from the second call on every result was scored against a
+    session that had already closed before the call was published. So a bar is
+    dropped only while its own session is still running."""
     bars = _get(symbol, '1d', '3mo')
-    today = datetime.datetime.utcnow().date().isoformat()
+    now = datetime.datetime.now(datetime.timezone.utc)
+    today = now.date()
     out = []
     for b in bars:
-        if b['date'] >= today:          # the current day's bar is still moving
+        day = datetime.date.fromisoformat(b['date'])
+        if day > today:
             continue
-        if b['h'] == b['l']:            # a closed market prints a flat bar
+        if day == today and not session_closed(day, now):
+            continue                # today's bar is still moving
+        if b['h'] == b['l']:        # a closed market prints a flat bar
             continue
         out.append(b)
     if not out:
@@ -179,6 +207,20 @@ def make_call(strength, daily_by_pair):
 
 
 # ------------------------------------------------------------------ settling
+def session_day(when):
+    """The trading day a 15-minute bar belongs to.
+
+    An FX session runs to the 17:00 New York close, not to midnight UTC, so a
+    bar after that close belongs to the next day. Bucketing by UTC calendar day
+    put the first two hours of every session on the wrong day, which could turn
+    a real fill into a void or lose a result."""
+    local = when.astimezone(NEW_YORK)
+    day = local.date()
+    if local.hour >= SESSION_CLOSE_HOUR:
+        day += datetime.timedelta(days=1)
+    return day
+
+
 def settle(call, bars15):
     """One finished call, from the 15-minute bars of the session after it.
 
@@ -188,15 +230,16 @@ def settle(call, bars15):
     session needs a real number of them, and the session must be over.
 
     Returns (result, r, note). result is win, loss, void or open."""
-    after = [b for b in bars15 if b['date'] > call['based_on']]
+    base = datetime.date.fromisoformat(call['based_on'])
+    after = [b for b in bars15 if session_day(b['when']) > base]
     if not after:
         return 'open', None, 'no session after the call yet'
-    session_day = after[0]['date']
-    session_all = [b for b in after if b['date'] == session_day]
+    day = min(session_day(b['when']) for b in after)
+    session_all = [b for b in after if session_day(b['when']) == day]
     if len(session_all) < 20:
         return 'open', None, 'the session after the call has barely traded'
     now = datetime.datetime.now(datetime.timezone.utc)
-    if session_day == now.date().isoformat() and now.hour < 22:
+    if not session_closed(day, now):
         return 'open', None, 'the session after the call is still running'
     session = [b for b in session_all if b['h'] > b['l']]
     if not session:
@@ -262,12 +305,14 @@ def totals(history):
 
 # ------------------------------------------------------------------- charts
 def _ar(text):
+    """Kept for the page generator, which still has Arabic chart strings of its
+    own. The chart itself no longer draws Arabic: see draw_chart."""
     import arabic_reshaper
     from bidi.algorithm import get_display
     return get_display(arabic_reshaper.reshape(text))
 
 
-def draw_chart(bars, call, lang, path):
+def draw_chart(bars, call, path):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -275,7 +320,10 @@ def draw_chart(bars, call, lang, path):
 
     bg, grid, ink = '#0d1117', '#1b2230', '#c9d1d9'
     red, green, gold = '#f85149', '#3fb950', '#d29922'
-    ar = lang == 'ar'
+    # One chart for both languages, labelled in Latin. The Arabic page carries
+    # the Arabic in its caption under the chart: Arabic text drawn inside the
+    # figure lost its joins and ran the wrong way over the prices, and a chart
+    # of prices is the last place a reader should have to decode a label.
     # Latin and Arabic in the same string: DejaVu covers the first, Noto Sans
     # Arabic the second, and matplotlib falls back per glyph. Without the pair
     # of them the Arabic labels lose their joins or the pair code disappears.
@@ -317,7 +365,6 @@ def draw_chart(bars, call, lang, path):
     ymin, ymax = ax.get_ylim()
     span = ymax - ymin
     rows = [(stop, 'STOP', stop), (entry, 'ENTRY', entry), (target, 'TARGET', target)]
-    words_ar = {'STOP': 'الوقف', 'ENTRY': 'الدخول', 'TARGET': 'الهدف'}
     placed, items = [], []
     for y, key, price in sorted(rows, key=lambda r: -r[0]):
         col = 0
@@ -332,31 +379,17 @@ def draw_chart(bars, call, lang, path):
         # their level, the target below, so no dashed line runs through a label.
         y = y + span * (0.012 if key != 'TARGET' else -0.012)
         colour = colors[key]
-        ax.text(x, y, '%.5f' % price, transform=blend, color=colour, fontsize=13,
-                ha='right', va='center', fontweight='bold', zorder=6,
+        # One string, so the word and its price always keep their gap.
+        ax.text(x, y, '%s %.5f' % (key, price), transform=blend, color=colour,
+                fontsize=13, ha='right', va='center', fontweight='bold', zorder=6,
                 bbox=dict(facecolor=bg, edgecolor='none', pad=1.2))
-        word = _ar(words_ar[key]) if ar else key
-        ax.annotate(word, xy=(x, y), xycoords=blend, xytext=(-62, 0),
-                    textcoords='offset points', color=colour, fontsize=13,
-                    ha='right', va='center', fontweight='bold', zorder=6,
-                    bbox=dict(facecolor=bg, edgecolor='none', pad=1.2))
 
-    if ar:
-        title = _ar({'SELL': 'بيع', 'BUY': 'شراء'}[call['side']]) + ' ' + call['pair']
-        sub = _ar('المخاطرة/المكسب %s   ·   شموع يومية حتى %s   ·   الدخول عند البيفوت اليومي'
-                  % ('%.2f' % call['rr'], call['based_on']))
-        note = _ar('يبطل عند الوقف، أو عند إغلاق الجلسة التالية')
-        ax.set_title(title, color=red if call['side'] == 'SELL' else green, fontsize=20,
-                     loc='right', pad=34, fontweight='bold')
-        ax.text(1.0, 1.045, sub, transform=ax.transAxes, color='#c9d1d9', fontsize=12, ha='right')
-        ax.text(1.0, 1.005, note, transform=ax.transAxes, color='#8b949e', fontsize=11, ha='right')
-    else:
-        ax.set_title('%s %s' % (call['side'], call['pair']),
-                     color=red if call['side'] == 'SELL' else green, fontsize=20, loc='left', pad=34)
-        ax.text(0, 1.045, 'R:R %.2f  ·  daily candles to %s  ·  entry at the daily pivot'
-                % (call['rr'], call['based_on']), transform=ax.transAxes, color='#c9d1d9', fontsize=12)
-        ax.text(0, 1.005, 'invalid at the stop, or the close of the next session',
-                transform=ax.transAxes, color='#8b949e', fontsize=11)
+    ax.set_title('%s %s' % (call['side'], call['pair']),
+                 color=red if call['side'] == 'SELL' else green, fontsize=20, loc='left', pad=34)
+    ax.text(0, 1.045, 'R:R %.2f  ·  daily candles to %s  ·  entry at the daily pivot'
+            % (call['rr'], call['based_on']), transform=ax.transAxes, color='#c9d1d9', fontsize=12)
+    ax.text(0, 1.005, 'invalid at the stop, or the close of the next session',
+            transform=ax.transAxes, color='#8b949e', fontsize=11)
 
     step = max(1, n // 7)
     ax.set_xticks(list(range(0, n, step)))
@@ -370,20 +403,35 @@ def write_charts(call, bars, img_dir):
     from PIL import Image
     os.makedirs(img_dir, exist_ok=True)
     made = []
+    png = os.path.join(img_dir, '_tmp.png')
+    draw_chart(bars[-45:], call, png)
+    im = Image.open(png).convert('RGB')
     for lang in ('en', 'ar'):
-        png = os.path.join(img_dir, '_tmp-%s.png' % lang)
-        draw_chart(bars[-45:], call, lang, png)
-        im = Image.open(png).convert('RGB')
         for width in (1200, 800):
             out = os.path.join(img_dir, 'call-%s-%d.webp' % (lang, width))
             h = round(im.height * width / im.width)
             im.resize((width, h), Image.LANCZOS).save(out, 'WEBP', quality=88, method=6)
             made.append(out)
-        os.remove(png)
+    os.remove(png)
     return made
 
 
 # --------------------------------------------------------------------- main
+def next_call():
+    """The next run of this job: 22:15 UTC, the same clock the workflow keeps.
+
+    Weekend runs are skipped, because a session that never traded produces no
+    new call. A market holiday is not skipped here; the page says so in words
+    instead of promising a call that will not change."""
+    run = datetime.datetime.now(datetime.timezone.utc).replace(
+        hour=22, minute=15, second=0, microsecond=0)
+    if run <= datetime.datetime.now(datetime.timezone.utc):
+        run += datetime.timedelta(days=1)
+    while run.weekday() >= 5:
+        run += datetime.timedelta(days=1)
+    return run
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=DATA)
@@ -424,10 +472,16 @@ def main():
                           'stop': call['stop'], 'target': call['target']})
     history.sort(key=lambda h: h.get('date', ''), reverse=True)
 
+    now = datetime.datetime.now(datetime.timezone.utc)
+    run = next_call()
     data = {
         # The stamp the page shows is the site's own clock, the same zone the
-        # file he sent carried, not UTC: the reader is in Cairo.
-        'generated_at': datetime.datetime.now(CAIRO).strftime('%Y-%m-%dT%H:%M:%S'),
+        # file he sent carried, not UTC: the reader is in Cairo. Both are kept
+        # so the page can print the two side by side.
+        'generated_at': now.astimezone(CAIRO).strftime('%Y-%m-%dT%H:%M:%S'),
+        'generated_at_utc': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'next_call_at': run.strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'next_call_cairo': run.astimezone(CAIRO).strftime('%Y-%m-%dT%H:%M:%S'),
         'data_through': data_through,
         'lookback_days': LOOKBACK,
         'strength': strength,

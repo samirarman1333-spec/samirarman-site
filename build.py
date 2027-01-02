@@ -2962,6 +2962,68 @@ def _px(v, lang):
     return _ltr('%.5f' % v, lang)
 
 
+MONTHS = {
+    'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+           'August', 'September', 'October', 'November', 'December'],
+    'ar': ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
+           'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+}
+
+
+def _day(iso, lang):
+    """A date the way a reader says it: 31 December 2026."""
+    try:
+        d = dt.date.fromisoformat(str(iso)[:10])
+    except Exception:
+        return str(iso)
+    return '%d %s %d' % (d.day, MONTHS[lang][d.month - 1], d.year)
+
+
+def _taken(d, lang):
+    """When the reading was taken: the day written out, Cairo time with GMT
+    beside it, and the day the data runs to. A bare machine stamp like
+    2027-01-02 04:43:20 tells a reader nothing about which clock it is on."""
+    cairo = (d.get('generated_at') or '').replace('T', ' ')
+    utc = (d.get('generated_at_utc') or '').replace('T', ' ').rstrip('Z')
+    through = d.get('data_through') or ''
+    if not cairo:
+        return _day(through, lang) if through else ''
+    day = _day(cairo[:10], lang)
+    clock = _ltr(cairo[11:16], lang)
+    gmt = ''
+    if utc:
+        # One run, so the hour and its zone cannot drift apart in an Arabic line.
+        gmt = (' (<bdi dir="ltr">' + utc[11:16] + ' GMT</bdi>)') if lang == 'ar' \
+              else (' (' + utc[11:16] + ' GMT)')
+    if lang == 'en':
+        out = day + ', ' + clock + ' Cairo' + gmt
+        if through:
+            out += ', on data through ' + _day(through, lang)
+        return out
+    out = day + '، الساعة ' + clock + ' بتوقيت القاهرة' + gmt
+    if through:
+        out += '، على بيانات حتى ' + _day(through, lang)
+    return out
+
+
+def _next_line(d, lang):
+    """When the next call lands. This is the line that gives a reader a reason
+    to come back, so it says the day and the hour, and it says plainly that a
+    shut market produces no call."""
+    cairo = (d.get('next_call_cairo') or '').replace('T', ' ')
+    if not cairo:
+        return ''
+    day = _day(cairo[:10], lang)
+    clock = _ltr(cairo[11:16], lang)
+    if lang == 'en':
+        return ('Next call: ' + day + ', about ' + clock
+                + ' Cairo, right after the New York close. No call on Saturday, '
+                  'Sunday or a market holiday.')
+    return ('التوصية التالية: ' + day + '، نحو ' + clock
+            + ' بتوقيت القاهرة، بعد إغلاق نيويورك مباشرة. ولا توصية السبت والأحد '
+              'أو في عطلة السوق.')
+
+
 def build_recommendations(lang, depth):
     """The recommendations page: the risk warning first, exactly as it stands,
     then the five blocks in his order - strength, the call, the record, the
@@ -3011,7 +3073,7 @@ def build_recommendations(lang, depth):
         rows.append('<tr><td class="rank">%s</td><td class="cur">%s</td><td class="num">%s</td></tr>'
                     % (i, _ltr(s['code'], lang), _pct(s['pct'], lang)))
     strength = (
-        blk({'en': 'Today', 'ar': 'اليوم'}[lang],
+        blk({'en': 'Latest reading', 'ar': 'آخر قراءة'}[lang],
              {'en': 'Currency strength', 'ar': 'قوة العملات'}[lang],
              {'en': 'The eight majors, strongest to weakest. The number is the average change of '
                     'each currency against the other seven over the last five days, in percent: '
@@ -3025,9 +3087,11 @@ def build_recommendations(lang, depth):
         + '<th scope="col" class="num">' + {'en': 'Change over five days', 'ar': 'التغيّر في خمسة أيام'}[lang] + '</th>'
         + '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
         + '<p class="reco-note">' + {
-            'en': 'Reading taken ' + _ltr(gen, lang) + ', on data through ' + _ltr(through, lang) + '.',
-            'ar': 'القراءة مأخوذة في ' + _ltr(gen, lang) + '، على بيانات حتى ' + _ltr(through, lang) + '.',
-        }[lang] + '</p>')
+            'en': 'Reading taken ' + _taken(d, lang) + '.',
+            'ar': 'القراءة مأخوذة في ' + _taken(d, lang) + '.',
+        }[lang] + '</p>'
+        + ('<p class="reco-note reco-next">' + _next_line(d, lang) + '</p>'
+           if _next_line(d, lang) else ''))
 
     # ---------------------------------------------------------- 2. the call
     side_word = {'SELL': {'en': 'Sell', 'ar': 'بيع'}, 'BUY': {'en': 'Buy', 'ar': 'شراء'}}[call['side']][lang]
@@ -3068,23 +3132,30 @@ def build_recommendations(lang, depth):
                           % (cls, _ltr(name, lang), _px(lv[name], lang),
                              esc(role[lang]) if role else '<span class="muted">—</span>'))
     caption = {
-        'en': 'EURUSD daily candles to 31 December 2026, with the entry, the stop and the target drawn on the chart.',
-        'ar': 'شموع EURUSD اليومية حتى 31 ديسمبر 2026، وعليها الدخول والوقف والهدف.',
+        'en': call['pair'] + ' daily candles to ' + _day(through, lang)
+              + ', with the entry, the stop and the target drawn on the chart.',
+        'ar': 'شموع ' + call['pair'] + ' اليومية حتى ' + _day(through, lang)
+              + '، وعليها الدخول والوقف والهدف.',
     }[lang]
     # The chart follows the page language: the Arabic page carries the chart
     # drawn right to left with Arabic labels, the English page the English one.
     # Same candles, same levels, same style.
     chart = 'call-%s' % ('ar' if lang == 'ar' else 'en')
     chart_alt = {
-        'en': 'EURUSD daily candles to ' + through + ', with the entry at ' + ('%.5f' % call['entry'])
+        'en': call['pair'] + ' daily candles to ' + _day(through, lang)
+              + ', with the entry at ' + ('%.5f' % call['entry'])
               + ', the stop at ' + ('%.5f' % call['stop']) + ' and the target at '
               + ('%.5f' % call['target']) + ' drawn on the chart.',
-        'ar': 'شموع EURUSD اليومية حتى ' + through + '، وعليها الدخول عند ' + ('%.5f' % call['entry'])
+        'ar': 'شموع ' + call['pair'] + ' اليومية حتى ' + _day(through, lang)
+              + '، وعليها الدخول عند ' + ('%.5f' % call['entry'])
               + ' والوقف عند ' + ('%.5f' % call['stop']) + ' والهدف عند '
               + ('%.5f' % call['target']) + '.',
     }[lang]
     call_block = (
         blk({'en': 'The call', 'ar': 'التوصية'}[lang], h2_call, '')
+        + '<p class="reco-note reco-horizon">' + {
+            'en': 'Short term: one session.',
+            'ar': 'قصيرة الأجل: جلسة واحدة.'}[lang] + '</p>'
         + '<figure class="reco-figure"><img src="' + asset('assets/img/reco/' + chart + '-1200.webp', depth) + '" '
         + 'srcset="' + asset('assets/img/reco/' + chart + '-800.webp', depth) + ' 800w, '
         + asset('assets/img/reco/' + chart + '-1200.webp', depth) + ' 1200w" '
@@ -3126,7 +3197,7 @@ def build_recommendations(lang, depth):
         r_val = h.get('r')
         hrows.append('<tr><td>%s</td><td>%s</td><td>%s</td><td class="num">%s</td>'
                      '<td class="num">%s</td><td class="num">%s</td><td>%s</td><td class="num">%s</td></tr>'
-                     % (_ltr(h.get('date', ''), lang), _ltr(h.get('pair', ''), lang),
+                     % (_day(h.get('date', ''), lang), _ltr(h.get('pair', ''), lang),
                         esc({'SELL': {'en': 'Sell', 'ar': 'بيع'}, 'BUY': {'en': 'Buy', 'ar': 'شراء'}}.get(h.get('side'), {}).get(lang, h.get('side', ''))),
                         _px(h['entry'], lang) if h.get('entry') is not None else '—',
                         _px(h['stop'], lang) if h.get('stop') is not None else '—',
@@ -3148,7 +3219,7 @@ def build_recommendations(lang, depth):
                   'يُخسر شيء.'}[lang] + '</p>'
         + '<div class="table-wrap"><table class="reco-table history">'
         + '<thead><tr>' + ''.join('<th scope="col"%s>%s</th>' % (' class="num"' if k in ('entry', 'stop', 'target', 'r') else '', esc(v))
-                                  for k, v in [( 'date', {'en': 'Date', 'ar': 'التاريخ'}[lang]),
+                                  for k, v in [( 'date', {'en': 'Based on', 'ar': 'محسوبة على'}[lang]),
                                                ('pair', {'en': 'Pair', 'ar': 'الزوج'}[lang]),
                                                ('side', {'en': 'Side', 'ar': 'الاتجاه'}[lang]),
                                                ('entry', {'en': 'Entry', 'ar': 'الدخول'}[lang]),
@@ -3163,21 +3234,28 @@ def build_recommendations(lang, depth):
             if played == 0 and not any(h.get('result') in ('win', 'loss') for h in hist) else '') + '</p>')
 
     # ---------------------------------------------------------- 4. the method
+    sell = call['side'] == 'SELL'
     steps = {
         'en': [
             'The eight majors are ranked against each other over the last five days.',
-            'The strongest against the weakest gives the pair, and the trade goes with the strong side: here the dollar is the strongest and the euro the weakest, so the call is a sell on EURUSD.',
+            'The strongest against the weakest gives the pair, and the trade goes with the strong side: '
+            'here ' + call['strong'] + ' is the strongest and ' + call['weak'] + ' the weakest, so the '
+            'call is a ' + ('sell' if sell else 'buy') + ' on ' + call['pair'] + '.',
             'The entry is the daily pivot level, P.',
-            'The stop is the next pivot beyond the entry: R1 for a sell.',
-            'The target is the first pivot that gives at least one and a half times the risk. Here that is S2, at 1.66 times the risk.',
+            'The stop is the next pivot beyond the entry: ' + ('R1 for a sell' if sell else 'S1 for a buy') + '.',
+            'The target is the first pivot that gives at least one and a half times the risk. Here that '
+            'is ' + call.get('target_name', '') + ', at ' + ('%.2f' % call['rr']) + ' times the risk.',
             'One call at a time. It is finished at the stop, or at the close of the next session.',
         ],
         'ar': [
             'تُرتَّب العملات الثماني الرئيسية بعضها مقابل بعض خلال خمسة أيام.',
-            'الأقوى مقابل الأضعف يعطي الزوج، والتداول يميل مع الجانب القوي: هنا الدولار هو الأقوى واليورو هو الأضعف، فالتوصية بيع على EURUSD.',
+            'الأقوى مقابل الأضعف يعطي الزوج، والتداول يميل مع الجانب القوي: هنا ' + call['strong']
+            + ' هو الأقوى و' + call['weak'] + ' الأضعف، فالتوصية ' + ('بيع' if sell else 'شراء')
+            + ' على ' + call['pair'] + '.',
             'الدخول هو مستوى البيفوت اليومي، P.',
-            'الوقف هو البيفوت التالي بعد الدخول: R1 في حالة البيع.',
-            'الهدف هو أول بيفوت يعطي مثل ونصف مثل المخاطرة على الأقل. وهنا هو S2، عند 1.66 من المخاطرة.',
+            'الوقف هو البيفوت التالي بعد الدخول: ' + ('R1 في حالة البيع' if sell else 'S1 في حالة الشراء') + '.',
+            'الهدف هو أول بيفوت يعطي مثل ونصف مثل المخاطرة على الأقل. وهنا هو '
+            + call.get('target_name', '') + '، عند ' + ('%.2f' % call['rr']) + ' من المخاطرة.',
             'توصية واحدة في كل مرة. وتنتهي عند الوقف، أو عند إغلاق الجلسة التالية.',
         ],
     }[lang]
@@ -3194,11 +3272,9 @@ def build_recommendations(lang, depth):
         blk({'en': 'The data', 'ar': 'البيانات'}[lang],
              {'en': 'Where these numbers come from', 'ar': 'من أين تأتي هذه الأرقام'}[lang], '')
         + '<p class="reco-data">' + {
-            'en': 'Prices are daily candles. The reading above was taken at ' + _ltr(gen, lang)
-                  + ' on data through ' + _ltr(through, lang)
+            'en': 'Prices are daily candles. The reading above was taken ' + _taken(d, lang)
                   + ', and the call is recomputed on fresh data before each session.',
-            'ar': 'الأسعار شموع يومية. والقراءة أعلاه مأخوذة في ' + _ltr(gen, lang)
-                  + ' على بيانات حتى ' + _ltr(through, lang)
+            'ar': 'الأسعار شموع يومية. والقراءة أعلاه مأخوذة في ' + _taken(d, lang)
                   + '، والتوصية تُحسب من جديد على بيانات حديثة قبل كل جلسة.',
         }[lang] + '</p>')
 

@@ -24,7 +24,8 @@
   "weak_pct": -0.48
  },
  "data_through": "2026-12-31",
- "generated_at": "2027-01-02T12:40:28",
+ "generated_at": "2027-01-02T12:46:00",
+ "generated_at_utc": "2027-01-02T10:46:00Z",
  "history": [
   {
    "date": "2026-12-31",
@@ -38,6 +39,8 @@
   }
  ],
  "lookback_days": 5,
+ "next_call_at": "2027-01-04T22:15:00Z",
+ "next_call_cairo": "2027-01-05T00:15:00",
  "record": {
   "losses": 0,
   "played": 0,
