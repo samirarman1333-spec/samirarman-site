@@ -31,7 +31,7 @@ They don't cover the EAs I publish. Those are bought on the MQL5 Market, and the
 
 1. You send the request on Telegram: the file, what it should do, and what it does instead. One sentence each is enough.
 2. I answer within one working day with the scope, the price, the delivery date and what I need from you.
-3. Nothing starts before you agree to that. If you agree, you pay the up-front part.
+3. Nothing starts before you agree to that. If you agree, you pay the first half.
 4. I do the work, and send you the source, the compiled file and a short note of what changed.
 
 ## The quote
@@ -44,7 +44,7 @@ A change you ask for after the work starts is a new quote for that change.
 
 The prices are the ones in the table on the home page, in US dollars.
 
-Payment is up front. Under US$100 you pay the full amount before I start. From US$100 you pay half up front and half on delivery.
+Payment is in two halves, on any amount. The first half before I start, and the second half when you receive the work.
 
 I accept Skrill, Binance and USDT (TRC20). The transfer details come privately, after we agree the work.
 

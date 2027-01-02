@@ -87,6 +87,16 @@ p { margin: 0 0 1em; }
   border-bottom: 1px solid var(--line);
 }
 .head-in { display: flex; align-items: center; gap: 22px; min-height: var(--head-h); }
+
+/* An anchor jump lands clear of the sticky header instead of behind it. The
+   header wraps at different widths, so assets/js/anchor.js measures it and sets
+   --anchor-clear; the fallback is the desktop height. The calendar pages load
+   this sheet rather than the design system's. */
+[id] { scroll-margin-top: var(--anchor-clear); }
+/* The defaults, for a visitor whose browser never runs the script. */
+:root { --anchor-clear: 88px; }
+@media (max-width: 1265px) { :root { --anchor-clear: 140px; } }
+@media (max-width: 573px) { :root { --anchor-clear: 176px; } }
 .brand { display: flex; flex-direction: column; gap: 1px; margin-inline-end: auto; }
 .brand-name {
   font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: -.02em;

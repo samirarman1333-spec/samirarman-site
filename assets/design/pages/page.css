@@ -13,9 +13,19 @@ body { font-size: var(--t-17); }
 }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between;
   height: 64px; gap: 24px; }
-/* an anchor jump lands clear of the sticky header instead of behind it */
-[id] { scroll-margin-top: 88px; }
-@media (max-width: 760px) { [id] { scroll-margin-top: 78px; } }
+/* An anchor jump lands clear of the sticky header instead of behind it. The
+   header's height is not the same at every width: one row on a desktop, two
+   once the navigation wraps, three on a phone. A value guessed from a
+   breakpoint lands the heading behind the header in the bands where it has just
+   wrapped, so assets/js/anchor.js measures the header and sets --anchor-clear.
+   The fallback is the desktop height, which is also what a visitor with no
+   JavaScript gets. */
+[id] { scroll-margin-top: var(--anchor-clear); }
+/* The defaults, for a visitor whose browser never runs the script: the same
+   bands the measurement fills in, taken from the header's height at each width. */
+:root { --anchor-clear: 88px; }
+@media (max-width: 1265px) { :root { --anchor-clear: 140px; } }
+@media (max-width: 573px) { :root { --anchor-clear: 176px; } }
 .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
 .brand-name { font-family: var(--serif); font-size: 19px; letter-spacing: -.02em; }
 .brand-mark { font-family: var(--mono); font-size: var(--t-11); letter-spacing: .18em;
@@ -527,8 +537,45 @@ table.spec tbody tr:last-child td { border-bottom: 0; }
 .reco-table tr.is-stop td { color: var(--ink-3); }
 .reco-table tr.is-target td { color: var(--ink); }
 .page-reco .reco-block#record { max-width: 860px; }
-.reco-table.history { font-size: var(--t-13); min-width: 660px; }
+.reco-table.history { font-size: var(--t-13); min-width: 600px; }
 .reco-table.history td { padding-block: 9px; }
+/* Nine columns, and the Arabic labels are wider than the English ones: at the
+   old 660px floor the table ran 18px past its column in Arabic at 1280 and the
+   R column was cut off. Tighter gutters and a lower floor keep it inside. */
+.reco-table.history th, .reco-table.history td { padding-inline: 0 10px; }
+.reco-table.history thead th:last-child, .reco-table.history tbody td:last-child { padding-inline-end: 0; }
+
+/* A phone keeps the columns the section exists for: the date, the pair, the
+   side, the result, how it ended, and R. The three prices come off, because the
+   call block above already carries them and they are what pushed Result and R
+   off the screen; a half-visible price reads as a broken number. */
+.reco-table .ds, .reco-table .hs, .reco-table .lvrow { display: none; }
+
+/* The six columns a phone keeps fit from 670px down. Above that the full table
+   fits in its column - it needs 600px and the column has 600 at 663 - so
+   nothing is dropped while there is room for it. */
+@media (max-width: 670px) {
+  .reco-table.history { min-width: 0; }
+  .reco-table.history .c-entry, .reco-table.history .c-stop, .reco-table.history .c-target { display: none; }
+  /* A long date wraps to three lines in a phone-width column. The short one
+     keeps a row to a line and reads the same. */
+  .reco-table .dl { display: none; }
+  .reco-table .ds { display: inline; }
+  /* The levels travel with the row instead of being dropped with their columns. */
+  .reco-table .lvrow { display: table-row; }
+  .reco-table .lvrow td { padding: 0 0 10px; border-bottom: var(--b-hair);
+    font-size: 12px; color: var(--ink-3); }
+}
+
+/* Below 380 the six columns need 49px back: tighter gutters, and the date
+   header says Date rather than Based on. */
+@media (max-width: 380px) {
+  .reco-table.history { font-size: 12px; }
+  .reco-table.history th, .reco-table.history td { padding-inline: 0 6px; }
+  .reco-table.history thead th:last-child, .reco-table.history tbody td:last-child { padding-inline-end: 0; }
+  .reco-table .hl { display: none; }
+  .reco-table .hs { display: inline; }
+}
 .reco-table.history thead th { white-space: nowrap; }
 .page-reco .table-wrap { overflow-x: auto; }
 .reco-stats { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));

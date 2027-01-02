@@ -304,6 +304,13 @@ def totals(history):
 
 
 # ------------------------------------------------------------------- charts
+def _pxn(v, pair=''):
+    """A price with the decimals its pair is quoted in: three for a yen pair,
+    five for everything else. The page uses the same rule, so a level cannot
+    print one way in the chart and another in the text beside it."""
+    return ('%.3f' if (pair or '').upper().endswith('JPY') else '%.5f') % v
+
+
 def _ar(text):
     """Kept for the page generator, which still has Arabic chart strings of its
     own. The chart itself no longer draws Arabic: see draw_chart."""
@@ -380,7 +387,7 @@ def draw_chart(bars, call, path):
         y = y + span * (0.012 if key != 'TARGET' else -0.012)
         colour = colors[key]
         # One string, so the word and its price always keep their gap.
-        ax.text(x, y, '%s %.5f' % (key, price), transform=blend, color=colour,
+        ax.text(x, y, '%s %s' % (key, _pxn(price, call.get('pair'))), transform=blend, color=colour,
                 fontsize=13, ha='right', va='center', fontweight='bold', zorder=6,
                 bbox=dict(facecolor=bg, edgecolor='none', pad=1.2))
 

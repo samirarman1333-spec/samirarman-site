@@ -184,7 +184,7 @@ def ld_crumb(items):
                                               ('@type', 'BreadcrumbList'), ('itemListElement', out)]))
 
 
-def ld_crumb_with_faq(crumb_items, lang):
+def ld_crumb_with_faq(crumb_items, lang, pairs=None):
     """A breadcrumb, plus the page's own questions marked up as a FAQ.
 
     The questions are read from SITE['questions']['items'], the same list the
@@ -197,12 +197,14 @@ def ld_crumb_with_faq(crumb_items, lang):
         if url:
             e['item'] = url
         out.append(e)
+    if pairs is None:
+        pairs = [(t(q['q'], lang), t(q['a'], lang)) for q in SITE['questions']['items']]
     faq = collections.OrderedDict([
         ('@type', 'FAQPage'),
         ('mainEntity', [collections.OrderedDict([
-            ('@type', 'Question'), ('name', t(q['q'], lang)),
-            ('acceptedAnswer', collections.OrderedDict([('@type', 'Answer'), ('text', t(q['a'], lang))]))])
-            for q in SITE['questions']['items']]),
+            ('@type', 'Question'), ('name', name),
+            ('acceptedAnswer', collections.OrderedDict([('@type', 'Answer'), ('text', text)]))])
+            for name, text in pairs]),
     ])
     return ld_script(collections.OrderedDict([
         ('@context', 'https://schema.org'),
@@ -351,6 +353,7 @@ def head(lang, depth, title, description, page_class='', sheet='design', path='i
 <link rel="stylesheet" href="{css}">
 <link rel="stylesheet" href="{asset('assets/css/chrome.css', depth)}">
 <script src="{asset('assets/js/consent.js', depth)}" defer></script>
+<script src="{asset('assets/js/anchor.js', depth)}" defer></script>
 {ld}
 </head>
 <body class="{page_class}">
@@ -1164,24 +1167,28 @@ def build_home(lang, depth):
 # ---------------------------------------------------------------- request
 REQUEST_OPTIONS = [
     {"key": "new",
+     "anchor": "new",
      "title": {"en": "A new EA, indicator or script", "ar": "مستشار أو مؤشر أو سكربت جديد"},
      "body": {"en": "Written in MQL4 or MQL5 from your specification, delivered as full source that stays yours.",
               "ar": "مكتوب بـ MQL4 أو MQL5 من مواصفاتك، ويُسلَّم كودًا كاملًا يبقى لك."},
      "msg": {"en": "Hello Samir, I want a new EA built.\nPlatform: MT4 / MT5\nWhat it should do: ...\nSymbol and timeframe: ...\nWhen you would like it: ...",
              "ar": "مرحبًا سمير، أريد بناء مستشار جديد.\nالمنصة: MT4 / MT5\nما يجب أن يفعله: ...\nالرمز والإطار الزمني: ...\nالموعد الذي تريده: ..."}},
     {"key": "change",
+     "anchor": "change",
      "title": {"en": "A change, a fix or an addition", "ar": "تعديل أو إصلاح أو إضافة"},
      "body": {"en": "On an existing source file of yours, with a price agreed before I start.",
               "ar": "على ملف مصدري تملكه، بسعر نتفق عليه قبل أن أبدأ."},
      "msg": {"en": "Hello Samir, I want a change on an EA I own.\nPlatform: MT4 / MT5\nWhat it does now: ...\nWhat it should do instead: ...",
              "ar": "مرحبًا سمير، أريد تعديلًا على مستشار أملكه.\nالمنصة: MT4 / MT5\nما يفعله الآن: ...\nوما يجب أن يفعله بدلًا من ذلك: ..."}},
     {"key": "convert",
+     "anchor": "convert",
      "title": {"en": "A conversion between MQL4 and MQL5", "ar": "تحويل بين MQL4 و MQL5"},
      "body": {"en": "In either direction, full source in and full source out.",
               "ar": "في أي اتجاه، الكود كاملًا دخولًا وخروجًا."},
      "msg": {"en": "Hello Samir, I want an EA converted.\nFrom: MQL4 / MQL5\nTo: MQL5 / MQL4\nWhat it does: ...",
              "ar": "مرحبًا سمير، أريد تحويل مستشار.\nمن: MQL4 / MQL5\nإلى: MQL5 / MQL4\nما يفعله: ..."}},
     {"key": "listing",
+     "anchor": "listing",
      "title": {"en": "The listing for your product", "ar": "إدراج منتجك"},
      "body": {"en": "A description in English and the five images the product page needs. No source file is needed for this one.",
               "ar": "وصف بالإنجليزية وخمس صور تحتاجها صفحة المنتج. هذه الخدمة لا تحتاج ملفًا مصدريًا."},
@@ -2641,8 +2648,8 @@ WORK_PAGES = {
             'ar': 'لا تستخدم MT4 وMT5 الأوامر نفسها. فالأوامر تُدار بطرق مختلفة، والمؤشرات تُقرأ بطرق مختلفة، وبعض الدوال لا مقابل لها أصلًا. والتحويل هو المرور على الملف واستبدال هذه المواضع ليعمل على المنصة الأخرى، داخل كودك أنت.'},
         'need_h': {'en': 'What I need from you to start', 'ar': 'ما أحتاجه منك للبدء'},
         'need': [
-            {'en': 'The source file, for the platform it runs on now.',
-             'ar': 'الملف المصدري، للمنصة التي يعمل عليها الآن.'},
+            {'en': 'The source file, for the platform it runs on now: the .mq4 or .mq5, not a compiled EX4 or EX5. A conversion is written inside the code, so a compiled file cannot be converted on its own.',
+             'ar': 'الملف المصدري، للمنصة التي يعمل عليها الآن: mq4 أو mq5، لا ملف مُجمَّع بصيغة EX4 أو EX5. فالتحويل يُكتب داخل الكود، والملف المُجمَّع لا يمكن تحويله وحده.'},
             {'en': 'The direction: MQL4 to MQL5, or MQL5 to MQL4.',
              'ar': 'الاتجاه: من MQL4 إلى MQL5، أو من MQL5 إلى MQL4.'},
             {'en': 'What the file does, so the converted version can be checked against it.',
@@ -2701,6 +2708,11 @@ WORK_PRIVACY = {
 
 WORK_CTA = {'en': 'Send what you have', 'ar': 'أرسل ما لديك'}
 
+# Which draft block on /request/ each kind of work belongs to. The button at the
+# foot of a work page opens that page at its own block, so the buyer does not
+# pick the kind of work a second time.
+WORK_ANCHOR = {'new-ea': 'new', 'fix': 'change', 'conversion': 'convert'}
+
 
 def build_work_page(lang, depth, key):
     """One page per kind of work. Nothing here is priced: the price comes in the
@@ -2725,7 +2737,7 @@ def build_work_page(lang, depth, key):
                                                     esc(t(WORK_PRICE_NOTE['body'], lang)))
             + '<p class="section-note">%s</p>' % esc(t(WORK_PRIVACY, lang))
             + '<p class="work-cta"><a class="btn" href="%s">%s</a></p>'
-              % (href(lang, 'request/', depth), esc(t(WORK_CTA, lang))))
+              % (href(lang, 'request/', depth) + '#' + WORK_ANCHOR[key], esc(t(WORK_CTA, lang))))
     return (head(lang, depth, title + ' — ' + SITE['brand']['name'], t(p['lede'], lang), 'page-work',
                  path=path,
                  ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))),
@@ -2864,8 +2876,8 @@ WORK_PAGES = {
             'ar': 'لا تستخدم MT4 وMT5 الأوامر نفسها. فالأوامر تُدار بطرق مختلفة، والمؤشرات تُقرأ بطرق مختلفة، وبعض الدوال لا مقابل لها أصلًا. والتحويل هو المرور على الملف واستبدال هذه المواضع ليعمل على المنصة الأخرى، داخل كودك أنت.'},
         'need_h': {'en': 'What I need from you to start', 'ar': 'ما أحتاجه منك للبدء'},
         'need': [
-            {'en': 'The source file, for the platform it runs on now.',
-             'ar': 'الملف المصدري، للمنصة التي يعمل عليها الآن.'},
+            {'en': 'The source file, for the platform it runs on now: the .mq4 or .mq5, not a compiled EX4 or EX5. A conversion is written inside the code, so a compiled file cannot be converted on its own.',
+             'ar': 'الملف المصدري، للمنصة التي يعمل عليها الآن: mq4 أو mq5، لا ملف مُجمَّع بصيغة EX4 أو EX5. فالتحويل يُكتب داخل الكود، والملف المُجمَّع لا يمكن تحويله وحده.'},
             {'en': 'The direction: MQL4 to MQL5, or MQL5 to MQL4.',
              'ar': 'الاتجاه: من MQL4 إلى MQL5، أو من MQL5 إلى MQL4.'},
             {'en': 'What the file does, so the converted version can be checked against it.',
@@ -2924,6 +2936,11 @@ WORK_PRIVACY = {
 
 WORK_CTA = {'en': 'Send what you have', 'ar': 'أرسل ما لديك'}
 
+# Which draft block on /request/ each kind of work belongs to. The button at the
+# foot of a work page opens that page at its own block, so the buyer does not
+# pick the kind of work a second time.
+WORK_ANCHOR = {'new-ea': 'new', 'fix': 'change', 'conversion': 'convert'}
+
 
 # ---------------------------------------------------------------- main
 # ---------------------------------------------------------------- recommendations
@@ -2958,8 +2975,17 @@ def _pct(v, lang):
     return _ltr(('%+.2f%%' % v), lang)
 
 
-def _px(v, lang):
-    return _ltr('%.5f' % v, lang)
+def _pxn(v, pair=''):
+    """A price as digits, with the number of decimals its pair is quoted in.
+    A yen pair carries three, everything else five; showing 154.22000 for USDJPY
+    reads like a mistake on a page whose whole point is that the numbers are
+    exact. Plain text, for places that cannot carry markup: an alt attribute."""
+    return ('%.3f' if (pair or '').upper().endswith('JPY') else '%.5f') % v
+
+
+def _px(v, lang, pair=''):
+    """The same number, isolated left-to-right for an Arabic line."""
+    return _ltr(_pxn(v, pair), lang)
 
 
 MONTHS = {
@@ -3022,6 +3048,15 @@ def _next_line(d, lang):
     return ('التوصية التالية: ' + day + '، نحو ' + clock
             + ' بتوقيت القاهرة، بعد إغلاق نيويورك مباشرة. ولا توصية السبت والأحد '
               'أو في عطلة السوق.')
+
+
+def _day_short(iso, lang):
+    """The same date in three words or fewer, for a table on a phone: 14 Dec 2026."""
+    try:
+        dd = dt.date.fromisoformat(str(iso)[:10])
+    except Exception:
+        return str(iso)
+    return '%d %s %d' % (dd.day, CAL_MONTHS_SHORT[lang][dd.month - 1], dd.year)
 
 
 def build_recommendations(lang, depth):
@@ -3097,11 +3132,11 @@ def build_recommendations(lang, depth):
     side_word = {'SELL': {'en': 'Sell', 'ar': 'بيع'}, 'BUY': {'en': 'Buy', 'ar': 'شراء'}}[call['side']][lang]
     h2_call = (side_word + ' ' + _ltr(call['pair'], lang))
     sentence = ({
-        'en': 'Sell if price falls to ' + _ltr('%.5f' % call['entry'], lang) + '.',
-        'ar': 'بِع إذا هبط السعر إلى ' + _ltr('%.5f' % call['entry'], lang) + '.',
+        'en': 'Sell if price falls to ' + _px(call['entry'], lang, call.get('pair')) + '.',
+        'ar': 'بِع إذا هبط السعر إلى ' + _px(call['entry'], lang, call.get('pair')) + '.',
     } if call['side'] == 'SELL' else {
-        'en': 'Buy if price rises to ' + _ltr('%.5f' % call['entry'], lang) + '.',
-        'ar': 'اشترِ إذا صعد السعر إلى ' + _ltr('%.5f' % call['entry'], lang) + '.',
+        'en': 'Buy if price rises to ' + _px(call['entry'], lang, call.get('pair')) + '.',
+        'ar': 'اشترِ إذا صعد السعر إلى ' + _px(call['entry'], lang, call.get('pair')) + '.',
     })[lang]
     pending_note = {
         'en': 'That is a pending order at the daily pivot, not a price you get now. Nothing is open '
@@ -3114,9 +3149,9 @@ def build_recommendations(lang, depth):
     facts = [
         ({'en': 'Pair', 'ar': 'الزوج'}[lang], _ltr(call['pair'], lang)),
         ({'en': 'Side', 'ar': 'الاتجاه'}[lang], side_word),
-        ({'en': 'Entry', 'ar': 'الدخول'}[lang], _px(call['entry'], lang) + ' <span class="muted">(P, ' + {'en': 'pending', 'ar': 'معلّق'}[lang] + ')</span>'),
-        ({'en': 'Stop', 'ar': 'الوقف'}[lang], _px(call['stop'], lang) + ' <span class="muted">(R1)</span>'),
-        ({'en': 'Target', 'ar': 'الهدف'}[lang], _px(call['target'], lang) + ' <span class="muted">(' + call.get('target_name', '') + ')</span>'),
+        ({'en': 'Entry', 'ar': 'الدخول'}[lang], _px(call['entry'], lang, call.get('pair')) + ' <span class="muted">(P, ' + {'en': 'pending', 'ar': 'معلّق'}[lang] + ')</span>'),
+        ({'en': 'Stop', 'ar': 'الوقف'}[lang], _px(call['stop'], lang, call.get('pair')) + ' <span class="muted">(R1)</span>'),
+        ({'en': 'Target', 'ar': 'الهدف'}[lang], _px(call['target'], lang, call.get('pair')) + ' <span class="muted">(' + call.get('target_name', '') + ')</span>'),
         ({'en': 'Reward to risk', 'ar': 'العائد إلى المخاطرة'}[lang], _ltr('%.2f' % call['rr'], lang)),
     ]
     facts_html = ''.join('<div class="reco-fact"><dt>%s</dt><dd>%s</dd></div>' % (esc(k), v) for k, v in facts)
@@ -3129,7 +3164,7 @@ def build_recommendations(lang, depth):
         role = roles.get(name)
         cls = ' class="is-' + ('entry' if name == 'P' else ('stop' if name == 'R1' else 'target')) + '"' if role else ''
         pivot_rows.append('<tr%s><td class="lvl">%s</td><td class="num">%s</td><td>%s</td></tr>'
-                          % (cls, _ltr(name, lang), _px(lv[name], lang),
+                          % (cls, _ltr(name, lang), _px(lv[name], lang, call.get('pair')),
                              esc(role[lang]) if role else '<span class="muted">—</span>'))
     caption = {
         'en': call['pair'] + ' daily candles to ' + _day(through, lang)
@@ -3137,19 +3172,20 @@ def build_recommendations(lang, depth):
         'ar': 'شموع ' + call['pair'] + ' اليومية حتى ' + _day(through, lang)
               + '، وعليها الدخول والوقف والهدف.',
     }[lang]
-    # The chart follows the page language: the Arabic page carries the chart
-    # drawn right to left with Arabic labels, the English page the English one.
-    # Same candles, same levels, same style.
+    # One chart for both languages, labelled in Latin, and the Arabic page
+    # carries its Arabic in the caption under it. Arabic drawn inside the figure
+    # lost its joins and ran the wrong way over the prices, so the labels stay
+    # Latin and the two chart files are the same drawing.
     chart = 'call-%s' % ('ar' if lang == 'ar' else 'en')
     chart_alt = {
         'en': call['pair'] + ' daily candles to ' + _day(through, lang)
-              + ', with the entry at ' + ('%.5f' % call['entry'])
-              + ', the stop at ' + ('%.5f' % call['stop']) + ' and the target at '
-              + ('%.5f' % call['target']) + ' drawn on the chart.',
+              + ', with the entry at ' + _pxn(call['entry'], call.get('pair'))
+              + ', the stop at ' + _pxn(call['stop'], call.get('pair')) + ' and the target at '
+              + _pxn(call['target'], call.get('pair')) + ' drawn on the chart.',
         'ar': 'شموع ' + call['pair'] + ' اليومية حتى ' + _day(through, lang)
-              + '، وعليها الدخول عند ' + ('%.5f' % call['entry'])
-              + ' والوقف عند ' + ('%.5f' % call['stop']) + ' والهدف عند '
-              + ('%.5f' % call['target']) + '.',
+              + '، وعليها الدخول عند ' + _pxn(call['entry'], call.get('pair'))
+              + ' والوقف عند ' + _pxn(call['stop'], call.get('pair')) + ' والهدف عند '
+              + _pxn(call['target'], call.get('pair')) + '.',
     }[lang]
     call_block = (
         blk({'en': 'The call', 'ar': 'التوصية'}[lang], h2_call, '')
@@ -3180,30 +3216,58 @@ def build_recommendations(lang, depth):
     total_r = rec.get('total_r', 0.0)
     stats = [
         ({'en': 'Played', 'ar': 'نُفِّذت'}[lang], _ltr(played, lang)),
-        ({'en': 'Wins', 'ar': 'رابحة'}[lang], _ltr(wins, lang)),
-        ({'en': 'Losses', 'ar': 'خاسرة'}[lang], _ltr(losses, lang)),
-        ({'en': 'Win rate', 'ar': 'نسبة النجاح'}[lang], _ltr('%.0f%%' % (wr * 100), lang) if wr is not None else '<span class="muted">—</span>'),
-        ({'en': 'Total', 'ar': 'المجموع'}[lang], _ltr(('%.1f' % total_r) + 'R', lang)),
+        ({'en': 'Won', 'ar': 'رابحة'}[lang], _ltr(wins, lang)),
+        ({'en': 'Lost', 'ar': 'خاسرة'}[lang], _ltr(losses, lang)),
         ({'en': 'Void', 'ar': 'ملغاة'}[lang], _ltr(void, lang)),
+        ({'en': 'Win rate', 'ar': 'نسبة النجاح'}[lang], _ltr('%.0f%%' % (wr * 100), lang) if wr is not None else '<span class="muted">—</span>'),
+        ({'en': 'Net', 'ar': 'الصافي'}[lang], _ltr(('%+.2f' % total_r) + 'R', lang)),
     ]
     stats_html = ''.join('<li><span class="n">%s</span>%s</li>' % (v, esc(k)) for k, v in stats)
     hrows = []
     for h in hist:
         res = h.get('result', '')
-        res_txt = {'open': {'en': 'open', 'ar': 'مفتوحة'},
-                   'win': {'en': 'win', 'ar': 'رابحة'},
-                   'loss': {'en': 'loss', 'ar': 'خاسرة'},
-                   'void': {'en': 'void', 'ar': 'ملغاة'}}.get(res, {}).get(lang, res)
+        res_txt = {'open': {'en': 'Open', 'ar': 'مفتوحة'},
+                   'win': {'en': 'Win', 'ar': 'رابحة'},
+                   'loss': {'en': 'Loss', 'ar': 'خاسرة'},
+                   'void': {'en': 'Void', 'ar': 'ملغاة'}}.get(res, {}).get(lang, res)
         r_val = h.get('r')
-        hrows.append('<tr><td>%s</td><td>%s</td><td>%s</td><td class="num">%s</td>'
-                     '<td class="num">%s</td><td class="num">%s</td><td>%s</td><td class="num">%s</td></tr>'
-                     % (_day(h.get('date', ''), lang), _ltr(h.get('pair', ''), lang),
+        # How it ended: target, stop, the session close, or never filled. The
+        # daily job records this when it settles a call, so the row says what
+        # happened rather than only whether it won.
+        end_txt = {'target': {'en': 'Target', 'ar': 'الهدف'},
+                   'stop': {'en': 'Stop', 'ar': 'الوقف'},
+                   'closed at the session close': {'en': 'Session close', 'ar': 'عند الإغلاق'},
+                   'price never reached the entry': {'en': 'Never filled', 'ar': 'لم تُنفَّذ'}}.get(
+                       h.get('settled') or '', {}).get(lang)
+        hrows.append('<tr><td class="c-date"><span class="dl">%s</span><span class="ds">%s</span></td><td class="c-pair">%s</td><td class="c-side">%s</td>'
+                     '<td class="num c-entry">%s</td><td class="num c-stop">%s</td>'
+                     '<td class="num c-target">%s</td><td class="c-result">%s</td>'
+                     '<td class="c-ended">%s</td><td class="num c-r">%s</td></tr>'
+                     % (_day(h.get('date', ''), lang), _day_short(h.get('date', ''), lang), _ltr(h.get('pair', ''), lang),
                         esc({'SELL': {'en': 'Sell', 'ar': 'بيع'}, 'BUY': {'en': 'Buy', 'ar': 'شراء'}}.get(h.get('side'), {}).get(lang, h.get('side', ''))),
-                        _px(h['entry'], lang) if h.get('entry') is not None else '—',
-                        _px(h['stop'], lang) if h.get('stop') is not None else '—',
-                        _px(h['target'], lang) if h.get('target') is not None else '—',
+                        _px(h['entry'], lang, h.get('pair')) if h.get('entry') is not None else '—',
+                        _px(h['stop'], lang, h.get('pair')) if h.get('stop') is not None else '—',
+                        _px(h['target'], lang, h.get('pair')) if h.get('target') is not None else '—',
                         esc(res_txt),
-                        _ltr('%+.1f' % r_val, lang) if r_val is not None else '<span class="muted">—</span>'))
+                        esc(end_txt) if end_txt else '<span class="muted">—</span>',
+                        _ltr('%+.2f' % r_val, lang) if r_val is not None else '<span class="muted">—</span>'))
+        # On a phone the three price columns are off, so the levels travel with
+        # the row instead of leaving the page: the method block promises the
+        # record is published in full, and the entry, the stop and the target
+        # are what make an R real and a "never filled" call plausible.
+        lv_line = ' · '.join(
+            '%s %s' % (esc({'Entry': {'en': 'Entry', 'ar': 'الدخول'}, 'Stop': {'en': 'Stop', 'ar': 'الوقف'},
+                            'Target': {'en': 'Target', 'ar': 'الهدف'}}[k][lang]),
+                       _px(h[v], lang, h.get('pair')) if h.get(v) is not None else '—')
+            for k, v in (('Entry', 'entry'), ('Stop', 'stop'), ('Target', 'target')))
+        hrows.append('<tr class="lvrow"><td colspan="9">' + lv_line + '</td></tr>')
+    # Which columns a phone keeps. The three prices go, because the call block
+    # above already carries them and they are what pushes Result, Ended and R
+    # off the screen; a clipped price reads as a broken number, not as a table
+    # that scrolls.
+    COL_CLASS = {'date': 'c-date', 'pair': 'c-pair', 'side': 'c-side', 'entry': 'num c-entry',
+                 'stop': 'num c-stop', 'target': 'num c-target', 'result': 'c-result',
+                 'ended': 'c-ended', 'r': 'num c-r'}
     record_block = (
         blk({'en': 'The record', 'ar': 'السجل'}[lang],
              {'en': 'Every call, played or not', 'ar': 'كل توصية، نُفِّذت أو لا'}[lang],
@@ -3218,7 +3282,10 @@ def build_recommendations(lang, depth):
             'ar': 'الملغاة هي التوصية التي لم يصل فيها السعر إلى الدخول، فلم يُفتح شيء ولم يُربح أو '
                   'يُخسر شيء.'}[lang] + '</p>'
         + '<div class="table-wrap"><table class="reco-table history">'
-        + '<thead><tr>' + ''.join('<th scope="col"%s>%s</th>' % (' class="num"' if k in ('entry', 'stop', 'target', 'r') else '', esc(v))
+        + '<thead><tr>' + ''.join('<th scope="col" class="%s">%s</th>' % (COL_CLASS.get(k, 'c-' + k),
+                                    ('<span class="hl">%s</span><span class="hs">%s</span>' % (
+                                        esc(v), esc({'en': 'Date', 'ar': 'التاريخ'}[lang])))
+                                    if k == 'date' else esc(v))
                                   for k, v in [( 'date', {'en': 'Based on', 'ar': 'محسوبة على'}[lang]),
                                                ('pair', {'en': 'Pair', 'ar': 'الزوج'}[lang]),
                                                ('side', {'en': 'Side', 'ar': 'الاتجاه'}[lang]),
@@ -3226,12 +3293,21 @@ def build_recommendations(lang, depth):
                                                ('stop', {'en': 'Stop', 'ar': 'الوقف'}[lang]),
                                                ('target', {'en': 'Target', 'ar': 'الهدف'}[lang]),
                                                ('result', {'en': 'Result', 'ar': 'النتيجة'}[lang]),
+                                               ('ended', {'en': 'Ended', 'ar': 'انتهت'}[lang]),
                                                ('r', 'R')])
         + '</tr></thead><tbody>' + ''.join(hrows) + '</tbody></table></div>'
-        + '<p class="reco-honest">' + (
-            esc({'en': 'No call has finished yet. The one above is the first, and it is still waiting for its entry.',
-                 'ar': 'لم تنتهِ أي توصية بعد. والتوصية أعلاه هي الأولى، وما زالت تنتظر وصول السعر إلى الدخول.'}[lang])
-            if played == 0 and not any(h.get('result') in ('win', 'loss') for h in hist) else '') + '</p>')
+        # Only while the record is empty, and only when there is something to
+        # say: an always-present paragraph would become an empty bordered box
+        # the moment the first call settles. The second sentence removes itself
+        # as soon as a session trades, because data_through moves.
+        + (('<p class="reco-honest">'
+            + esc({'en': 'No call has finished yet. The one above is the first, and it is still waiting for its entry.',
+                   'ar': 'لم تنتهِ أي توصية بعد. والتوصية أعلاه هي الأولى، وما زالت تنتظر وصول السعر إلى الدخول.'}[lang])
+            + ((' ' + esc({'en': 'It was written from the close on %s, and no session has traded since, so there is nothing to settle yet.' % _day(d.get('data_through', ''), lang),
+                           'ar': 'كُتبت من إغلاق %s، ولم تُتداول جلسة بعد، فلا شيء يُحسم حتى الآن.' % _day(d.get('data_through', ''), lang)}[lang]))
+               if d.get('data_through') and d.get('data_through') == (d.get('call') or {}).get('based_on') else '')
+            + '</p>')
+           if played == 0 and not any(h.get('result') in ('win', 'loss') for h in hist) else ''))
 
     # ---------------------------------------------------------- 4. the method
     sell = call['side'] == 'SELL'
@@ -3473,8 +3549,8 @@ WORK_PAGES = {
             'ar': 'لا تستخدم MT4 وMT5 الأوامر نفسها. فالأوامر تُدار بطرق مختلفة، والمؤشرات تُقرأ بطرق مختلفة، وبعض الدوال لا مقابل لها أصلًا. والتحويل هو المرور على الملف واستبدال هذه المواضع ليعمل على المنصة الأخرى، داخل كودك أنت.'},
         'need_h': {'en': 'What I need from you to start', 'ar': 'ما أحتاجه منك للبدء'},
         'need': [
-            {'en': 'The source file, for the platform it runs on now.',
-             'ar': 'الملف المصدري، للمنصة التي يعمل عليها الآن.'},
+            {'en': 'The source file, for the platform it runs on now: the .mq4 or .mq5, not a compiled EX4 or EX5. A conversion is written inside the code, so a compiled file cannot be converted on its own.',
+             'ar': 'الملف المصدري، للمنصة التي يعمل عليها الآن: mq4 أو mq5، لا ملف مُجمَّع بصيغة EX4 أو EX5. فالتحويل يُكتب داخل الكود، والملف المُجمَّع لا يمكن تحويله وحده.'},
             {'en': 'The direction: MQL4 to MQL5, or MQL5 to MQL4.',
              'ar': 'الاتجاه: من MQL4 إلى MQL5، أو من MQL5 إلى MQL4.'},
             {'en': 'What the file does, so the converted version can be checked against it.',
@@ -3533,6 +3609,11 @@ WORK_PRIVACY = {
 
 WORK_CTA = {'en': 'Send what you have', 'ar': 'أرسل ما لديك'}
 
+# Which draft block on /request/ each kind of work belongs to. The button at the
+# foot of a work page opens that page at its own block, so the buyer does not
+# pick the kind of work a second time.
+WORK_ANCHOR = {'new-ea': 'new', 'fix': 'change', 'conversion': 'convert'}
+
 
 def build_work_page(lang, depth, key):
     """One page per kind of work. Nothing here is priced: the price comes in the
@@ -3557,7 +3638,7 @@ def build_work_page(lang, depth, key):
                                                     esc(t(WORK_PRICE_NOTE['body'], lang)))
             + '<p class="section-note">%s</p>' % esc(t(WORK_PRIVACY, lang))
             + '<p class="work-cta"><a class="btn" href="%s">%s</a></p>'
-              % (href(lang, 'request/', depth), esc(t(WORK_CTA, lang))))
+              % (href(lang, 'request/', depth) + '#' + WORK_ANCHOR[key], esc(t(WORK_CTA, lang))))
     return (head(lang, depth, title + ' — ' + SITE['brand']['name'], t(p['lede'], lang), 'page-work',
                  path=path,
                  ld=ld_crumb([(SITE['brand']['name'], page_url(prefix(lang))),
@@ -3696,8 +3777,8 @@ WORK_PAGES = {
             'ar': 'لا تستخدم MT4 وMT5 الأوامر نفسها. فالأوامر تُدار بطرق مختلفة، والمؤشرات تُقرأ بطرق مختلفة، وبعض الدوال لا مقابل لها أصلًا. والتحويل هو المرور على الملف واستبدال هذه المواضع ليعمل على المنصة الأخرى، داخل كودك أنت.'},
         'need_h': {'en': 'What I need from you to start', 'ar': 'ما أحتاجه منك للبدء'},
         'need': [
-            {'en': 'The source file, for the platform it runs on now.',
-             'ar': 'الملف المصدري، للمنصة التي يعمل عليها الآن.'},
+            {'en': 'The source file, for the platform it runs on now: the .mq4 or .mq5, not a compiled EX4 or EX5. A conversion is written inside the code, so a compiled file cannot be converted on its own.',
+             'ar': 'الملف المصدري، للمنصة التي يعمل عليها الآن: mq4 أو mq5، لا ملف مُجمَّع بصيغة EX4 أو EX5. فالتحويل يُكتب داخل الكود، والملف المُجمَّع لا يمكن تحويله وحده.'},
             {'en': 'The direction: MQL4 to MQL5, or MQL5 to MQL4.',
              'ar': 'الاتجاه: من MQL4 إلى MQL5، أو من MQL5 إلى MQL4.'},
             {'en': 'What the file does, so the converted version can be checked against it.',
@@ -3755,6 +3836,11 @@ WORK_PRIVACY = {
 }
 
 WORK_CTA = {'en': 'Send what you have', 'ar': 'أرسل ما لديك'}
+
+# Which draft block on /request/ each kind of work belongs to. The button at the
+# foot of a work page opens that page at its own block, so the buyer does not
+# pick the kind of work a second time.
+WORK_ANCHOR = {'new-ea': 'new', 'fix': 'change', 'conversion': 'convert'}
 
 
 # ---------------------------------------------------------------- main
@@ -4784,9 +4870,9 @@ def build_request_v2(lang, depth):
     rows = ''
     for o in REQUEST_OPTIONS:
         msg = t(o['msg'], lang)
-        rows += ('<h3>%s</h3><p>%s</p><pre class="msg">%s</pre>'
+        rows += ('<h3 id="%s">%s</h3><p>%s</p><pre class="msg">%s</pre>'
                  '<p><a href="%s" rel="noopener" target="_blank">%s %s</a></p>'
-                 % (esc(t(o['title'], lang)), esc(t(o['body'], lang)), esc(msg),
+                 % (esc(o['anchor']), esc(t(o['title'], lang)), esc(t(o['body'], lang)), esc(msg),
                     esc(tg_link(msg)),
                     {'en': 'Open Telegram with this message', 'ar': 'افتح تيليجرام بهذه الرسالة'}[lang],
                     {'en': '→', 'ar': '←'}[lang]))
@@ -4906,20 +4992,19 @@ def build_section_page(lang, depth, key):
     cut = body.find('<ol class="steps">') if key == 'how' else body.find('<div class="prose">')
     if cut > 0:
         body = body[cut:]
-    if key == 'how':
-        # On the home page this step points at the price table further up that
-        # page. This page has no table, so the terms are stated here instead.
-        body = body.replace(
-            'The terms are in the price table above: the full amount under US$100, and 50% up front and 50% on delivery for US$100 and above.',
-            'The terms: the full amount under US$100, and 50% up front and 50% on delivery for US$100 and above.')
-        body = body.replace(
-            'الشروط في جدول الأسعار أعلاه:',
-            'الشروط:')
     title = titles[key][lang]
     lede = ledes[key][lang]
     page = '%s/index.html' % key
     crumb = [(SITE['brand']['name'], page_url(prefix(lang))), (title, None)]
-    ld = ld_crumb_with_faq(crumb, lang) if key == 'questions' else ld_crumb(crumb)
+    if key == 'questions':
+        # This page prints a stored copy of the home page's section, and the two
+        # can differ by a row. The FAQ markup is read out of that copy, so it
+        # always lists exactly the answers this page shows.
+        ld = ld_crumb_with_faq(crumb, lang, [(html.unescape(re.sub(r'<[^>]+>', '', a)),
+                                              html.unescape(re.sub(r'<[^>]+>', '', b))) for a, b
+                                             in re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', body, re.S)])
+    else:
+        ld = ld_crumb(crumb)
     return (head(lang, depth, title + ' — ' + SITE['brand']['name'], lede, 'page-' + key, 'index',
                  path=prefix(lang) + page,
                  ld=ld)

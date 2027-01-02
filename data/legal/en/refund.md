@@ -30,7 +30,7 @@ I return it by the method you paid with: Skrill to Skrill, USDT to USDT, and so 
 
 ## When I do charge
 
-I charge when the work is delivered and does what we agreed.
+I charge in two halves: the first when the work starts, the second when you receive the work.
 
 From there you have one round of changes.
 

@@ -453,8 +453,8 @@
    }
   ],
   "terms": {
-   "en": "Payment is up front: the full amount under US$100, and 50% up front and 50% on delivery for US$100 and above. I send the payment details in my reply.",
-   "ar": "الدفع مقدّمًا: المبلغ كاملًا إن كان أقل من 100 دولار أمريكي، و50% مقدمًا و50% عند التسليم عند 100 دولار أمريكي فأكثر. وأرسل تفاصيل الدفع في ردي."
+   "en": "Payment is in two halves: half before the work starts, half when you receive the work. I send the payment details in my reply.",
+   "ar": "الدفع على نصفين: النصف قبل أن يبدأ العمل، والنصف عند استلامك العمل. وأرسل تفاصيل الدفع في ردي."
   },
   "tiers": {
    "en": "A new build is priced by its size: simple starts at US$50, medium at US$100, complex at US$150. I read the specification and tell you the tier before anything starts.",
@@ -500,12 +500,12 @@
    {
     "n": "3",
     "title": {
-     "en": "You pay up front",
-     "ar": "تدفع مقدّمًا"
+     "en": "You pay in two halves",
+     "ar": "تدفع على نصفين"
     },
     "body": {
-     "en": "The terms are in the price table above: the full amount under US$100, and 50% up front and 50% on delivery for US$100 and above.",
-     "ar": "الشروط في جدول الأسعار أعلاه: المبلغ كاملًا إن كان أقل من 100 دولار أمريكي، و50% مقدمًا و50% عند التسليم عند 100 دولار أمريكي فأكثر."
+     "en": "Half before I start, half when you receive the work. The same on any amount.",
+     "ar": "النصف قبل أن أبدأ، والنصف عند استلامك العمل. والشروط نفسها على أي مبلغ."
     }
    },
    {
