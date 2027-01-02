@@ -1,10 +1,10 @@
 {
- "fetched_at": "2027-01-02T11:14:55Z",
+ "fetched_at": "2027-01-02T11:26:43Z",
  "sources": {
   "fed": {
-   "ok": true,
-   "items": 3,
-   "error": null
+   "ok": false,
+   "items": 0,
+   "error": "HTTP Error 404: Not Found"
   },
   "ecb": {
    "ok": true,
@@ -53,44 +53,11 @@
  },
  "bls_state": "reused",
  "counts": {
-  "fed": 3,
+  "fed": 0,
   "ecb": 2,
   "gv": 0
  },
  "items": [
-  {
-   "id": "8655541140e0dc0e",
-   "source": "fed",
-   "headline": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
-   "publisher": "Federal Reserve Board",
-   "author": "",
-   "domain": "",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
-   "published_at": "2026-12-30T19:00:00Z",
-   "lang": "en"
-  },
-  {
-   "id": "e94e2af9cdba73f0",
-   "source": "fed",
-   "headline": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
-   "publisher": "Federal Reserve Board",
-   "author": "",
-   "domain": "",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
-   "published_at": "2026-12-29T19:00:00Z",
-   "lang": "en"
-  },
-  {
-   "id": "d531088ef6edefd4",
-   "source": "fed",
-   "headline": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
-   "publisher": "Federal Reserve Board",
-   "author": "",
-   "domain": "",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-   "published_at": "2026-12-21T21:00:00Z",
-   "lang": "en"
-  },
   {
    "id": "653662175e80b1c1",
    "source": "ecb",
