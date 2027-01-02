@@ -1,33 +1,17 @@
 {
- "fetched_at": "2027-01-02T11:14:53Z",
- "fetched_label": "11:14 GMT, 2 January 2027",
+ "fetched_at": "2027-01-02T12:14:40Z",
+ "fetched_label": "12:14 GMT, 2 January 2027",
  "source": "https://biquote.io/api/calendar",
  "terms": "https://biquote.io/terms",
  "counts": {
   "high": 2,
-  "medium": 43,
-  "low": 149,
+  "medium": 44,
+  "low": 148,
   "none": 0
  },
- "shown": 45,
+ "shown": 46,
  "released": 0,
  "events": [
-  {
-   "utc": "2027-01-01T11:30:00Z",
-   "cur": "INR",
-   "name": "Foreign Exchange Reserves",
-   "imp": "low",
-   "actual": null,
-   "forecast": "$702.290B",
-   "previous": "$700.869B",
-   "revised": null,
-   "a": null,
-   "f": 702.289999,
-   "p": 700.869,
-   "released": false,
-   "source": "https://www.rbi.org.in/",
-   "id": "a:356060007"
-  },
   {
    "utc": "2027-01-02T13:00:00Z",
    "cur": "SGD",
@@ -3115,6 +3099,22 @@
    "released": false,
    "source": "https://ec.europa.eu/eurostat",
    "id": "a:999030010"
+  },
+  {
+   "utc": "2027-01-06T10:00:00Z",
+   "cur": "EUR",
+   "name": "CPI m/m",
+   "imp": "medium",
+   "actual": null,
+   "forecast": "0.6%",
+   "previous": "-0.6%",
+   "revised": null,
+   "a": null,
+   "f": 0.6,
+   "p": -0.6,
+   "released": false,
+   "source": "https://ec.europa.eu/eurostat",
+   "id": "a:999030011"
   }
  ]
 }
